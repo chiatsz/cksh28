@@ -8,16 +8,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #FDF9F2;
-      --card: #FFFFFF;
+      --paper: #FDF8F1;
+      --glass: rgba(255, 255, 255, 0.88);
+      --glass-strong: rgba(255, 255, 255, 0.95);
       --blue: #2368A2;
       --orange: #F59B23;
       --red: #D94B4B;
       --green: #2C8C71;
-      --ink: #2C3038;
-      --muted: #6B7280;
+      --ink: #242933;
+      --muted: #64748B;
       --gold: #D4AF37;
-      --shadow: 0 8px 24px rgba(44, 48, 56, 0.08);
+      --radius: 24px;
+      --shadow: 0 12px 32px rgba(36, 41, 51, 0.10);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -27,252 +29,311 @@
       font-family: 'Noto Sans TC', sans-serif;
       color: var(--ink);
       background-color: var(--paper);
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(245, 155, 35, 0.10) 0%, transparent 40%),
-        radial-gradient(circle at 88% 22%, rgba(35, 104, 162, 0.10) 0%, transparent 42%),
-        radial-gradient(circle at 20% 82%, rgba(44, 140, 113, 0.10) 0%, transparent 45%),
-        radial-gradient(circle at 85% 88%, rgba(217, 75, 75, 0.09) 0%, transparent 40%);
       min-height: 100vh;
-      padding-bottom: 64px;
+      padding-bottom: 92px;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    /* 頂部水彩三角旗 */
-    .bunting {
-      width: 100%;
-      height: 26px;
-      display: block;
+    /* 自訂建功背景圖層 + 溫潤水彩柔霧遮罩 */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(245, 155, 35, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 90% 18%, rgba(35, 104, 162, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 18% 82%, rgba(44, 140, 113, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 86% 86%, rgba(217, 75, 75, 0.14) 0%, transparent 42%);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .bg-veil {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(253, 248, 241, 0.72) 0%, rgba(253, 248, 241, 0.84) 55%, rgba(253, 248, 241, 0.90) 100%);
+      backdrop-filter: blur(3px);
     }
 
-    /* 常駐集章護照列 */
-    .passport-bar {
+    /* 頂部慶典三角旗 */
+    .bunting { width: 100%; height: 24px; display: block; }
+
+    /* 頂部精緻導覽列 */
+    .top-bar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(253, 249, 242, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1.5px solid rgba(44, 48, 56, 0.08);
-      padding: 8px 12px;
+      z-index: 120;
+      background: rgba(253, 248, 241, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(36, 41, 51, 0.08);
+      padding: 8px 14px;
     }
-
-    .passport-inner {
+    .top-bar-inner {
       max-width: 520px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
-
-    .stamps {
-      display: flex;
-      gap: 6px;
-      flex: 1;
-    }
-
-    .stamp-pill {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
+    .brand-home-btn {
+      display: inline-flex;
       align-items: center;
-      padding: 5px 2px;
-      border-radius: 12px;
+      gap: 7px;
       background: #fff;
-      border: 1.5px dashed #CBD5E1;
+      border: 1.5px solid rgba(35, 104, 162, 0.22);
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
       cursor: pointer;
-      transition: all 0.2s;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blue);
+      box-shadow: 0 3px 10px rgba(35, 104, 162, 0.08);
+      transition: transform 0.15s;
     }
+    .brand-home-btn:active { transform: scale(0.96); }
 
-    .stamp-pill .ico { font-size: 15px; line-height: 1.2; }
-
-    .stamp-pill.active {
-      border-style: solid;
-      border-color: var(--blue);
-      box-shadow: 0 3px 10px rgba(35, 104, 162, 0.18);
-      transform: translateY(-1px);
-    }
-
-    .stamp-pill.done {
-      border-style: solid;
-      background: #ECFDF5;
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 5px;
-    }
-
-    .icon-btn {
-      border: none;
-      background: #FFF7ED;
-      border: 1.5px solid #FDBA74;
-      color: #C2410C;
-      border-radius: 12px;
-      padding: 6px 9px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
+    .top-right-btns { display: flex; align-items: center; gap: 6px; }
+    .pill-action {
+      display: inline-flex;
       align-items: center;
-      line-height: 1.15;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform 0.15s;
     }
+    .pill-action:active { transform: scale(0.95); }
+    .pill-key { background: #FFF7ED; border-color: #FDBA74; color: #C2410C; }
+    .pill-menu { background: #fff; border-color: #CBD5E1; color: var(--ink); }
 
-    .icon-btn.badge-btn {
-      background: #FEF3C7;
-      border-color: var(--gold);
-      color: #92400E;
-    }
-
-    .icon-btn.badge-ready {
-      animation: pulseGlow 1.6s infinite;
-      background: linear-gradient(135deg, #F59B23, #D94B4B);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 155, 35, 0.55); }
-      50% { box-shadow: 0 0 0 8px rgba(245, 155, 35, 0); }
-    }
+    /* 通用可愛小 SVG Icon */
+    .svg-ico { width: 17px; height: 17px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .svg-ico-lg { width: 24px; height: 24px; }
 
     /* 主容器 */
     .app-wrap {
       max-width: 520px;
       margin: 0 auto;
-      padding: 12px 16px 24px;
+      padding: 12px 15px 28px;
     }
 
-    /* Hero 標題區 */
-    .hero {
-      text-align: center;
+    .stage-panel { display: none; animation: fadeUp 0.3s cubic-bezier(.22,.61,.36,1); }
+    .stage-panel.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 精緻毛玻璃卡片 */
+    .card {
+      background: var(--glass-strong);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
       margin-bottom: 14px;
     }
 
+    .stage-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .stage-title { font-size: 20px; font-weight: 900; margin: 0 0 6px; letter-spacing: 0.3px; }
+    .stage-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 15px; line-height: 1.6; }
+
+    /* 按鈕樣式 */
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 15px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, box-shadow 0.15s;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.08);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #2B77B8, #1E5485); color: #fff; }
+    .btn-orange { background: linear-gradient(135deg, #F8A735, #E47A12); color: #fff; }
+    .btn-red { background: linear-gradient(135deg, #E25858, #C23838); color: #fff; }
+    .btn-green { background: linear-gradient(135deg, #32A081, #22735B); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #F59E0B, #D97706, #EC4899); color: #fff; }
+    .btn-outline {
+      background: rgba(255,255,255,0.9);
+      color: var(--ink);
+      border: 1.5px solid #CBD5E1;
+      box-shadow: none;
+    }
+    .btn-row { display: flex; gap: 10px; margin-top: 10px; }
+
+    /* ==================== 首頁（Stage 0） ==================== */
+    .hero-banner {
+      text-align: center;
+      padding: 18px 16px 16px;
+      position: relative;
+      overflow: hidden;
+    }
     .hero-logo {
-      max-width: 260px;
-      max-height: 115px;
+      max-width: 265px;
+      max-height: 118px;
       object-fit: contain;
       display: block;
-      margin: 0 auto 4px;
+      margin: 0 auto 6px;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.08));
     }
-
     .hero-fallback {
       display: none;
       font-size: 30px;
       font-weight: 900;
       letter-spacing: 2px;
-      margin: 4px 0;
+      margin: 4px 0 6px;
     }
     .hero-fallback .c1 { color: var(--blue); }
     .hero-fallback .c2 { color: var(--orange); }
     .hero-fallback .c3 { color: var(--red); }
     .hero-fallback .c4 { color: var(--green); }
 
-    .hero-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 2px 0 0;
-      font-weight: 500;
-    }
-
-    /* 關卡卡片 */
-    .stage-panel { display: none; animation: fadeIn 0.28s ease; }
-    .stage-panel.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 22px;
-      padding: 20px 18px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(44, 48, 56, 0.06);
-      margin-bottom: 14px;
-    }
-
-    .stage-tag {
-      display: inline-block;
+    .hero-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(44, 140, 113, 0.12);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
       padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .stage-title {
-      font-size: 20px;
-      font-weight: 900;
-      margin: 0 0 6px;
+    .passport-summary {
+      background: linear-gradient(135deg, #FFFDF9, #FFF6EB);
+      border: 1.5px solid #FDE68A;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      text-align: left;
     }
+    .ps-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
+    .ps-bar-bg { height: 9px; background: #FDE68A; border-radius: 99px; overflow: hidden; margin: 8px 0 6px; }
+    .ps-bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--orange), var(--green)); border-radius: 99px; transition: width 0.4s; }
+    .ps-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
 
-    .stage-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 0 0 16px;
-      line-height: 1.55;
+    /* 首頁 2x2 關卡地圖格 */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-bottom: 12px;
     }
-
-    /* 通用按鈕 */
-    .btn {
-      width: 100%;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 14px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
+    .hub-tile {
+      background: var(--glass-strong);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      border-radius: 20px;
+      padding: 15px 13px;
+      text-align: left;
       cursor: pointer;
-      transition: transform 0.12s, opacity 0.15s;
+      box-shadow: 0 8px 20px rgba(36, 41, 51, 0.07);
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-orange { background: var(--orange); color: #fff; }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-outline {
-      background: #fff;
-      color: var(--ink);
-      border: 1.5px solid #D1D5DB;
+    .hub-tile:active { transform: scale(0.97); }
+    .hub-tile.done { border-color: rgba(44, 140, 113, 0.45); background: linear-gradient(160deg, #FFFFFF, #ECFDF5); }
+    .hub-badge-dot {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--muted);
+    }
+    .hub-tile.done .hub-badge-dot { background: var(--green); color: #fff; }
+    .hub-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 9px;
+    }
+    .hub-tile h3 { margin: 0 0 3px; font-size: 15px; font-weight: 900; color: var(--ink); }
+    .hub-tile p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .reward-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #1E293B, #312E81);
+      color: #fff;
+      border-radius: 20px;
+      padding: 15px 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(30, 41, 59, 0.22);
+      margin-bottom: 12px;
+    }
+    .reward-banner.ready {
+      background: linear-gradient(135deg, #D97706, #EC4899, #4F46E5);
+      animation: pulseGlow 1.8s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 8px 24px rgba(236, 72, 153, 0.35); }
+      50% { box-shadow: 0 8px 34px rgba(245, 158, 11, 0.65); }
     }
 
-    .btn-row { display: flex; gap: 10px; margin-top: 12px; }
+    .secret-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFBEB;
+      border: 1.5px dashed #F59E0B;
+      border-radius: 18px;
+      padding: 12px 15px;
+      cursor: pointer;
+    }
 
-    /* 第一關：心理測驗 */
-    .q-progress {
-      height: 7px;
-      background: #E5E7EB;
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .q-progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--blue), var(--orange));
-      transition: width 0.3s;
-    }
-    .q-text {
-      font-size: 16.5px;
-      font-weight: 700;
-      line-height: 1.55;
-      margin-bottom: 14px;
-    }
+    /* ==================== 第一關：心理測驗 ==================== */
+    .q-progress { height: 8px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+    .q-progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--orange)); transition: width 0.3s; }
+    .q-text { font-size: 16px; font-weight: 800; line-height: 1.6; margin-bottom: 14px; }
     .opt-btn {
       width: 100%;
       text-align: left;
       background: #F8FAFC;
       border: 1.5px solid #E2E8F0;
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 12px 14px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       font-family: inherit;
       font-size: 14px;
       line-height: 1.5;
@@ -280,80 +341,86 @@
       cursor: pointer;
       transition: all 0.15s;
     }
-    .opt-btn:hover, .opt-btn:active {
-      background: #EFF6FF;
-      border-color: var(--blue);
-    }
+    .opt-btn:hover, .opt-btn:active { background: #EFF6FF; border-color: var(--blue); transform: translateX(3px); }
 
     .role-result-box {
-      border-radius: 18px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 20px 16px;
       text-align: center;
       border: 2px solid var(--blue);
-      background: #F8FAFC;
+      background: linear-gradient(180deg, #FFFFFF, #F8FAFC);
       margin-bottom: 14px;
     }
-    .role-avatar-lg {
-      width: 84px;
-      height: 84px;
+    .role-avatar-frame {
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
       margin: 0 auto 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 40px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      font-size: 46px;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      overflow: hidden;
+      background: #F1F5F9;
     }
+    .role-avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
     .role-title-chip {
       display: inline-block;
-      padding: 4px 12px;
+      padding: 4px 13px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: #fff;
       margin-bottom: 6px;
     }
     .role-skill-pill {
       background: #FFFBEB;
-      border: 1px solid #FDE68A;
+      border: 1.5px solid #FDE68A;
       color: #92400E;
-      border-radius: 12px;
-      padding: 9px 12px;
+      border-radius: 14px;
+      padding: 10px 12px;
       font-size: 13px;
-      margin-top: 10px;
+      font-weight: 600;
+      margin-top: 12px;
       text-align: left;
     }
 
-    /* 第二關：《建功狂飆》 */
+    /* ==================== 第二關：《建功狂飆》升級版 ==================== */
+    .game-shell {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+      border: 2px solid #1E293B;
+      background: #1E293B;
+    }
     .game-hud {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #1E293B;
+      background: linear-gradient(90deg, #0F172A, #1E293B);
       color: #fff;
-      border-radius: 14px 14px 0 0;
       padding: 10px 14px;
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 800;
     }
+    .hud-goal-bar { height: 5px; background: #334155; width: 100%; }
+    .hud-goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #F59B23, #4ADE80); transition: width 0.2s; }
     .canvas-wrap {
       position: relative;
       width: 100%;
-      background: #334155;
-      border-radius: 0 0 16px 16px;
-      overflow: hidden;
+      background: #2E4C36;
       touch-action: none;
+      cursor: pointer;
     }
-    #gameCanvas {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    #gameCanvas { width: 100%; height: auto; display: block; }
+
     .game-overlay {
       position: absolute;
       inset: 0;
       background: rgba(15, 23, 42, 0.80);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(5px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -364,24 +431,31 @@
     }
     .game-overlay.hidden { display: none; }
 
-    .game-controls {
+    .lane-controls {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
       margin-top: 10px;
     }
-    .ctrl-btn {
-      padding: 14px;
+    .lane-btn {
+      padding: 13px 6px;
       border-radius: 14px;
       border: 2px solid #CBD5E1;
       background: #fff;
-      font-size: 16px;
+      font-family: inherit;
+      font-size: 14px;
       font-weight: 900;
       color: var(--ink);
       cursor: pointer;
       user-select: none;
+      transition: all 0.1s;
     }
-    .ctrl-btn:active { background: #FEF3C7; border-color: var(--orange); }
+    .lane-btn.active-lane {
+      background: #FFF7ED;
+      border-color: var(--orange);
+      color: #C2410C;
+      box-shadow: 0 4px 12px rgba(245, 155, 35, 0.25);
+    }
 
     .cat-switch {
       display: none;
@@ -389,11 +463,11 @@
       justify-content: space-between;
       background: linear-gradient(90deg, #FEF3C7, #FDE68A);
       border: 1.5px solid #F59E0B;
-      border-radius: 12px;
-      padding: 8px 12px;
+      border-radius: 14px;
+      padding: 9px 12px;
       margin-bottom: 10px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       color: #78350F;
     }
     .cat-switch.show { display: flex; }
@@ -402,12 +476,2310 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      margin-top: 12px;
-      font-size: 12px;
+      margin-top: 10px;
+      font-size: 11.5px;
       color: var(--muted);
       background: #F8FAFC;
       padding: 10px;
-      border-radius: 12px;
+      border-radius: 14px;
     }
 
-    /* 第三關：主題曲 */
+    /* ==================== 第三關：主題曲 ==================== */
+    .vinyl-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 12px;
+    }
+    .vinyl-disc {
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #FFF 0 14px, var(--red) 14px 50px, #1F2937 50px 54px, #111827 54px 66px, #27272A 66px 68px, #111827 68px 82px, #27272A 82px 84px, #111827 84px 100%);
+      box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spin 6s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-disc.playing { animation-play-state: running; }
+    .vinyl-label { color: #fff; font-size: 11px; font-weight: 900; text-align: center; line-height: 1.25; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .music-meter { width: 100%; background: #FEE2E2; height: 10px; border-radius: 99px; overflow: hidden; margin: 12px 0 6px; }
+    .music-meter-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--orange)); width: 0%; transition: width 0.25s; }
+    .lyrics-box {
+      background: #FFFBF5;
+      border: 1.5px solid #FDE68A;
+      border-radius: 16px;
+      padding: 14px;
+      max-height: 165px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.85;
+      white-space: pre-line;
+      text-align: center;
+      color: #475569;
+      margin: 12px 0;
+    }
+    .float-heart { position: fixed; font-size: 24px; pointer-events: none; z-index: 999; animation: floatUp 1s ease-out forwards; }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-95px) scale(1.45); }
+    }
+
+    /* ==================== 第四關：拍立得 ==================== */
+    .form-label { display: block; font-size: 13px; font-weight: 800; margin: 12px 0 6px; color: var(--ink); }
+    .text-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1.5px solid #CBD5E1;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(44, 140, 113, 0.14); }
+    .frame-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .frame-choice {
+      padding: 11px 8px;
+      border-radius: 14px;
+      border: 2px solid #E2E8F0;
+      background: #F8FAFC;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .frame-choice.selected { border-color: var(--green); background: #ECFDF5; color: var(--green); }
+    .frame-choice.locked { opacity: 0.65; background: #F1F5F9; border-style: dashed; }
+
+    .polaroid-preview-box { margin-top: 16px; text-align: center; display: none; }
+    .polaroid-preview-box.show { display: block; }
+    .polaroid-preview-box img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 14px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.18);
+    }
+
+    /* ==================== 終極獎勵：3D 正反雙面翻轉徽章 ==================== */
+    .flip-hint-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .badge-scene {
+      perspective: 1100px;
+      width: 286px;
+      height: 400px;
+      margin: 4px auto 16px;
+      cursor: pointer;
+    }
+    .badge-flipper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .badge-flipper.flipped { transform: rotateY(180deg); }
+
+    .badge-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      padding: 20px 18px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 18px 40px rgba(36, 41, 51, 0.22);
+    }
+
+    .badge-front {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFF7ED 55%, #E0F2FE 100%);
+      border: 4px solid var(--blue);
+      color: var(--ink);
+    }
+    .badge-flipper.ssr .badge-front {
+      border: 4px solid transparent;
+      background:
+        linear-gradient(145deg, #1E1B4B, #312E81 55%, #0F172A) padding-box,
+        linear-gradient(125deg, #FDE047, #F472B6, #38BDF8, #4ADE80, #FDE047) border-box;
+      color: #fff;
+      box-shadow: 0 20px 44px rgba(244, 114, 182, 0.38);
+    }
+
+    .badge-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #FFFDF9 0%, #FFF1E6 55%, #EEF6FF 100%);
+      border: 4px solid var(--orange);
+      color: var(--ink);
+      text-align: center;
+    }
+    .badge-flipper.ssr .badge-back {
+      border: 4px solid transparent;
+      background:
+        linear-gradient(160deg, #0F172A, #1E1B4B 60%, #312E81) padding-box,
+        linear-gradient(125deg, #4ADE80, #38BDF8, #F472B6, #FDE047) border-box;
+      color: #fff;
+    }
+
+    .badge-sheen {
+      position: absolute;
+      inset: -50%;
+      background: linear-gradient(115deg, transparent 34%, rgba(255,255,255,0.48) 48%, rgba(255,220,120,0.34) 53%, transparent 66%);
+      pointer-events: none;
+      animation: sheenSweep 4.5s ease-in-out infinite;
+    }
+    .badge-flipper.ssr .badge-sheen {
+      background: linear-gradient(115deg, transparent 22%, rgba(255, 100, 200, 0.36) 40%, rgba(255, 255, 255, 0.72) 50%, rgba(80, 220, 255, 0.36) 60%, transparent 78%);
+    }
+    @keyframes sheenSweep {
+      0%, 100% { transform: translateX(-35%) rotate(14deg); }
+      50% { transform: translateX(35%) rotate(14deg); }
+    }
+
+    .badge-medallion {
+      width: 114px;
+      height: 114px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.9);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.65);
+      margin: 4px auto 8px;
+    }
+    .badge-medallion img { width: 100%; height: 100%; object-fit: cover; }
+
+    .ssr-tag {
+      display: none;
+      background: linear-gradient(90deg, #F59E0B, #EC4899, #8B5CF6);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+    }
+    .badge-flipper.ssr .ssr-tag { display: inline-block; }
+
+    .back-serial {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(35, 104, 162, 0.12);
+      color: var(--blue);
+      letter-spacing: 1px;
+    }
+    .badge-flipper.ssr .back-serial { background: rgba(250, 204, 21, 0.18); color: #FDE047; }
+
+    .fortune-box {
+      width: 100%;
+      background: rgba(255,255,255,0.78);
+      border: 1.5px dashed var(--orange);
+      border-radius: 16px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+    .badge-flipper.ssr .fortune-box { background: rgba(255,255,255,0.08); border-color: #F472B6; }
+
+    .back-blessing-quote {
+      width: 100%;
+      background: rgba(44, 140, 113, 0.10);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+    .badge-flipper.ssr .back-blessing-quote { background: rgba(56, 189, 248, 0.14); }
+
+    .back-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .back-stat-pill {
+      background: rgba(15, 23, 42, 0.06);
+      padding: 6px;
+      border-radius: 10px;
+    }
+    .badge-flipper.ssr .back-stat-pill { background: rgba(255,255,255,0.10); }
+
+    /* ==================== 底部懸浮 App 導覽列 ==================== */
+    .bottom-dock {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 500px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255,255,255,0.95);
+      box-shadow: 0 10px 30px rgba(36, 41, 51, 0.16);
+      border-radius: 22px;
+      padding: 6px 6px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+      z-index: 150;
+    }
+    .dock-item {
+      border: none;
+      background: transparent;
+      border-radius: 15px;
+      padding: 6px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      position: relative;
+      transition: all 0.18s;
+    }
+    .dock-item.active { background: #EFF6FF; color: var(--blue); }
+    .dock-item .dock-check {
+      position: absolute;
+      top: 3px;
+      right: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: none;
+    }
+    .dock-item.done .dock-check { display: block; }
+
+    /* Modal 彈窗（小選單 & 密語） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 22px 50px rgba(0,0,0,0.28);
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .menu-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 14px; }
+    .menu-row-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .menu-row-btn:active { background: #EFF6FF; border-color: var(--blue); }
+
+    .code-list { margin: 12px 0; padding: 10px 12px; background: #F8FAFC; border-radius: 14px; font-size: 13px; line-height: 1.9; }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1E293B;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 500;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 12px; line-height: 1.65; }
+  </style>
+</head>
+<body>
+
+  <!-- 自訂建功背景層 -->
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-veil"></div>
+
+  <!-- 頂部慶典三角旗 -->
+  <svg class="bunting" viewBox="0 0 600 28" preserveAspectRatio="none">
+    <path d="M0,2 Q300,15 600,2" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+    <polygon points="15,4 55,7 32,23" fill="#D94B4B" opacity="0.9"/>
+    <polygon points="75,8 115,10 92,25" fill="#F59B23" opacity="0.9"/>
+    <polygon points="135,10 175,12 153,26" fill="#2C8C71" opacity="0.9"/>
+    <polygon points="195,12 235,13 214,27" fill="#2368A2" opacity="0.9"/>
+    <polygon points="255,13 295,13 275,27" fill="#F59B23" opacity="0.9"/>
+    <polygon points="315,13 355,13 335,27" fill="#D94B4B" opacity="0.9"/>
+    <polygon points="375,12 415,12 396,26" fill="#2368A2" opacity="0.9"/>
+    <polygon points="435,10 475,9 457,25" fill="#2C8C71" opacity="0.9"/>
+    <polygon points="495,8 535,5 518,23" fill="#F59B23" opacity="0.9"/>
+    <polygon points="550,4 588,2 572,20" fill="#D94B4B" opacity="0.9"/>
+  </svg>
+
+  <!-- 頂部導覽列（回首頁 + 密語 + 小選單） -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <button class="brand-home-btn" onclick="goStage(0)">
+        <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>建功28 首頁</span>
+      </button>
+      <div class="top-right-btns">
+        <button class="pill-action pill-key" onclick="openSecretModal()">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg>
+          <span>密語</span>
+        </button>
+        <button class="pill-action pill-menu" onclick="openMenuModal()">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>選單</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-wrap">
+
+    <!-- ==================== 首頁：建功 28 冒險總覽（STAGE 0） ==================== -->
+    <section id="stage-0" class="stage-panel active">
+      <div class="card hero-banner">
+        <div class="hero-date-pill">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+          <span>115.12.11｜新竹市立建功高中 28 週年校慶</span>
+        </div>
+        <img id="heroLogoImg" class="hero-logo" alt="建功28 意氣風發" />
+        <div id="heroLogoFallback" class="hero-fallback">
+          <span class="c1">建功</span><span class="c2">28</span> <span class="c3">意氣</span><span class="c4">風發</span>
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin:4px 0 0;">闖完四大關卡，解鎖正反雙面「建功 28 紀念數位小徽章」與專屬校慶幸運籤！</p>
+
+        <div class="passport-summary">
+          <div class="ps-row">
+            <span>📖 我的校慶集章進度</span>
+            <span id="home-progress-text" style="color:var(--blue);">0 / 4 章</span>
+          </div>
+          <div class="ps-bar-bg"><div class="ps-bar-fill" id="home-progress-bar" style="width:0%"></div></div>
+          <div class="ps-meta">
+            <span id="home-role-meta">角色：尚未測驗</span>
+            <span id="home-score-meta">狂飆最高：0 分</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四關總覽卡片 -->
+      <div class="hub-grid">
+        <div class="hub-tile" id="hub-tile-1" onclick="goStage(1)">
+          <span class="hub-badge-dot" id="hub-dot-1">未完成</span>
+          <div class="hub-icon-box" style="background:rgba(35,104,162,0.12); color:var(--blue);">
+            <svg class="svg-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>
+          </div>
+          <h3>1. 建功靈魂測驗</h3>
+          <p>測出你的 2026 認同 T 主角與狂飆技能</p>
+        </div>
+
+        <div class="hub-tile" id="hub-tile-2" onclick="goStage(2)">
+          <span class="hub-badge-dot" id="hub-dot-2">未完成</span>
+          <div class="hub-icon-box" style="background:rgba(245,155,35,0.14); color:var(--orange);">
+            <svg class="svg-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>2. 建功狂飆衝刺</h3>
+          <p>閃避園遊會與運動會雙人潮搶周邊</p>
+        </div>
+
+        <div class="hub-tile" id="hub-tile-3" onclick="goStage(3)">
+          <span class="hub-badge-dot" id="hub-dot-3">未完成</span>
+          <div class="hub-icon-box" style="background:rgba(217,75,75,0.12); color:var(--red);">
+            <svg class="svg-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M11 18V6l10-2v12"/></svg>
+          </div>
+          <h3>3. 校慶主題曲</h3>
+          <p>點播今年專屬主題曲並點擊應援</p>
+        </div>
+
+        <div class="hub-tile" id="hub-tile-4" onclick="goStage(4)">
+          <span class="hub-badge-dot" id="hub-dot-4">未完成</span>
+          <div class="hub-icon-box" style="background:rgba(44,140,113,0.14); color:var(--green);">
+            <svg class="svg-ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <h3>4. 限定拍立得</h3>
+          <p>套用限定相框寫下祝福發限動</p>
+        </div>
+      </div>
+
+      <!-- 終極徽章入口 -->
+      <div class="reward-banner" id="home-reward-banner" onclick="goStage(5)">
+        <div>
+          <div style="font-size:11px; font-weight:800; opacity:0.85; letter-spacing:1px;">FINAL REWARD</div>
+          <div style="font-size:16.5px; font-weight:900; margin:2px 0;">🏅 建功 28 雙面翻轉數位徽章</div>
+          <div id="home-reward-sub" style="font-size:12px; opacity:0.88;">集滿 4 章解鎖正反炫光卡＋IG／脆分享圖</div>
+        </div>
+        <div style="font-size:24px; font-weight:900;">▶</div>
+      </div>
+
+      <!-- 實體牆彩蛋入口 -->
+      <div class="secret-banner" onclick="openSecretModal()">
+        <div>
+          <div style="font-size:13.5px; font-weight:900; color:#92400E;">🔑 找到實體「翻翻樂」彩蛋密語了嗎？</div>
+          <div id="home-secret-sub" style="font-size:12px; color:#B45309; margin-top:2px;">已解鎖 0 / 3 個隱藏外掛（貓貓角・VIP框・SSR徽章）</div>
+        </div>
+        <span style="font-size:13px; font-weight:900; color:#C2410C;">輸入 ↗</span>
+      </div>
+    </section>
+
+    <!-- ==================== 第一關：心理測驗 ==================== -->
+    <section id="stage-1" class="stage-panel">
+      <div class="card">
+        <span class="stage-tag" style="background: var(--blue);">STAGE 1｜建功靈魂心理測驗</span>
+        <h2 class="stage-title">你是哪一種建功校慶主角？</h2>
+        <p class="stage-desc">回答 5 個校園情境題，解鎖你的 2026 認同 T 主角與《建功狂飆》限定被動技能！</p>
+
+        <div id="quiz-body">
+          <div class="q-progress"><div class="q-progress-fill" id="q-bar" style="width:20%"></div></div>
+          <div class="q-text" id="q-text"></div>
+          <div id="q-options"></div>
+        </div>
+
+        <div id="quiz-result" style="display:none;">
+          <div class="role-result-box" id="role-card-box">
+            <div class="role-avatar-frame" id="res-avatar"></div>
+            <div class="role-title-chip" id="res-chip"></div>
+            <h3 id="res-name" style="margin:4px 0 6px; font-size:22px; font-weight:900;"></h3>
+            <p id="res-outfit" style="font-size:13px; font-weight:700; color:#475569; margin:0 0 8px;"></p>
+            <p id="res-desc" style="font-size:14px; line-height:1.6; margin:0; color:#334155;"></p>
+            <div class="role-skill-pill" id="res-skill"></div>
+          </div>
+          <button class="btn btn-orange" onclick="goStage(2)">帶著角色出發！挑戰第二關《建功狂飆》▶</button>
+          <button class="btn btn-outline" style="margin-top:8px;" onclick="restartQuiz()">重新測驗一次</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第二關：《建功狂飆》升級版 ==================== -->
+    <section id="stage-2" class="stage-panel">
+      <div class="card" style="padding:16px;">
+        <span class="stage-tag" style="background: var(--orange);">STAGE 2｜校園衝刺街機</span>
+        <h2 class="stage-title">《建功狂飆：二八衝刺》</h2>
+        <p class="stage-desc" style="margin-bottom:10px;">
+          <b>直接點跑道、滑動畫面，或按下方三顆跑道鍵</b>切換車道！撐過 <b>25 秒</b>或達 <b>150 分</b>即可過關蓋章。
+        </p>
+
+        <div class="cat-switch" id="cat-switch-bar">
+          <span>🐱 彩蛋解鎖：CKSH 神秘校慶貓貓</span>
+          <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+            <input type="checkbox" id="use-cat-chk" onchange="toggleCatRole()" /> 切換出戰
+          </label>
+        </div>
+
+        <div class="game-shell">
+          <div class="game-hud">
+            <span id="hud-hearts">❤️❤️❤️</span>
+            <span id="hud-score">分數：0</span>
+            <span id="hud-time">0s / 25s</span>
+          </div>
+          <div class="hud-goal-bar"><div class="hud-goal-fill" id="hud-goal-fill"></div></div>
+
+          <div class="canvas-wrap">
+            <canvas id="gameCanvas" width="390" height="520"></canvas>
+
+            <div class="game-overlay" id="game-overlay">
+              <div id="ov-emoji" style="font-size:48px; margin-bottom:6px;">🏃‍♂️</div>
+              <h3 id="ov-title" style="margin:0 0 6px; font-size:21px;">準備開跑！</h3>
+              <p id="ov-msg" style="font-size:13.5px; line-height:1.6; opacity:0.92; margin:0 0 16px; white-space:pre-line;">
+                點擊或拖曳畫面即可切道，躲避園遊會與運動會人潮，狂掃建功 28 週年周邊！
+              </p>
+              <div style="width:100%; max-width:250px; display:flex; flex-direction:column; gap:8px;">
+                <button class="btn btn-orange" id="ov-btn-main" onclick="startGame()">🔥 開始狂飆！</button>
+                <button class="btn btn-green" id="ov-btn-next" style="display:none;" onclick="goStage(3)">前往第三關聽主題曲 ▶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 直覺三跑道切換鍵 -->
+        <div class="lane-controls">
+          <button class="lane-btn" id="lane-btn-0" onpointerdown="setPlayerLane(0)">◀ 1.左道</button>
+          <button class="lane-btn active-lane" id="lane-btn-1" onpointerdown="setPlayerLane(1)">● 2.中道</button>
+          <button class="lane-btn" id="lane-btn-2" onpointerdown="setPlayerLane(2)">3.右道 ▶</button>
+        </div>
+
+        <div class="legend-grid">
+          <div>👕 <b>AG2400 認同T</b>：5秒無敵護盾</div>
+          <div>🛍️ <b>CKSH 麻布袋</b>：5秒全場吸分</div>
+          <div>🏅 <b>28TH 徽章</b>：+20 分</div>
+          <div>🐱 <b>貓咪鑰匙圈</b>：+30 分＋補血</div>
+          <div>🍢 <b>園遊會人龍</b>：長條單道障礙</div>
+          <div>🚩 <b>運動會人潮</b>：寬幅雙道加油團</div>
+          <div>🌪️ <b>新竹九降風</b>：畫面晃動減速</div>
+          <div>🔔 <b>遲到上課鐘</b>：扣 1 顆愛心</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第三關：校慶主題曲 ==================== -->
+    <section id="stage-3" class="stage-panel">
+      <div class="card">
+        <span class="stage-tag" style="background: var(--red);">STAGE 3｜音樂應援站</span>
+        <h2 class="stage-title">聽聽今年校慶主題曲</h2>
+        <p class="stage-desc">點擊播放今年建功 28 週年專屬主題曲！<b>聆聽滿 15 秒</b>或<b>點擊愛心應援 10 下</b>即獲得印章。</p>
+
+        <div class="vinyl-stage">
+          <div class="vinyl-disc" id="vinyl-disc">
+            <div class="vinyl-label">建功 28<br>意氣風發</div>
+          </div>
+          <audio id="themeAudio" preload="metadata"></audio>
+          <p id="audio-status" style="font-size:12px; color:var(--muted); margin:10px 0 0;"></p>
+        </div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <button class="btn btn-red" id="play-btn" onclick="toggleAudio()">▶ 播放校慶主題曲</button>
+          <button class="btn btn-orange" onclick="tapCheer(event)">❤️ 應援 (<span id="cheer-num">0</span>/10)</button>
+        </div>
+
+        <div class="music-meter"><div class="music-meter-fill" id="music-bar"></div></div>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+          <span id="listen-sec-lbl">聆聽進度：0 / 15 秒</span>
+          <span id="music-done-lbl">尚未蓋章</span>
+        </div>
+
+        <div class="lyrics-box" id="lyrics-box"></div>
+
+        <button class="btn btn-green" id="stage3-next-btn" style="display:none;" onclick="goStage(4)">
+          已獲得音樂印章！前往第四關拍立得 ▶
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 第四關：拍立得打卡 ==================== -->
+    <section id="stage-4" class="stage-panel">
+      <div class="card">
+        <span class="stage-tag" style="background: var(--green);">STAGE 4｜限定拍立得＋祝福</span>
+        <h2 class="stage-title">生成建功 28 數位拍立得</h2>
+        <p class="stage-desc">挑選現場美照、寫下給建功 28 歲的祝福並套用限定相框，送出即可集滿最後一章！</p>
+
+        <label class="form-label">1. 拍攝或選擇照片</label>
+        <input type="file" id="photoInput" accept="image/*" class="text-input" style="padding:8px;" onchange="handlePhotoUpload(event)" />
+
+        <label class="form-label">2. 你的署名（例：國二小美 / 建功校友）</label>
+        <input type="text" id="blessName" class="text-input" maxlength="16" placeholder="輸入你的名字或暱稱" />
+
+        <label class="form-label">3. 給建功 28 歲的祝福（20 字內，會同步印在徽章背面喔！）</label>
+        <input type="text" id="blessText" class="text-input" maxlength="20" placeholder="例：建功 28 歲生日快樂！意氣風發！" />
+
+        <label class="form-label">4. 挑選限定相框</label>
+        <div class="frame-grid">
+          <div class="frame-choice selected" data-frame="frame_1" onclick="selectFrame('frame_1')">🔥 熱血應援框</div>
+          <div class="frame-choice" data-frame="frame_2" onclick="selectFrame('frame_2')">🧋 粉嫩吃貨雷達框</div>
+          <div class="frame-choice" data-frame="frame_3" onclick="selectFrame('frame_3')">🍃 酷帥九降風框</div>
+          <div class="frame-choice locked" id="vip-frame-btn" data-frame="frame_vip" onclick="selectFrame('frame_vip')">🔒 貓貓慶生 VIP 框</div>
+        </div>
+
+        <button class="btn btn-green" onclick="generatePolaroid()">✨ 生成專屬拍立得並送出祝福</button>
+
+        <div class="polaroid-preview-box" id="polaroid-preview-box">
+          <p style="font-size:13px; font-weight:800; color:var(--green); margin-bottom:8px;">
+            🎉 生成完成！手機請直接「長按圖片」存至相簿
+          </p>
+          <img id="polaroidImg" alt="建功28限定拍立得" />
+          <div class="btn-row">
+            <a id="polaroidDownload" download="CKSH28_Polaroid.png" class="btn btn-outline" style="text-decoration:none;">⬇ 下載圖片</a>
+            <button class="btn btn-gold" onclick="goStage(5)">領取雙面徽章 🏅</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 終極獎勵：雙面翻轉數位小徽章 ==================== -->
+    <section id="stage-5" class="stage-panel">
+      <div class="card" style="text-align:center;">
+        <span class="stage-tag" style="background: linear-gradient(90deg, var(--orange), var(--red));">FINAL REWARD｜雙面收藏徽章</span>
+        <h2 class="stage-title">建功 28 專屬紀念數位小徽章</h2>
+
+        <div id="badge-locked-view">
+          <div style="font-size:52px; margin:14px 0;">🔒</div>
+          <p id="badge-progress-msg" style="font-size:14.5px; color:var(--muted); line-height:1.6;"></p>
+          <button class="btn btn-primary" onclick="goNextUnfinished()">繼續完成剩餘關卡 ▶</button>
+        </div>
+
+        <div id="badge-unlocked-view" style="display:none;">
+          <div class="flip-hint-bar" onclick="toggleBadgeFlip()" style="cursor:pointer;">
+            🔄 點擊徽章可 180° 翻面！背面藏有專屬編號與今日幸運籤
+          </div>
+
+          <div class="badge-scene" onclick="toggleBadgeFlip()">
+            <div class="badge-flipper" id="badge-flipper">
+              <!-- 徽章正面 -->
+              <div class="badge-face badge-front" id="badge-front">
+                <div class="badge-sheen"></div>
+                <div style="z-index:2; width:100%;">
+                  <span class="ssr-tag">✨ SSR 雷射炫彩限定版 ✨</span>
+                  <div style="font-size:11px; font-weight:800; letter-spacing:1.6px; opacity:0.75; margin-top:4px;">CKSH 28TH ANNIVERSARY</div>
+                  <div style="font-size:12px; font-weight:900; color:var(--orange); margin-top:2px;">1998 ── 2026</div>
+                </div>
+
+                <div style="z-index:2;">
+                  <div class="badge-medallion" id="badge-medallion"></div>
+                  <div id="badge-role-title" style="font-size:21px; font-weight:900; margin-bottom:4px;"></div>
+                  <div id="badge-owner-name" style="font-size:13px; font-weight:700; opacity:0.86;"></div>
+                </div>
+
+                <div style="z-index:2; width:100%; border-top:1.5px dashed rgba(148,163,184,0.45); padding-top:9px;">
+                  <div style="font-size:12px; font-weight:800; letter-spacing:2px;">尊重・創新・宏觀</div>
+                  <div style="font-size:11px; opacity:0.78; margin-top:2px;">點擊翻面查看你的校慶秘密籤 ↻</div>
+                </div>
+              </div>
+
+              <!-- 徽章背面（IG / 脆 專屬炫耀面） -->
+              <div class="badge-face badge-back" id="badge-back">
+                <div class="badge-sheen"></div>
+                <div style="z-index:2; width:100%;">
+                  <span class="back-serial" id="back-serial-no">NO. CK28-0000</span>
+                  <div style="font-size:11px; opacity:0.75; margin-top:5px; font-weight:700;">建功 28 週年官方認證收藏卡</div>
+                </div>
+
+                <div class="fortune-box" style="z-index:2;">
+                  <div style="font-size:11px; font-weight:800; color:var(--orange); letter-spacing:1px;">🎋 28 週年意氣風發幸運籤</div>
+                  <div id="back-fortune-rank" style="font-size:17px; font-weight:900; margin:4px 0;"></div>
+                  <div id="back-fortune-text" style="font-size:12px; line-height:1.55; opacity:0.9;"></div>
+                </div>
+
+                <div class="back-blessing-quote" style="z-index:2;">
+                  <div style="font-size:10.5px; opacity:0.7; margin-bottom:2px;">💌 我留給建功 28 歲的祝福</div>
+                  <div id="back-blessing-text"></div>
+                </div>
+
+                <div class="back-stats" style="z-index:2;">
+                  <div class="back-stat-pill" id="back-stat-score">🏃 狂飆：0 分</div>
+                  <div class="back-stat-pill" id="back-stat-codes">🔑 彩蛋：0/3</div>
+                </div>
+
+                <div style="z-index:2; font-size:11px; font-weight:800; opacity:0.75; letter-spacing:0.5px;">
+                  #建功28意氣風發 #CKSH28TH
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+            <button class="btn btn-outline" onclick="toggleBadgeFlip()">🔄 翻轉看背面</button>
+            <button class="btn btn-gold" onclick="renderStoryCard()">📸 生成 IG／脆 9:16 分享卡</button>
+          </div>
+
+          <div id="badge-img-box" style="display:none; margin-top:14px;">
+            <p style="font-size:13px; color:var(--green); font-weight:800; margin-bottom:8px;">
+              ✨ 9:16 雙面炫耀卡已生成！長按圖片儲存即可直發 IG 限動／脆
+            </p>
+            <img id="badgeOutputImg" style="width:100%; max-width:300px; border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,0.22);" />
+            <div style="margin-top:10px;">
+              <a id="badgeDownloadLink" download="CKSH28_StoryCard.png" class="btn btn-outline" style="text-decoration:none;">⬇ 下載 9:16 分享圖</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      新竹市立建功高級中學 28 週年校慶<br>
+      我建功，我驕傲！選擇建功，海闊天空！
+    </footer>
+  </main>
+
+  <!-- 底部懸浮 App 快速導覽列 -->
+  <nav class="bottom-dock">
+    <button class="dock-item active" id="dock-0" onclick="goStage(0)">
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+      <span>首頁</span>
+    </button>
+    <button class="dock-item" id="dock-1" onclick="goStage(1)">
+      <span class="dock-check"></span>
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+      <span>測驗</span>
+    </button>
+    <button class="dock-item" id="dock-2" onclick="goStage(2)">
+      <span class="dock-check"></span>
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <span>狂飆</span>
+    </button>
+    <button class="dock-item" id="dock-3" onclick="goStage(3)">
+      <span class="dock-check"></span>
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M11 18V6l10-2v12"/></svg>
+      <span>音樂</span>
+    </button>
+    <button class="dock-item" id="dock-4" onclick="goStage(4)">
+      <span class="dock-check"></span>
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>拍立得</span>
+    </button>
+    <button class="dock-item" id="dock-5" onclick="goStage(5)">
+      <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-2.5L17 22l-1.5-7.5"/></svg>
+      <span id="dock-badge-lbl">0/4</span>
+    </button>
+  </nav>
+
+  <!-- ☰ 快速小選單彈窗 -->
+  <div class="modal-backdrop" id="menuModal" onclick="if(event.target===this) closeMenuModal()">
+    <div class="modal-box">
+      <h3 style="margin:0 0 4px; font-size:18px;">🧭 建功 28 護照快速選單</h3>
+      <p style="font-size:12.5px; color:var(--muted); margin:0;">自由跳轉至任何關卡或檢視集章狀態</p>
+      <div class="menu-list">
+        <button class="menu-row-btn" onclick="closeMenuModal(); goStage(0)"><span>🏠 回到校慶首頁總覽</span><span>▶</span></button>
+        <button class="menu-row-btn" onclick="closeMenuModal(); goStage(1)"><span>🔮 第一關：建功靈魂心理測驗</span><span id="menu-st-1">未完成</span></button>
+        <button class="menu-row-btn" onclick="closeMenuModal(); goStage(2)"><span>⚡ 第二關：《建功狂飆》衝刺賽</span><span id="menu-st-2">未完成</span></button>
+        <button class="menu-row-btn" onclick="closeMenuModal(); goStage(3)"><span>🎵 第三關：聽聽校慶主題曲</span><span id="menu-st-3">未完成</span></button>
+        <button class="menu-row-btn" onclick="closeMenuModal(); goStage(4)"><span>📸 第四關：限定拍立得＋寫祝福</span><span id="menu-st-4">未完成</span></button>
+        <button class="menu-row-btn" onclick="closeMenuModal(); goStage(5)"><span>🏅 終極獎勵：雙面數位小徽章</span><span id="menu-st-5">0/4</span></button>
+        <button class="menu-row-btn" style="background:#FFFBEB; border-color:#FDBA74;" onclick="closeMenuModal(); openSecretModal()"><span>🔑 輸入實體翻翻樂彩蛋密語</span><span>✨</span></button>
+      </div>
+      <button class="btn btn-outline" onclick="closeMenuModal()">關閉選單</button>
+    </div>
+  </div>
+
+  <!-- 🔑 彩蛋密語彈窗 -->
+  <div class="modal-backdrop" id="secretModal" onclick="if(event.target===this) closeSecretModal()">
+    <div class="modal-box">
+      <h3 style="margin:0 0 6px; font-size:18px;">🔑 輸入翻翻樂彩蛋密語</h3>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">在實體「建功翻翻樂彩蛋牆」找到隱藏密語了嗎？輸入立刻解鎖專屬外掛！</p>
+      <input type="text" id="secretInput" class="text-input" placeholder="輸入密語（不分大小寫）" style="text-transform:uppercase;" />
+      <button class="btn btn-orange" style="margin-top:10px;" onclick="submitSecretCode()">確認解鎖</button>
+      <div class="code-list" id="code-status-list"></div>
+      <button class="btn btn-outline" onclick="closeSecretModal()">關閉</button>
+    </div>
+  </div>
+
+  <canvas id="exportCanvas" style="display:none;"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =================================================================
+       ★ 設定區（四款改版相框名稱、防遮擋文字卡位置與素材路徑）★
+       ================================================================= */
+    const CONFIG = {
+      GAS_URL: 'https://script.google.com/macros/s/AKfycbxjITI4hWGAB0ZBFwYa4F8b9f0NkXVdIS84LuxlSfQ83RV8cReTrjAGPFKI_NHlDOlt/exec',
+      BG_PATH: './assets/bg.jpg',
+      LOGO_PATH: './assets/logo.png',
+      AUDIO_PATH: './assets/theme.mp3',
+
+      // 自訂 4+1 角色立繪路徑
+      ROLE_IMAGES: {
+        A: './assets/role_A.png',
+        B: './assets/role_B.png',
+        C: './assets/role_C.png',
+        D: './assets/role_D.png',
+        CAT: './assets/role_CAT.png'
+      },
+
+      // 四款自訂滿版去背相框（720x960 透明底 PNG），已針對各款圖面精算祝福文字卡安全位置
+      FRAMES: {
+        frame_1: {
+          name: '🔥 熱血應援框',
+          path: './assets/frame_1.png',
+          accent: '#F59B23',
+          isDark: false,
+          box: { x: 32, y: 740, w: 376, h: 112, align: 'left' }
+        },
+        frame_2: {
+          name: '🧋 粉嫩吃貨雷達框',
+          path: './assets/frame_2.png',
+          accent: '#F472B6',
+          isDark: false,
+          box: { x: 32, y: 740, w: 410, h: 112, align: 'left' }
+        },
+        frame_3: {
+          name: '🍃 酷帥九降風框',
+          path: './assets/frame_3.png',
+          accent: '#2C8C71',
+          isDark: false,
+          box: { x: 32, y: 816, w: 412, h: 112, align: 'left' }
+        },
+        frame_vip: {
+          name: '🐱 貓貓慶生 VIP 框',
+          path: './assets/frame_vip.png',
+          accent: '#60A5FA',
+          isDark: false,
+          box: { x: 90, y: 604, w: 540, h: 100, align: 'center' }
+        }
+      },
+
+      // 校慶主題曲精華歌詞
+      LYRICS: `【建功 28・意氣風發】校慶主題曲
+
+陽光灑在紅磚牆上
+九降風吹起我們的夢想
+從 1998 到 2026 的篇章
+尊重、創新、宏觀在心裡發光
+
+穿上建功 同心同行
+操場上響起最熱血的聲音
+建功 28 意氣風發
+有你有我 共創榮耀的每一天！`
+    };
+
+    /* =================================================================
+       心理測驗 5 題、角色資料、徽章背面幸運籤庫
+       ================================================================= */
+    const QUESTIONS = [
+      {
+        q: 'Q1｜12 月 11 日早上 8:20，踏進建功二路 17 號準備迎接「創意進場」與校慶典禮，你的第一秒反應是？',
+        opts: [
+          { k: 'A', t: 'A. 立刻把加油聲量開到最大，準備幫進場隊伍和啦啦舞歡呼到燒聲！' },
+          { k: 'B', t: 'B. 先掃描校園哪裡有補給站和好吃的，吃飽才有力氣嗨一整天。' },
+          { k: 'C', t: 'C. 淡定欣賞紅磚校舍與空中飄揚的彩旗，默默說一句「建功生日快樂」。' },
+          { k: 'D', t: 'D. 已經拿好手機找最佳光線和構圖，準備拍下全場最炸的創意瞬間。' }
+        ]
+      },
+      {
+        q: 'Q2｜走過校園轉角，一陣經典的新竹「九降風」突然迎面吹亂你的頭髮，你會怎麼應對？',
+        opts: [
+          { k: 'A', t: 'A. 越吹越熱血！順著風張開雙手，假裝自己在拍熱血青春電影。' },
+          { k: 'B', t: 'B. 雙手護緊手上的飲料跟食物，頭髮可以亂，美食絕對不能飛！' },
+          { k: 'C', t: 'C. 眼神毫無波瀾地把外套拉鍊拉高——這點風速在建功只是微風。' },
+          { k: 'D', t: 'D. 趁亂抓拍一張「頭髮失控的魔性自拍」，這才是發限動最棒的素材。' }
+        ]
+      },
+      {
+        q: 'Q3｜全校運動會開打，操場邊擠滿觀賽人潮，大家最容易在哪裡找到你？',
+        opts: [
+          { k: 'A', t: 'A. 貼在跑道最前排揮舞雙手，就算不是自己上場也比選手還緊張。' },
+          { k: 'B', t: 'B. 在樹蔭下或合作社附近開啟「能量補充模式」，邊吃邊當場外啦啦隊。' },
+          { k: 'C', t: 'C. 站在制高點或涼爽角落，冷靜分析哪一班的大隊接力會逆轉奪冠。' },
+          { k: 'D', t: 'D. 穿梭各個角落搜集彩蛋、找同學合照，順便策劃下一個搞笑動作。' }
+        ]
+      },
+      {
+        q: 'Q4｜如果現在可以秒領一件 2026 建功 28 週年限定戰利品，你的直覺首選是？',
+        opts: [
+          { k: 'A', t: 'A. 純白厚磅認同 T 配上 CKSH 28TH 圓形徽章，全場最亮眼！' },
+          { k: 'B', t: 'B. 超能裝的 CKSH 2026 麻布袋，逛校慶把所有好康通通裝進去。' },
+          { k: 'C', t: 'C. 軍綠認同 T 外搭 CKSH 1998 連帽外套，低調百搭又超抗風。' },
+          { k: 'D', t: 'D. 掛上超萌 CKSH 壓克力貓咪鑰匙圈，走在校園裡回頭率百分百。' }
+        ]
+      },
+      {
+        q: 'Q5｜今年建功 28 歲了！要在校慶數位拍立得留下一句「意氣風發」宣言，你最想寫？',
+        opts: [
+          { k: 'A', t: 'A. 「衝就對了！青春就是要毫無保留！」' },
+          { k: 'B', t: 'B. 「吃好睡好沒煩惱，每天都要很快樂！」' },
+          { k: 'C', t: 'C. 「不畏強風、保持步調，做最穩的自己。」' },
+          { k: 'D', t: 'D. 「打破框架、玩出新花樣，未來由我定義！」' }
+        ]
+      }
+    ];
+
+    const ROLES = {
+      A: {
+        name: '熱血應援王', title: '二八熱血發電機', color: '#D94B4B',
+        shirtColor: '#FFFFFF', shirtStroke: '#CBD5E1', emoji: '🔥',
+        outfit: '穿搭：純白認同 T ＋ CKSH 28TH 圓形徽章',
+        desc: '你是全場氣氛的點火器！只要有你在的地方就不可能冷場，連九降風都吹不熄你的青春電力。',
+        skill: '⚡《建功狂飆》專屬技能：起跑前 5 秒自帶星光無敵護盾！'
+      },
+      B: {
+        name: '美食雷達系', title: '建功園遊會食神', color: '#F59B23',
+        shirtColor: '#A69F95', shirtStroke: '#78716C', emoji: '🧋',
+        outfit: '穿搭：卡其灰認同 T ＋ CKSH 2026 麻布袋',
+        desc: '別人靠導航，你靠香味定位！懂得享受當下、隨時幫大家補給快樂，是最受歡迎的校慶神隊友。',
+        skill: '🛍️《建功狂飆》專屬技能：麻布袋自帶磁力，自動吸取鄰近跑道加分道具！'
+      },
+      C: {
+        name: '九降風駕馭者', title: '新竹風之掌控者', color: '#2C8C71',
+        shirtColor: '#5B6756', shirtStroke: '#3F4A3C', emoji: '🍃',
+        outfit: '穿搭：軍綠認同 T ＋ CKSH 1998 連帽外套',
+        desc: '場邊再吵、風再大，你都能穩住全場節奏。低調卻超有實力，是大家心中最可靠的定海神針。',
+        skill: '🛡️《建功狂飆》專屬技能：超強抗風體質，遇到新竹九降風完全不減速！'
+      },
+      D: {
+        name: '靈感破框師', title: '建功創意領航員', color: '#2368A2',
+        shirtColor: '#1E293B', shirtStroke: '#0F172A', emoji: '✨',
+        outfit: '穿搭：深藍認同 T ＋ CKSH 壓克力貓咪鑰匙圈',
+        desc: '腦袋裡裝滿天馬行空的點子，總能把平凡的校園日常玩出新高度，28 週年不能沒有你的奇思妙想！',
+        skill: '⭐《建功狂飆》專屬技能：吃到所有校慶限定周邊道具，分數 ×1.5 倍！'
+      },
+      CAT: {
+        name: 'CKSH 神秘校慶貓貓', title: '傳說級二八校慶貓神', color: '#D97706',
+        shirtColor: '#E2E8F0', shirtStroke: '#94A3B8', emoji: '🐱',
+        outfit: '限定穿搭：迷你 CKSH 帽 T ＋ 滿天星光尾跡',
+        desc: '透過實體翻翻樂解鎖的傳說隱藏角色！',
+        skill: '🌟 全能外掛：3 秒開局護盾 ＋ 分數 ×1.3 ＋ 星光尾跡！'
+      }
+    };
+
+    const FORTUNES = [
+      { rank: '🌟 超大吉｜意氣風發 MAX', text: '今天你自帶主角光環！不管是搶合作社熱食、大隊接力還是抽獎，好運全部往你衝過來！' },
+      { rank: '🔥 大吉｜九降風吹不動的氣場', text: '風越大你越穩！這一年所有挑戰都會被你帥氣化解，準備迎接滿滿的高光時刻吧！' },
+      { rank: '✨ 上上籤｜建功幸運星降臨', text: '意想不到的好消息正在路上！記得多跟身邊的朋友合照，今天的笑容會帶來一整年好人緣。' },
+      { rank: '🎉 滿分吉｜青春電力 100%', text: '靈感與體力雙雙爆棚！放膽去嘗試想做的新計畫，你的每一次出手都會讓人眼睛一亮。' },
+      { rank: '🍀 隱藏吉｜紅磚校舍的祝福', text: '在建功二路 17 號累積的每一分努力都不會白費，接下來會有超甜美的收穫等著你！' },
+      { rank: '🐱 貓神眷顧｜神秘好運 Buff', text: '獲得建功 28 週年隱藏守護！考運、食運、友情運同步 UP，今年一定順風順水！' }
+    ];
+
+    /* =================================================================
+       預載自訂圖片資產
+       ================================================================= */
+    const loadedRoleImgs = {};
+    const loadedFrameImgs = {};
+    let logoImageObj = null;
+
+    function preloadAssets() {
+      const bgTest = new Image();
+      bgTest.onload = () => {
+        document.getElementById('bgLayer').style.backgroundImage = `url('${CONFIG.BG_PATH}')`;
+      };
+      bgTest.src = CONFIG.BG_PATH;
+
+      const heroImg = document.getElementById('heroLogoImg');
+      const fallback = document.getElementById('heroLogoFallback');
+      heroImg.onload = () => { logoImageObj = heroImg; fallback.style.display = 'none'; };
+      heroImg.onerror = () => { heroImg.style.display = 'none'; fallback.style.display = 'block'; };
+      heroImg.src = CONFIG.LOGO_PATH;
+
+      Object.keys(CONFIG.ROLE_IMAGES).forEach(key => {
+        const img = new Image();
+        img.onload = () => {
+          loadedRoleImgs[key] = img;
+          if (state.role === key) showQuizResult(key);
+          if (!gameRunning) drawGameFrame();
+          if (currentStage === 5) renderBadgeView();
+        };
+        img.src = CONFIG.ROLE_IMAGES[key];
+      });
+
+      Object.keys(CONFIG.FRAMES).forEach(fid => {
+        const img = new Image();
+        img.onload = () => { loadedFrameImgs[fid] = img; };
+        img.src = CONFIG.FRAMES[fid].path;
+      });
+    }
+
+    /* =================================================================
+       狀態管理（localStorage 自動存檔）
+       ================================================================= */
+    const STORAGE_KEY = 'cksh28_passport_v1';
+    let state = {
+      role: null,
+      stamps: [false, false, false, false],
+      highScore: 0,
+      ownerName: '',
+      blessing: '',
+      serialNo: '',
+      fortuneIdx: 0,
+      codes: { CK28GO: false, CK28VIP: false, CK28SSR: false },
+      useCat: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            stamps: Array.isArray(parsed.stamps) ? parsed.stamps : [false, false, false, false],
+            codes: { ...state.codes, ...(parsed.codes || {}) }
+          };
+        }
+      } catch (e) {}
+      if (!state.serialNo) {
+        const randNum = String(Math.floor(1000 + Math.random() * 9000));
+        state.serialNo = `NO. CK28-${randNum}`;
+        state.fortuneIdx = Math.floor(Math.random() * FORTUNES.length);
+        saveState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      refreshAllUI();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    /* =================================================================
+       導覽與全站 UI 同步
+       ================================================================= */
+    let currentStage = 0;
+
+    function goStage(n) {
+      currentStage = n;
+      for (let i = 0; i <= 5; i++) {
+        const p = document.getElementById('stage-' + i);
+        if (p) p.classList.toggle('active', i === n);
+        const d = document.getElementById('dock-' + i);
+        if (d) d.classList.toggle('active', i === n);
+      }
+      if (n !== 2 && gameRunning) pauseGame();
+      if (n === 2 && !gameRunning) drawGameFrame();
+      if (n === 5) renderBadgeView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goNextUnfinished() {
+      const idx = state.stamps.findIndex(v => !v);
+      goStage(idx === -1 ? 5 : idx + 1);
+    }
+
+    function unlockStamp(index, label) {
+      if (!state.stamps[index]) {
+        state.stamps[index] = true;
+        saveState();
+        showToast(`🎉 獲得印章：${label}！`);
+      } else {
+        saveState();
+      }
+    }
+
+    function refreshAllUI() {
+      let doneCount = 0;
+      for (let i = 0; i < 4; i++) {
+        const done = !!state.stamps[i];
+        if (done) doneCount++;
+        const tile = document.getElementById('hub-tile-' + (i + 1));
+        const dot = document.getElementById('hub-dot-' + (i + 1));
+        const dock = document.getElementById('dock-' + (i + 1));
+        const mst = document.getElementById('menu-st-' + (i + 1));
+        if (tile) tile.classList.toggle('done', done);
+        if (dot) dot.textContent = done ? '✓ 已蓋章' : '前往闖關';
+        if (dock) dock.classList.toggle('done', done);
+        if (mst) mst.textContent = done ? '✅ 已完成' : '未完成';
+      }
+
+      document.getElementById('home-progress-text').textContent = `${doneCount} / 4 章`;
+      document.getElementById('home-progress-bar').style.width = `${(doneCount / 4) * 100}%`;
+      document.getElementById('home-role-meta').textContent = `角色：${state.role ? ROLES[state.role].name : '尚未測驗'}`;
+      document.getElementById('home-score-meta').textContent = `狂飆最高：${state.highScore} 分`;
+      document.getElementById('dock-badge-lbl').textContent = doneCount === 4 ? '領徽章' : `${doneCount}/4`;
+      document.getElementById('menu-st-5').textContent = doneCount === 4 ? '✨ 已解鎖' : `${doneCount}/4`;
+
+      const rb = document.getElementById('home-reward-banner');
+      rb.classList.toggle('ready', doneCount === 4);
+      document.getElementById('home-reward-sub').textContent = doneCount === 4
+        ? '🎉 已解鎖！點此翻轉徽章並生成 IG／脆分享卡'
+        : `目前 ${doneCount}/4 章，集滿解鎖正反炫光卡＋幸運籤`;
+
+      const codeCount = Object.values(state.codes).filter(Boolean).length;
+      document.getElementById('home-secret-sub').textContent = `已解鎖 ${codeCount} / 3 個隱藏外掛（貓貓角・VIP框・SSR徽章）`;
+
+      document.getElementById('cat-switch-bar').classList.toggle('show', !!state.codes.CK28GO);
+      document.getElementById('use-cat-chk').checked = !!state.useCat;
+
+      const vipBtn = document.getElementById('vip-frame-btn');
+      if (state.codes.CK28VIP) {
+        vipBtn.classList.remove('locked');
+        vipBtn.textContent = CONFIG.FRAMES.frame_vip.name;
+      } else {
+        vipBtn.classList.add('locked');
+        vipBtn.textContent = '🔒 貓貓慶生 VIP 框';
+      }
+
+      if (state.stamps[2]) {
+        document.getElementById('music-done-lbl').textContent = '✅ 已蓋章';
+        document.getElementById('stage3-next-btn').style.display = 'inline-flex';
+      }
+    }
+
+    function openMenuModal() { document.getElementById('menuModal').classList.add('open'); }
+    function closeMenuModal() { document.getElementById('menuModal').classList.remove('open'); }
+
+    /* =================================================================
+       第一關：心理測驗邏輯
+       ================================================================= */
+    let qIndex = 0;
+    let qScores = { A: 0, B: 0, C: 0, D: 0 };
+
+    function renderRoleAvatarInto(containerEl, roleKey) {
+      const r = ROLES[roleKey || 'A'];
+      containerEl.innerHTML = '';
+      containerEl.style.background = r.color + '22';
+      const customImg = loadedRoleImgs[roleKey];
+      if (customImg && customImg.complete && customImg.naturalWidth > 0) {
+        const img = document.createElement('img');
+        img.src = customImg.src;
+        img.alt = r.name;
+        containerEl.appendChild(img);
+      } else {
+        containerEl.textContent = r.emoji;
+      }
+    }
+
+    function renderQuiz() {
+      if (state.role && ROLES[state.role]) {
+        showQuizResult(state.role);
+        return;
+      }
+      document.getElementById('quiz-body').style.display = 'block';
+      document.getElementById('quiz-result').style.display = 'none';
+      const item = QUESTIONS[qIndex];
+      document.getElementById('q-bar').style.width = `${((qIndex + 1) / QUESTIONS.length) * 100}%`;
+      document.getElementById('q-text').textContent = item.q;
+      const wrap = document.getElementById('q-options');
+      wrap.innerHTML = '';
+      item.opts.forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = o.t;
+        b.onclick = () => {
+          qScores[o.k]++;
+          qIndex++;
+          if (qIndex < QUESTIONS.length) {
+            renderQuiz();
+          } else {
+            const best = Object.keys(qScores).sort((a, b) => qScores[b] - qScores[a])[0];
+            state.role = best;
+            unlockStamp(0, '建功靈魂測驗');
+            showQuizResult(best);
+          }
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function showQuizResult(roleKey) {
+      const r = ROLES[roleKey];
+      document.getElementById('quiz-body').style.display = 'none';
+      document.getElementById('quiz-result').style.display = 'block';
+      document.getElementById('role-card-box').style.borderColor = r.color;
+      renderRoleAvatarInto(document.getElementById('res-avatar'), roleKey);
+      const chip = document.getElementById('res-chip');
+      chip.textContent = `專屬稱號：${r.title}`;
+      chip.style.background = r.color;
+      document.getElementById('res-name').textContent = r.name;
+      document.getElementById('res-outfit').textContent = r.outfit;
+      document.getElementById('res-desc').textContent = r.desc;
+      document.getElementById('res-skill').textContent = r.skill;
+    }
+
+    function restartQuiz() {
+      state.role = null;
+      qIndex = 0;
+      qScores = { A: 0, B: 0, C: 0, D: 0 };
+      renderQuiz();
+    }
+
+    /* =================================================================
+       第二關：《建功狂飆：二八衝刺》V2 升級引擎
+       ================================================================= */
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const W = 390, H = 520;
+    const TRACK_TOP = 64;
+    const LANE_X = [93, 195, 297];
+
+    let gameRunning = false, gamePaused = false, animId = null, lastTs = 0;
+    let playerLane = 1, playerX = LANE_X[1], prevPlayerX = LANE_X[1];
+    const playerY = 432;
+
+    let hearts = 3, score = 0, elapsed = 0;
+    let shieldTimer = 0, magnetTimer = 0, windSlowTimer = 0, shakeTimer = 0, hitCooldown = 0;
+    let passNotified = false, roadOffset = 0, treeOffset = 0;
+    let spawnTimer = 0, itemTimer = 0;
+
+    let obstacles = [], collectibles = [], floatTexts = [], particles = [];
+
+    function activeGameRole() {
+      if (state.codes.CK28GO && state.useCat) return 'CAT';
+      return state.role || 'A';
+    }
+
+    function toggleCatRole() {
+      state.useCat = document.getElementById('use-cat-chk').checked;
+      saveState();
+      showToast(state.useCat ? '🐱 已切換為 CKSH 神秘校慶貓貓！' : '已切回心理測驗角色');
+      if (!gameRunning) drawGameFrame();
+    }
+
+    function setPlayerLane(laneIdx) {
+      playerLane = Math.max(0, Math.min(2, laneIdx));
+      updateLaneButtons();
+    }
+
+    function movePlayer(dir) {
+      setPlayerLane(playerLane + dir);
+    }
+
+    function updateLaneButtons() {
+      for (let i = 0; i < 3; i++) {
+        const b = document.getElementById('lane-btn-' + i);
+        if (b) b.classList.toggle('active-lane', i === playerLane);
+      }
+    }
+
+    window.addEventListener('keydown', e => {
+      if (currentStage !== 2 || !gameRunning || gamePaused) return;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') movePlayer(-1);
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') movePlayer(1);
+      if (e.key === '1') setPlayerLane(0);
+      if (e.key === '2') setPlayerLane(1);
+      if (e.key === '3') setPlayerLane(2);
+    });
+
+    function pointerToLane(clientX) {
+      const rect = canvas.getBoundingClientRect();
+      const rel = (clientX - rect.left) / rect.width;
+      if (rel < 0.35) return 0;
+      if (rel < 0.65) return 1;
+      return 2;
+    }
+
+    let isDraggingTrack = false;
+    canvas.addEventListener('pointerdown', e => {
+      if (!gameRunning || gamePaused) return;
+      isDraggingTrack = true;
+      setPlayerLane(pointerToLane(e.clientX));
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!isDraggingTrack || !gameRunning || gamePaused) return;
+      setPlayerLane(pointerToLane(e.clientX));
+    });
+    window.addEventListener('pointerup', () => { isDraggingTrack = false; });
+
+    function spawnParticles(x, y, color, count) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 60 + Math.random() * 140;
+        particles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          color,
+          size: 3 + Math.random() * 4,
+          life: 0.45 + Math.random() * 0.25
+        });
+      }
+    }
+
+    function startGame() {
+      const r = activeGameRole();
+      hearts = 3; score = 0; elapsed = 0;
+      playerLane = 1; playerX = LANE_X[1]; prevPlayerX = playerX;
+      updateLaneButtons();
+      shieldTimer = (r === 'A') ? 5 : (r === 'CAT' ? 3 : 0);
+      magnetTimer = 0; windSlowTimer = 0; shakeTimer = 0; hitCooldown = 0;
+      passNotified = state.stamps[1];
+      obstacles = []; collectibles = []; floatTexts = []; particles = [];
+      spawnTimer = 0.7; itemTimer = 0.9;
+
+      document.getElementById('game-overlay').classList.add('hidden');
+      gameRunning = true; gamePaused = false;
+      lastTs = performance.now();
+      updateHud();
+      cancelAnimationFrame(animId);
+      animId = requestAnimationFrame(gameLoop);
+    }
+
+    function resumeAfterPass() {
+      document.getElementById('game-overlay').classList.add('hidden');
+      gamePaused = false;
+      lastTs = performance.now();
+      animId = requestAnimationFrame(gameLoop);
+    }
+
+    function pauseGame() {
+      gamePaused = true;
+      cancelAnimationFrame(animId);
+    }
+
+    function updateHud() {
+      document.getElementById('hud-hearts').textContent = '❤️'.repeat(Math.max(0, hearts)) + '🖤'.repeat(Math.max(0, 3 - hearts));
+      document.getElementById('hud-score').textContent = `分數：${Math.floor(score)}`;
+      document.getElementById('hud-time').textContent = state.stamps[1] ? `${Math.floor(elapsed)}s` : `${Math.min(25, Math.floor(elapsed))}s / 25s`;
+      const pct = Math.min(100, Math.max((elapsed / 25) * 100, (score / 150) * 100));
+      document.getElementById('hud-goal-fill').style.width = pct + '%';
+    }
+
+    function addFloatText(x, y, txt, color) {
+      floatTexts.push({ x, y, txt, color, life: 0.95 });
+    }
+
+    function spawnObstacle() {
+      const roll = Math.random();
+      if (roll < 0.28) {
+        const lane = Math.floor(Math.random() * 3);
+        obstacles.push({ type: 'queue', lane, x: LANE_X[lane], y: TRACK_TOP - 50, w: 68, h: 96 });
+      } else if (roll < 0.56) {
+        const startLane = Math.random() < 0.5 ? 0 : 1;
+        const centerX = (LANE_X[startLane] + LANE_X[startLane + 1]) / 2;
+        obstacles.push({ type: 'crowd', lane: startLane, x: centerX, y: TRACK_TOP - 35, w: 174, h: 54, swayPhase: Math.random() * 6 });
+      } else if (roll < 0.78) {
+        const lane = Math.floor(Math.random() * 3);
+        obstacles.push({ type: 'wind', lane, x: LANE_X[lane], y: TRACK_TOP - 30, w: 64, h: 54, spin: 0 });
+      } else {
+        const lane = Math.floor(Math.random() * 3);
+        obstacles.push({ type: 'bell', lane, x: LANE_X[lane], y: TRACK_TOP - 30, w: 52, h: 50 });
+      }
+    }
+
+    function spawnItem() {
+      const lane = Math.floor(Math.random() * 3);
+      const r = Math.random();
+      let type = 'badge';
+      if (r < 0.16) type = 'tshirt';
+      else if (r < 0.30) type = 'bag';
+      else if (r < 0.50) type = 'keychain';
+      collectibles.push({ type, lane, x: LANE_X[lane], y: TRACK_TOP - 20, bob: Math.random() * 6 });
+    }
+
+    function gameLoop(ts) {
+      if (!gameRunning || gamePaused) return;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      const role = activeGameRole();
+      elapsed += dt;
+      score += dt * (role === 'CAT' ? 4.8 : 3.2);
+
+      if (shieldTimer > 0) shieldTimer = Math.max(0, shieldTimer - dt);
+      if (magnetTimer > 0) magnetTimer = Math.max(0, magnetTimer - dt);
+      if (windSlowTimer > 0) windSlowTimer = Math.max(0, windSlowTimer - dt);
+      if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+      if (hitCooldown > 0) hitCooldown = Math.max(0, hitCooldown - dt);
+
+      const baseSpeed = 235 + Math.min(185, elapsed * 5.0);
+      const speed = baseSpeed * (windSlowTimer > 0 ? 0.58 : 1) * (role === 'CAT' ? 1.08 : 1);
+      roadOffset = (roadOffset + speed * dt) % 52;
+      treeOffset = (treeOffset + speed * 0.72 * dt) % 90;
+
+      prevPlayerX = playerX;
+      playerX += (LANE_X[playerLane] - playerX) * Math.min(1, dt * 18);
+
+      if (role === 'CAT' && Math.random() < 0.45) {
+        particles.push({ x: playerX + (Math.random() - 0.5) * 26, y: playerY + 24, vx: 0, vy: speed * 0.35, color: '#FDE047', size: 4, life: 0.45 });
+      }
+
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) {
+        spawnObstacle();
+        spawnTimer = Math.max(0.72, 1.42 - elapsed * 0.014);
+      }
+
+      itemTimer -= dt;
+      if (itemTimer <= 0) {
+        spawnItem();
+        itemTimer = 1.0 + Math.random() * 0.45;
+      }
+
+      for (let i = collectibles.length - 1; i >= 0; i--) {
+        const it = collectibles[i];
+        it.y += speed * 0.92 * dt;
+        it.bob += dt * 6;
+
+        const dist = Math.hypot(it.x - playerX, it.y - playerY);
+        const canAttract = magnetTimer > 0 || (role === 'B' && Math.abs(it.x - playerX) < 130 && Math.abs(it.y - playerY) < 140);
+        if (canAttract && it.y > TRACK_TOP + 20 && it.y < playerY + 45) {
+          it.x += (playerX - it.x) * Math.min(1, dt * 10);
+          it.y += (playerY - it.y) * Math.min(1, dt * 7);
+        }
+
+        if (dist < 46) {
+          const mult = (role === 'D') ? 1.5 : (role === 'CAT' ? 1.3 : 1);
+          if (it.type === 'tshirt') {
+            shieldTimer = 5;
+            addFloatText(playerX, playerY - 36, '👕 厚磅護盾 5s!', '#38BDF8');
+            spawnParticles(playerX, playerY, '#38BDF8', 12);
+          } else if (it.type === 'bag') {
+            magnetTimer = 5;
+            addFloatText(playerX, playerY - 36, '🛍️ 麻布袋吸分 5s!', '#FBBF24');
+            spawnParticles(playerX, playerY, '#FBBF24', 12);
+          } else if (it.type === 'keychain') {
+            const pts = Math.round(30 * mult);
+            score += pts;
+            if (hearts < 3) hearts++;
+            addFloatText(playerX, playerY - 36, `🐱 +${pts} 補血!`, '#F472B6');
+            spawnParticles(playerX, playerY, '#F472B6', 14);
+          } else {
+            const pts = Math.round(20 * mult);
+            score += pts;
+            addFloatText(playerX, playerY - 36, `🏅 +${pts}`, '#FDE047');
+            spawnParticles(playerX, playerY, '#FDE047', 10);
+          }
+          collectibles.splice(i, 1);
+        } else if (it.y > H + 50) {
+          collectibles.splice(i, 1);
+        }
+      }
+
+      for (let i = obstacles.length - 1; i >= 0; i--) {
+        const ob = obstacles[i];
+        ob.y += speed * dt;
+        if (ob.type === 'crowd') ob.swayPhase += dt * 5.5;
+        if (ob.type === 'wind') ob.spin += dt * 9;
+
+        const hitX = Math.abs(playerX - ob.x) < (ob.w * 0.42 + 16);
+        const hitY = Math.abs(playerY - ob.y) < (ob.h * 0.42 + 18);
+
+        if (hitX && hitY) {
+          if (shieldTimer > 0) {
+            addFloatText(ob.x, ob.y, '🛡️ 護盾撞飛!', '#38BDF8');
+            spawnParticles(ob.x, ob.y, '#38BDF8', 10);
+            obstacles.splice(i, 1);
+            continue;
+          }
+          if (ob.type === 'wind') {
+            if (role === 'C') {
+              addFloatText(playerX, playerY - 36, '🍃 抗風無效化!', '#34D399');
+            } else {
+              windSlowTimer = 2.0;
+              shakeTimer = 0.45;
+              addFloatText(playerX, playerY - 36, '🌪️ 九降風減速!', '#93C5FD');
+            }
+            obstacles.splice(i, 1);
+            continue;
+          }
+          if (hitCooldown <= 0) {
+            hearts--;
+            hitCooldown = 1.1;
+            shakeTimer = 0.38;
+            addFloatText(playerX, playerY - 36, '💥 撞到了 -1❤️', '#FCA5A5');
+            spawnParticles(playerX, playerY, '#EF4444', 12);
+            obstacles.splice(i, 1);
+            if (hearts <= 0) {
+              endGame();
+              return;
+            }
+          }
+        } else if (ob.y > H + 100) {
+          obstacles.splice(i, 1);
+        }
+      }
+
+      particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; });
+      particles = particles.filter(p => p.life > 0);
+      floatTexts.forEach(f => { f.y -= 42 * dt; f.life -= dt; });
+      floatTexts = floatTexts.filter(f => f.life > 0);
+
+      if (!passNotified && (elapsed >= 25 || score >= 150)) {
+        passNotified = true;
+        if (Math.floor(score) > state.highScore) state.highScore = Math.floor(score);
+        unlockStamp(1, '建功狂飆過關');
+        gamePaused = true;
+        showOverlay(
+          '🎉', '第二關集章成功！',
+          `你已達成校慶狂飆門檻（目前 ${Math.floor(score)} 分）！\n要繼續狂飆刷紀錄，還是前往第三關聽主題曲？`,
+          '繼續狂飆刷紀錄 🔥', resumeAfterPass, true
+        );
+      }
+
+      updateHud();
+      drawGameFrame();
+      animId = requestAnimationFrame(gameLoop);
+    }
+
+    function endGame() {
+      gameRunning = false;
+      cancelAnimationFrame(animId);
+      const finalScore = Math.floor(score);
+      if (finalScore > state.highScore) { state.highScore = finalScore; saveState(); }
+      updateHud();
+      drawGameFrame();
+      showOverlay(
+        state.stamps[1] ? '🏆' : '💪',
+        `本局得分：${finalScore} 分`,
+        `個人最高紀錄：${state.highScore} 分\n「我建功，我驕傲！選擇建功，海闊天空！」`,
+        '再衝一次！', startGame, state.stamps[1]
+      );
+    }
+
+    function showOverlay(emoji, title, msg, btnTxt, btnHandler, showNext) {
+      document.getElementById('ov-emoji').textContent = emoji;
+      document.getElementById('ov-title').textContent = title;
+      document.getElementById('ov-msg').textContent = msg;
+      const b = document.getElementById('ov-btn-main');
+      b.textContent = btnTxt;
+      b.onclick = btnHandler;
+      document.getElementById('ov-btn-next').style.display = showNext ? 'inline-flex' : 'none';
+      document.getElementById('game-overlay').classList.remove('hidden');
+    }
+
+    function drawGameFrame() {
+      ctx.save();
+      if (shakeTimer > 0) ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 8);
+
+      ctx.fillStyle = '#4B9762';
+      ctx.fillRect(0, TRACK_TOP, W, H - TRACK_TOP);
+
+      for (let y = TRACK_TOP - 40 + treeOffset; y < H + 40; y += 90) {
+        drawSideTree(20, y);
+        drawSideTree(W - 20, y + 45);
+      }
+
+      const trackGrad = ctx.createLinearGradient(0, TRACK_TOP, 0, H);
+      trackGrad.addColorStop(0, '#B84D3E');
+      trackGrad.addColorStop(1, '#D36252');
+      ctx.fillStyle = trackGrad;
+      ctx.fillRect(42, TRACK_TOP, W - 84, H - TRACK_TOP);
+
+      const activeLaneLeft = 42 + playerLane * ((W - 84) / 3);
+      ctx.fillStyle = 'rgba(255, 248, 220, 0.12)';
+      ctx.fillRect(activeLaneLeft, TRACK_TOP, (W - 84) / 3, H - TRACK_TOP);
+
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fillRect(42, TRACK_TOP, 4, H - TRACK_TOP);
+      ctx.fillRect(W - 46, TRACK_TOP, 4, H - TRACK_TOP);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([24, 28]);
+      ctx.lineDashOffset = -roadOffset;
+      [144, 246].forEach(lx => {
+        ctx.beginPath(); ctx.moveTo(lx, TRACK_TOP); ctx.lineTo(lx, H); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.font = '900 22px sans-serif';
+      ctx.textAlign = 'center';
+      LANE_X.forEach((lx, idx) => ctx.fillText(String(idx + 1), lx, H - 14));
+
+      particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life * 2);
+        ctx.fillStyle = p.color;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      collectibles.forEach(it => {
+        if (it.y < TRACK_TOP - 10) return;
+        const bobY = Math.sin(it.bob) * 4;
+        ctx.save();
+        ctx.translate(it.x, it.y + bobY);
+        ctx.beginPath();
+        ctx.arc(0, 0, 22, 0, Math.PI * 2);
+        ctx.fillStyle = it.type === 'tshirt' ? '#E0F2FE' : it.type === 'bag' ? '#FEF3C7' : it.type === 'keychain' ? '#FCE7F3' : '#DBEAFE';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        ctx.font = '23px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const icon = it.type === 'tshirt' ? '👕' : it.type === 'bag' ? '🛍️' : it.type === 'keychain' ? '🐱' : '🏅';
+        ctx.fillText(icon, 0, 1);
+        ctx.restore();
+      });
+
+      obstacles.forEach(ob => {
+        if (ob.y < TRACK_TOP - 40) return;
+        ctx.save();
+        ctx.translate(ob.x, ob.y);
+        if (ob.type === 'queue') {
+          ctx.fillStyle = '#FFFBEB';
+          ctx.strokeStyle = '#F59B23';
+          ctx.lineWidth = 3;
+          roundRect(ctx, -32, -46, 64, 92, 15, true, true);
+          ctx.fillStyle = '#F59B23';
+          roundRect(ctx, -32, -46, 64, 22, 12, true, false);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 10px "Noto Sans TC"';
+          ctx.textAlign = 'center';
+          ctx.fillText('園遊會攤位', 0, -31);
+          ctx.font = '18px sans-serif';
+          ctx.fillText('🍢', 0, -8);
+          ctx.fillText('🧑👩', 0, 14);
+          ctx.fillStyle = '#B45309';
+          ctx.font = 'bold 10px "Noto Sans TC"';
+          ctx.fillText('排隊人龍', 0, 38);
+        } else if (ob.type === 'crowd') {
+          const sway = Math.sin(ob.swayPhase) * 5;
+          ctx.fillStyle = '#FEF2F2';
+          ctx.strokeStyle = '#D94B4B';
+          ctx.lineWidth = 3;
+          roundRect(ctx, -86 + sway, -25, 172, 50, 15, true, true);
+          ctx.font = '20px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('🚩🙌🧑👩🙌🚩', sway, -2);
+          ctx.fillStyle = '#991B1B';
+          ctx.font = 'bold 11px "Noto Sans TC"';
+          ctx.fillText('運動會觀賽人潮', sway, 18);
+        } else if (ob.type === 'wind') {
+          ctx.rotate(ob.spin);
+          ctx.beginPath(); ctx.arc(0, 0, 27, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.92)'; ctx.fill();
+          ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2.5; ctx.stroke();
+          ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('🌪️', 0, 0);
+        } else {
+          ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2);
+          ctx.fillStyle = '#FEE2E2'; ctx.fill();
+          ctx.lineWidth = 3; ctx.strokeStyle = '#EF4444'; ctx.stroke();
+          ctx.font = '24px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('🔔', 0, 1);
+        }
+        ctx.restore();
+      });
+
+      drawPlayer();
+      drawSchoolHorizon();
+      drawBuffBadges();
+
+      floatTexts.forEach(f => {
+        ctx.globalAlpha = Math.max(0, f.life);
+        ctx.font = '900 15px "Noto Sans TC"';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0F172A';
+        ctx.fillText(f.txt, f.x + 1.5, f.y + 1.5);
+        ctx.fillStyle = f.color;
+        ctx.fillText(f.txt, f.x, f.y);
+      });
+      ctx.globalAlpha = 1;
+      ctx.restore();
+    }
+
+    function drawSideTree(x, y) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = 'rgba(0,0,0,0.16)';
+      ctx.beginPath(); ctx.ellipse(0, 12, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2F6E49';
+      ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#53A86E';
+      ctx.beginPath(); ctx.arc(-3, -3, 9, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSchoolHorizon() {
+      const sky = ctx.createLinearGradient(0, 0, 0, TRACK_TOP);
+      sky.addColorStop(0, '#BAE6FD');
+      sky.addColorStop(1, '#FEF3C7');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, TRACK_TOP);
+
+      ctx.fillStyle = '#D97B5D';
+      ctx.fillRect(38, 22, 314, 42);
+      ctx.fillStyle = '#B85A3F';
+      ctx.fillRect(145, 10, 100, 54);
+      ctx.fillStyle = '#FEF9C3';
+      for (let wx = 52; wx < 340; wx += 24) {
+        ctx.fillRect(wx, 32, 12, 10);
+        ctx.fillRect(wx, 47, 12, 10);
+      }
+      ctx.fillStyle = '#2368A2';
+      roundRect(ctx, 132, 6, 126, 20, 10, true, false);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px "Noto Sans TC"';
+      ctx.textAlign = 'center';
+      ctx.fillText('建功 28・意氣風發', W / 2, 20);
+
+      ctx.fillStyle = '#3B7D50';
+      ctx.fillRect(0, TRACK_TOP - 4, W, 6);
+    }
+
+    function drawBuffBadges() {
+      let bx = 10;
+      const by = TRACK_TOP + 10;
+      const buffs = [];
+      if (shieldTimer > 0) buffs.push({ txt: `🛡️ 護盾 ${shieldTimer.toFixed(1)}s`, bg: '#0284C7' });
+      if (magnetTimer > 0) buffs.push({ txt: `🛍️ 吸分 ${magnetTimer.toFixed(1)}s`, bg: '#D97706' });
+      if (windSlowTimer > 0) buffs.push({ txt: `🌪️ 強風減速`, bg: '#475569' });
+      buffs.forEach(b => {
+        ctx.fillStyle = b.bg;
+        roundRect(ctx, bx, by, 104, 24, 12, true, false);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 11.5px "Noto Sans TC"';
+        ctx.textAlign = 'center';
+        ctx.fillText(b.txt, bx + 52, by + 16);
+        bx += 110;
+      });
+    }
+
+    function drawPlayer() {
+      const rKey = activeGameRole();
+      const role = ROLES[rKey];
+      const bounce = gameRunning && !gamePaused ? Math.abs(Math.sin(elapsed * 14)) * -6 : 0;
+      const tilt = Math.max(-0.22, Math.min(0.22, (playerX - prevPlayerX) * 0.03));
+
+      ctx.save();
+      ctx.translate(playerX, playerY + bounce);
+      ctx.rotate(tilt);
+
+      if (hitCooldown > 0 && Math.floor(hitCooldown * 14) % 2 === 0) ctx.globalAlpha = 0.45;
+
+      if (magnetTimer > 0) {
+        ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.9)'; ctx.lineWidth = 3;
+        ctx.setLineDash([6, 6]); ctx.stroke(); ctx.setLineDash([]);
+      }
+      if (shieldTimer > 0) {
+        ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.28)'; ctx.fill();
+        ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3; ctx.stroke();
+      }
+
+      ctx.beginPath(); ctx.ellipse(0, 30 - bounce, 22, 7, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fill();
+
+      const customImg = loadedRoleImgs[rKey];
+      if (customImg && customImg.complete && customImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath(); ctx.arc(0, 0, 29, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF'; ctx.fill();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = role.color; ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.clip();
+        ctx.drawImage(customImg, -26, -26, 52, 52);
+        ctx.restore();
+      } else {
+        ctx.fillStyle = role.shirtColor;
+        ctx.strokeStyle = role.shirtStroke;
+        ctx.lineWidth = 2;
+        roundRect(ctx, -19, -4, 38, 30, 10, true, true);
+        ctx.beginPath(); ctx.arc(8, 6, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#2C8C71'; ctx.fill();
+
+        if (rKey === 'CAT') {
+          ctx.beginPath(); ctx.arc(0, -15, 17, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFF'; ctx.fill(); ctx.strokeStyle = '#64748B'; ctx.stroke();
+          ctx.font = '25px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('🐱', 0, -14);
+        } else {
+          ctx.beginPath(); ctx.arc(0, -15, 16, 0, Math.PI * 2);
+          ctx.fillStyle = '#FDE6C4'; ctx.fill(); ctx.strokeStyle = '#92400E'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, -18, 16, Math.PI, Math.PI * 2);
+          ctx.fillStyle = '#242933'; ctx.fill();
+          ctx.font = '15px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(role.emoji, 19, 12);
+        }
+      }
+      ctx.restore();
+    }
+
+    function roundRect(c, x, y, w, h, r, fill, stroke) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+      if (fill) c.fill();
+      if (stroke) c.stroke();
+    }
+
+    /* =================================================================
+       第三關：校慶主題曲播放器
+       ================================================================= */
+    const audioEl = document.getElementById('themeAudio');
+    let audioPlaying = false, audioDemoMode = false, listenedSec = 0, cheerCount = 0, listenTimer = null;
+
+    function initMusicStage() {
+      document.getElementById('lyrics-box').textContent = CONFIG.LYRICS;
+      audioEl.src = CONFIG.AUDIO_PATH;
+      audioEl.addEventListener('error', () => {
+        audioDemoMode = true;
+        document.getElementById('audio-status').textContent = '（尚未放入 assets/theme.mp3，已啟用試聽模擬計時模式）';
+      });
+    }
+
+    function toggleAudio() {
+      const btn = document.getElementById('play-btn');
+      const disc = document.getElementById('vinyl-disc');
+      if (!audioPlaying) {
+        audioPlaying = true;
+        disc.classList.add('playing');
+        btn.textContent = '⏸ 暫停播放';
+        if (!audioDemoMode) {
+          audioEl.play().catch(() => { audioDemoMode = true; });
+        }
+        listenTimer = setInterval(() => { listenedSec += 0.5; updateMusicProgress(); }, 500);
+      } else {
+        audioPlaying = false;
+        disc.classList.remove('playing');
+        btn.textContent = '▶ 繼續播放主題曲';
+        if (!audioDemoMode) audioEl.pause();
+        clearInterval(listenTimer);
+      }
+    }
+
+    function tapCheer(e) {
+      cheerCount++;
+      document.getElementById('cheer-num').textContent = Math.min(10, cheerCount);
+      const heart = document.createElement('div');
+      heart.className = 'float-heart';
+      heart.textContent = ['❤️', '🧡', '✨', '🎶'][Math.floor(Math.random() * 4)];
+      heart.style.left = (e.clientX || window.innerWidth / 2) + 'px';
+      heart.style.top = (e.clientY || window.innerHeight / 2) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1000);
+      updateMusicProgress();
+    }
+
+    function updateMusicProgress() {
+      const pct = Math.min(100, Math.max((listenedSec / 15) * 100, (cheerCount / 10) * 100));
+      document.getElementById('music-bar').style.width = pct + '%';
+      document.getElementById('listen-sec-lbl').textContent = `聆聽進度：${Math.min(15, Math.floor(listenedSec))} / 15 秒`;
+      if (listenedSec >= 15 || cheerCount >= 10) unlockStamp(2, '校慶主題曲應援');
+    }
+
+    /* =================================================================
+       第四關：滿版去背相框合成 ＋ 毛玻璃防遮擋祝福卡
+       ================================================================= */
+    let uploadedImg = null;
+    let selectedFrame = 'frame_1';
+
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => { uploadedImg = img; showToast('📷 照片載入完成！選個相框就能生成囉'); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function selectFrame(frameId) {
+      if (frameId === 'frame_vip' && !state.codes.CK28VIP) {
+        showToast('🔒 請先在實體翻翻樂找密語並點「🔑 密語」解鎖貓貓 VIP 框！');
+        openSecretModal();
+        return;
+      }
+      selectedFrame = frameId;
+      document.querySelectorAll('.frame-choice').forEach(el => {
+        el.classList.toggle('selected', el.dataset.frame === frameId);
+      });
+    }
+
+    function getWrappedLines(context, text, maxWidth) {
+      const lines = [];
+      let line = '';
+      for (let i = 0; i < text.length; i++) {
+        const test = line + text[i];
+        if (context.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = text[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawCaptionPill(g, box, accent, text, name, roleTag) {
+      g.save();
+      // 溫潤毛玻璃白底卡片＋淡淡陰影
+      g.shadowColor = 'rgba(15, 23, 42, 0.18)';
+      g.shadowBlur = 14;
+      g.shadowOffsetY = 4;
+      g.fillStyle = 'rgba(255, 255, 255, 0.90)';
+      g.strokeStyle = accent;
+      g.lineWidth = 3.5;
+      roundRect(g, box.x, box.y, box.w, box.h, 20, true, true);
+      g.restore();
+
+      // 祝福文字（自動換行，最多 2 行）
+      const padX = 18;
+      const maxW = box.w - padX * 2;
+      g.font = 'bold 21px "Noto Sans TC"';
+      const lines = getWrappedLines(g, `「${text}」`, maxW).slice(0, 2);
+
+      const isCenter = box.align === 'center';
+      const tx = isCenter ? box.x + box.w / 2 : box.x + padX;
+      g.textAlign = isCenter ? 'center' : 'left';
+      g.fillStyle = '#1E293B';
+
+      if (lines.length === 1) {
+        g.fillText(lines[0], tx, box.y + 44);
+        g.font = 'bold 17px "Noto Sans TC"';
+        g.fillStyle = '#64748B';
+        g.fillText(`— ${name}${roleTag}`, tx, box.y + 78);
+      } else {
+        g.fillText(lines[0], tx, box.y + 34);
+        g.fillText(lines[1], tx, box.y + 62);
+        g.font = 'bold 16px "Noto Sans TC"';
+        g.fillStyle = '#64748B';
+        g.fillText(`— ${name}${roleTag}`, tx, box.y + 92);
+      }
+    }
+
+    function drawPolaroidCanvas(useExternalAssets, name, text) {
+      const c = document.getElementById('exportCanvas');
+      c.width = 720; c.height = 960;
+      const g = c.getContext('2d');
+      const frameConf = CONFIG.FRAMES[selectedFrame];
+      const customFrame = useExternalAssets ? loadedFrameImgs[selectedFrame] : null;
+      const hasCustomFrame = customFrame && customFrame.complete && customFrame.naturalWidth > 0;
+      const roleTag = state.role ? `｜${ROLES[state.role].title}` : '';
+
+      if (hasCustomFrame) {
+        // === 自訂滿版透明相框模式（完美對應 1.png ~ 4.png）===
+        if (uploadedImg) {
+          const ratio = Math.max(720 / uploadedImg.width, 960 / uploadedImg.height);
+          const dw = uploadedImg.width * ratio;
+          const dh = uploadedImg.height * ratio;
+          g.drawImage(uploadedImg, (720 - dw) / 2, (960 - dh) / 2, dw, dh);
+        } else {
+          const pg = g.createLinearGradient(0, 0, 0, 960);
+          pg.addColorStop(0, '#E0F2FE');
+          pg.addColorStop(0.55, '#FFFBEB');
+          pg.addColorStop(1, '#FDE6D2');
+          g.fillStyle = pg;
+          g.fillRect(0, 0, 720, 960);
+          g.fillStyle = '#2368A2';
+          g.font = '900 44px "Noto Sans TC"';
+          g.textAlign = 'center';
+          g.fillText('建功 28 週年快樂！', 360, 480);
+          g.font = 'bold 23px "Noto Sans TC"';
+          g.fillStyle = '#64748B';
+          g.fillText('（上傳現場照片即可套用可愛相框喔）', 360, 535);
+        }
+
+        // 疊上你的滿版透明 PNG 相框（貓耳、腮紅、波浪、角色浮在照片上方）
+        g.drawImage(customFrame, 0, 0, 720, 960);
+
+        // 畫上不遮擋圖案的毛玻璃祝福小字卡
+        drawCaptionPill(g, frameConf.box, frameConf.accent, text, name, roleTag);
+        return c.toDataURL('image/png');
+      }
+
+      // === 尚未上傳相框 PNG 時的內建相框降級預覽 ===
+      g.fillStyle = '#FFFDF9';
+      g.fillRect(0, 0, 720, 960);
+      g.strokeStyle = frameConf.accent;
+      g.lineWidth = 14;
+      g.strokeRect(18, 18, 684, 924);
+
+      const px = 50, py = 70, ps = 620;
+      g.save();
+      g.beginPath(); g.rect(px, py, ps, ps); g.clip();
+      if (uploadedImg) {
+        const ratio = Math.max(ps / uploadedImg.width, ps / uploadedImg.height);
+        const dw = uploadedImg.width * ratio, dh = uploadedImg.height * ratio;
+        g.drawImage(uploadedImg, px + (ps - dw) / 2, py + (ps - dh) / 2, dw, dh);
+      } else {
+        const pg = g.createLinearGradient(px, py, px, py + ps);
+        pg.addColorStop(0, '#BAE6FD'); pg.addColorStop(0.7, '#FEF3C7'); pg.addColorStop(1, '#D97757');
+        g.fillStyle = pg; g.fillRect(px, py, ps, ps);
+        g.fillStyle = '#2368A2'; g.font = '900 48px "Noto Sans TC"'; g.textAlign = 'center';
+        g.fillText('建功 28 週年快樂！', 360, 360);
+      }
+      g.restore();
+
+      g.textAlign = 'left';
+      g.fillStyle = '#1E293B';
+      g.font = 'bold 30px "Noto Sans TC"';
+      g.fillText(`「${text}」`, 50, 764);
+      g.fillStyle = '#64748B';
+      g.font = 'bold 22px "Noto Sans TC"';
+      g.fillText(`— ${name}${roleTag}`, 50, 814);
+      g.font = '18px "Noto Sans TC"';
+      g.fillStyle = '#2C8C71';
+      g.fillText('新竹市立建功高級中學 28 週年校慶', 50, 886);
+      g.textAlign = 'right';
+      g.font = '900 28px "Noto Sans TC"';
+      g.fillStyle = frameConf.accent;
+      g.fillText(frameConf.name, 670, 888);
+
+      return c.toDataURL('image/png');
+    }
+
+    function generatePolaroid() {
+      const name = (document.getElementById('blessName').value || '').trim() || '匿名建功人';
+      const text = (document.getElementById('blessText').value || '').trim() || '建功 28 歲生日快樂！意氣風發！';
+      state.ownerName = name;
+      state.blessing = text;
+
+      let dataUrl;
+      try {
+        dataUrl = drawPolaroidCanvas(true, name, text);
+      } catch (err) {
+        dataUrl = drawPolaroidCanvas(false, name, text);
+        showToast('本機預覽已切為內建框；上傳 GitHub Pages 後會完整套用自訂相框！');
+      }
+
+      document.getElementById('polaroidImg').src = dataUrl;
+      document.getElementById('polaroidDownload').href = dataUrl;
+      document.getElementById('polaroid-preview-box').classList.add('show');
+
+      unlockStamp(3, '限定拍立得打卡');
+      sendToGAS(name, text);
+    }
+
+    function sendToGAS(name, blessing) {
+      if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) return;
+      const unlockedList = Object.keys(state.codes).filter(k => state.codes[k]).join(', ');
+      fetch(CONFIG.GAS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name,
+          role: state.role ? ROLES[state.role].name : '未測驗',
+          blessing,
+          highScore: state.highScore,
+          codes: unlockedList
+        })
+      }).catch(() => {});
+    }
+
+    /* =================================================================
+       終極獎勵：3D 正反翻轉徽章 ＆ IG／脆 9:16 雙面分享圖匯出
+       ================================================================= */
+    let badgeFlipped = false;
+
+    function toggleBadgeFlip() {
+      badgeFlipped = !badgeFlipped;
+      document.getElementById('badge-flipper').classList.toggle('flipped', badgeFlipped);
+    }
+
+    function renderBadgeView() {
+      const doneCount = state.stamps.filter(Boolean).length;
+      if (doneCount < 4) {
+        document.getElementById('badge-locked-view').style.display = 'block';
+        document.getElementById('badge-unlocked-view').style.display = 'none';
+        document.getElementById('badge-progress-msg').textContent =
+          `目前已收集 ${doneCount} / 4 個校慶印章，完成全部四關就能立刻解鎖正反雙面數位小徽章喔！`;
+        return;
+      }
+
+      document.getElementById('badge-locked-view').style.display = 'none';
+      document.getElementById('badge-unlocked-view').style.display = 'block';
+
+      const rKey = (state.codes.CK28GO && state.useCat) ? 'CAT' : (state.role || 'A');
+      const role = ROLES[rKey];
+      const isSSR = !!state.codes.CK28SSR;
+
+      const flipper = document.getElementById('badge-flipper');
+      flipper.classList.toggle('ssr', isSSR);
+      if (!isSSR) {
+        document.getElementById('badge-front').style.borderColor = role.color;
+        document.getElementById('badge-back').style.borderColor = role.color;
+      }
+
+      renderRoleAvatarInto(document.getElementById('badge-medallion'), rKey);
+      document.getElementById('badge-role-title').textContent = role.title;
+      document.getElementById('badge-owner-name').textContent = `專屬認證：${state.ownerName || '建功榮譽成員'}`;
+
+      const fortune = FORTUNES[state.fortuneIdx % FORTUNES.length];
+      document.getElementById('back-serial-no').textContent = state.serialNo;
+      document.getElementById('back-fortune-rank').textContent = fortune.rank;
+      document.getElementById('back-fortune-text').textContent = fortune.text;
+      document.getElementById('back-blessing-text').textContent = `「${state.blessing || '建功 28 歲生日快樂！意氣風發！'}」`;
+      const codeCount = Object.values(state.codes).filter(Boolean).length;
+      document.getElementById('back-stat-score').textContent = `🏃 狂飆：${state.highScore} 分`;
+      document.getElementById('back-stat-codes').textContent = `🔑 彩蛋：${codeCount}/3`;
+    }
+
+    function drawStoryCardCanvas(useExternalAssets) {
+      const c = document.getElementById('exportCanvas');
+      c.width = 720; c.height = 1280;
+      const g = c.getContext('2d');
+
+      const rKey = (state.codes.CK28GO && state.useCat) ? 'CAT' : (state.role || 'A');
+      const role = ROLES[rKey];
+      const isSSR = !!state.codes.CK28SSR;
+      const fortune = FORTUNES[state.fortuneIdx % FORTUNES.length];
+      const codeCount = Object.values(state.codes).filter(Boolean).length;
+
+      const bg = g.createLinearGradient(0, 0, 720, 1280);
+      if (isSSR) {
+        bg.addColorStop(0, '#0F172A'); bg.addColorStop(0.5, '#1E1B4B'); bg.addColorStop(1, '#312E81');
+      } else {
+        bg.addColorStop(0, '#FDF8F1'); bg.addColorStop(0.55, '#FFF1E0'); bg.addColorStop(1, '#E0F2FE');
+      }
+      g.fillStyle = bg; g.fillRect(0, 0, 720, 1280);
+
+      g.textAlign = 'center';
+      if (isSSR) {
+        g.fillStyle = '#FACC15'; g.font = '900 24px "Noto Sans TC"';
+        g.fillText('✨ SSR 雷射炫彩限定版 ✨', 360, 80);
+      }
+      g.fillStyle = isSSR ? '#FFFFFF' : '#2368A2';
+      g.font = '900 44px "Noto Sans TC"';
+      g.fillText('建功 28・意氣風發', 360, 140);
+      g.fillStyle = isSSR ? '#CBD5E1' : '#64748B';
+      g.font = 'bold 21px "Noto Sans TC"';
+      g.fillText('新竹市立建功高級中學 28 週年校慶認證卡', 360, 182);
+
+      g.fillStyle = isSSR ? 'rgba(255,255,255,0.08)' : '#FFFFFF';
+      g.strokeStyle = isSSR ? '#F472B6' : role.color;
+      g.lineWidth = 6;
+      roundRect(g, 60, 220, 600, 440, 32, true, true);
+
+      g.save();
+      g.beginPath(); g.arc(360, 365, 92, 0, Math.PI * 2);
+      g.fillStyle = isSSR ? 'rgba(255,255,255,0.14)' : (role.color + '20'); g.fill();
+      g.lineWidth = 6; g.strokeStyle = isSSR ? '#FDE047' : role.color; g.stroke();
+      const customImg = useExternalAssets ? loadedRoleImgs[rKey] : null;
+      if (customImg && customImg.complete && customImg.naturalWidth > 0) {
+        g.beginPath(); g.arc(360, 365, 88, 0, Math.PI * 2); g.clip();
+        g.drawImage(customImg, 272, 277, 176, 176);
+      } else {
+        g.font = '94px sans-serif'; g.textBaseline = 'middle';
+        g.fillText(role.emoji, 360, 370); g.textBaseline = 'alphabetic';
+      }
+      g.restore();
+
+      g.fillStyle = isSSR ? '#FFFFFF' : '#1E293B';
+      g.font = '900 40px "Noto Sans TC"';
+      g.fillText(role.title, 360, 520);
+
+      g.fillStyle = isSSR ? '#FDE68A' : role.color;
+      g.font = 'bold 26px "Noto Sans TC"';
+      g.fillText(`${state.ownerName || '建功榮譽成員'} ｜ ${state.serialNo}`, 360, 568);
+
+      g.fillStyle = isSSR ? '#94A3B8' : '#64748B';
+      g.font = 'bold 21px "Noto Sans TC"';
+      g.fillText('我建功，我驕傲！選擇建功，海闊天空！', 360, 620);
+
+      g.fillStyle = isSSR ? 'rgba(255,255,255,0.08)' : '#FFFDF9';
+      g.strokeStyle = isSSR ? '#38BDF8' : '#F59B23';
+      g.lineWidth = 5;
+      roundRect(g, 60, 695, 600, 445, 32, true, true);
+
+      g.fillStyle = '#F59B23'; g.font = '900 22px "Noto Sans TC"';
+      g.fillText('🎋 我的 28 週年意氣風發幸運籤', 360, 750);
+
+      g.fillStyle = isSSR ? '#FDE047' : '#D94B4B'; g.font = '900 30px "Noto Sans TC"';
+      g.fillText(fortune.rank, 360, 804);
+
+      g.fillStyle = isSSR ? '#E2E8F0' : '#334155'; g.font = 'bold 22px "Noto Sans TC"';
+      wrapText(g, fortune.text, 360, 854, 520, 34);
+
+      g.fillStyle = isSSR ? 'rgba(56,189,248,0.16)' : 'rgba(44,140,113,0.10)';
+      roundRect(g, 100, 945, 520, 86, 18, true, false);
+      g.fillStyle = isSSR ? '#7DD3FC' : '#2C8C71'; g.font = 'bold 18px "Noto Sans TC"';
+      g.fillText('💌 留給建功 28 歲的祝福', 360, 976);
+      g.fillStyle = isSSR ? '#FFFFFF' : '#1E293B'; g.font = 'bold 23px "Noto Sans TC"';
+      g.fillText(`「${state.blessing || '建功 28 歲生日快樂！意氣風發！'}」`, 360, 1014);
+
+      g.fillStyle = isSSR ? '#CBD5E1' : '#475569'; g.font = 'bold 22px "Noto Sans TC"';
+      g.fillText(`🏃 狂飆最高分：${state.highScore} 分   ｜   🔑 翻翻樂彩蛋：${codeCount}/3`, 360, 1094);
+
+      g.fillStyle = isSSR ? '#F472B6' : '#2368A2'; g.font = '900 24px "Noto Sans TC"';
+      g.fillText('#建功28意氣風發   #CKSH28TH', 360, 1212);
+
+      return c.toDataURL('image/png');
+    }
+
+    function wrapText(context, text, x, y, maxWidth, lineHeight) {
+      let line = '';
+      for (let i = 0; i < text.length; i++) {
+        const testLine = line + text[i];
+        if (context.measureText(testLine).width > maxWidth && i > 0) {
+          context.fillText(line, x, y);
+          line = text[i];
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      context.fillText(line, x, y);
+    }
+
+    function renderStoryCard() {
+      let dataUrl;
+      try {
+        dataUrl = drawStoryCardCanvas(true);
+      } catch (err) {
+        dataUrl = drawStoryCardCanvas(false);
+      }
+      document.getElementById('badgeOutputImg').src = dataUrl;
+      document.getElementById('badgeDownloadLink').href = dataUrl;
+      document.getElementById('badge-img-box').style.display = 'block';
+      showToast('📸 9:16 雙面炫耀卡生成完成，長按儲存發 IG／脆！');
+    }
+
+    /* =================================================================
+       🔑 九宮格翻翻樂：三組彩蛋密語解鎖
+       ================================================================= */
+    function openSecretModal() {
+      renderSecretStatus();
+      document.getElementById('secretInput').value = '';
+      document.getElementById('secretModal').classList.add('open');
+    }
+    function closeSecretModal() { document.getElementById('secretModal').classList.remove('open'); }
+
+    function renderSecretStatus() {
+      document.getElementById('code-status-list').innerHTML = [
+        `${state.codes.CK28VIP ? '✅' : '🔒'} <b>金蛋 I（拍立得）</b>：貓貓慶生 VIP 限定相框`,
+        `${state.codes.CK28GO  ? '✅' : '🔒'} <b>金蛋 II（狂飆）</b>：隱藏角色「CKSH 神秘校慶貓貓」`,
+        `${state.codes.CK28SSR ? '✅' : '🔒'} <b>金蛋 III（徽章）</b>：SSR 雷射炫彩限定版升級`
+      ].join('<br>');
+    }
+
+    function submitSecretCode() {
+      const val = (document.getElementById('secretInput').value || '').trim().toUpperCase();
+      if (val === 'CK28GO') {
+        state.codes.CK28GO = true; state.useCat = true; saveState();
+        showToast('🐱 解鎖成功！已切換為隱藏角色「神秘校慶貓貓」');
+      } else if (val === 'CK28VIP') {
+        state.codes.CK28VIP = true; selectedFrame = 'frame_vip'; saveState(); selectFrame('frame_vip');
+        showToast('🐱 解鎖成功！第四關已開啟「貓貓慶生 VIP 框」');
+      } else if (val === 'CK28SSR') {
+        state.codes.CK28SSR = true; saveState();
+        if (currentStage === 5) renderBadgeView();
+        showToast('🌟 解鎖成功！數位小徽章已進化為「SSR 雷射炫彩版」');
+      } else {
+        showToast('❌ 密語不太對喔，再去實體翻翻樂牆找找看！');
+        return;
+      }
+      document.getElementById('secretInput').value = '';
+      renderSecretStatus();
+    }
+
+    /* =================================================================
+       初始化啟動
+       ================================================================= */
+    loadState();
+    preloadAssets();
+    initMusicStage();
+    renderQuiz();
+    refreshAllUI();
+    drawGameFrame();
+  </script>
+</body>
+</html>
