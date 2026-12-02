@@ -803,19 +803,19 @@
       transition: width 0.45s var(--spring);
     }
 
-    .dock-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+    .dock-nav { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; }
     .dock-item {
-      border: none; background: transparent; border-radius: 18px; padding: 5px 2px 4px; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 11px; font-weight: 800; color: #92847A; position: relative;
+      border: none; background: transparent; border-radius: 16px; padding: 5px 1px 4px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10.5px; font-weight: 800; color: #92847A; position: relative;
       transition: color 0.2s, transform 0.2s var(--spring);
     }
     .dock-item:active { transform: scale(0.92); }
     .dock-ico {
-      width: 36px; height: 30px; display: flex; align-items: center; justify-content: center;
-      border-radius: 14px; transition: all 0.28s var(--spring); font-size: 20px;
+      width: 34px; height: 29px; display: flex; align-items: center; justify-content: center;
+      border-radius: 13px; transition: all 0.28s var(--spring); font-size: 19px;
     }
-    .dock-ico .ico { width: 21px; height: 21px; }
+    .dock-ico .ico { width: 20px; height: 20px; }
     .dock-item.active { color: var(--blue-d); }
     .dock-item.active .dock-ico {
       background: linear-gradient(135deg, #4BA3EA, #1B6099); color: #fff;
@@ -823,15 +823,67 @@
       transform: translateY(-3px) scale(1.06);
     }
     .dock-item .dock-check {
-      position: absolute; top: 2px; right: 15%; width: 14px; height: 14px; border-radius: 50%;
+      position: absolute; top: 2px; right: 12%; width: 13px; height: 13px; border-radius: 50%;
       background: linear-gradient(135deg, #34B58D, #1F7A5E); color: #fff;
-      border: 2px solid #FFFDF9; font-size: 8.5px; font-weight: 900;
+      border: 2px solid #FFFDF9; font-size: 8px; font-weight: 900;
       display: none; align-items: center; justify-content: center; line-height: 1;
       box-shadow: 0 2px 6px rgba(46, 147, 117, 0.35);
     }
     .dock-item.done .dock-check { display: flex; animation: stampPop 0.38s var(--spring); }
     @keyframes stampPop { 0% { transform: scale(0); } 70% { transform: scale(1.3); } 100% { transform: scale(1); } }
-    .dock-icon-img { width: 25px; height: 25px; object-fit: contain; }
+    .dock-icon-img { width: 24px; height: 24px; object-fit: contain; }
+
+    /* ---------- 第六頁：全校祝福牆＆狂飆排行榜查詢頁 ---------- */
+    .comm-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: #F4EAE0; padding: 5px; border-radius: 18px; margin-bottom: 13px;
+    }
+    .comm-tab {
+      border: none; background: transparent; border-radius: 14px; padding: 9px 8px;
+      font-size: 13.5px; font-weight: 900; color: var(--muted); cursor: pointer;
+      transition: all 0.22s var(--spring);
+    }
+    .comm-tab.active {
+      background: #FFFDF9; color: var(--ink);
+      box-shadow: 0 4px 12px rgba(139, 69, 45, 0.12);
+    }
+    .comm-toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; font-size: 12px; font-weight: 800; color: var(--muted);
+    }
+    .comm-refresh-btn {
+      border: 1.5px solid #E5D7C8; background: #FFFDF9; color: var(--blue-d);
+      border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; transition: transform 0.16s var(--spring);
+    }
+    .comm-refresh-btn:active { transform: scale(0.94); }
+    .mini-podium {
+      display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: flex-end;
+      gap: 7px; margin: 8px 0 12px; padding-top: 10px;
+    }
+    .mp-col {
+      border-radius: 18px; padding: 9px 6px 8px; text-align: center; position: relative;
+      border: 1.5px solid #EADBC8; background: #FFFDF9;
+    }
+    .mp-1 { background: linear-gradient(180deg, #FFFDF2, #FFE8A3); border-color: #F5B82E; padding-top: 13px; box-shadow: 0 6px 16px rgba(245, 155, 35, 0.22); }
+    .mp-2 { background: linear-gradient(180deg, #FFFFFF, #EAF0F7); border-color: #B8C7D9; }
+    .mp-3 { background: linear-gradient(180deg, #FFFFFF, #FCE7D4); border-color: #E3A775; }
+    .mp-crown { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); font-size: 20px; }
+    .mp-name { font-size: 12px; font-weight: 900; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .mp-score { font-family: var(--font-display); font-size: 15.5px; font-weight: 900; color: var(--brick-d); margin-top: 2px; }
+    .mp-1 .mp-score { color: #B45309; font-size: 18px; }
+    .bless-feed-list { display: flex; flex-direction: column; gap: 9px; max-height: 440px; overflow-y: auto; padding-right: 2px; }
+    .bf-item {
+      border-radius: 17px; padding: 11px 13px; border: 1.5px solid rgba(255,255,255,0.95);
+      box-shadow: 0 4px 12px rgba(139, 69, 45, 0.06);
+    }
+    .bf-item:nth-child(4n+1) { background: linear-gradient(145deg, #FFFDF7, #FFF3DB); }
+    .bf-item:nth-child(4n+2) { background: linear-gradient(145deg, #FFFDF9, #FFECF2); }
+    .bf-item:nth-child(4n+3) { background: linear-gradient(145deg, #FFFDF9, #ECF5FF); }
+    .bf-item:nth-child(4n+4) { background: linear-gradient(145deg, #FFFDF9, #EAFBF3); }
+    .bf-quote { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.5; }
+    .bf-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .bf-role-tag { background: rgba(255,255,255,0.78); padding: 2px 8px; border-radius: 999px; font-size: 10.5px; color: var(--ink); }
 
     /* ---------- LINE / IG 內建瀏覽器提示 ---------- */
     .inapp-banner {
@@ -1067,7 +1119,10 @@
       <div class="blessing-wall" onclick="nextBlessingSlide()">
         <div class="bw-head">
           <span>💌 建功 28 歲祝福牆</span>
-          <span class="bw-badge" id="bw-count-badge">點擊看下一則 ›</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="bw-badge" id="bw-count-badge">點擊看下一則 ›</span>
+            <button type="button" class="comm-refresh-btn" style="padding:2px 9px; font-size:11px;" onclick="event.stopPropagation(); openCommunityTab('bless')">查看全部 ›</button>
+          </div>
         </div>
         <div class="bw-stage" id="bw-stage">
           <div class="bw-quote" id="bw-quote">「建功 28 歲生日快樂！意氣風發！」</div>
@@ -1168,7 +1223,10 @@
         <div class="lb-card">
           <div class="lb-head">
             <span>🏆 建功狂飆 Top 5 排行榜</span>
-            <span id="lb-status" style="font-size:11px; color:var(--muted); font-weight:700;">即時紀錄</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span id="lb-status" style="font-size:11px; color:var(--muted); font-weight:700;">即時紀錄</span>
+              <button type="button" class="comm-refresh-btn" style="padding:2px 9px; font-size:11px;" onclick="openCommunityTab('rank')">完整榜單 ›</button>
+            </div>
           </div>
           <div id="lb-list"></div>
         </div>
@@ -1357,6 +1415,36 @@
       </div>
     </section>
 
+    <!-- 6. 祝福牆＆狂飆排行榜查詢頁 -->
+    <section id="stage-6" class="stage-panel">
+      <div class="card">
+        <span class="stage-tag" style="background: linear-gradient(135deg, #F59B23, #E04F54);">LIVE BOARD｜全校祝福＆排行榜</span>
+        <h2 class="stage-title">建功 28 祝福牆＆狂飆榜</h2>
+        <p class="stage-desc">隨時查看大家的校慶祝福，以及「建功狂飆大挑戰」全校高分排行榜！</p>
+
+        <div class="comm-tabs" role="tablist">
+          <button type="button" class="comm-tab active" id="comm-tab-rank" role="tab" onclick="switchCommTab('rank')">🏆 狂飆排行榜</button>
+          <button type="button" class="comm-tab" id="comm-tab-bless" role="tab" onclick="switchCommTab('bless')">💌 校慶祝福牆</button>
+        </div>
+
+        <div class="comm-toolbar">
+          <span id="comm-sync-lbl">顯示本機與全校最新紀錄</span>
+          <button type="button" class="comm-refresh-btn" id="comm-refresh-btn" onclick="refreshCommunityNow()">🔄 重新整理</button>
+        </div>
+
+        <div id="comm-pane-rank">
+          <div class="mini-podium" id="comm-podium"></div>
+          <div id="comm-rank-list"></div>
+          <button type="button" class="btn btn-orange" style="margin-top:12px;" onclick="goStage(2)">🔥 去挑戰狂飆刷新紀錄</button>
+        </div>
+
+        <div id="comm-pane-bless" style="display:none;">
+          <div class="bless-feed-list" id="comm-bless-list"></div>
+          <button type="button" class="btn btn-green" style="margin-top:12px;" onclick="goStage(4)">💌 我也要拍拍立得寫祝福</button>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer-note">
       新竹市立建功高級中學 28 週年校慶<br>
       我建功，我驕傲！選擇建功，海闊天空！
@@ -1429,6 +1517,7 @@
       <button class="dock-item" id="dock-2" onclick="goStage(2)"><span class="dock-check">✓</span><span class="dock-ico" id="dock-ico-game" data-icon="game"></span><span>狂飆</span></button>
       <button class="dock-item" id="dock-3" onclick="goStage(3)"><span class="dock-check">✓</span><span class="dock-ico" id="dock-ico-music" data-icon="music"></span><span>音樂</span></button>
       <button class="dock-item" id="dock-4" onclick="goStage(4)"><span class="dock-check">✓</span><span class="dock-ico" id="dock-ico-camera" data-icon="camera"></span><span>拍立得</span></button>
+      <button class="dock-item" id="dock-6" onclick="goStage(6)"><span class="dock-ico" id="dock-ico-board" data-icon="trophy"></span><span>榜單</span></button>
     </div>
   </nav>
 
@@ -1501,7 +1590,8 @@
       rotate: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
       check: '<path d="M5 12.5l4.8 4.8L19.5 7"/>',
       arrow: '<path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/>',
-      sparkle: '<path d="M12 2.5l2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2z" fill="currentColor" fill-opacity="0.28"/>'
+      sparkle: '<path d="M12 2.5l2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2z" fill="currentColor" fill-opacity="0.28"/>',
+      trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z" fill="currentColor" fill-opacity="0.22"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'
     };
     const icon = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ''}</svg>`;
     function hydrateIcons() { document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); }); }
@@ -1786,13 +1876,17 @@
     let currentStage = 0;
     function goStage(n) {
       currentStage = n;
-      for (let i = 0; i <= 5; i++) {
+      for (let i = 0; i <= 6; i++) {
         const p = $('stage-' + i); if (p) p.classList.toggle('active', i === n);
         const d = $('dock-' + i); if (d) d.classList.toggle('active', i === n);
       }
       if (n !== 2) { pauseGame(true); SFX.setMode('campus'); }
       if (n === 2 && !gameRunning) drawGameFrame();
       if (n === 5) renderBadgeView();
+      if (n === 6) {
+        renderCommunityStage();
+        if (Date.now() - lastCommunitySync > 15000) fetchCommunityData(false);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function goNextUnfinished() {
@@ -1854,6 +1948,7 @@
 
       updateCameraCaptionOverlay();
       renderLeaderboard();
+      renderCommunityStage();
     }
 
     /* ===== 心理測驗 ===== */
@@ -1977,15 +2072,15 @@
         { title: '② 紅色＝危險，要閃！', html:
           `<div class="tut-row red"><div class="tut-emoji">🚶‍♂️</div><div><b>人群走出來</b><br><span class="sm">從園遊會攤位旁走進跑道，<b>橫向穿越</b>，會擋住你的路。</span></div></div>
            <div class="tut-row red"><div class="tut-emoji">🍢</div><div><b>食物飛出來</b><br><span class="sm">從攤位被丟出，<b>斜斜飛過</b>跑道，一邊旋轉一邊逼近。</span></div></div>
-           <div class="tut-row gold"><div class="tut-emoji">⚠️</div><div><b>先看警示！</b><br><span class="sm">出發前約 0.8 秒，路邊會先跳出 ⚠️ 提醒，看準方向提早換道。</span></div></div>
-           <div class="tut-row"><div class="tut-emoji">💔</div><div><span class="sm">被撞到：<b>−1 ❤️、−15 分</b>，之後 1 秒無敵。愛心歸零就結束。</span></div></div>` },
+            <div class="tut-row gold"><div class="tut-emoji">⚠️</div><div><b>看虛線預警提早閃！</b><br><span class="sm">出發前會先顯示 ⚠️ 與<b>預測落點虛線</b>，看準目標跑道提早換道。</span></div></div>
+            <div class="tut-row"><div class="tut-emoji">💔</div><div><span class="sm">被撞到：<b>−1 ❤️、−15 分</b>，並觸發 <b>1.2 秒無敵閃爍</b>保護。愛心歸零就結束。</span></div></div>` },
         { title: '③ 綠色＝加分，要撿！', html:
           `<div class="tut-row green"><div class="tut-emoji">👕</div><div><b>認同 T／麻布袋／徽章</b><br><span class="sm">綠色圈圈的周邊，每個 <b>+25 分</b>。</span></div></div>
-           <div class="tut-row green"><div class="tut-emoji">🛡️</div><div><b>護盾</b><br><span class="sm">5 秒內撞到障礙也不會受傷，還會把障礙撞飛。</span></div></div>
-           <div class="tut-row green"><div class="tut-emoji">🧲</div><div><b>磁鐵</b><br><span class="sm">6 秒內自動把附近的加分道具吸過來。</span></div></div>` },
+           <div class="tut-row green"><div class="tut-emoji">🛡️</div><div><b>護盾</b><br><span class="sm">5 秒無敵撞飛障礙；快結束時護盾會<b>黃色閃爍</b>提醒！</span></div></div>
+           <div class="tut-row green"><div class="tut-emoji">🧲</div><div><b>磁鐵</b><br><span class="sm">6 秒內將附近的加分道具直接吸進懷裡。</span></div></div>` },
         { title: '④ 怎麼過關？', html:
           `<div class="tut-row gold"><div class="tut-emoji">🏁</div><div><b>撐過 25 秒，或拿到 150 分</b><br><span class="sm">任一達成就能蓋章過關，之後還可以繼續衝高分！</span></div></div>
-           <div class="tut-row"><div class="tut-emoji">⏩</div><div><span class="sm">越玩越快、障礙越來越密，注意節奏。</span></div></div>
+           <div class="tut-row"><div class="tut-emoji">⏩</div><div><span class="sm">後期速度會平順加速到上限，搭配預警虛線穩穩閃避！</span></div></div>
            <div class="tut-row green"><div class="tut-emoji">✨</div><div><b>你的角色技能</b><br><span class="sm">${role.skill}</span></div></div>` }
       ];
     }
@@ -2059,25 +2154,32 @@
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
     function spawnObstacle() {
-      const fromLeft = Math.random() < 0.5, y0 = TRACK_TOP + 24, x0 = fromLeft ? 20 : W - 20;
+      const fromLeft = Math.random() < 0.5, y0 = TRACK_TOP + 24, x0 = fromLeft ? 22 : W - 22;
+      /* 預警時間保有下限 0.62s，後期即使變快依然看得出軌跡 */
+      const warnDur = Math.max(0.62, 0.88 - elapsed * 0.004);
+      const estSpeed = lastSpeed || 240;
+      const flight = Math.max(0.72, (PLAYER_Y - y0) / estSpeed);
       if (Math.random() < 0.5) {
-        const sp = 75 + Math.min(70, elapsed * 2.5) + Math.random() * 30;
-        obstacles.push({ kind: 'walker', emoji: pick(WALKERS), x: x0, y: y0, vx: fromLeft ? sp : -sp, face: fromLeft ? 1 : -1, warn: 0.8, r: 22, t: 0 });
+        const sp = 75 + Math.min(80, elapsed * 2.0) + Math.random() * 25;
+        const vx = fromLeft ? sp : -sp;
+        const crossX = Math.max(58, Math.min(W - 58, x0 + vx * flight));
+        obstacles.push({ kind: 'walker', emoji: pick(WALKERS), x: x0, y: y0, vx, targetX: crossX, face: fromLeft ? 1 : -1, warn: warnDur, warnMax: warnDur, r: 21, t: 0 });
       } else {
         const targetX = LANE_X[Math.floor(Math.random() * 3)];
-        const flight = Math.max(0.6, (PLAYER_Y - y0) / (lastSpeed || 260));
-        let vx = (targetX - x0) / flight; vx = Math.max(-340, Math.min(340, vx));
-        obstacles.push({ kind: 'food', emoji: pick(FOODS), x: x0, y: y0, vx, face: 1, warn: 0.8, r: 19, rot: 0, t: 0 });
+        let vx = (targetX - x0) / flight;
+        vx = Math.max(-280, Math.min(280, vx));
+        const landX = Math.max(54, Math.min(W - 54, x0 + vx * flight));
+        obstacles.push({ kind: 'food', emoji: pick(FOODS), x: x0, y: y0, vx, targetX: landX, face: 1, warn: warnDur, warnMax: warnDur, r: 19, rot: 0, t: 0 });
       }
       SFX.warn();
     }
     function spawnItem() {
       const lane = Math.floor(Math.random() * 3);
-      collectibles.push({ type: pick(['tshirt', 'bag', 'badge']), x: LANE_X[lane], y: TRACK_TOP - 18 });
+      collectibles.push({ type: pick(['tshirt', 'bag', 'badge']), x: LANE_X[lane], y: TRACK_TOP - 18, magnetized: false });
     }
     function spawnPower() {
       const lane = Math.floor(Math.random() * 3);
-      collectibles.push({ type: Math.random() < 0.5 ? 'shield' : 'magnet', x: LANE_X[lane], y: TRACK_TOP - 18 });
+      collectibles.push({ type: Math.random() < 0.5 ? 'shield' : 'magnet', x: LANE_X[lane], y: TRACK_TOP - 18, magnetized: false });
     }
 
     function gameLoop(ts) {
@@ -2085,13 +2187,14 @@
       const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
       const role = activeGameRole();
       elapsed += dt;
-      const mult = 1 + elapsed * 0.025;
-      score += dt * (role === 'CAT' ? 5.2 : 3.8) * mult;
+      const scoreMult = 1 + Math.min(1.6, elapsed * 0.022);
+      score += dt * (role === 'CAT' ? 5.2 : 3.8) * scoreMult;
 
       shieldTimer = Math.max(0, shieldTimer - dt); magnetTimer = Math.max(0, magnetTimer - dt);
       shakeTimer = Math.max(0, shakeTimer - dt); hitCooldown = Math.max(0, hitCooldown - dt);
 
-      const speed = (230 + Math.min(200, elapsed * 7)) * mult * (role === 'CAT' ? 1.06 : 1);
+      /* 平滑漸進且有合理上限的速度曲線（上限 ~445px/s，避免後期失控） */
+      const speed = (220 + 225 * (1 - Math.exp(-elapsed / 32))) * (role === 'CAT' ? 1.04 : 1);
       lastSpeed = speed;
       roadOffset = (roadOffset + speed * dt) % 48; treeOffset = (treeOffset + speed * 0.7 * dt) % 120;
 
@@ -2100,28 +2203,46 @@
       if (role === 'CAT' && Math.random() < 0.45) particles.push({ x: playerX + (Math.random() - 0.5) * 22, y: PLAYER_Y + 20, vx: 0, vy: speed * 0.3, color: '#FDE047', size: 3.5, life: 0.4 });
 
       spawnTimer -= dt;
-      if (spawnTimer <= 0) { spawnObstacle(); spawnTimer = Math.max(0.5, 1.3 - elapsed * 0.022) + Math.random() * 0.25; }
+      if (spawnTimer <= 0) {
+        if (obstacles.length < 4) {
+          spawnObstacle();
+          spawnTimer = Math.max(0.68, 1.32 - elapsed * 0.015) + Math.random() * 0.24;
+        } else {
+          spawnTimer = 0.24;
+        }
+      }
       itemTimer -= dt;
       if (itemTimer <= 0) { spawnItem(); itemTimer = 0.85 + Math.random() * 0.4; }
       powerTimer -= dt;
       if (powerTimer <= 0) { spawnPower(); powerTimer = 8 + Math.random() * 4; }
 
-      const magnetR = magnetTimer > 0 ? 170 : (role === 'B' ? 105 : role === 'CAT' ? 80 : 0);
+      /* 磁鐵物理修正：一旦進入吸附範圍便停止跑道下推，直接高速追蹤到角色身上，不再吸在身後吃不到 */
+      const magnetR = magnetTimer > 0 ? 185 : (role === 'B' ? 115 : role === 'CAT' ? 95 : 0);
       for (let i = collectibles.length - 1; i >= 0; i--) {
         const it = collectibles[i];
-        it.y += speed * 0.92 * dt;
-        if (magnetR && it.type !== 'shield' && it.type !== 'magnet') {
-          const dx = playerX - it.x, dy = PLAYER_Y - it.y, d = Math.hypot(dx, dy);
-          if (d < magnetR && d > 1) { it.x += dx * Math.min(1, dt * 6); it.y += dy * Math.min(1, dt * 4); }
+        const canMagnet = it.type !== 'shield' && it.type !== 'magnet';
+        const dx = playerX - it.x, dy = PLAYER_Y - it.y, d = Math.hypot(dx, dy);
+        if (canMagnet && magnetR > 0 && d < magnetR) it.magnetized = true;
+
+        if (it.magnetized) {
+          if (d > 0.5) {
+            const pull = Math.min(d, Math.max(540, speed * 1.85) * dt);
+            it.x += (dx / d) * pull;
+            it.y += (dy / d) * pull;
+          }
+        } else {
+          it.y += speed * 0.92 * dt;
         }
-        if (Math.hypot(it.x - playerX, it.y - PLAYER_Y) < 40) {
+
+        const pickupR = it.magnetized ? 48 : 42;
+        if (Math.hypot(it.x - playerX, it.y - PLAYER_Y) < pickupR) {
           if (it.type === 'shield') { shieldTimer = 5; addFloatText(playerX, PLAYER_Y - 36, '🛡️ 護盾 5 秒!', '#38BDF8'); SFX.powerup(); }
           else if (it.type === 'magnet') { magnetTimer = 6; addFloatText(playerX, PLAYER_Y - 36, '🧲 磁鐵 6 秒!', '#A78BFA'); SFX.powerup(); }
           else {
             const m = role === 'D' ? 1.5 : role === 'CAT' ? 1.3 : 1, pts = Math.round(25 * m);
             score += pts; addFloatText(playerX, PLAYER_Y - 36, `🟢 +${pts}`, '#4ADE80'); SFX.coin();
           }
-          spawnParticles(playerX, PLAYER_Y, '#4ADE80', 10); collectibles.splice(i, 1);
+          spawnParticles(playerX, PLAYER_Y, it.magnetized ? '#C084FC' : '#4ADE80', 10); collectibles.splice(i, 1);
         } else if (it.y > H + 50) collectibles.splice(i, 1);
       }
 
@@ -2135,8 +2256,8 @@
         if (Math.hypot(playerX - ob.x, PLAYER_Y - ob.y) < ob.r + 16) {
           if (shieldTimer > 0) { addFloatText(ob.x, ob.y, '🛡️ 撞飛!', '#38BDF8'); spawnParticles(ob.x, ob.y, '#38BDF8', 8); SFX.shieldBash(); obstacles.splice(i, 1); continue; }
           if (hitCooldown <= 0) {
-            hearts--; hitCooldown = 1.0; shakeTimer = 0.35; score = Math.max(0, score - 15);
-            addFloatText(ob.x, ob.y, '🔴 −1❤️ −15', '#EF4444'); spawnParticles(playerX, PLAYER_Y, '#EF4444', 12);
+            hearts--; hitCooldown = 1.2; shakeTimer = 0.36; score = Math.max(0, score - 15);
+            addFloatText(playerX, PLAYER_Y - 40, '🔴 −1❤️ 無敵保護!', '#EF4444'); spawnParticles(playerX, PLAYER_Y, '#EF4444', 14);
             SFX.hit();
             obstacles.splice(i, 1);
             if (hearts <= 0) { endGame(); return; }
@@ -2220,10 +2341,16 @@
       collectibles.forEach(it => {
         if (it.y < TRACK_TOP - 10) return;
         const power = it.type === 'shield' || it.type === 'magnet';
+        if (it.magnetized) {
+          ctx.save();
+          ctx.strokeStyle = 'rgba(192,132,252,0.55)'; ctx.lineWidth = 2.2; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(it.x, it.y); ctx.lineTo(playerX, PLAYER_Y); ctx.stroke();
+          ctx.restore();
+        }
         ctx.save(); ctx.translate(it.x, it.y + Math.sin(performance.now() / 180 + it.x) * 2);
         ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2);
-        ctx.fillStyle = power ? '#E0F2FE' : '#DCFCE7'; ctx.fill();
-        ctx.lineWidth = 3; ctx.strokeStyle = power ? '#38BDF8' : '#22C55E'; ctx.stroke();
+        ctx.fillStyle = it.magnetized ? '#F3E8FF' : (power ? '#E0F2FE' : '#DCFCE7'); ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = it.magnetized ? '#A855F7' : (power ? '#38BDF8' : '#22C55E'); ctx.stroke();
         ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText({ tshirt: '👕', bag: '🛍️', badge: '🏅', shield: '🛡️', magnet: '🧲' }[it.type], 0, 1);
         ctx.restore();
@@ -2232,14 +2359,33 @@
       obstacles.forEach(ob => {
         ctx.save();
         if (ob.warn > 0) {
-          const pulse = 0.6 + 0.4 * Math.sin(ob.t * 18);
+          const ratio = Math.max(0, Math.min(1, ob.warn / (ob.warnMax || 0.8)));
+          const pulse = 0.68 + 0.32 * Math.sin(ob.t * 22);
           const wx = Math.max(24, Math.min(W - 24, ob.x));
+          const tx = ob.targetX || LANE_X[1];
+
+          /* 繪製清晰預測軌跡虛線與落點警戒圈 */
+          ctx.strokeStyle = ob.kind === 'food' ? 'rgba(253,224,71,0.88)' : 'rgba(252,165,165,0.88)';
+          ctx.lineWidth = 3; ctx.setLineDash([7, 6]);
+          ctx.beginPath(); ctx.moveTo(wx, ob.y); ctx.lineTo(tx, PLAYER_Y); ctx.stroke();
+          ctx.setLineDash([]);
+
+          /* 玩家跑道高度的預警落點標記 */
+          ctx.globalAlpha = 0.45 + 0.45 * (1 - ratio);
+          ctx.fillStyle = 'rgba(239,68,68,0.22)';
+          ctx.beginPath(); ctx.arc(tx, PLAYER_Y, 16 + ratio * 14, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FDE047'; ctx.lineWidth = 2.4;
+          ctx.beginPath(); ctx.arc(tx, PLAYER_Y, 15 + ratio * 12, 0, Math.PI * 2); ctx.stroke();
+
+          /* 側邊發射倒數圈與圖示預告 */
           ctx.globalAlpha = pulse;
-          ctx.fillStyle = '#EF4444'; ctx.beginPath(); ctx.arc(wx, ob.y, 17, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.font = F('900', 20); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', wx, ob.y + 1);
-          ctx.strokeStyle = '#FCA5A5'; ctx.lineWidth = 3; ctx.setLineDash([5, 5]);
-          const dir = ob.vx > 0 ? 1 : -1;
-          ctx.beginPath(); ctx.moveTo(wx + dir * 22, ob.y); ctx.lineTo(wx + dir * 60, ob.y); ctx.stroke();
+          ctx.fillStyle = '#DC2626'; ctx.beginPath(); ctx.arc(wx, ob.y, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 3.2;
+          ctx.beginPath(); ctx.arc(wx, ob.y, 21, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = '18px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(ob.emoji, wx, ob.y + 1);
+          ctx.fillStyle = '#FEF08A'; ctx.font = F('900', 11);
+          ctx.fillText('⚠️', wx, ob.y - 24);
           ctx.restore(); return;
         }
         ctx.translate(ob.x, ob.y);
@@ -2254,6 +2400,15 @@
       });
 
       drawPlayer(); drawSchoolHorizon(); drawBuffBadges();
+
+      /* 受傷瞬間螢幕邊緣紅框閃光提醒 */
+      if (shakeTimer > 0) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(239,68,68,${Math.min(0.85, shakeTimer * 2.2)})`;
+        ctx.lineWidth = 14;
+        ctx.strokeRect(0, TRACK_TOP, W, H - TRACK_TOP);
+        ctx.restore();
+      }
 
       floatTexts.forEach(f => {
         ctx.globalAlpha = Math.max(0, f.life); ctx.font = F('900', 15); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
@@ -2274,22 +2429,88 @@
     }
     function drawBuffBadges() {
       let bx = 8; const by = TRACK_TOP + 8;
+      const flashTick = Math.floor(performance.now() / 110) % 2 === 0;
       const buffs = [];
-      if (shieldTimer > 0) buffs.push({ txt: `🛡️ ${shieldTimer.toFixed(1)}s`, bg: '#0284C7' });
-      if (magnetTimer > 0) buffs.push({ txt: `🧲 ${magnetTimer.toFixed(1)}s`, bg: '#7C3AED' });
+      if (shieldTimer > 0) {
+        const low = shieldTimer <= 1.8;
+        buffs.push({
+          txt: low ? `⚠️🛡️ ${shieldTimer.toFixed(1)}s` : `🛡️ ${shieldTimer.toFixed(1)}s`,
+          bg: low ? (flashTick ? '#EA580C' : '#DC2626') : '#0284C7',
+          w: low ? 92 : 78
+        });
+      }
+      if (magnetTimer > 0) {
+        const low = magnetTimer <= 1.5;
+        buffs.push({
+          txt: low ? `⚠️🧲 ${magnetTimer.toFixed(1)}s` : `🧲 ${magnetTimer.toFixed(1)}s`,
+          bg: low ? (flashTick ? '#D97706' : '#7C3AED') : '#7C3AED',
+          w: low ? 92 : 78
+        });
+      }
+      if (hitCooldown > 0) {
+        buffs.push({
+          txt: `✨ 無敵 ${hitCooldown.toFixed(1)}s`,
+          bg: flashTick ? '#F59B23' : '#475569',
+          w: 88
+        });
+      }
       buffs.forEach(b => {
-        ctx.fillStyle = b.bg; roundRect(ctx, bx, by, 78, 22, 11, true, false);
-        ctx.fillStyle = '#fff'; ctx.font = F('bold', 11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(b.txt, bx + 39, by + 15);
-        bx += 84;
+        ctx.fillStyle = b.bg; roundRect(ctx, bx, by, b.w, 22, 11, true, false);
+        ctx.fillStyle = '#fff'; ctx.font = F('bold', 11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(b.txt, bx + b.w / 2, by + 15);
+        bx += b.w + 6;
       });
     }
     function drawPlayer() {
       const rKey = activeGameRole(), role = ROLES[rKey];
       const bounce = gameRunning && !gamePaused ? Math.abs(Math.sin(elapsed * 14)) * -5 : 0;
       const tilt = Math.max(-0.2, Math.min(0.2, (playerX - prevPlayerX) * 0.03));
+      const now = performance.now();
       ctx.save(); ctx.translate(playerX, PLAYER_Y + bounce); ctx.rotate(tilt);
-      if (hitCooldown > 0 && Math.floor(hitCooldown * 14) % 2 === 0) ctx.globalAlpha = 0.45;
-      if (shieldTimer > 0) { ctx.beginPath(); ctx.arc(0, 0, 36, 0, Math.PI * 2); ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fill(); ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2.5; ctx.stroke(); }
+
+      /* 磁鐵啟動光環（快到期時閃爍） */
+      if (magnetTimer > 0) {
+        const magLow = magnetTimer <= 1.5;
+        const magFlash = Math.floor(now / 95) % 2 === 0;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2);
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = magLow ? (magFlash ? '#F59B23' : 'rgba(167,139,250,0.3)') : 'rgba(167,139,250,0.72)';
+        ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.restore();
+      }
+
+      /* 護盾光罩：剩餘 <= 1.8 秒時黃／藍交替快速閃爍提醒 */
+      if (shieldTimer > 0) {
+        const shieldLow = shieldTimer <= 1.8;
+        const warnOn = Math.floor(now / 85) % 2 === 0;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(0, 0, 36, 0, Math.PI * 2);
+        if (shieldLow) {
+          ctx.fillStyle = warnOn ? 'rgba(250,204,21,0.36)' : 'rgba(56,189,248,0.10)';
+          ctx.fill();
+          ctx.setLineDash([7, 5]);
+          ctx.strokeStyle = warnOn ? '#F59B23' : '#7DD3FC';
+          ctx.lineWidth = 3.2;
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fill();
+          ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2.8; ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      /* 受傷後 1.2 秒無敵保護：角色強烈閃爍＋金白虛線保護圈 */
+      if (hitCooldown > 0) {
+        const blinkOff = Math.floor(hitCooldown * 14) % 2 === 0;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(0, -4, 34, 0, Math.PI * 2);
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = blinkOff ? '#FFFFFF' : '#FDE047';
+        ctx.lineWidth = 3; ctx.stroke();
+        ctx.restore();
+        ctx.globalAlpha = blinkOff ? 0.22 : 1.0;
+      }
+
       ctx.beginPath(); ctx.ellipse(0, 28 - bounce, 18, 6, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fill();
       const img = loadedRoleImgs[rKey];
       if (img && img.complete && img.naturalWidth > 0) {
@@ -2837,43 +3058,138 @@
     }
     function addLocalBlessing(name, role, blessing) {
       if (!blessing) return;
-      blessingFeed.unshift({ name, role, blessing });
-      if (blessingFeed.length > 20) blessingFeed.pop();
-      bwIndex = 0; renderBlessingSlide(false);
+      const dup = blessingFeed.some(b => b.name === name && b.blessing === blessing);
+      if (!dup) {
+        blessingFeed.unshift({ name, role, blessing });
+        if (blessingFeed.length > 30) blessingFeed.pop();
+      }
+      bwIndex = 0; renderBlessingSlide(false); renderCommunityStage();
     }
 
-    let remoteLeaderboard = [];
+    let remoteLeaderboard = [], commTab = 'rank', lastCommunitySync = 0;
+    function getMergedLeaderboard() {
+      const merged = remoteLeaderboard.map(r => ({
+        name: r.name || '建功人',
+        role: r.role || '',
+        score: Math.floor(Number(r.score) || 0),
+        isMe: false
+      }));
+      if (state.highScore > 0) {
+        const myName = state.ownerName || '你（本機紀錄）';
+        const myScore = Math.floor(state.highScore);
+        const existing = merged.find(r => r.name === myName && r.score === myScore);
+        if (existing) existing.isMe = true;
+        else merged.push({ name: myName, role: state.role ? ROLES[state.role].name : '挑戰者', score: myScore, isMe: true });
+      }
+      merged.sort((a, b) => b.score - a.score);
+      return merged;
+    }
+
     function renderLeaderboard() {
       const box = $('lb-list'); if (!box) return;
-      const merged = [...remoteLeaderboard];
-      if (state.highScore > 0) {
-        const myName = (state.ownerName || '你（本機紀錄）');
-        merged.push({ name: myName, role: state.role ? ROLES[state.role].name : '挑戰者', score: state.highScore, isMe: true });
-      }
+      const merged = getMergedLeaderboard();
       if (!merged.length) {
         box.innerHTML = '<div style="font-size:12px; color:var(--muted); text-align:center; padding:8px 0;">尚無上榜紀錄，快開跑搶下第一名吧！🔥</div>';
         return;
       }
-      merged.sort((a, b) => (b.score || 0) - (a.score || 0));
       const medals = ['🥇', '🥈', '🥉', '4', '5'];
       box.innerHTML = merged.slice(0, 5).map((r, i) => `
         <div class="lb-row${r.isMe ? ' me' : ''}">
           <span class="lb-rank">${medals[i] || (i + 1)}</span>
-          <span class="lb-name">${escapeHtml(r.name || '建功人')}${r.role ? ` <span style="opacity:.7;font-size:11px;">(${escapeHtml(r.role)})</span>` : ''}</span>
-          <span class="lb-score">${Math.floor(r.score || 0)} 分</span>
+          <span class="lb-name">${escapeHtml(r.name)}${r.role ? ` <span style="opacity:.7;font-size:11px;">(${escapeHtml(r.role)})</span>` : ''}</span>
+          <span class="lb-score">${r.score} 分</span>
         </div>`).join('');
     }
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
-    function fetchCommunityData() {
-      if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) return;
+    /* ===== 第六頁：祝福牆＆狂飆排行榜查詢頁 ===== */
+    function openCommunityTab(tab) {
+      goStage(6);
+      switchCommTab(tab);
+    }
+    function switchCommTab(tab) {
+      commTab = tab === 'bless' ? 'bless' : 'rank';
+      const tRank = $('comm-tab-rank'), tBless = $('comm-tab-bless');
+      const pRank = $('comm-pane-rank'), pBless = $('comm-pane-bless');
+      if (tRank) tRank.classList.toggle('active', commTab === 'rank');
+      if (tBless) tBless.classList.toggle('active', commTab === 'bless');
+      if (pRank) pRank.style.display = commTab === 'rank' ? 'block' : 'none';
+      if (pBless) pBless.style.display = commTab === 'bless' ? 'block' : 'none';
+      SFX.pop();
+      renderCommunityStage();
+    }
+    function renderCommunityStage() {
+      const pod = $('comm-podium'), list = $('comm-rank-list'), blessBox = $('comm-bless-list');
+      if (!pod || !list || !blessBox) return;
+
+      /* 排行榜分頁：Top 3 頒獎台 + 第 4～15 名清單 */
+      const merged = getMergedLeaderboard();
+      if (!merged.length) {
+        pod.innerHTML = '';
+        list.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:24px 10px; background:#FFFBF4; border-radius:16px; border:1.5px dashed #EBDAC5;">目前還沒有人上榜，快去挑戰「建功狂飆」搶下冠軍寶座吧！🔥</div>';
+      } else {
+        const slot = (idx, cls, medal, crown) => {
+          const r = merged[idx];
+          if (!r) return `<div class="mp-col ${cls}" style="opacity:0.45;"><div style="font-size:18px;">${medal}</div><div class="mp-name">虛位以待</div><div class="mp-score">—</div></div>`;
+          return `<div class="mp-col ${cls}">
+            ${crown ? '<div class="mp-crown">👑</div>' : ''}
+            <div style="font-size:19px;">${medal}</div>
+            <div class="mp-name">${escapeHtml(r.name)}</div>
+            <div style="font-size:10.5px; color:var(--muted); font-weight:700;">${escapeHtml(r.role || '建功挑戰者')}</div>
+            <div class="mp-score">${r.score} 分</div>
+          </div>`;
+        };
+        pod.innerHTML = slot(1, 'mp-2', '🥈', false) + slot(0, 'mp-1', '🥇', true) + slot(2, 'mp-3', '🥉', false);
+
+        const rest = merged.slice(3, 15);
+        list.innerHTML = rest.length
+          ? rest.map((r, i) => `
+            <div class="lb-row${r.isMe ? ' me' : ''}">
+              <span class="lb-rank">${i + 4}</span>
+              <span class="lb-name">${escapeHtml(r.name)}${r.role ? ` <span style="opacity:.7;font-size:11px;">(${escapeHtml(r.role)})</span>` : ''}</span>
+              <span class="lb-score">${r.score} 分</span>
+            </div>`).join('')
+          : '<div style="font-size:12px; color:var(--muted); text-align:center; padding:6px 0;">快邀請同學一起挑戰擠進前十名！</div>';
+      }
+
+      /* 祝福牆分頁：顯示最新全部祝福 */
+      if (!blessingFeed.length) {
+        blessBox.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:24px 10px;">目前尚無祝福，快到拍立得關卡寫下第一則祝福吧！💌</div>';
+      } else {
+        blessBox.innerHTML = blessingFeed.map(b => `
+          <div class="bf-item">
+            <div class="bf-quote">「${escapeHtml(b.blessing)}」</div>
+            <div class="bf-meta">
+              <span>— ${escapeHtml(b.name || '匿名建功人')}</span>
+              ${b.role ? `<span class="bf-role-tag">${escapeHtml(b.role)}</span>` : ''}
+            </div>
+          </div>`).join('');
+      }
+    }
+    function refreshCommunityNow() {
+      const btn = $('comm-refresh-btn');
+      if (btn) { btn.disabled = true; btn.textContent = '更新中...'; }
+      fetchCommunityData(true);
+    }
+
+    function fetchCommunityData(manual) {
+      const finishBtn = () => {
+        const btn = $('comm-refresh-btn');
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 重新整理'; }
+      };
+      if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) {
+        finishBtn();
+        if (manual) showToast('目前已是最新本機紀錄');
+        return;
+      }
       fetch(CONFIG.GAS_URL)
         .then(r => r.ok ? r.json() : Promise.reject())
         .then(data => {
+          lastCommunitySync = Date.now();
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
-            blessingFeed = data.blessings.filter(b => b && b.blessing).slice(0, 20);
+            blessingFeed = data.blessings.filter(b => b && b.blessing).slice(0, 30);
             if (state.blessing) addLocalBlessing(state.ownerName || '你', state.role ? ROLES[state.role].name : '建功人', state.blessing);
             else { bwIndex = 0; renderBlessingSlide(false); }
           }
@@ -2882,7 +3198,16 @@
             const st = $('lb-status'); if (st) st.textContent = '全校即時同步';
             renderLeaderboard();
           }
-        }).catch(() => {});
+          const now = new Date(), pad = n => String(n).padStart(2, '0');
+          const lbl = $('comm-sync-lbl');
+          if (lbl) lbl.textContent = `已同步全校資料（${pad(now.getHours())}:${pad(now.getMinutes())}）`;
+          renderCommunityStage();
+          finishBtn();
+          if (manual) { SFX.pop(); showToast('🔄 已更新最新祝福與排行榜！'); }
+        }).catch(() => {
+          finishBtn();
+          if (manual) showToast('目前顯示本機快取紀錄');
+        });
     }
 
     /* ===== 密語 ===== */
@@ -2900,7 +3225,7 @@
     /* ===== 初始化 ===== */
     hydrateIcons(); loadDockImages(); SFX.updateBtnUI(); detectInAppBrowser();
     loadState(); preloadAssets(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI();
-    renderBlessingSlide(false); renderLeaderboard(); fetchCommunityData();
+    renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false);
     bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
     showStartOverlay(); drawGameFrame(); initBadgeDraggable(); applyBadge(0);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawGameFrame(); liveUpdatePreview(); });

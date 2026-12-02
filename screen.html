@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>建功二八，意氣風發！｜校慶即時祝福牆＆狂飆排行榜（投屏專用）</title>
+  <link rel="icon" type="image/png" href="./assets/role_CAT.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font: 'Fredoka', 'Huninn', 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-display: 'Fredoka', 'Zen Maru Gothic', 'Huninn', 'Noto Sans TC', sans-serif;
+      --paper: #FFF9F0;
+      --surface: rgba(255, 253, 249, 0.90);
+      --brick: #C94E3D;
+      --brick-d: #9D3426;
+      --blue: #2474B5;
+      --blue-d: #165285;
+      --orange: #F59B23;
+      --orange-d: #CF7208;
+      --red: #E04F54;
+      --green: #2E9375;
+      --green-d: #1C6C54;
+      --pink: #EC5C8A;
+      --ink: #2E2520;
+      --muted: #756860;
+      --shadow: 0 14px 34px rgba(139, 69, 45, 0.11), 0 3px 8px rgba(139, 69, 45, 0.05);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: var(--font-display); margin: 0; }
+    button { font-family: inherit; }
+
+    /* ---------- 背景 ---------- */
+    .bg-layer { position: fixed; inset: 0; z-index: -3; background: var(--paper) center/cover no-repeat; }
+    .bg-veil {
+      position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(900px 460px at 95% -5%, rgba(245, 155, 35, 0.24), transparent 62%),
+        radial-gradient(900px 460px at -5% 10%, rgba(36, 116, 181, 0.20), transparent 62%),
+        radial-gradient(700px 400px at 50% 100%, rgba(236, 92, 138, 0.12), transparent 60%),
+        linear-gradient(180deg, rgba(255, 249, 240, 0.72) 0%, rgba(255, 249, 240, 0.85) 55%, rgba(255, 245, 232, 0.92) 100%);
+      backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    }
+    #confettiCanvas {
+      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 900;
+    }
+
+    /* ---------- 頂部大螢幕 Banner ---------- */
+    .tv-header {
+      flex-shrink: 0; position: relative; z-index: 10;
+      background: rgba(255, 251, 244, 0.90);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 2px solid rgba(201, 78, 61, 0.14);
+      box-shadow: 0 6px 20px rgba(139, 69, 45, 0.08);
+    }
+    .bunting {
+      width: 102%; height: 14px; margin-left: -1%; display: block;
+      transform-origin: top center; animation: buntingSway 5s ease-in-out infinite;
+    }
+    @keyframes buntingSway {
+      0%, 100% { transform: rotate(-0.25deg); }
+      50% { transform: rotate(0.25deg); }
+    }
+    .tv-header-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 6px 26px 10px;
+    }
+    .tv-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .tv-logo {
+      height: 52px; width: auto; max-width: 150px; object-fit: contain; display: block;
+      filter: drop-shadow(0 3px 8px rgba(181, 72, 58, 0.18));
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .tv-logo-fb {
+      display: none; align-items: center; gap: 8px;
+    }
+    .tv-badge-28 {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, #F59B23, #D94B4B); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; box-shadow: 0 5px 12px rgba(217, 75, 75, 0.3);
+    }
+    .tv-title-group { min-width: 0; }
+    .tv-title {
+      font-size: clamp(20px, 2.1vw, 30px); font-weight: 900; color: var(--green-d);
+      letter-spacing: 0.8px; line-height: 1.2;
+    }
+    .tv-sub {
+      font-size: clamp(12px, 1.05vw, 15px); font-weight: 700; color: var(--muted);
+      margin-top: 2px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(245, 155, 35, 0.14); color: #9A4A0A;
+      padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    }
+    .stat-pill.blue { background: rgba(36, 116, 181, 0.12); color: var(--blue-d); }
+
+    .tv-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #EAFBF3; border: 1.5px solid rgba(46, 147, 117, 0.35);
+      color: var(--green-d); border-radius: 999px; padding: 6px 13px;
+      font-size: 13px; font-weight: 800;
+    }
+    .live-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #22C55E;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+      animation: livePulse 1.8s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .ctrl-btn {
+      border: 1.5px solid #E5D7C8; background: #FFFDF9; color: var(--ink);
+      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      box-shadow: 0 3px 8px rgba(139, 69, 45, 0.07);
+      transition: transform 0.16s var(--spring), background 0.16s;
+    }
+    .ctrl-btn:hover { background: #FFF5E6; transform: translateY(-1px); }
+    .ctrl-btn:active { transform: scale(0.95); }
+    .ctrl-btn.on { background: #EAF3FC; border-color: rgba(36, 116, 181, 0.35); color: var(--blue-d); }
+
+    /* ---------- 主體左右雙欄（左：祝福牆 54%｜右：狂飆排行榜 46%） ---------- */
+    .tv-main {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: 1.18fr 1fr; gap: 20px;
+      padding: 16px 24px 12px;
+      max-width: 1920px; width: 100%; margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--surface);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 2.5px solid rgba(255, 255, 255, 0.96);
+      border-radius: 30px; box-shadow: var(--shadow);
+      padding: 18px 20px;
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+      position: relative;
+    }
+    .panel::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+    }
+    .panel-bless::before { background: linear-gradient(90deg, #EC5C8A, #F59B23, #4AC9A4); }
+    .panel-rank::before { background: linear-gradient(90deg, #F59B23, #E04F54, #2474B5); }
+
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; flex-shrink: 0;
+    }
+    .panel-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: clamp(20px, 1.8vw, 26px); font-weight: 900; color: var(--ink);
+    }
+    .panel-ico {
+      width: 42px; height: 42px; border-radius: 14px; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 22px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+    }
+    .panel-ico.pink { background: linear-gradient(135deg, #F472B6, #E04F54); }
+    .panel-ico.gold { background: linear-gradient(135deg, #FFB53E, #E67E12); }
+    .panel-chip {
+      font-size: 12.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: #FFF4E0; color: #9A4A0A;
+    }
+
+    /* ---------- 左半：焦點大祝福 ＋ 便利貼祝福牆 ---------- */
+    .spotlight-card {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #FFFDF7 0%, #FFF2DE 58%, #FFEBF1 100%);
+      border: 2.5px dashed #F2B13C; border-radius: 24px;
+      padding: 16px 20px; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 8px 22px rgba(245, 155, 35, 0.14);
+      transition: opacity 0.35s ease, transform 0.35s var(--spring);
+    }
+    .spotlight-card.switching { opacity: 0.15; transform: scale(0.98); }
+    .spot-avatar {
+      width: 78px; height: 78px; border-radius: 50%; flex-shrink: 0;
+      border: 4px solid #fff; background: #FFF8EE;
+      box-shadow: 0 8px 18px rgba(139, 69, 45, 0.16);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px; overflow: hidden;
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+    .spot-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .spot-body { flex: 1; min-width: 0; }
+    .spot-tag {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #F59B23, #EC5C8A); color: #fff;
+      font-size: 11.5px; font-weight: 900; padding: 3px 11px; border-radius: 999px;
+      margin-bottom: 6px; letter-spacing: 0.6px;
+    }
+    .spot-quote {
+      font-size: clamp(19px, 1.85vw, 27px); font-weight: 900; color: var(--ink);
+      line-height: 1.38; word-break: break-word;
+    }
+    .spot-author {
+      font-size: clamp(13px, 1.1vw, 16px); font-weight: 800; color: var(--brick-d);
+      margin-top: 6px;
+    }
+
+    .bless-grid {
+      flex: 1; min-height: 0;
+      display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .note-card {
+      border-radius: 20px; padding: 13px 15px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 7px 16px rgba(139, 69, 45, 0.08);
+      position: relative; overflow: hidden;
+      animation: cardPop 0.45s var(--spring) backwards;
+    }
+    .note-card:nth-child(1) { background: linear-gradient(150deg, #FFFDF7, #FFF3D8); transform: rotate(-0.5deg); }
+    .note-card:nth-child(2) { background: linear-gradient(150deg, #FFFDF9, #FFEBF1); transform: rotate(0.5deg); animation-delay: 0.05s; }
+    .note-card:nth-child(3) { background: linear-gradient(150deg, #FFFDF9, #EBF5FF); transform: rotate(0.4deg); animation-delay: 0.10s; }
+    .note-card:nth-child(4) { background: linear-gradient(150deg, #FFFDF9, #EAFBF3); transform: rotate(-0.4deg); animation-delay: 0.15s; }
+    .note-card:nth-child(5) { background: linear-gradient(150deg, #FFFDF9, #F5EEFF); transform: rotate(-0.3deg); animation-delay: 0.20s; }
+    .note-card:nth-child(6) { background: linear-gradient(150deg, #FFFDF7, #FFF0E0); transform: rotate(0.3deg); animation-delay: 0.25s; }
+    @keyframes cardPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; }
+    }
+    .note-quote {
+      font-size: clamp(14px, 1.28vw, 18.5px); font-weight: 800; color: var(--ink);
+      line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .note-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 6px; font-size: clamp(11.5px, 0.95vw, 13.5px); font-weight: 800; color: var(--muted);
+    }
+    .note-role {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: rgba(255, 255, 255, 0.78); padding: 2px 9px; border-radius: 999px;
+      font-size: 11px; color: var(--ink); flex-shrink: 0;
+    }
+
+    /* ---------- 右半：前三名頒獎台 ＋ 第 4~10 名排行 ---------- */
+    .podium {
+      flex-shrink: 0;
+      display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: flex-end;
+      gap: 10px; margin-bottom: 14px; padding-top: 14px;
+    }
+    .pod-col {
+      border-radius: 22px; padding: 12px 10px 11px; text-align: center;
+      position: relative; border: 2px solid rgba(255,255,255,0.95);
+      box-shadow: 0 10px 22px rgba(139, 69, 45, 0.11);
+      animation: cardPop 0.5s var(--spring) backwards;
+    }
+    .pod-1 {
+      background: linear-gradient(175deg, #FFFDF2 0%, #FFE8A3 100%);
+      border-color: #F5B82E; padding-top: 16px; padding-bottom: 15px;
+      box-shadow: 0 14px 30px rgba(245, 155, 35, 0.28);
+    }
+    .pod-2 { background: linear-gradient(175deg, #FFFFFF 0%, #E8EFF7 100%); border-color: #B8C7D9; }
+    .pod-3 { background: linear-gradient(175deg, #FFFFFF 0%, #FCE6D2 100%); border-color: #E3A775; }
+
+    .pod-crown {
+      position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+      font-size: 28px; filter: drop-shadow(0 3px 6px rgba(217, 119, 6, 0.35));
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+    .pod-rank-badge {
+      display: inline-block; font-size: 12px; font-weight: 900; padding: 2px 10px;
+      border-radius: 999px; margin-bottom: 6px;
+    }
+    .pod-1 .pod-rank-badge { background: linear-gradient(135deg, #F59B23, #D97706); color: #fff; }
+    .pod-2 .pod-rank-badge { background: #64748B; color: #fff; }
+    .pod-3 .pod-rank-badge { background: #C26B37; color: #fff; }
+
+    .pod-avatar {
+      width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 6px;
+      border: 3.5px solid #fff; background: #FFF9F0; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+    }
+    .pod-1 .pod-avatar { width: 70px; height: 70px; font-size: 34px; border-color: #FFFBEB; }
+    .pod-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .pod-name {
+      font-size: clamp(14px, 1.18vw, 17px); font-weight: 900; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pod-role {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
+    }
+    .pod-score {
+      font-family: var(--font-display); font-size: clamp(20px, 1.85vw, 28px);
+      font-weight: 900; margin-top: 4px; color: var(--brick-d); line-height: 1.1;
+    }
+    .pod-1 .pod-score { color: #B45309; font-size: clamp(24px, 2.2vw, 34px); }
+
+    .rank-list {
+      flex: 1; min-height: 0;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
+    }
+    .rank-row {
+      flex: 1; display: flex; align-items: center; gap: 12px;
+      background: #FFFBF5; border: 1.5px solid #F1E2CE; border-radius: 16px;
+      padding: 6px 14px; min-height: 0;
+      box-shadow: 0 3px 8px rgba(139, 69, 45, 0.05);
+      animation: cardPop 0.4s var(--spring) backwards;
+    }
+    .rank-num {
+      width: 30px; height: 30px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(135deg, #F5EFE6, #EBDCC9); color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900;
+    }
+    .rank-ava {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      background: #FFF3E0; border: 2px solid #fff; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .rank-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .rank-info { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
+    .rank-name {
+      font-size: clamp(14px, 1.25vw, 18px); font-weight: 900; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .rank-role {
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .rank-score {
+      font-family: var(--font-display); font-size: clamp(16px, 1.45vw, 22px);
+      font-weight: 900; color: var(--orange-d); flex-shrink: 0;
+    }
+
+    /* ---------- 底部跑馬資訊列 ---------- */
+    .tv-footer {
+      flex-shrink: 0;
+      background: rgba(255, 251, 244, 0.90);
+      border-top: 1.5px solid rgba(201, 78, 61, 0.12);
+      padding: 7px 26px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      font-size: clamp(12.5px, 1.05vw, 15px); font-weight: 800; color: var(--ink);
+    }
+    .tv-clock {
+      font-variant-numeric: tabular-nums; color: var(--blue-d); font-weight: 900;
+      background: rgba(36, 116, 181, 0.10); padding: 3px 12px; border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* ---------- 窄螢幕自適應（筆電小視窗或平板） ---------- */
+    @media (max-width: 960px) {
+      body { overflow: auto; height: auto; }
+      .tv-main { grid-template-columns: 1fr; }
+      .bless-grid { grid-template-rows: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-veil"></div>
+  <canvas id="confettiCanvas"></canvas>
+
+  <header class="tv-header">
+    <svg class="bunting" viewBox="0 0 900 18" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,1 Q450,10 900,1" fill="none" stroke="#C4B5A5" stroke-width="1.4"/>
+      <polygon points="18,2 56,4 37,15" fill="#E04F54" opacity="0.92"/>
+      <polygon points="88,4 126,6 107,16" fill="#F59B23" opacity="0.92"/>
+      <polygon points="158,6 196,7 177,17" fill="#2E9375" opacity="0.92"/>
+      <polygon points="228,7 266,8 247,17" fill="#2474B5" opacity="0.92"/>
+      <polygon points="298,8 336,8 317,18" fill="#EC5C8A" opacity="0.92"/>
+      <polygon points="368,8 406,8 387,18" fill="#F59B23" opacity="0.92"/>
+      <polygon points="438,8 476,8 457,18" fill="#2474B5" opacity="0.92"/>
+      <polygon points="508,8 546,8 527,18" fill="#2E9375" opacity="0.92"/>
+      <polygon points="578,8 616,7 597,17" fill="#E04F54" opacity="0.92"/>
+      <polygon points="648,7 686,6 667,17" fill="#F59B23" opacity="0.92"/>
+      <polygon points="718,6 756,5 737,16" fill="#EC5C8A" opacity="0.92"/>
+      <polygon points="788,4 826,3 807,15" fill="#2474B5" opacity="0.92"/>
+      <polygon points="848,2 886,1 867,13" fill="#2E9375" opacity="0.92"/>
+    </svg>
+    <div class="tv-header-inner">
+      <div class="tv-brand">
+        <img id="tvLogoImg" class="tv-logo" alt="建功28 意氣風發" />
+        <div id="tvLogoFallback" class="tv-logo-fb"><span class="tv-badge-28">28</span></div>
+        <div class="tv-title-group">
+          <h1 class="tv-title">建功二八，意氣風發！｜28周年校慶系列活動</h1>
+          <div class="tv-sub">
+            <span>新竹市立建功高級中學 28 週年校慶互動實況</span>
+            <span class="stat-pill" id="stat-bless">💌 祝福 0 則</span>
+            <span class="stat-pill blue" id="stat-players">🏃 狂飆挑戰 0 筆</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tv-controls">
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          <span id="live-status-txt">LIVE 即時同步</span>
+          <span id="countdown-lbl" style="opacity:.75;">(10s)</span>
+        </div>
+        <button class="ctrl-btn" onclick="manualRefresh()" title="立即更新資料">🔄 更新</button>
+        <button class="ctrl-btn" id="chimeBtn" onclick="toggleChime()" title="有新祝福或新紀錄時播放提示音">🔕 靜音</button>
+        <button class="ctrl-btn" onclick="toggleTvFs()" title="切換投屏全螢幕">📺 全螢幕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="tv-main">
+    <!-- 左半邊：即時祝福牆 -->
+    <section class="panel panel-bless">
+      <div class="panel-head">
+        <div class="panel-title">
+          <span class="panel-ico pink">💌</span>
+          <span>建功 28 歲祝福牆</span>
+        </div>
+        <span class="panel-chip" id="bless-page-chip">第 1 / 1 頁</span>
+      </div>
+
+      <div class="spotlight-card" id="spotlightCard">
+        <div class="spot-avatar" id="spotAvatar">🐱</div>
+        <div class="spot-body">
+          <span class="spot-tag" id="spotTag">✨ 最新焦點祝福</span>
+          <div class="spot-quote" id="spotQuote">「建功 28 歲生日快樂！意氣風發！」</div>
+          <div class="spot-author" id="spotAuthor">— 建功校慶貓神｜傳說級二八校慶貓神</div>
+        </div>
+      </div>
+
+      <div class="bless-grid" id="blessGrid"></div>
+    </section>
+
+    <!-- 右半邊：建功狂飆排行榜 -->
+    <section class="panel panel-rank">
+      <div class="panel-head">
+        <div class="panel-title">
+          <span class="panel-ico gold">🏆</span>
+          <span>建功狂飆即時排行榜</span>
+        </div>
+        <span class="panel-chip" id="rank-mode-chip">全校 Top 10</span>
+      </div>
+
+      <div class="podium" id="podiumStage"></div>
+      <div class="rank-list" id="rankList"></div>
+    </section>
+  </main>
+
+  <footer class="tv-footer">
+    <span>📱 掃描現場 QR Code 參加「建功 28 互動集章護照」，留下你的祝福與狂飆高分，馬上登上大螢幕！</span>
+    <span class="tv-clock" id="tvClock">115.12.11 00:00:00</span>
+  </footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    const CONFIG = {
+      GAS_URL: 'https://script.google.com/macros/s/AKfycbxjITI4hWGAB0ZBFwYa4F8b9f0NkXVdIS84LuxlSfQ83RV8cReTrjAGPFKI_NHlDOlt/exec',
+      BG_PATH: './assets/bg.png',
+      LOGO_PATH: './assets/logo.png',
+      POLL_SEC: 10,
+      SPOTLIGHT_SEC: 6,
+      GRID_PAGE_SEC: 12,
+      ROLE_MAP: [
+        { match: '熱血', img: './assets/role_A.png', emoji: '🔥' },
+        { match: '美食', img: './assets/role_B.png', emoji: '🧋' },
+        { match: '九降風', img: './assets/role_C.png', emoji: '🍃' },
+        { match: '靈感', img: './assets/role_D.png', emoji: '✨' },
+        { match: '貓', img: './assets/role_CAT.png', emoji: '🐱' }
+      ]
+    };
+
+    const DEMO_BLESSINGS = [
+      { name: '建功校慶貓神', role: 'CKSH 神秘校慶貓貓', blessing: '建功 28 歲生日快樂！今天每個人都意氣風發！' },
+      { name: '高二熱血仔', role: '熱血應援王', blessing: '大隊接力衝第一！建功 28 週年超讚啦！' },
+      { name: '國三珍珠控', role: '美食雷達系', blessing: '園遊會每一攤都要吃爆，祝大家玩得開心！' },
+      { name: '紅磚守衛者', role: '九降風駕馭者', blessing: '新竹風再大也吹不倒我們的熱情，生日快樂！' },
+      { name: '攝影社小宇', role: '靈感破框師', blessing: '拍下最美的紅磚青春，祝福建功越來越好！' },
+      { name: '第 18 屆校友', role: '靈感破框師', blessing: '我建功，我驕傲！選擇建功，海闊天空！' }
+    ];
+    const DEMO_LEADERBOARD = [
+      { name: '建功校慶貓神', role: 'CKSH 神秘校慶貓貓', score: 520 },
+      { name: '操場飛毛腿', role: '熱血應援王', score: 415 },
+      { name: '九降風少年', role: '九降風駕馭者', score: 360 },
+      { name: '合作社閃電俠', role: '美食雷達系', score: 310 },
+      { name: '創意進場王', role: '靈感破框師', score: 275 },
+      { name: '國二小美', role: '熱血應援王', score: 240 },
+      { name: '高一阿凱', role: '美食雷達系', score: 205 },
+      { name: '紅磚跑者', role: '九降風駕馭者', score: 185 },
+      { name: '啦啦隊隊長', role: '熱血應援王', score: 165 },
+      { name: '校慶小幫手', role: '靈感破框師', score: 150 }
+    ];
+
+    let blessings = [...DEMO_BLESSINGS];
+    let leaderboard = [...DEMO_LEADERBOARD];
+    let isLiveSynced = false;
+    let spotIdx = 0, gridPage = 0, countdown = CONFIG.POLL_SEC;
+    let lastBlessSig = '', lastTopScore = 0;
+    let chimeEnabled = false;
+
+    const validRoleImgs = {};
+    function preloadAssets() {
+      const bg = new Image();
+      bg.onload = () => { $('bgLayer').style.backgroundImage = `url('${CONFIG.BG_PATH}')`; };
+      bg.onerror = () => {
+        const jpg = new Image();
+        jpg.onload = () => { $('bgLayer').style.backgroundImage = `url('./assets/bg.jpg')`; };
+        jpg.src = './assets/bg.jpg';
+      };
+      bg.src = CONFIG.BG_PATH;
+
+      const logo = $('tvLogoImg'), fb = $('tvLogoFallback');
+      logo.onload = () => { fb.style.display = 'none'; };
+      logo.onerror = () => { logo.style.display = 'none'; fb.style.display = 'inline-flex'; };
+      logo.src = CONFIG.LOGO_PATH;
+
+      CONFIG.ROLE_MAP.forEach(r => {
+        const im = new Image();
+        im.onload = () => { validRoleImgs[r.img] = true; renderAll(); };
+        im.src = r.img;
+      });
+    }
+
+    function roleInfo(roleName) {
+      const s = String(roleName || '');
+      for (const r of CONFIG.ROLE_MAP) {
+        if (s.includes(r.match)) return r;
+      }
+      return { img: './assets/role_A.png', emoji: '🎉' };
+    }
+
+    function avatarHtml(roleName) {
+      const r = roleInfo(roleName);
+      return validRoleImgs[r.img]
+        ? `<img src="${r.img}" alt="${escapeHtml(roleName || '')}" />`
+        : r.emoji;
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    /* ---------- 慶祝彩帶與柔和提示音 ---------- */
+    const cfCanvas = $('confettiCanvas'), cfCtx = cfCanvas.getContext('2d');
+    let cfParticles = [], cfAnim = null;
+    function resizeConfetti() { cfCanvas.width = window.innerWidth; cfCanvas.height = window.innerHeight; }
+    window.addEventListener('resize', resizeConfetti); resizeConfetti();
+
+    function launchConfetti(count = 70) {
+      const colors = ['#E04F54', '#F59B23', '#2E9375', '#2474B5', '#EC5C8A', '#FACC15'];
+      for (let i = 0; i < count; i++) {
+        cfParticles.push({
+          x: Math.random() * cfCanvas.width,
+          y: -15 - Math.random() * 80,
+          vx: (Math.random() - 0.5) * 200,
+          vy: 140 + Math.random() * 240,
+          w: 8 + Math.random() * 7,
+          h: 5 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 9,
+          color: colors[i % colors.length],
+          life: 2.6 + Math.random() * 1.2
+        });
+      }
+      if (!cfAnim) {
+        let last = performance.now();
+        const loop = now => {
+          const dt = Math.min(0.05, (now - last) / 1000); last = now;
+          cfCtx.clearRect(0, 0, cfCanvas.width, cfCanvas.height);
+          cfParticles.forEach(p => {
+            p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 120 * dt; p.rot += p.vr * dt; p.life -= dt;
+            cfCtx.save(); cfCtx.translate(p.x, p.y); cfCtx.rotate(p.rot);
+            cfCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
+            cfCtx.fillStyle = p.color; cfCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            cfCtx.restore();
+          });
+          cfParticles = cfParticles.filter(p => p.life > 0 && p.y < cfCanvas.height + 30);
+          if (cfParticles.length) cfAnim = requestAnimationFrame(loop);
+          else { cfCtx.clearRect(0, 0, cfCanvas.width, cfCanvas.height); cfAnim = null; }
+        };
+        cfAnim = requestAnimationFrame(loop);
+      }
+    }
+
+    function playChime() {
+      if (!chimeEnabled) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try {
+        const ac = window._tvAc || (window._tvAc = new AC());
+        if (ac.state === 'suspended') ac.resume();
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const t = ac.currentTime + i * 0.085;
+          const osc = ac.createOscillator(), g = ac.createGain();
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.08, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+          osc.connect(g); g.connect(ac.destination);
+          osc.start(t); osc.stop(t + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    function toggleChime() {
+      chimeEnabled = !chimeEnabled;
+      const b = $('chimeBtn');
+      b.classList.toggle('on', chimeEnabled);
+      b.textContent = chimeEnabled ? '🔔 新訊提示音' : '🔕 靜音';
+      if (chimeEnabled) playChime();
+    }
+
+    function toggleTvFs() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen && document.exitFullscreen().catch(() => {});
+    }
+
+    /* ---------- 渲染左半：焦點祝福 ＋ 便利貼牆 ---------- */
+    function renderSpotlight(animate) {
+      if (!blessings.length) return;
+      const item = blessings[spotIdx % blessings.length];
+      const card = $('spotlightCard');
+      const apply = () => {
+        $('spotAvatar').innerHTML = avatarHtml(item.role);
+        $('spotTag').textContent = spotIdx === 0 ? '✨ 最新登場祝福' : `✨ 精選祝福 #${(spotIdx % blessings.length) + 1}`;
+        $('spotQuote').textContent = `「${item.blessing}」`;
+        $('spotAuthor').textContent = `— ${item.name || '建功人'}${item.role ? '｜' + item.role : ''}`;
+        card.classList.remove('switching');
+      };
+      if (animate) { card.classList.add('switching'); setTimeout(apply, 220); }
+      else apply();
+    }
+
+    function renderBlessingGrid() {
+      const grid = $('blessGrid');
+      const pageSize = 6;
+      const totalPages = Math.max(1, Math.ceil(blessings.length / pageSize));
+      gridPage = gridPage % totalPages;
+      const slice = blessings.slice(gridPage * pageSize, gridPage * pageSize + pageSize);
+      $('bless-page-chip').textContent = `第 ${gridPage + 1} / ${totalPages} 頁`;
+
+      grid.innerHTML = slice.map(b => {
+        const r = roleInfo(b.role);
+        return `
+          <div class="note-card">
+            <div class="note-quote">「${escapeHtml(b.blessing)}」</div>
+            <div class="note-foot">
+              <span>— ${escapeHtml(b.name || '建功人')}</span>
+              <span class="note-role">${r.emoji} ${escapeHtml(b.role || '建功人')}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ---------- 渲染右半：頒獎台 Top 3 ＋ 第 4~10 名 ---------- */
+    function renderLeaderboard() {
+      const sorted = [...leaderboard].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0)).slice(0, 10);
+      const podium = $('podiumStage'), list = $('rankList');
+
+      // 頒獎台順序：左 #2、中 #1、右 #3
+      const slots = [
+        { rank: 2, cls: 'pod-2', label: '🥈 亞軍', data: sorted[1] },
+        { rank: 1, cls: 'pod-1', label: '🥇 冠軍', data: sorted[0], crown: true },
+        { rank: 3, cls: 'pod-3', label: '🥉 季軍', data: sorted[2] }
+      ];
+      podium.innerHTML = slots.map(s => {
+        const d = s.data || { name: '虛位以待', role: '快來挑戰！', score: 0 };
+        return `
+          <div class="pod-col ${s.cls}">
+            ${s.crown ? '<div class="pod-crown">👑</div>' : ''}
+            <span class="pod-rank-badge">${s.label}</span>
+            <div class="pod-avatar">${avatarHtml(d.role)}</div>
+            <div class="pod-name">${escapeHtml(d.name || '挑戰者')}</div>
+            <div class="pod-role">${escapeHtml(d.role || '建功人')}</div>
+            <div class="pod-score">${d.score ? Math.floor(d.score) + ' 分' : '—'}</div>
+          </div>`;
+      }).join('');
+
+      const rest = sorted.slice(3, 10);
+      if (!rest.length) {
+        list.innerHTML = '<div style="text-align:center; color:var(--muted); padding:20px; font-weight:800;">更多挑戰者持續加入中... 🔥</div>';
+        return;
+      }
+      list.innerHTML = rest.map((d, idx) => `
+        <div class="rank-row" style="animation-delay:${idx * 0.04}s;">
+          <span class="rank-num">${idx + 4}</span>
+          <span class="rank-ava">${avatarHtml(d.role)}</span>
+          <div class="rank-info">
+            <span class="rank-name">${escapeHtml(d.name || '挑戰者')}</span>
+            <span class="rank-role">${escapeHtml(d.role || '')}</span>
+          </div>
+          <span class="rank-score">${Math.floor(d.score || 0)} 分</span>
+        </div>`).join('');
+    }
+
+    function renderAll() {
+      $('stat-bless').textContent = `💌 祝福 ${blessings.length} 則`;
+      $('stat-players').textContent = `🏃 狂飆上榜 ${leaderboard.length} 位`;
+      $('live-status-txt').textContent = isLiveSynced ? 'LIVE 即時同步' : '示範預覽中';
+      renderSpotlight(false);
+      renderBlessingGrid();
+      renderLeaderboard();
+    }
+
+    /* ---------- 串接 GAS 即時抓取資料 ---------- */
+    function fetchLiveData(isManual) {
+      if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) return;
+      fetch(CONFIG.GAS_URL)
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(data => {
+          let celebrated = false;
+          if (data && Array.isArray(data.blessings) && data.blessings.length) {
+            isLiveSynced = true;
+            const fresh = data.blessings.filter(b => b && b.blessing).slice(0, 30);
+            const sig = fresh[0] ? `${fresh[0].name}|${fresh[0].blessing}|${fresh.length}` : '';
+            if (lastBlessSig && sig !== lastBlessSig) {
+              spotIdx = 0; gridPage = 0; celebrated = true;
+            }
+            lastBlessSig = sig;
+            blessings = fresh;
+          }
+          if (data && Array.isArray(data.leaderboard) && data.leaderboard.length) {
+            isLiveSynced = true;
+            const sorted = data.leaderboard.filter(x => x && Number(x.score) > 0).sort((a, b) => Number(b.score) - Number(a.score));
+            const top = sorted[0] ? Number(sorted[0].score) : 0;
+            if (lastTopScore && top > lastTopScore) celebrated = true;
+            lastTopScore = top;
+            leaderboard = sorted.slice(0, 10);
+          }
+          if (celebrated) { launchConfetti(85); playChime(); }
+          renderAll();
+        })
+        .catch(() => {
+          if (isManual) renderAll();
+        });
+    }
+
+    function manualRefresh() {
+      countdown = CONFIG.POLL_SEC;
+      $('countdown-lbl').textContent = `(${countdown}s)`;
+      fetchLiveData(true);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      $('tvClock').textContent = `${now.getFullYear() - 1911}.${pad(now.getMonth() + 1)}.${pad(now.getDate())}  ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    }
+
+    /* ---------- 初始化 ---------- */
+    preloadAssets();
+    renderAll();
+    updateClock();
+    fetchLiveData(false);
+
+    setInterval(() => {
+      updateClock();
+      countdown--;
+      if (countdown <= 0) {
+        countdown = CONFIG.POLL_SEC;
+        fetchLiveData(false);
+      }
+      $('countdown-lbl').textContent = `(${countdown}s)`;
+    }, 1000);
+
+    setInterval(() => {
+      if (blessings.length > 1) {
+        spotIdx = (spotIdx + 1) % blessings.length;
+        renderSpotlight(true);
+      }
+    }, CONFIG.SPOTLIGHT_SEC * 1000);
+
+    setInterval(() => {
+      if (blessings.length > 6) {
+        gridPage++;
+        renderBlessingGrid();
+      }
+    }, CONFIG.GRID_PAGE_SEC * 1000);
+  </script>
+</body>
+</html>
