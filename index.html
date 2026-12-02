@@ -1037,14 +1037,62 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
       background: #F4EAE0; padding: 5px; border-radius: 18px; margin-bottom: 13px;
     }
+    .comm-tabs.three-col { grid-template-columns: repeat(3, 1fr); gap: 4px; }
     .comm-tab {
-      border: none; background: transparent; border-radius: 14px; padding: 9px 8px;
-      font-size: 13.5px; font-weight: 900; color: var(--muted); cursor: pointer;
-      transition: all 0.22s var(--spring);
+      border: none; background: transparent; border-radius: 14px; padding: 9px 6px;
+      font-size: 13px; font-weight: 900; color: var(--muted); cursor: pointer;
+      transition: all 0.22s var(--spring); white-space: nowrap;
     }
     .comm-tab.active {
       background: #FFFDF9; color: var(--ink);
       box-shadow: 0 4px 12px rgba(139, 69, 45, 0.12);
+    }
+    /* 園遊會人氣攤位票選卡片 */
+    .booth-quota-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: linear-gradient(135deg, #FFF7E8, #FFEDD5);
+      border: 1.5px solid #F3C47D; border-radius: 14px;
+      padding: 8px 12px; margin-bottom: 9px; font-size: 12px; font-weight: 800; color: #8A3D08;
+    }
+    .booth-cat-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+    .booth-cat-pill {
+      border: 1.5px solid #E5D7C8; background: #FFFDF9; color: var(--muted);
+      border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .booth-cat-pill.active { background: var(--orange); border-color: var(--orange-d); color: #fff; }
+    .booth-list { display: flex; flex-direction: column; gap: 8px; max-height: 430px; overflow-y: auto; padding-right: 2px; }
+    .booth-card {
+      background: #FFFDF9; border: 1.5px solid #ECDFD0; border-radius: 16px; padding: 10px 12px;
+      box-shadow: 0 4px 10px rgba(139, 69, 45, 0.05); transition: transform 0.18s var(--spring);
+    }
+    .booth-card.top1 { background: linear-gradient(145deg, #FFFDF2, #FFF2CC); border-color: #F5B82E; }
+    .booth-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .booth-info { min-width: 0; flex: 1; }
+    .booth-title-line { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 13.5px; font-weight: 900; color: var(--ink); }
+    .booth-id-tag {
+      font-family: ui-monospace, monospace; font-size: 10.5px; font-weight: 900;
+      padding: 1px 6px; border-radius: 6px; background: rgba(36, 116, 181, 0.12); color: var(--blue-d);
+    }
+    .booth-sub { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .booth-vote-btn {
+      border: 1.5px solid #F3B05A; background: linear-gradient(135deg, #FFF7E0, #FFE4AD); color: #9A4A0A;
+      border-radius: 999px; padding: 6px 11px; font-size: 11.5px; font-weight: 900; cursor: pointer;
+      flex-shrink: 0; transition: transform 0.16s var(--spring);
+    }
+    .booth-vote-btn:active { transform: scale(0.92); }
+    .booth-vote-btn.voted { background: linear-gradient(135deg, #34B58D, #1F7A5E); border-color: #1F7A5E; color: #fff; }
+    .booth-bar-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+    .booth-bar-track { flex: 1; height: 7px; border-radius: 99px; background: #EFE5D8; overflow: hidden; }
+    .booth-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #F59B23, #EC5C8A); transition: width 0.35s ease; }
+    .booth-votes-lbl { font-size: 11.5px; font-weight: 900; color: var(--brick-d); min-width: 44px; text-align: right; }
+    /* 服務台核銷彈窗雲端狀態箱 */
+    .redeem-cloud-info {
+      background: #F4F9F6; border: 1.5px solid #BCE3D3; border-radius: 13px;
+      padding: 8px 11px; margin-bottom: 10px; font-size: 12px; font-weight: 800;
+      color: var(--green-d); line-height: 1.5; text-align: left;
+    }
+    .redeem-cloud-info.warn {
+      background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C;
     }
     .comm-toolbar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -1706,9 +1754,10 @@
         <h2 class="stage-title">建功 28 祝福牆＆狂飆榜</h2>
         <p class="stage-desc">隨時查看大家的校慶祝福、四大戰隊即時積分與狂飆高分排行榜！</p>
 
-        <div class="comm-tabs" role="tablist">
-          <button type="button" class="comm-tab active" id="comm-tab-rank" role="tab" onclick="switchCommTab('rank')">🏆 狂飆排行榜</button>
-          <button type="button" class="comm-tab" id="comm-tab-bless" role="tab" onclick="switchCommTab('bless')">💌 校慶祝福牆</button>
+        <div class="comm-tabs three-col" role="tablist">
+          <button type="button" class="comm-tab active" id="comm-tab-rank" role="tab" onclick="switchCommTab('rank')">🏆 狂飆榜</button>
+          <button type="button" class="comm-tab" id="comm-tab-bless" role="tab" onclick="switchCommTab('bless')">💌 祝福牆</button>
+          <button type="button" class="comm-tab" id="comm-tab-booth" role="tab" onclick="switchCommTab('booth')">🎪 人氣攤位</button>
         </div>
 
         <div class="comm-toolbar">
@@ -1731,6 +1780,22 @@
           </div>
           <div class="bless-feed-list" id="comm-bless-list"></div>
           <button type="button" class="btn btn-green" style="margin-top:12px;" onclick="goStage(4)">💌 我也要拍拍立得寫祝福</button>
+        </div>
+
+        <div id="comm-pane-booth" style="display:none;">
+          <div class="booth-quota-bar">
+            <span>🗳️ 12/5 園遊會人氣攤位票選</span>
+            <span id="booth-quota-lbl">已投 0 / 3 票</span>
+          </div>
+          <div class="booth-cat-pills" id="booth-cat-pills">
+            <button type="button" class="booth-cat-pill active" data-bcat="全部" onclick="setBoothCatFilter('全部')">🌟 全部</button>
+            <button type="button" class="booth-cat-pill" data-bcat="美食" onclick="setBoothCatFilter('美食')">🍔 美食</button>
+            <button type="button" class="booth-cat-pill" data-bcat="飲品" onclick="setBoothCatFilter('飲品')">🧋 飲品</button>
+            <button type="button" class="booth-cat-pill" data-bcat="遊戲" onclick="setBoothCatFilter('遊戲')">🎯 遊戲</button>
+            <button type="button" class="booth-cat-pill" data-bcat="其他" onclick="setBoothCatFilter('其他')">✨ 其他</button>
+          </div>
+          <div class="booth-list" id="comm-booth-list"></div>
+          <button type="button" class="btn btn-outline" style="margin-top:11px;" onclick="openEventModal('map')">🗺️ 查看 12/5 園遊會攤位小地圖</button>
         </div>
       </div>
     </section>
@@ -1830,15 +1895,17 @@
     </div>
   </div>
 
-  <!-- 現場工作人員兌獎核銷彈窗 -->
+  <!-- 現場工作人員兌獎核銷彈窗（串接雲端防重複＋即時剩餘庫存） -->
   <div class="modal-backdrop" id="redeemModal" onclick="if(event.target===this) closeRedeemModal()">
     <div class="modal-box">
       <h3 style="margin:0 0 4px; font-size:19px;">🎫 服務台核銷確認</h3>
-      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">請由校慶服務台工作人員輸入核銷碼，蓋章後無法復原。</p>
-      <input type="password" id="redeemPinInput" class="text-input" placeholder="輸入工作人員核銷碼" style="text-transform:uppercase;" />
+      <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">請由校慶服務台工作人員確認序號並輸入核銷碼，核銷後將同步記帳至試算表。</p>
+      <div class="redeem-cloud-info" id="redeemCloudInfo">⏳ 正在連線試算表確認序號與贈品庫存...</div>
+      <input type="password" id="redeemPinInput" class="text-input" placeholder="輸入工作人員核銷碼" style="text-transform:uppercase; margin-bottom:8px;" />
+      <input type="text" id="redeemNoteInput" class="text-input" maxlength="40" placeholder="核銷備註（選填，例：已領紀念徽章）" />
       <div class="btn-row" style="margin-top:12px;">
         <button class="btn btn-outline btn-sm" onclick="closeRedeemModal()">取消</button>
-        <button class="btn btn-green btn-sm" onclick="confirmRedeem()">確認核銷</button>
+        <button class="btn btn-green btn-sm" id="redeemConfirmBtn" onclick="confirmRedeem()">確認核銷並記帳</button>
       </div>
     </div>
   </div>
@@ -1866,6 +1933,7 @@
             請將你做好的園遊會攤位小地圖放進 <code>assets/</code> 資料夾並命名為 <code>map.png</code>（或 <code>map.jpg</code>），重新整理就會自動顯示在這裡喔！
           </div>
         </div>
+        <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="jumpToBoothVote()">🏆 前往幫最愛的園遊會攤位投票</button>
       </div>
     </div>
   </div>
@@ -1897,11 +1965,11 @@
       STAFF_PIN: 'CK28',
       /* 12/5 園遊會活動流程表（時間與內容可隨時直接修改這段陣列） */
       EVENT_SCHEDULE: [
-        { time: '08:00 - 09:00', title: '🎪 園遊會進場佈置＆早鳥打卡', place: '各班攤位／穿堂服務台' },
-        { time: '09:00 - 09:30', title: '🎉 12/5 園遊會開幕＆熱場表演', place: '活動舞台區' },
-        { time: '09:30 - 12:00', title: '🧋 全校美食園遊會＆集章護照闖關', place: '校園各攤位（集滿 4 章至服務台兌禮）' },
-        { time: '10:00 - 12:00', title: '🎤 建功SUPERSTAR／青春舞台接力演出', place: '中央舞台區' },
-        { time: '13:00 - 14:00', title: '🏆 建功狂飆排行榜＆收攤整理', place: '穿堂大螢幕／各班攤位' }
+        { time: '08:30 - 09:00', title: '🎪 園遊會進場佈置＆早鳥打卡', place: '各班攤位／穿堂服務台' },
+        { time: '09:00 - 09:30', title: '🎉 12/5 園遊會開幕＆社團熱場表演', place: '活動舞台區' },
+        { time: '09:30 - 13:00', title: '🧋 全校美食園遊會＆集章護照闖關', place: '校園各攤位（集滿 4 章至服務台兌禮）' },
+        { time: '10:30 - 12:00', title: '🎤 建功好聲音／青春舞台接力演出', place: '中央舞台區' },
+        { time: '13:00 - 13:30', title: '🏆 建功狂飆排行榜頒獎＆收攤整理', place: '穿堂大螢幕／各班攤位' }
       ],
       ROLE_IMAGES: { A: './assets/role_A.png', B: './assets/role_B.png', C: './assets/role_C.png', D: './assets/role_D.png', CAT: './assets/role_CAT.png' },
       FRAMES: {
@@ -3571,7 +3639,7 @@
       applyBadge(badgeAngle);
     }
 
-    /* ===== 現場服務台兌獎核銷 ===== */
+    /* ===== 現場服務台兌獎核銷（雲端防重複＋即時庫存記帳） ===== */
     function renderRedeemStatus() {
       const box = $('redeem-box'), pend = $('redeem-pending'), done = $('redeem-done');
       if (!box) return;
@@ -3584,7 +3652,35 @@
     function openRedeemModal() {
       if (state.redeemedAt) { showToast('✅ 此裝置已經完成兌換囉！'); return; }
       $('redeemPinInput').value = '';
+      const noteEl = $('redeemNoteInput'); if (noteEl) noteEl.value = '';
+      const infoEl = $('redeemCloudInfo'), btn = $('redeemConfirmBtn');
+      if (btn) { btn.disabled = false; btn.textContent = '確認核銷並記帳'; }
+      if (infoEl) {
+        infoEl.classList.remove('warn');
+        infoEl.textContent = `🪪 護照序號：${state.serialNo}｜⏳ 正在查詢雲端紀錄與贈品庫存...`;
+      }
       $('redeemModal').classList.add('open');
+
+      if (CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('script.google.com') !== -1) {
+        fetch(`${CONFIG.GAS_URL}?action=check_redeem&serial=${encodeURIComponent(state.serialNo)}`)
+          .then(r => r.ok ? r.json() : Promise.reject())
+          .then(res => {
+            if (!res || !res.ok || !infoEl) return;
+            if (res.redeemed) {
+              infoEl.classList.add('warn');
+              infoEl.textContent = `⚠️ 警告：雲端紀錄顯示序號 ${state.serialNo} 已於 ${res.redeemedAt || '先前'} 兌換過！不可重複領取。`;
+              if (btn) { btn.disabled = true; btn.textContent = '已兌換（禁止重複）'; }
+              state.redeemedAt = res.redeemedAt || '已於雲端核銷';
+              saveState(); renderRedeemStatus();
+            } else {
+              infoEl.classList.remove('warn');
+              infoEl.textContent = `✅ 序號 ${state.serialNo} 尚未兌換｜📦 已發放 ${res.totalRedeemed || 0} 份・剩餘庫存 ${res.remaining} / ${res.stockTotal} 份`;
+            }
+          })
+          .catch(() => {
+            if (infoEl) infoEl.textContent = `🪪 護照序號：${state.serialNo}（離線核銷模式，輸入核銷碼即可蓋章）`;
+          });
+      }
     }
     function closeRedeemModal() { $('redeemModal').classList.remove('open'); }
     function confirmRedeem() {
@@ -3592,11 +3688,29 @@
       if (pin !== String(CONFIG.STAFF_PIN || 'CK28').toUpperCase()) {
         SFX.hit(); showToast('❌ 核銷碼不正確，請交由服務台人員操作'); return;
       }
+      const note = (($('redeemNoteInput') && $('redeemNoteInput').value) || '').trim();
       const now = new Date();
       const pad = n => String(n).padStart(2, '0');
       state.redeemedAt = `${now.getMonth() + 1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
       saveState(); renderRedeemStatus(); closeRedeemModal();
-      SFX.win(); showToast('🎉 現場兌獎核銷完成！祝校慶玩得開心！');
+      SFX.win();
+
+      if (CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('script.google.com') !== -1) {
+        fetch(CONFIG.GAS_URL, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'redeem',
+            serialNo: state.serialNo || '',
+            name: state.ownerName || '建功榮譽成員',
+            group: state.group || '高中部',
+            role: state.role ? ROLES[state.role].name : '建功人',
+            note
+          })
+        }).catch(() => {});
+        showToast('🎉 兌獎核銷完成並已同步記帳至試算表！');
+      } else {
+        showToast('🎉 現場兌獎核銷完成！祝校慶玩得開心！');
+      }
     }
 
     function drawStoryCardCanvas(useExternal) {
@@ -3721,6 +3835,15 @@
     }
 
     let remoteLeaderboard = [], remoteGroups = [], commTab = 'rank', lastCommunitySync = 0;
+    let boothCatFilter = '全部';
+    let remoteBooths = [
+      { id: 'A01', host: '高二1', name: '建功特調乾冰氣泡飲', category: '飲品', loc: '操場東側', votes: 18 },
+      { id: 'A02', host: '高二2', name: '九降風手作章魚燒', category: '美食', loc: '操場東側', votes: 15 },
+      { id: 'A03', host: '高一3', name: '貓神套圈圈＆射氣球', category: '遊戲', loc: '操場中段', votes: 12 },
+      { id: 'B01', host: '國八5', name: '古早味脆皮雞蛋糕', category: '美食', loc: '紅磚穿堂旁', votes: 11 },
+      { id: 'B02', host: '高二6', name: '手沖黑糖珍珠鮮奶', category: '飲品', loc: '司令台前', votes: 9 },
+      { id: 'C01', host: '社團聯展', name: '建功28文創小物＆拍貼', category: '其他', loc: '活動中心前', votes: 7 }
+    ];
     function getMergedLeaderboard() {
       const merged = remoteLeaderboard.map(r => ({
         name: r.name || '建功人',
@@ -3759,19 +3882,25 @@
       return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
-    /* ===== 第六頁：祝福牆＆狂飆排行榜＆四大戰隊查詢頁 ===== */
+    /* ===== 第六頁：祝福牆＆狂飆排行榜＆四大戰隊＆人氣攤位票選 ===== */
     function openCommunityTab(tab) {
       goStage(6);
       switchCommTab(tab);
     }
+    function jumpToBoothVote() {
+      closeEventModal();
+      openCommunityTab('booth');
+    }
     function switchCommTab(tab) {
-      commTab = tab === 'bless' ? 'bless' : 'rank';
-      const tRank = $('comm-tab-rank'), tBless = $('comm-tab-bless');
-      const pRank = $('comm-pane-rank'), pBless = $('comm-pane-bless');
+      commTab = (tab === 'bless' || tab === 'booth') ? tab : 'rank';
+      const tRank = $('comm-tab-rank'), tBless = $('comm-tab-bless'), tBooth = $('comm-tab-booth');
+      const pRank = $('comm-pane-rank'), pBless = $('comm-pane-bless'), pBooth = $('comm-pane-booth');
       if (tRank) tRank.classList.toggle('active', commTab === 'rank');
       if (tBless) tBless.classList.toggle('active', commTab === 'bless');
+      if (tBooth) tBooth.classList.toggle('active', commTab === 'booth');
       if (pRank) pRank.style.display = commTab === 'rank' ? 'block' : 'none';
       if (pBless) pBless.style.display = commTab === 'bless' ? 'block' : 'none';
+      if (pBooth) pBooth.style.display = commTab === 'booth' ? 'block' : 'none';
       SFX.pop();
       renderCommunityStage();
     }
@@ -3799,11 +3928,94 @@
           </div>`;
         }).join('');
     }
+    function setBoothCatFilter(cat) {
+      boothCatFilter = cat || '全部';
+      document.querySelectorAll('[data-bcat]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bcat === boothCatFilter);
+      });
+      SFX.pop();
+      renderBoothBoard();
+    }
+    function renderBoothBoard() {
+      const box = $('comm-booth-list'), qLbl = $('booth-quota-lbl');
+      if (!box) return;
+      const voted = Array.isArray(state.votedBooths) ? state.votedBooths : [];
+      if (qLbl) qLbl.textContent = `已投 ${voted.length} / 3 票`;
+
+      const ranked = [...remoteBooths].sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0));
+      const rankMap = {};
+      ranked.forEach((b, i) => { rankMap[b.id] = i; });
+      const filtered = boothCatFilter === '全部'
+        ? ranked
+        : ranked.filter(b => String(b.category || '其他').indexOf(boothCatFilter) !== -1);
+
+      if (!filtered.length) {
+        box.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:22px 10px;">此分類目前沒有攤位，切換「🌟 全部」看看吧！</div>';
+        return;
+      }
+      const maxVotes = Math.max(1, ...ranked.map(b => Number(b.votes) || 0));
+      const medals = ['🥇', '🥈', '🥉'];
+      box.innerHTML = filtered.map(b => {
+        const gRank = rankMap[b.id] || 0;
+        const votes = Math.max(0, Math.floor(Number(b.votes) || 0));
+        const pct = Math.max(6, Math.round((votes / maxVotes) * 100));
+        const isVoted = voted.includes(String(b.id).toUpperCase());
+        const rankPrefix = gRank < 3 && votes > 0 ? medals[gRank] : `#${gRank + 1}`;
+        return `
+          <div class="booth-card${gRank === 0 && votes > 0 ? ' top1' : ''}">
+            <div class="booth-top-row">
+              <div class="booth-info">
+                <div class="booth-title-line">
+                  <span>${rankPrefix}</span>
+                  <span class="booth-id-tag">${escapeHtml(b.id)}</span>
+                  <span>${escapeHtml(b.name)}</span>
+                </div>
+                <div class="booth-sub">${escapeHtml(b.host || '')}${b.category ? '｜' + escapeHtml(b.category) : ''}${b.loc ? '｜📍 ' + escapeHtml(b.loc) : ''}</div>
+              </div>
+              <button type="button" class="booth-vote-btn${isVoted ? ' voted' : ''}" data-booth="${escapeHtml(b.id)}" onclick="voteBooth(this.dataset.booth)">
+                ${isVoted ? '✅ 已投票' : '🔥 投一票'}
+              </button>
+            </div>
+            <div class="booth-bar-row">
+              <div class="booth-bar-track"><div class="booth-bar-fill" style="width:${pct}%;"></div></div>
+              <span class="booth-votes-lbl">${votes} 票</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function voteBooth(boothId) {
+      const id = String(boothId || '').trim().toUpperCase();
+      if (!id) return;
+      if (!Array.isArray(state.votedBooths)) state.votedBooths = [];
+      if (state.votedBooths.includes(id)) {
+        showToast('✅ 你已經幫這攤投過票囉！');
+        return;
+      }
+      if (state.votedBooths.length >= 3) {
+        SFX.hit();
+        showToast('🗳️ 每人最多可投 3 個不同攤位，你的 3 票已投滿囉！');
+        return;
+      }
+      state.votedBooths.push(id);
+      const target = remoteBooths.find(b => String(b.id).toUpperCase() === id);
+      if (target) target.votes = (Number(target.votes) || 0) + 1;
+      saveState();
+      SFX.win();
+      renderBoothBoard();
+      showToast(`🔥 投票成功！剩餘 ${3 - state.votedBooths.length} 票可以支持其他攤位！`);
+      if (CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('script.google.com') !== -1) {
+        fetch(CONFIG.GAS_URL, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'vote_booth', boothId: id, serialNo: state.serialNo || '' })
+        }).catch(() => {});
+      }
+    }
     function renderCommunityStage() {
       const pod = $('comm-podium'), list = $('comm-rank-list'), blessBox = $('comm-bless-list');
       if (!pod || !list || !blessBox) return;
 
       renderFactionBoard();
+      renderBoothBoard();
 
       /* 排行榜分頁：Top 3 頒獎台 + 第 4～15 名清單 */
       const merged = getMergedLeaderboard();
@@ -3969,6 +4181,7 @@
         .then(data => {
           lastCommunitySync = Date.now();
           if (data && Array.isArray(data.groups)) remoteGroups = data.groups;
+          if (data && Array.isArray(data.booths) && data.booths.length) remoteBooths = data.booths;
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
             blessingFeed = data.blessings
               .filter(b => b && (b.blessing || isValidPhotoSrc(b.photo)) && b.wallMode !== 'none')
@@ -3989,7 +4202,7 @@
           if (lbl) lbl.textContent = `已同步全校資料（${pad(now.getHours())}:${pad(now.getMinutes())}）`;
           renderCommunityStage();
           finishBtn();
-          if (manual) { SFX.pop(); showToast('🔄 已更新最新祝福、戰隊與排行榜！'); }
+          if (manual) { SFX.pop(); showToast('🔄 已更新最新祝福、人氣攤位與排行榜！'); }
         }).catch(() => {
           finishBtn();
           if (manual) showToast('目前顯示本機快取紀錄');

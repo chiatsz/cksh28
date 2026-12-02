@@ -493,6 +493,27 @@
     .fac-name { font-size: 11.5px; font-weight: 900; color: var(--ink); white-space: nowrap; }
     .fac-val { font-family: var(--font-display); font-size: 14px; font-weight: 900; color: var(--brick-d); margin: 1px 0 3px; }
     .fac-bar { height: 5px; border-radius: 99px; background: rgba(0,0,0,0.08); overflow: hidden; }
+    /* ---------- 12/5 園遊會人氣攤位 Top 3 精簡橫幅 ---------- */
+    .booth-top-strip {
+      flex-shrink: 0; display: flex; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, #FFFDF5, #FFF1D6);
+      border: 1.5px solid #F3CA80; border-radius: 14px;
+      padding: 6px 10px; margin-bottom: 8px; overflow: hidden;
+    }
+    .bt-lbl {
+      flex-shrink: 0; font-size: 11.5px; font-weight: 900; color: #9A4A0A;
+      background: #FFE2A8; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .bt-items {
+      flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    }
+    .bt-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      background: rgba(255,255,255,0.86); border: 1px solid #F0D9B5; border-radius: 10px;
+      padding: 3px 7px; font-size: 11.5px; font-weight: 800; color: var(--ink); min-width: 0;
+    }
+    .bt-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bt-chip-votes { flex-shrink: 0; font-size: 11px; font-weight: 900; color: var(--brick-d); }
     .fac-fill { height: 100%; border-radius: 99px; transition: width 0.55s var(--spring); }
 
     /* ---------- 破紀錄／新合照 3 秒快報特寫 ---------- */
@@ -654,6 +675,10 @@
       </div>
 
       <div class="faction-strip" id="factionStrip"></div>
+      <div class="booth-top-strip" id="boothTopStrip">
+        <span class="bt-lbl">🎪 人氣攤位 Top 3</span>
+        <div class="bt-items" id="boothTopItems"></div>
+      </div>
       <div class="podium" id="podiumStage"></div>
       <div class="rank-list" id="rankList"></div>
     </section>
@@ -1145,6 +1170,25 @@
       else txt.textContent = isLiveSynced ? 'LIVE 即時同步' : '示範預覽中';
     }
 
+    let boothsData = [
+      { id: 'A01', host: '高二1', name: '建功特調乾冰氣泡飲', votes: 18 },
+      { id: 'A02', host: '高二2', name: '九降風手作章魚燒', votes: 15 },
+      { id: 'A03', host: '高一3', name: '貓神套圈圈＆射氣球', votes: 12 }
+    ];
+    function renderBoothStrip() {
+      const strip = $('boothTopStrip'), box = $('boothTopItems');
+      if (!strip || !box) return;
+      const top3 = [...boothsData].sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0)).slice(0, 3);
+      if (!top3.length) { strip.style.display = 'none'; return; }
+      strip.style.display = 'flex';
+      const medals = ['🥇', '🥈', '🥉'];
+      box.innerHTML = top3.map((b, i) => `
+        <div class="bt-chip">
+          <span class="bt-chip-name">${medals[i]} ${escapeHtml(b.host || b.id)}・${escapeHtml(b.name)}</span>
+          <span class="bt-chip-votes">${Math.floor(Number(b.votes) || 0)}票</span>
+        </div>`).join('');
+    }
+
     function renderAll() {
       const bCount = Math.max(blessings.length, totalBlessingsCount);
       $('stat-bless').textContent = `💌 祝福 ${bCount} 則`;
@@ -1152,6 +1196,7 @@
       renderLivePill();
       renderEnergyBar();
       renderFactions();
+      renderBoothStrip();
       renderSpotlight(false);
       renderBlessingGrid();
       renderLeaderboard();
@@ -1183,6 +1228,10 @@
           if (data && Array.isArray(data.groups)) {
             isLiveSynced = true;
             groupsData = data.groups;
+          }
+          if (data && Array.isArray(data.booths) && data.booths.length) {
+            isLiveSynced = true;
+            boothsData = data.booths;
           }
 
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
