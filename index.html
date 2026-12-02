@@ -87,36 +87,39 @@
     .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
     .ico { width: 1.2em; height: 1.2em; }
 
-    /* ---------- 彩旗 + 頂部欄 ---------- */
-    .bunting-wrap { width: 100%; overflow: hidden; height: 24px; pointer-events: none; }
+    /* ---------- 精簡整合上方橫 Banner（彩旗＋標題＋音效＋彩蛋一體） ---------- */
+    .top-banner {
+      position: sticky; top: 0; z-index: 120;
+      background: rgba(255, 250, 242, 0.88);
+      backdrop-filter: blur(18px) saturate(1.35); -webkit-backdrop-filter: blur(18px) saturate(1.35);
+      border-bottom: 1.5px solid rgba(201, 78, 61, 0.12);
+      box-shadow: 0 4px 14px rgba(139, 69, 45, 0.06);
+      overflow: hidden;
+    }
     .bunting {
-      width: 104%; height: 24px; margin-left: -2%; display: block;
-      transform-origin: top center;
+      width: 104%; height: 11px; margin-left: -2%; display: block;
+      transform-origin: top center; pointer-events: none;
       animation: buntingSway 4.8s ease-in-out infinite;
     }
     @keyframes buntingSway {
-      0%, 100% { transform: rotate(-0.45deg) translateY(0); }
-      50% { transform: rotate(0.45deg) translateY(1.5px); }
+      0%, 100% { transform: rotate(-0.35deg) translateY(0); }
+      50% { transform: rotate(0.35deg) translateY(1px); }
     }
-
-    .top-bar {
-      position: sticky; top: 0; z-index: 120;
-      background: rgba(255, 250, 242, 0.84);
-      backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
-      border-bottom: 1.5px solid rgba(201, 78, 61, 0.10);
-      padding: 8px 14px;
+    .top-bar-inner {
+      max-width: 480px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 3px 12px 6px;
     }
-    .top-bar-inner { max-width: 480px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand {
-      display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16px;
-      color: var(--blue-d); letter-spacing: 0.6px; cursor: pointer;
+      display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 14.5px;
+      color: var(--blue-d); letter-spacing: 0.4px; cursor: pointer;
     }
     .brand-dot {
-      width: 30px; height: 30px; border-radius: 11px;
+      width: 24px; height: 24px; border-radius: 8px;
       background: linear-gradient(135deg, #F59B23, #D94B4B);
       color: #fff; display: flex; align-items: center; justify-content: center;
-      font-size: 14px; font-weight: 900; letter-spacing: 0;
-      box-shadow: 0 4px 12px rgba(217, 75, 75, 0.32), inset 0 2px 3px rgba(255,255,255,0.45);
+      font-size: 12px; font-weight: 900; letter-spacing: 0;
+      box-shadow: 0 3px 8px rgba(217, 75, 75, 0.30), inset 0 1.5px 2px rgba(255,255,255,0.45);
       animation: badgeWobble 4.5s ease-in-out infinite;
     }
     @keyframes badgeWobble {
@@ -125,14 +128,33 @@
       93% { transform: rotate(8deg) scale(1.05); }
       97% { transform: rotate(-4deg) scale(1.02); }
     }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .bgm-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #FFFDF9; border: 1.5px solid rgba(36, 116, 181, 0.22);
+      border-radius: 999px; padding: 3.5px 9px; cursor: pointer;
+      font-size: 11.5px; font-weight: 800; color: var(--blue-d);
+      box-shadow: 0 2px 7px rgba(36, 116, 181, 0.10);
+      transition: transform 0.18s var(--spring), background 0.2s, border-color 0.2s;
+    }
+    .bgm-chip.on {
+      background: linear-gradient(135deg, #E8F5FF, #D6ECFF);
+      border-color: rgba(36, 116, 181, 0.42);
+    }
+    .bgm-chip.muted {
+      background: #F5EFE8; border-color: rgba(117, 104, 96, 0.25); color: var(--muted);
+    }
+    .bgm-chip:active { transform: scale(0.93); }
+    .bgm-note { display: inline-block; }
+    .bgm-chip.on .bgm-note { animation: iconBeat 1.5s ease-in-out infinite; }
     .top-secret-chip {
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 4px;
       background: linear-gradient(135deg, #FFF7E0, #FFE9B8);
       border: 1.5px solid rgba(245, 155, 35, 0.45);
-      border-radius: 999px; padding: 5px 12px; cursor: pointer;
-      font-size: 12px; font-weight: 800; color: #9A4A0A;
-      box-shadow: 0 3px 10px rgba(245, 155, 35, 0.16);
-      transition: transform 0.18s var(--spring), box-shadow 0.18s;
+      border-radius: 999px; padding: 3.5px 10px; cursor: pointer;
+      font-size: 11.5px; font-weight: 800; color: #9A4A0A;
+      box-shadow: 0 2px 8px rgba(245, 155, 35, 0.14);
+      transition: transform 0.18s var(--spring);
     }
     .top-secret-chip:hover { transform: translateY(-1px) scale(1.03); }
     .top-secret-chip:active { transform: scale(0.95); }
@@ -144,7 +166,7 @@
       95% { transform: rotate(-8deg); }
     }
 
-    .app-wrap { max-width: 480px; margin: 0 auto; padding: 12px 14px 24px; }
+    .app-wrap { max-width: 480px; margin: 0 auto; padding: 10px 14px 24px; }
 
     .stage-panel { display: none; }
     .stage-panel.active { display: block; animation: stageEnter 0.36s var(--spring); }
@@ -551,13 +573,24 @@
     @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.85); } 100% { opacity: 0; transform: translateY(-96px) scale(1.45); } }
 
     /* ---------- 拍立得與即時相機（含祝福對話框即時疊加！） ---------- */
-    .form-label { display: block; font-size: 13px; font-weight: 800; margin: 12px 0 6px; color: var(--ink); }
+    .step-head {
+      display: flex; align-items: center; gap: 7px;
+      margin: 14px 0 8px; font-size: 13.5px; font-weight: 900; color: var(--ink);
+    }
+    .step-head:first-of-type { margin-top: 6px; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 999px;
+      background: linear-gradient(135deg, #4AC9A4, #227E63); color: #fff;
+      font-size: 11.5px; font-weight: 900; flex-shrink: 0;
+    }
+    .form-label { display: block; font-size: 12.5px; font-weight: 800; margin: 8px 0 5px; color: var(--muted); }
     .text-input {
       width: 100%; padding: 11px 14px; border-radius: 15px; border: 2px solid #E8DCD0;
       background: #FFFDF9; font-size: 14.5px; color: var(--ink); outline: none; transition: all 0.2s;
     }
     .text-input:focus { border-color: var(--green); background: #fff; box-shadow: 0 0 0 4px rgba(46, 147, 117, 0.14); }
-    .frame-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 13px; }
+    .frame-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 6px; }
     .frame-choice {
       padding: 12px 8px; border-radius: 16px; border: 2px solid #EAE0D4; background: #FFFBF5;
       font-size: 12.5px; font-weight: 800; text-align: center; cursor: pointer;
@@ -569,6 +602,14 @@
       box-shadow: 0 6px 14px rgba(46, 147, 117, 0.18); transform: translateY(-1px);
     }
     .frame-choice.locked { opacity: 0.72; background: #F5F1EC; border-style: dashed; }
+    .photo-action-box {
+      background: #FFF8EE; border: 1.5px dashed #E9D6BE; border-radius: 18px;
+      padding: 12px; margin-bottom: 13px;
+    }
+    .photo-or-div {
+      text-align: center; font-size: 11.5px; font-weight: 800; color: var(--muted);
+      margin: 9px 0 6px;
+    }
 
     /* 即時相機 Modal */
     .cam-modal {
@@ -666,6 +707,8 @@
     }
     .flip-hint-bar { background: #FFF3D1; color: #9A4A0A; }
     .ssr-toggle-bar { background: #F5F1EC; border: 1.5px solid #DFD3C5; color: var(--ink); }
+    .ssr-toggle-bar.locked { background: #F7F2EC; border: 1.5px dashed #CFC2B3; color: var(--muted); }
+    .ssr-toggle-bar.unlocked { background: linear-gradient(135deg, #FDF4FF, #F3E8FF); border: 1.5px solid #C084FC; color: #6B21A8; }
     .ssr-toggle-bar:active { transform: scale(0.95); }
 
     .badge-scene { perspective: 1200px; -webkit-perspective: 1200px; width: 262px; height: 372px; margin: 4px auto 16px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; position: relative; }
@@ -838,29 +881,32 @@
     <span class="conf-dot" style="top:72%; right:14%; width:11px; height:11px; background:#F59B23; --dx:-12px; --dy:-24px; --dur:12s; --delay:2.6s;"></span>
   </div>
 
-  <div class="bunting-wrap">
-    <svg class="bunting" viewBox="0 0 600 26" preserveAspectRatio="none">
-      <path d="M0,2 Q300,15 600,2" fill="none" stroke="#B8A99A" stroke-width="1.8"/>
-      <polygon points="15,3 50,6 32,21" fill="#E04F54" opacity="0.92"/>
-      <polygon points="75,7 110,9 92,23" fill="#F59B23" opacity="0.92"/>
-      <polygon points="135,9 170,10 153,24" fill="#2E9375" opacity="0.92"/>
-      <polygon points="195,10 230,11 214,25" fill="#2474B5" opacity="0.92"/>
-      <polygon points="255,11 290,11 275,25" fill="#EC5C8A" opacity="0.92"/>
-      <polygon points="315,11 350,11 335,25" fill="#F59B23" opacity="0.92"/>
-      <polygon points="375,10 410,10 396,24" fill="#2474B5" opacity="0.92"/>
-      <polygon points="435,9 470,8 457,23" fill="#2E9375" opacity="0.92"/>
-      <polygon points="495,7 530,5 518,21" fill="#E04F54" opacity="0.92"/>
-      <polygon points="550,4 585,2 572,18" fill="#F59B23" opacity="0.92"/>
+  <header class="top-banner">
+    <svg class="bunting" viewBox="0 0 600 18" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,1 Q300,9 600,1" fill="none" stroke="#C4B5A5" stroke-width="1.4"/>
+      <polygon points="15,2 50,4 32,14" fill="#E04F54" opacity="0.92"/>
+      <polygon points="75,5 110,6 92,16" fill="#F59B23" opacity="0.92"/>
+      <polygon points="135,6 170,7 153,17" fill="#2E9375" opacity="0.92"/>
+      <polygon points="195,7 230,8 214,17" fill="#2474B5" opacity="0.92"/>
+      <polygon points="255,7 290,8 275,18" fill="#EC5C8A" opacity="0.92"/>
+      <polygon points="315,7 350,8 335,18" fill="#F59B23" opacity="0.92"/>
+      <polygon points="375,7 410,7 396,17" fill="#2474B5" opacity="0.92"/>
+      <polygon points="435,6 470,5 457,16" fill="#2E9375" opacity="0.92"/>
+      <polygon points="495,5 530,3 518,14" fill="#E04F54" opacity="0.92"/>
+      <polygon points="550,2 585,1 572,12" fill="#F59B23" opacity="0.92"/>
     </svg>
-  </div>
-
-  <header class="top-bar">
     <div class="top-bar-inner">
       <div class="brand" onclick="goStage(0)"><span class="brand-dot">28</span><span>建功校慶護照</span></div>
-      <button class="top-secret-chip" onclick="openSecretModal()">
-        <span class="key-anim"><i class="ic" data-icon="key"></i></span>
-        <span id="top-secret-lbl">彩蛋 0/3</span>
-      </button>
+      <div class="top-actions">
+        <button class="bgm-chip on" id="bgmBtn" onclick="toggleBgm()" aria-label="切換背景音樂與音效">
+          <span class="bgm-note" id="bgmIcon">🎵</span>
+          <span id="bgmLbl">音樂</span>
+        </button>
+        <button class="top-secret-chip" onclick="openSecretModal()">
+          <span class="key-anim"><i class="ic" data-icon="key"></i></span>
+          <span id="top-secret-lbl">0/3</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1050,30 +1096,33 @@
       </div>
     </section>
 
-    <!-- 4. 拍立得 -->
+    <!-- 4. 拍立得（先寫署名祝福 → 選相框 → 再拍照或上傳照片） -->
     <section id="stage-4" class="stage-panel">
       <div class="card">
         <span class="stage-tag" style="background: linear-gradient(135deg, #4AC9A4, #227E63);">STAGE 4｜限定拍立得＋祝福</span>
         <h2 class="stage-title">建功青春拍立得</h2>
-        <p class="stage-desc">可直接<b>開啟相機即時拍照</b>（預覽時就會顯示相框與祝福對話框），或上傳照片留念！</p>
+        <p class="stage-desc">先寫下祝福、挑好喜歡的相框，最後再拍照或上傳照片，開相機時就能直接預覽完整構圖！</p>
 
-        <button class="btn btn-primary" onclick="openCameraModal()"><i class="ic" data-icon="camera"></i> 開啟相機即時拍照</button>
-
-        <label class="form-label" for="photoInput">或上傳現有照片：</label>
-        <input type="file" id="photoInput" accept="image/*" class="text-input" style="padding:8px;" onchange="handlePhotoUpload(event)" />
-
+        <div class="step-head"><span class="step-num">1</span><span>寫下署名與 28 歲祝福</span></div>
         <label class="form-label" for="blessName">你的署名（例：國二小美 / 建功校友）</label>
         <input type="text" id="blessName" class="text-input" maxlength="16" placeholder="輸入名字或暱稱" oninput="syncBlessInputs('page')" />
 
         <label class="form-label" for="blessText">給建功 28 歲的祝福（會印在拍立得與徽章背面喔！）</label>
         <input type="text" id="blessText" class="text-input" maxlength="20" placeholder="例：建功 28 歲生日快樂！" oninput="syncBlessInputs('page')" />
 
-        <label class="form-label">挑選限定相框</label>
+        <div class="step-head"><span class="step-num">2</span><span>挑選限定相框</span></div>
         <div class="frame-grid">
           <div class="frame-choice selected" data-frame="frame_1" onclick="selectFrame('frame_1')">🔥 熱血應援框</div>
           <div class="frame-choice" data-frame="frame_2" onclick="selectFrame('frame_2')">🧋 粉嫩吃貨雷達框</div>
           <div class="frame-choice" data-frame="frame_3" onclick="selectFrame('frame_3')">🍃 酷帥九降風框</div>
           <div class="frame-choice locked" id="vip-frame-btn" data-frame="frame_vip" onclick="selectFrame('frame_vip')">🔒 貓貓慶生 VIP 框</div>
+        </div>
+
+        <div class="step-head"><span class="step-num">3</span><span>拍照或上傳照片</span></div>
+        <div class="photo-action-box">
+          <button class="btn btn-primary" onclick="openCameraModal()"><i class="ic" data-icon="camera"></i> 開啟相機即時拍照</button>
+          <div class="photo-or-div">── 或上傳自己的相片 ──</div>
+          <input type="file" id="photoInput" accept="image/*" class="text-input" style="padding:8px;" onchange="handlePhotoUpload(event)" />
         </div>
 
         <button class="btn btn-green" onclick="generatePolaroid()"><i class="ic" data-icon="check"></i> 確認生成與送出祝福</button>
@@ -1104,7 +1153,7 @@
         <div id="badge-unlocked-view" style="display:none;">
           <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
             <div class="flip-hint-bar" onclick="toggleBadgeFlip()"><i class="ic" data-icon="rotate"></i> 左右滑動或點一下徽章即可翻面</div>
-            <div class="ssr-toggle-bar" onclick="toggleSsrStyle()">✨ 樣式：<span id="ssr-mode-lbl">一般樣式</span>（點擊切換）</div>
+            <div class="ssr-toggle-bar locked" id="ssr-toggle-bar" onclick="toggleSsrStyle()">🔒 SSR 璀璨樣式（密語解鎖）</div>
           </div>
 
           <div class="badge-scene" id="badgeScene">
@@ -1368,6 +1417,168 @@
       });
     }
 
+    /* ===== 可愛背景音樂 ＋ 建功狂飆配樂＆音效引擎（純 Web Audio API，免外部音檔） ===== */
+    const SFX = (() => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      let ac = null, enabled = true, ducked = false, mode = 'campus', timer = null, step = 0, unlocked = false;
+
+      // 可愛校園輕快音樂盒／木琴旋律（C大調，118 BPM，每拍半音符步進）
+      const CAMPUS_LEAD = [
+        523.25, 0, 659.25, 783.99, 880.00, 0, 783.99, 659.25,
+        698.46, 0, 880.00, 783.99, 659.25, 0, 587.33, 0,
+        523.25, 659.25, 783.99, 1046.50, 987.77, 0, 880.00, 783.99,
+        698.46, 659.25, 587.33, 659.25, 523.25, 0, 0, 0
+      ];
+      const CAMPUS_BASS = [
+        261.63, 0, 0, 0, 329.63, 0, 0, 0,
+        349.23, 0, 0, 0, 392.00, 0, 0, 0,
+        220.00, 0, 0, 0, 261.63, 0, 0, 0,
+        349.23, 0, 392.00, 0, 261.63, 0, 0, 0
+      ];
+
+      // 建功狂飆動感街機配樂（148 BPM，活潑跳躍電玩風）
+      const GAME_LEAD = [
+        523.25, 659.25, 783.99, 1046.50, 783.99, 659.25, 783.99, 0,
+        587.33, 739.99, 880.00, 1174.66, 880.00, 783.99, 659.25, 0,
+        698.46, 880.00, 1046.50, 880.00, 783.99, 659.25, 587.33, 659.25,
+        783.99, 880.00, 987.77, 1046.50, 1046.50, 0, 783.99, 0
+      ];
+      const GAME_BASS = [
+        130.81, 0, 196.00, 0, 130.81, 0, 196.00, 0,
+        146.83, 0, 220.00, 0, 196.00, 0, 246.94, 0,
+        174.61, 0, 220.00, 0, 164.81, 0, 196.00, 0,
+        196.00, 0, 246.94, 0, 130.81, 196.00, 261.63, 0
+      ];
+
+      function ensureCtx() {
+        if (!AC) return null;
+        if (!ac) ac = new AC();
+        if (ac.state === 'suspended') ac.resume().catch(() => {});
+        return ac;
+      }
+
+      function tone(freq, dur, type, vol, delay = 0, slideTo = null) {
+        if (!enabled || !ac || ac.state !== 'running' || !freq) return;
+        const now = ac.currentTime + delay;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), now + dur);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain); gain.connect(ac.destination);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      }
+
+      function noiseHit(dur, vol, highpass = 3000) {
+        if (!enabled || !ac || ac.state !== 'running') return;
+        const len = Math.floor(ac.sampleRate * dur);
+        const buf = ac.createBuffer(1, len, ac.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+        const src = ac.createBufferSource(); src.buffer = buf;
+        const flt = ac.createBiquadFilter(); flt.type = 'highpass'; flt.frequency.value = highpass;
+        const g = ac.createGain(); g.gain.value = vol;
+        src.connect(flt); flt.connect(g); g.connect(ac.destination);
+        src.start();
+      }
+
+      function tick() {
+        if (!enabled || ducked || document.hidden || !ac || ac.state !== 'running') return;
+        if (mode === 'game') {
+          const idx = step % GAME_LEAD.length;
+          if (GAME_LEAD[idx]) tone(GAME_LEAD[idx], 0.14, 'triangle', 0.055);
+          if (GAME_BASS[idx]) tone(GAME_BASS[idx], 0.16, 'square', 0.022);
+          if (idx % 2 === 1) noiseHit(0.03, 0.018, 5200);
+          if (idx % 4 === 2) noiseHit(0.055, 0.025, 1800);
+        } else {
+          const idx = step % CAMPUS_LEAD.length;
+          if (CAMPUS_LEAD[idx]) {
+            tone(CAMPUS_LEAD[idx], 0.28, 'sine', 0.048);
+            tone(CAMPUS_LEAD[idx] * 2, 0.14, 'triangle', 0.012);
+          }
+          if (CAMPUS_BASS[idx]) tone(CAMPUS_BASS[idx], 0.36, 'triangle', 0.032);
+        }
+        step++;
+      }
+
+      function restartLoop() {
+        clearInterval(timer);
+        if (!enabled || ducked || !unlocked) return;
+        const intervalMs = mode === 'game' ? 195 : 255;
+        timer = setInterval(tick, intervalMs);
+      }
+
+      function updateBtnUI() {
+        const btn = $('bgmBtn'), ic = $('bgmIcon'), lbl = $('bgmLbl');
+        if (!btn) return;
+        btn.classList.toggle('on', enabled);
+        btn.classList.toggle('muted', !enabled);
+        ic.textContent = enabled ? (mode === 'game' ? '🎮' : '🎵') : '🔇';
+        lbl.textContent = enabled ? (mode === 'game' ? '配樂' : '音樂') : '靜音';
+      }
+
+      function unlock() {
+        if (!enabled) return;
+        ensureCtx();
+        if (!unlocked) {
+          unlocked = true;
+          restartLoop();
+          tick();
+        }
+        updateBtnUI();
+      }
+
+      function setMode(nextMode) {
+        if (mode === nextMode) return;
+        mode = nextMode; step = 0;
+        if (unlocked && enabled && !ducked) { restartLoop(); tick(); }
+        updateBtnUI();
+      }
+
+      function setDuck(isDucked) {
+        ducked = isDucked;
+        if (ducked) clearInterval(timer);
+        else if (unlocked && enabled) restartLoop();
+      }
+
+      function toggle() {
+        enabled = !enabled;
+        if (enabled) {
+          ensureCtx(); unlocked = true; restartLoop(); tick();
+          showToast('🎵 已開啟可愛背景音樂與遊戲音效');
+        } else {
+          clearInterval(timer);
+          showToast('🔇 已關閉背景音樂與音效');
+        }
+        updateBtnUI();
+      }
+
+      function onVisibility() {
+        if (!ac) return;
+        if (document.hidden) ac.suspend().catch(() => {});
+        else if (enabled) ac.resume().catch(() => {});
+      }
+
+      return {
+        unlock, setMode, setDuck, toggle, onVisibility, updateBtnUI,
+        swipe() { if (!enabled) return; ensureCtx(); tone(420, 0.075, 'sine', 0.07, 0, 740); },
+        coin() { if (!enabled) return; ensureCtx(); tone(987.77, 0.09, 'triangle', 0.085, 0); tone(1318.51, 0.16, 'sine', 0.09, 0.065); },
+        powerup() { if (!enabled) return; ensureCtx(); [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => tone(f, 0.14, 'triangle', 0.08, i * 0.055)); },
+        shieldBash() { if (!enabled) return; ensureCtx(); tone(300, 0.11, 'triangle', 0.10, 0, 660); noiseHit(0.06, 0.05, 1600); },
+        hit() { if (!enabled) return; ensureCtx(); tone(260, 0.18, 'sawtooth', 0.07, 0, 95); tone(180, 0.22, 'triangle', 0.08, 0.04, 75); },
+        warn() { if (!enabled) return; ensureCtx(); tone(880, 0.055, 'sine', 0.032, 0); tone(880, 0.055, 'sine', 0.028, 0.08); },
+        win() { if (!enabled) return; ensureCtx(); [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => tone(f, i === 3 ? 0.38 : 0.14, 'triangle', 0.095, i * 0.095)); },
+        gameOver() { if (!enabled) return; ensureCtx(); [440, 392, 349.23, 293.66].forEach((f, i) => tone(f, 0.18, 'triangle', 0.08, i * 0.11)); },
+        pop() { if (!enabled) return; ensureCtx(); tone(560, 0.07, 'sine', 0.07, 0, 880); },
+        shutter() { if (!enabled) return; ensureCtx(); noiseHit(0.055, 0.09, 2400); tone(1046.5, 0.10, 'sine', 0.05, 0.04, 1318.5); }
+      };
+    })();
+    function toggleBgm() { SFX.toggle(); }
+    ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => SFX.unlock(), { once: true }));
+
     /* ===== 狀態 ===== */
     const STORAGE_KEY = 'cksh28_passport_v1';
     let state = {
@@ -1384,6 +1595,7 @@
           state = { ...state, ...parsed, stamps: Array.isArray(parsed.stamps) ? parsed.stamps : [false, false, false, false], codes: { ...state.codes, ...(parsed.codes || {}) } };
         }
       } catch (e) {}
+      if (!state.codes.CK28SSR) state.isSsrStyle = false;
       if (!state.serialNo) {
         state.serialNo = `NO. CK28-${Math.floor(1000 + Math.random() * 9000)}`;
         state.fortuneIdx = Math.floor(Math.random() * FORTUNES.length);
@@ -1411,7 +1623,7 @@
         const p = $('stage-' + i); if (p) p.classList.toggle('active', i === n);
         const d = $('dock-' + i); if (d) d.classList.toggle('active', i === n);
       }
-      if (n !== 2) pauseGame(true);
+      if (n !== 2) { pauseGame(true); SFX.setMode('campus'); }
       if (n === 2 && !gameRunning) drawGameFrame();
       if (n === 5) renderBadgeView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1426,7 +1638,7 @@
       else goNextUnfinished();
     }
     function unlockStamp(index, label) {
-      if (!state.stamps[index]) { state.stamps[index] = true; saveState(); showToast(`🎉 獲得印章：${label}！`); }
+      if (!state.stamps[index]) { state.stamps[index] = true; saveState(); SFX.win(); showToast(`🎉 獲得印章：${label}！`); }
       else saveState();
     }
 
@@ -1454,7 +1666,7 @@
 
       const codeCount = Object.values(state.codes).filter(Boolean).length;
       $('home-secret-sub').textContent = `已解鎖 ${codeCount} / 3 個隱藏外掛`;
-      $('top-secret-lbl').textContent = `彩蛋 ${codeCount}/3`;
+      $('top-secret-lbl').textContent = `${codeCount}/3`;
 
       $('cat-switch-bar').classList.toggle('show', !!state.codes.CK28GO);
       $('use-cat-chk').checked = !!state.useCat;
@@ -1540,7 +1752,10 @@
       showToast(state.useCat ? '🐱 已切換為校慶貓貓！' : '已切回心理測驗角色');
       if (!gameRunning) drawGameFrame();
     }
-    function setPlayerLane(i) { playerLane = Math.max(0, Math.min(2, i)); }
+    function setPlayerLane(i) {
+      const next = Math.max(0, Math.min(2, i));
+      if (next !== playerLane) { playerLane = next; SFX.swipe(); }
+    }
 
     window.addEventListener('keydown', e => {
       if (currentStage !== 2 || !gameRunning || gamePaused) return;
@@ -1566,7 +1781,10 @@
       ptrStartX = null;
     });
     stageBox.addEventListener('pointercancel', () => { ptrStartX = null; });
-    document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(true); });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseGame(true);
+      SFX.onVisibility();
+    });
 
     function showOverlay(emoji, title, msg, primaryLabel, primaryFn, nextLabel, showHelp) {
       $('ov-emoji').textContent = emoji; $('ov-title').textContent = title; $('ov-msg').textContent = msg;
@@ -1605,7 +1823,7 @@
     }
     function openTutorial(mode) {
       tutMode = mode; tutPage = 0;
-      if (mode === 'resume') { gamePaused = true; cancelAnimationFrame(animId); }
+      if (mode === 'resume') { gamePaused = true; cancelAnimationFrame(animId); SFX.setMode('campus'); }
       renderTutorial(); $('tutorial-overlay').classList.remove('hidden');
     }
     function renderTutorial() {
@@ -1640,17 +1858,21 @@
       obstacles = []; collectibles = []; floatTexts = []; particles = [];
       spawnTimer = 1.2; itemTimer = 0.6; powerTimer = 7;
       gameRunning = true; gamePaused = false; lastTs = performance.now();
+      SFX.unlock(); SFX.setMode('game'); SFX.powerup();
       updateHud(); cancelAnimationFrame(animId); animId = requestAnimationFrame(gameLoop);
     }
     function pauseGame(showOv) {
       if (!gameRunning || gamePaused) return;
       gamePaused = true; cancelAnimationFrame(animId);
+      SFX.setMode('campus');
       if (showOv) showOverlay('⏸', '遊戲暫停', '準備好了就繼續！', '繼續遊戲 ▶', resumeGame, null, false);
     }
     function resumeGame() {
       $('game-overlay').classList.add('hidden'); $('tutorial-overlay').classList.add('hidden');
       if (!gameRunning) return;
-      gamePaused = false; lastTs = performance.now(); animId = requestAnimationFrame(gameLoop);
+      gamePaused = false; lastTs = performance.now();
+      SFX.setMode('game');
+      animId = requestAnimationFrame(gameLoop);
     }
 
     function updateHud() {
@@ -1679,6 +1901,7 @@
         let vx = (targetX - x0) / flight; vx = Math.max(-340, Math.min(340, vx));
         obstacles.push({ kind: 'food', emoji: pick(FOODS), x: x0, y: y0, vx, face: 1, warn: 0.8, r: 19, rot: 0, t: 0 });
       }
+      SFX.warn();
     }
     function spawnItem() {
       const lane = Math.floor(Math.random() * 3);
@@ -1724,11 +1947,11 @@
           if (d < magnetR && d > 1) { it.x += dx * Math.min(1, dt * 6); it.y += dy * Math.min(1, dt * 4); }
         }
         if (Math.hypot(it.x - playerX, it.y - PLAYER_Y) < 40) {
-          if (it.type === 'shield') { shieldTimer = 5; addFloatText(playerX, PLAYER_Y - 36, '🛡️ 護盾 5 秒!', '#38BDF8'); }
-          else if (it.type === 'magnet') { magnetTimer = 6; addFloatText(playerX, PLAYER_Y - 36, '🧲 磁鐵 6 秒!', '#A78BFA'); }
+          if (it.type === 'shield') { shieldTimer = 5; addFloatText(playerX, PLAYER_Y - 36, '🛡️ 護盾 5 秒!', '#38BDF8'); SFX.powerup(); }
+          else if (it.type === 'magnet') { magnetTimer = 6; addFloatText(playerX, PLAYER_Y - 36, '🧲 磁鐵 6 秒!', '#A78BFA'); SFX.powerup(); }
           else {
             const m = role === 'D' ? 1.5 : role === 'CAT' ? 1.3 : 1, pts = Math.round(25 * m);
-            score += pts; addFloatText(playerX, PLAYER_Y - 36, `🟢 +${pts}`, '#4ADE80');
+            score += pts; addFloatText(playerX, PLAYER_Y - 36, `🟢 +${pts}`, '#4ADE80'); SFX.coin();
           }
           spawnParticles(playerX, PLAYER_Y, '#4ADE80', 10); collectibles.splice(i, 1);
         } else if (it.y > H + 50) collectibles.splice(i, 1);
@@ -1742,10 +1965,11 @@
         if (ob.kind === 'food') ob.rot += dt * 9;
         if (ob.x < -40 || ob.x > W + 40 || ob.y > H + 60) { obstacles.splice(i, 1); continue; }
         if (Math.hypot(playerX - ob.x, PLAYER_Y - ob.y) < ob.r + 16) {
-          if (shieldTimer > 0) { addFloatText(ob.x, ob.y, '🛡️ 撞飛!', '#38BDF8'); spawnParticles(ob.x, ob.y, '#38BDF8', 8); obstacles.splice(i, 1); continue; }
+          if (shieldTimer > 0) { addFloatText(ob.x, ob.y, '🛡️ 撞飛!', '#38BDF8'); spawnParticles(ob.x, ob.y, '#38BDF8', 8); SFX.shieldBash(); obstacles.splice(i, 1); continue; }
           if (hitCooldown <= 0) {
             hearts--; hitCooldown = 1.0; shakeTimer = 0.35; score = Math.max(0, score - 15);
             addFloatText(ob.x, ob.y, '🔴 −1❤️ −15', '#EF4444'); spawnParticles(playerX, PLAYER_Y, '#EF4444', 12);
+            SFX.hit();
             obstacles.splice(i, 1);
             if (hearts <= 0) { endGame(); return; }
           }
@@ -1761,7 +1985,7 @@
         passNotified = true;
         if (Math.floor(score) > state.highScore) state.highScore = Math.floor(score);
         unlockStamp(1, '建功狂飆過關');
-        gamePaused = true; cancelAnimationFrame(animId);
+        gamePaused = true; cancelAnimationFrame(animId); SFX.setMode('campus');
         updateHud(); drawGameFrame();
         showOverlay('🎉', '第二關集章成功！', `你已達成校慶狂飆門檻（${Math.floor(score)} 分）！\n要繼續狂飆衝高分，還是前往下一關？`, '繼續狂飆 🔥', resumeGame, '前往第三關 ▶', false);
         return;
@@ -1772,6 +1996,7 @@
 
     function endGame() {
       gameRunning = false; gamePaused = false; cancelAnimationFrame(animId);
+      SFX.setMode('campus'); SFX.gameOver();
       const finalScore = Math.floor(score);
       if (finalScore > state.highScore) state.highScore = finalScore;
       saveState(); updateHud(); drawGameFrame();
@@ -1930,6 +2155,7 @@
       const btn = $('play-btn'), disc = $('vinyl-disc'), deck = $('vinyl-deck'), stage = $('vinyl-stage');
       if (!audioPlaying) {
         audioPlaying = true;
+        SFX.setDuck(true);
         disc.classList.add('playing'); deck.classList.add('playing'); stage.classList.add('playing');
         btn.textContent = '⏸ 暫停播放';
         if (!audioDemoMode) audioEl.play().catch(() => { audioDemoMode = true; });
@@ -1937,6 +2163,7 @@
         noteTimer = setInterval(spawnVinylNote, 950);
       } else {
         audioPlaying = false;
+        SFX.setDuck(false);
         disc.classList.remove('playing'); deck.classList.remove('playing'); stage.classList.remove('playing');
         btn.textContent = '▶ 播放主題曲';
         if (!audioDemoMode) audioEl.pause();
@@ -1945,6 +2172,7 @@
     }
     function tapCheer(e) {
       cheerCount++; $('cheer-num').textContent = Math.min(10, cheerCount);
+      SFX.pop();
       const h = document.createElement('div'); h.className = 'float-heart';
       h.textContent = pick(['❤️', '🧡', '✨', '🎶', '🎉']);
       h.style.left = (e.clientX || window.innerWidth / 2) + 'px'; h.style.top = (e.clientY || window.innerHeight / 2) + 'px';
@@ -1995,7 +2223,7 @@
     function handlePhotoUpload(e) {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => { const img = new Image(); img.onload = () => { uploadedImg = img; showToast('📷 照片載入完成！'); liveUpdatePreview(); }; img.src = ev.target.result; };
+      reader.onload = ev => { const img = new Image(); img.onload = () => { uploadedImg = img; SFX.pop(); showToast('📷 照片載入完成！'); liveUpdatePreview(); }; img.src = ev.target.result; };
       reader.readAsDataURL(file);
     }
 
@@ -2046,6 +2274,7 @@
     function captureCameraPhoto() {
       const video = $('camVideo'), flash = $('camFlash');
       flash.classList.remove('pop'); void flash.offsetWidth; flash.classList.add('pop');
+      SFX.shutter();
 
       const c = document.createElement('canvas');
       c.width = video.videoWidth || 720; c.height = video.videoHeight || 960;
@@ -2195,7 +2424,13 @@
     }
 
     function toggleSsrStyle() {
+      if (!state.codes.CK28SSR) {
+        showToast('🔒 請先輸入實體「翻翻樂」彩蛋密語解鎖 SSR 璀璨徽章！');
+        openSecretModal();
+        return;
+      }
       state.isSsrStyle = !state.isSsrStyle; saveState(); renderBadgeView();
+      SFX.pop();
       showToast(state.isSsrStyle ? '✨ 已切換為 SSR 貓貓璀璨樣式' : '🛡️ 已切換為一般心理測驗角色樣式');
     }
     function renderBadgeView() {
@@ -2207,8 +2442,20 @@
       }
       $('badge-locked-view').style.display = 'none'; $('badge-unlocked-view').style.display = 'block';
 
-      const isSsr = state.isSsrStyle, rKey = isSsr ? 'CAT' : (state.role || 'A'), role = ROLES[rKey];
-      $('ssr-mode-lbl').textContent = isSsr ? 'SSR 貓貓璀璨樣式' : '一般樣式';
+      const ssrUnlocked = !!state.codes.CK28SSR;
+      if (!ssrUnlocked && state.isSsrStyle) state.isSsrStyle = false;
+      const isSsr = ssrUnlocked && !!state.isSsrStyle;
+      const rKey = isSsr ? 'CAT' : (state.role || 'A'), role = ROLES[rKey];
+
+      const ssrBar = $('ssr-toggle-bar');
+      if (ssrBar) {
+        ssrBar.classList.toggle('locked', !ssrUnlocked);
+        ssrBar.classList.toggle('unlocked', ssrUnlocked);
+        ssrBar.textContent = ssrUnlocked
+          ? `✨ 樣式：${isSsr ? 'SSR 貓貓璀璨樣式' : '一般樣式'}（點擊切換）`
+          : '🔒 SSR 璀璨樣式（密語解鎖）';
+      }
+
       $('badge-flipper').classList.toggle('ssr', isSsr);
       if (!isSsr) { $('badge-front').style.borderColor = role.color; $('badge-back').style.borderColor = role.color; }
       else { $('badge-front').style.borderColor = ''; $('badge-back').style.borderColor = ''; }
@@ -2229,7 +2476,7 @@
     function drawStoryCardCanvas(useExternal) {
       const c = $('exportCanvas'); c.width = 720; c.height = 1280;
       const g = c.getContext('2d');
-      const isSsr = state.isSsrStyle, rKey = isSsr ? 'CAT' : (state.role || 'A'), role = ROLES[rKey];
+      const isSsr = !!(state.codes.CK28SSR && state.isSsrStyle), rKey = isSsr ? 'CAT' : (state.role || 'A'), role = ROLES[rKey];
       const fortune = FORTUNES[state.fortuneIdx % FORTUNES.length];
       const codeCount = Object.values(state.codes).filter(Boolean).length;
 
@@ -2286,6 +2533,7 @@
       const url = drawStoryCardCanvas(true);
       $('badgeOutputImg').src = url; $('badgeDownloadLink').href = url;
       $('badge-img-box').style.display = 'block';
+      SFX.shutter();
       showToast('📸 9:16 分享卡已生成，長按儲存發限動！');
     }
 
@@ -2294,15 +2542,15 @@
     function closeSecretModal() { $('secretModal').classList.remove('open'); }
     function submitSecretCode() {
       const val = ($('secretInput').value || '').trim().toUpperCase();
-      if (val === 'CKSH28GO' || val === 'CK28GO') { state.codes.CK28GO = true; state.useCat = true; saveState(); showToast('🐱 解鎖成功！已切換為校慶貓貓'); closeSecretModal(); }
-      else if (val === 'VIP28' || val === 'CK28VIP') { state.codes.CK28VIP = true; saveState(); selectFrame('frame_vip'); showToast('🐱 解鎖成功！已開啟貓貓 VIP 框'); closeSecretModal(); }
-      else if (val === 'SSR28' || val === 'CK28SSR') { state.codes.CK28SSR = true; state.isSsrStyle = true; saveState(); if (currentStage === 5) renderBadgeView(); showToast('🌟 解鎖成功！徽章已解鎖璀璨 SSR 樣式'); closeSecretModal(); }
-      else showToast('❌ 密語不正確，請再試一次！');
+      if (val === 'CKSH28GO' || val === 'CK28GO') { state.codes.CK28GO = true; state.useCat = true; saveState(); SFX.win(); showToast('🐱 解鎖成功！已切換為校慶貓貓'); closeSecretModal(); }
+      else if (val === 'VIP28' || val === 'CK28VIP') { state.codes.CK28VIP = true; saveState(); SFX.win(); selectFrame('frame_vip'); showToast('🐱 解鎖成功！已開啟貓貓 VIP 框'); closeSecretModal(); }
+      else if (val === 'SSR28' || val === 'CK28SSR') { state.codes.CK28SSR = true; state.isSsrStyle = true; saveState(); SFX.win(); if (currentStage === 5) renderBadgeView(); showToast('🌟 解鎖成功！徽章已解鎖璀璨 SSR 樣式'); closeSecretModal(); }
+      else { SFX.hit(); showToast('❌ 密語不正確，請再試一次！'); }
       $('secretInput').value = '';
     }
 
     /* ===== 初始化 ===== */
-    hydrateIcons(); loadDockImages();
+    hydrateIcons(); loadDockImages(); SFX.updateBtnUI();
     loadState(); preloadAssets(); initMusicStage(); renderQuiz(); refreshAllUI();
     showStartOverlay(); drawGameFrame(); initBadgeDraggable(); applyBadge(0);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawGameFrame(); liveUpdatePreview(); });
