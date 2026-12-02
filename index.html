@@ -87,17 +87,17 @@
     .ic { display: inline-flex; align-items: center; justify-content: center; line-height: 0; }
     .ico { width: 1.2em; height: 1.2em; }
 
-    /* ---------- 精簡整合上方橫 Banner（彩旗＋標題＋音效＋彩蛋一體） ---------- */
+    /* ---------- 精簡整合上方橫 Banner（彩旗＋主視覺LOGO＋說明＋音效＋彩蛋一體） ---------- */
     .top-banner {
       position: sticky; top: 0; z-index: 120;
-      background: rgba(255, 250, 242, 0.88);
+      background: rgba(255, 250, 242, 0.90);
       backdrop-filter: blur(18px) saturate(1.35); -webkit-backdrop-filter: blur(18px) saturate(1.35);
       border-bottom: 1.5px solid rgba(201, 78, 61, 0.12);
-      box-shadow: 0 4px 14px rgba(139, 69, 45, 0.06);
+      box-shadow: 0 4px 14px rgba(139, 69, 45, 0.07);
       overflow: hidden;
     }
     .bunting {
-      width: 104%; height: 11px; margin-left: -2%; display: block;
+      width: 104%; height: 10px; margin-left: -2%; display: block;
       transform-origin: top center; pointer-events: none;
       animation: buntingSway 4.8s ease-in-out infinite;
     }
@@ -108,19 +108,41 @@
     .top-bar-inner {
       max-width: 480px; margin: 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 3px 12px 6px;
+      padding: 4px 12px 7px;
     }
     .brand {
-      display: flex; align-items: center; gap: 7px; font-weight: 900; font-size: 14.5px;
-      color: var(--blue-d); letter-spacing: 0.4px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+      cursor: pointer; text-align: left;
+    }
+    .banner-logo {
+      height: 38px; max-width: 104px; width: auto; object-fit: contain; flex-shrink: 0; display: block;
+      filter: drop-shadow(0 2px 5px rgba(181, 72, 58, 0.16));
+      transition: transform 0.2s var(--spring);
+    }
+    .brand:active .banner-logo { transform: scale(0.94); }
+    .banner-logo-fb {
+      display: none; align-items: center; gap: 6px; flex-shrink: 0;
     }
     .brand-dot {
-      width: 24px; height: 24px; border-radius: 8px;
+      width: 28px; height: 28px; border-radius: 9px;
       background: linear-gradient(135deg, #F59B23, #D94B4B);
       color: #fff; display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 900; letter-spacing: 0;
+      font-size: 13px; font-weight: 900; letter-spacing: 0; flex-shrink: 0;
       box-shadow: 0 3px 8px rgba(217, 75, 75, 0.30), inset 0 1.5px 2px rgba(255,255,255,0.45);
       animation: badgeWobble 4.5s ease-in-out infinite;
+    }
+    .banner-fb-title {
+      font-family: var(--font-display); font-weight: 900; font-size: 14.5px;
+      color: var(--blue-d); letter-spacing: 0.4px; white-space: nowrap;
+    }
+    .banner-meta { min-width: 0; flex: 1; line-height: 1.25; }
+    .banner-date {
+      font-size: 11px; font-weight: 900; color: var(--green-d);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .banner-sub {
+      font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 1px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     @keyframes badgeWobble {
       0%, 84%, 100% { transform: rotate(0deg) scale(1); }
@@ -128,13 +150,13 @@
       93% { transform: rotate(8deg) scale(1.05); }
       97% { transform: rotate(-4deg) scale(1.02); }
     }
-    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .bgm-chip {
-      display: inline-flex; align-items: center; gap: 4px;
+      display: inline-flex; align-items: center; gap: 3px;
       background: #FFFDF9; border: 1.5px solid rgba(36, 116, 181, 0.22);
-      border-radius: 999px; padding: 3.5px 9px; cursor: pointer;
-      font-size: 11.5px; font-weight: 800; color: var(--blue-d);
-      box-shadow: 0 2px 7px rgba(36, 116, 181, 0.10);
+      border-radius: 999px; padding: 4px 8px; cursor: pointer;
+      font-size: 11px; font-weight: 800; color: var(--blue-d);
+      box-shadow: 0 2px 6px rgba(36, 116, 181, 0.10);
       transition: transform 0.18s var(--spring), background 0.2s, border-color 0.2s;
     }
     .bgm-chip.on {
@@ -148,12 +170,12 @@
     .bgm-note { display: inline-block; }
     .bgm-chip.on .bgm-note { animation: iconBeat 1.5s ease-in-out infinite; }
     .top-secret-chip {
-      display: inline-flex; align-items: center; gap: 4px;
+      display: inline-flex; align-items: center; gap: 3px;
       background: linear-gradient(135deg, #FFF7E0, #FFE9B8);
       border: 1.5px solid rgba(245, 155, 35, 0.45);
-      border-radius: 999px; padding: 3.5px 10px; cursor: pointer;
-      font-size: 11.5px; font-weight: 800; color: #9A4A0A;
-      box-shadow: 0 2px 8px rgba(245, 155, 35, 0.14);
+      border-radius: 999px; padding: 4px 9px; cursor: pointer;
+      font-size: 11px; font-weight: 800; color: #9A4A0A;
+      box-shadow: 0 2px 7px rgba(245, 155, 35, 0.14);
       transition: transform 0.18s var(--spring);
     }
     .top-secret-chip:hover { transform: translateY(-1px) scale(1.03); }
@@ -166,13 +188,17 @@
       95% { transform: rotate(-8deg); }
     }
 
-    .app-wrap { max-width: 480px; margin: 0 auto; padding: 10px 14px 24px; }
+    .app-wrap { max-width: 480px; margin: 0 auto; padding: 12px 14px 24px; }
 
     .stage-panel { display: none; }
     .stage-panel.active { display: block; animation: stageEnter 0.36s var(--spring); }
     @keyframes stageEnter {
       from { opacity: 0; transform: translateY(14px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+      50% { transform: translateY(-6px) rotate(0.6deg); }
     }
 
     /* ---------- 卡片與標題 ---------- */
@@ -231,58 +257,6 @@
     .btn-outline:active { box-shadow: 0 1px 0 #DFCEBC; }
     .btn-row { display: flex; gap: 10px; margin-top: 10px; }
     .btn-sm { padding: 9px 13px; font-size: 13.5px; border-radius: 14px; }
-
-    /* ---------- 首頁 Hero（精簡俐落、無冗餘護照盒） ---------- */
-    .hero-banner {
-      text-align: center; padding: 20px 16px 18px; overflow: hidden;
-      background: linear-gradient(165deg, rgba(255,255,255,0.96) 0%, rgba(255,247,235,0.94) 100%);
-    }
-    .hero-banner::before {
-      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7px;
-      background: linear-gradient(90deg, #E04F54, #F59B23, #2E9375, #2474B5, #EC5C8A);
-      background-size: 200% 100%;
-      animation: ribbonFlow 5s linear infinite;
-    }
-    @keyframes ribbonFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
-
-    .hero-date-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(46, 147, 117, 0.12); border: 1.5px solid rgba(46, 147, 117, 0.22);
-      color: var(--green-d); font-size: 12px; font-weight: 800; padding: 5px 13px; border-radius: 999px; margin-bottom: 8px;
-    }
-    .hero-date-pill .ic { animation: spinSlow 6s linear infinite; }
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-    .hero-logo-stage {
-      position: relative; display: flex; align-items: center; justify-content: center;
-      margin: 2px auto 6px; min-height: 92px;
-    }
-    .hero-logo {
-      max-width: 245px; max-height: 118px; object-fit: contain; display: block;
-      filter: drop-shadow(0 8px 14px rgba(181, 72, 58, 0.14));
-      animation: heroFloat 3.6s ease-in-out infinite;
-    }
-    @keyframes heroFloat {
-      0%, 100% { transform: translateY(0) rotate(-0.6deg); }
-      50% { transform: translateY(-6px) rotate(0.6deg); }
-    }
-    .hero-spark {
-      position: absolute; pointer-events: none; font-size: 17px;
-      animation: sparkPop 2.4s ease-in-out infinite;
-    }
-    .hero-spark.s1 { top: 4px; left: 10%; color: #F59B23; animation-delay: 0s; }
-    .hero-spark.s2 { top: 14px; right: 10%; color: #EC5C8A; font-size: 15px; animation-delay: 0.8s; }
-    .hero-spark.s3 { bottom: 6px; left: 16%; color: #2474B5; font-size: 13px; animation-delay: 1.5s; }
-    @keyframes sparkPop {
-      0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.45; }
-      50% { transform: scale(1.25) rotate(18deg); opacity: 1; }
-    }
-    .hero-fallback {
-      display: none; font-size: 30px; font-weight: 900; letter-spacing: 3px;
-      margin: 6px 0; color: var(--blue-d);
-      animation: heroFloat 3.6s ease-in-out infinite;
-    }
-    .hero-sub { font-size: 13px; color: var(--muted); margin: 4px 0 0; line-height: 1.65; }
 
     /* ---------- 首頁四關活潑圖塊 ---------- */
     .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 13px; }
@@ -896,7 +870,17 @@
       <polygon points="550,2 585,1 572,12" fill="#F59B23" opacity="0.92"/>
     </svg>
     <div class="top-bar-inner">
-      <div class="brand" onclick="goStage(0)"><span class="brand-dot">28</span><span>建功校慶護照</span></div>
+      <div class="brand" onclick="goStage(0)">
+        <img id="heroLogoImg" class="banner-logo" alt="建功28 意氣風發" />
+        <div id="heroLogoFallback" class="banner-logo-fb">
+          <span class="brand-dot">28</span>
+          <span class="banner-fb-title">建功28</span>
+        </div>
+        <div class="banner-meta">
+          <div class="banner-date">115.12.11｜28週年校慶</div>
+          <div class="banner-sub">集滿 4 章領雙面數位徽章</div>
+        </div>
+      </div>
       <div class="top-actions">
         <button class="bgm-chip on" id="bgmBtn" onclick="toggleBgm()" aria-label="切換背景音樂與音效">
           <span class="bgm-note" id="bgmIcon">🎵</span>
@@ -912,20 +896,8 @@
 
   <main class="app-wrap">
 
-    <!-- 0. 首頁（移除冗餘冒險護照，進度與狀態整合至底部選單欄） -->
+    <!-- 0. 首頁（主視覺已整合至最上方橫 Banner，進度整合至底部選單欄） -->
     <section id="stage-0" class="stage-panel active">
-      <div class="card hero-banner">
-        <div class="hero-date-pill"><i class="ic" data-icon="sparkle"></i><span>115.12.11｜新竹市立建功高中 28 週年校慶</span></div>
-        <div class="hero-logo-stage">
-          <span class="hero-spark s1" aria-hidden="true">✦</span>
-          <span class="hero-spark s2" aria-hidden="true">✦</span>
-          <span class="hero-spark s3" aria-hidden="true">✧</span>
-          <img id="heroLogoImg" class="hero-logo" alt="建功28 意氣風發" />
-          <h1 id="heroLogoFallback" class="hero-fallback">建功 28 意氣風發</h1>
-        </div>
-        <p class="hero-sub">解鎖紅磚校舍的青春密碼，集滿 4 枚印章領取專屬雙面數位徽章！</p>
-      </div>
-
       <div class="hub-grid">
         <div class="hub-tile t-blue" id="hub-tile-1" onclick="goStage(1)">
           <span class="hub-badge-dot" id="hub-dot-1">未完成</span>
@@ -1397,7 +1369,7 @@
 
       const heroImg = $('heroLogoImg'), fallback = $('heroLogoFallback');
       heroImg.onload = () => { fallback.style.display = 'none'; };
-      heroImg.onerror = () => { heroImg.style.display = 'none'; fallback.style.display = 'block'; };
+      heroImg.onerror = () => { heroImg.style.display = 'none'; fallback.style.display = 'inline-flex'; };
       heroImg.src = CONFIG.LOGO_PATH;
 
       Object.keys(CONFIG.ROLE_IMAGES).forEach(key => {
