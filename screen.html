@@ -220,6 +220,13 @@
       font-size: clamp(13px, 1.1vw, 16px); font-weight: 800; color: var(--brick-d);
       margin-top: 6px;
     }
+    .spot-photo {
+      height: 112px; width: auto; max-width: 100px; object-fit: cover; flex-shrink: 0;
+      border-radius: 12px; border: 3px solid #fff;
+      box-shadow: 0 8px 18px rgba(139, 69, 45, 0.22);
+      display: none;
+    }
+    .spot-photo.show { display: block; }
 
     .bless-grid {
       flex: 1; min-height: 0;
@@ -233,6 +240,17 @@
       box-shadow: 0 7px 16px rgba(139, 69, 45, 0.08);
       position: relative; overflow: hidden;
       animation: cardPop 0.45s var(--spring) backwards;
+    }
+    .note-card.has-photo { flex-direction: row; align-items: center; gap: 12px; padding: 10px 13px; }
+    .note-photo-box {
+      height: 100%; max-height: 112px; aspect-ratio: 3 / 4; flex-shrink: 0;
+      border-radius: 11px; overflow: hidden; border: 2.5px solid #fff;
+      box-shadow: 0 5px 12px rgba(46, 37, 32, 0.16); background: #fff;
+    }
+    .note-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .note-photo-meta {
+      flex: 1; min-width: 0; height: 100%;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .note-card:nth-child(1) { background: linear-gradient(150deg, #FFFDF7, #FFF3D8); transform: rotate(-0.5deg); }
     .note-card:nth-child(2) { background: linear-gradient(150deg, #FFFDF9, #FFEBF1); transform: rotate(0.5deg); animation-delay: 0.05s; }
@@ -442,6 +460,7 @@
           <div class="spot-quote" id="spotQuote">「建功 28 歲生日快樂！意氣風發！」</div>
           <div class="spot-author" id="spotAuthor">— 建功校慶貓神｜傳說級二八校慶貓神</div>
         </div>
+        <img id="spotPhoto" class="spot-photo" alt="拍立得祝福照片" />
       </div>
 
       <div class="bless-grid" id="blessGrid"></div>
@@ -471,7 +490,7 @@
     const $ = id => document.getElementById(id);
 
     const CONFIG = {
-      GAS_URL: 'https://script.google.com/macros/s/AKfycbxjITI4hWGAB0ZBFwYa4F8b9f0NkXVdIS84LuxlSfQ83RV8cReTrjAGPFKI_NHlDOlt/exec',
+      GAS_URL: 'https://script.google.com/macros/s/AKfycbz9sHOR44lGvpfQ3aL5ljZHHcGDO6eJzhGahaanegYbq3C6caZX0a3aIz0tHerFajjk/exec',
       BG_PATH: './assets/bg.png',
       LOGO_PATH: './assets/logo.png',
       POLL_SEC: 10,
@@ -631,16 +650,27 @@
       else document.exitFullscreen && document.exitFullscreen().catch(() => {});
     }
 
-    /* ---------- 渲染左半：焦點祝福 ＋ 便利貼牆 ---------- */
+    function isValidPhotoSrc(src) {
+      return typeof src === 'string' && (/^data:image\//.test(src) || /^https?:\/\//.test(src));
+    }
+
+    /* ---------- 渲染左半：焦點祝福 ＋ 便利貼／拍立得祝福牆 ---------- */
     function renderSpotlight(animate) {
       if (!blessings.length) return;
       const item = blessings[spotIdx % blessings.length];
-      const card = $('spotlightCard');
+      const card = $('spotlightCard'), photoEl = $('spotPhoto');
       const apply = () => {
+        const hasPhoto = isValidPhotoSrc(item.photo);
         $('spotAvatar').innerHTML = avatarHtml(item.role);
-        $('spotTag').textContent = spotIdx === 0 ? '✨ 最新登場祝福' : `✨ 精選祝福 #${(spotIdx % blessings.length) + 1}`;
-        $('spotQuote').textContent = `「${item.blessing}」`;
+        $('spotTag').textContent = hasPhoto
+          ? (spotIdx === 0 ? '📸 最新拍立得祝福' : `📸 拍立得祝福 #${(spotIdx % blessings.length) + 1}`)
+          : (spotIdx === 0 ? '✨ 最新登場祝福' : `✨ 精選祝福 #${(spotIdx % blessings.length) + 1}`);
+        $('spotQuote').textContent = item.blessing ? `「${item.blessing}」` : '「建功 28 歲生日快樂！」';
         $('spotAuthor').textContent = `— ${item.name || '建功人'}${item.role ? '｜' + item.role : ''}`;
+        if (photoEl) {
+          if (hasPhoto) { photoEl.src = item.photo; photoEl.classList.add('show'); }
+          else { photoEl.classList.remove('show'); photoEl.removeAttribute('src'); }
+        }
         card.classList.remove('switching');
       };
       if (animate) { card.classList.add('switching'); setTimeout(apply, 220); }
@@ -657,6 +687,20 @@
 
       grid.innerHTML = slice.map(b => {
         const r = roleInfo(b.role);
+        const hasPhoto = isValidPhotoSrc(b.photo);
+        if (hasPhoto) {
+          return `
+            <div class="note-card has-photo">
+              <div class="note-photo-box"><img src="${escapeHtml(b.photo)}" alt="${escapeHtml(b.name || '拍立得祝福')}" /></div>
+              <div class="note-photo-meta">
+                <div class="note-quote" style="font-size:clamp(13px,1.1vw,16px);">📸 拍立得祝福</div>
+                <div class="note-foot" style="flex-direction:column; align-items:flex-start; gap:4px; margin-top:auto;">
+                  <span>— ${escapeHtml(b.name || '建功人')}</span>
+                  <span class="note-role">${r.emoji} ${escapeHtml(b.role || '建功人')}</span>
+                </div>
+              </div>
+            </div>`;
+        }
         return `
           <div class="note-card">
             <div class="note-quote">「${escapeHtml(b.blessing)}」</div>
@@ -727,13 +771,13 @@
           let celebrated = false;
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
             isLiveSynced = true;
-            const fresh = data.blessings.filter(b => b && b.blessing).slice(0, 30);
-            const sig = fresh[0] ? `${fresh[0].name}|${fresh[0].blessing}|${fresh.length}` : '';
+            const fresh = data.blessings.filter(b => b && (b.blessing || isValidPhotoSrc(b.photo)) && b.wallMode !== 'none').slice(0, 30);
+            const sig = fresh[0] ? `${fresh[0].name}|${fresh[0].blessing}|${fresh[0].photo ? 1 : 0}|${fresh.length}` : '';
             if (lastBlessSig && sig !== lastBlessSig) {
               spotIdx = 0; gridPage = 0; celebrated = true;
             }
             lastBlessSig = sig;
-            blessings = fresh;
+            if (fresh.length) blessings = fresh;
           }
           if (data && Array.isArray(data.leaderboard) && data.leaderboard.length) {
             isLiveSynced = true;
