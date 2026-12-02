@@ -35,25 +35,16 @@
       overflow-x: hidden;
     }
 
-    /* 全站背景自動支援 bg.png 或 bg.jpg */
     .bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background-color: var(--paper);
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      position: fixed; inset: 0; z-index: -2;
+      background-color: var(--paper); background-size: cover; background-position: center; background-repeat: no-repeat;
     }
     .bg-veil {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
+      position: fixed; inset: 0; z-index: -1;
       background: linear-gradient(180deg, rgba(253, 248, 241, 0.70) 0%, rgba(253, 248, 241, 0.82) 55%, rgba(253, 248, 241, 0.90) 100%);
       backdrop-filter: blur(2px);
     }
 
-    /* 全站微動態（浮動呼吸感） */
     @keyframes floatGentle {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-3px); }
@@ -62,51 +53,24 @@
 
     .bunting { width: 100%; height: 22px; display: block; }
 
-    /* 頂部精簡導覽列（只留回首頁按鈕） */
     .top-bar {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: rgba(253, 248, 241, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(36, 41, 51, 0.08);
-      padding: 6px 14px;
+      position: sticky; top: 0; z-index: 120;
+      background: rgba(253, 248, 241, 0.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(36, 41, 51, 0.08); padding: 6px 14px;
     }
-    .top-bar-inner {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .top-bar-inner { max-width: 480px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
     .brand-home-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff;
-      border: 1.5px solid rgba(35, 104, 162, 0.22);
-      border-radius: 999px;
-      padding: 5px 12px 5px 8px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--blue);
+      display: inline-flex; align-items: center; gap: 6px; background: #fff;
+      border: 1.5px solid rgba(35, 104, 162, 0.22); border-radius: 999px; padding: 5px 12px 5px 8px;
+      cursor: pointer; font-family: inherit; font-size: 12.5px; font-weight: 800; color: var(--blue);
       box-shadow: 0 3px 10px rgba(35, 104, 162, 0.08);
-      transition: transform 0.15s;
     }
     .brand-home-btn:active { transform: scale(0.96); }
 
     .svg-ico { width: 17px; height: 17px; display: inline-block; vertical-align: middle; flex-shrink: 0; }
     .svg-ico-lg { width: 22px; height: 22px; }
 
-    /* 一頁式超緊湊容器（免上下滑動） */
-    .app-wrap {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 8px 12px 20px;
-    }
+    .app-wrap { max-width: 480px; margin: 0 auto; padding: 8px 12px 20px; }
 
     .stage-panel { display: none; animation: fadeUp 0.25s ease; }
     .stage-panel.active { display: block; }
@@ -116,13 +80,9 @@
     }
 
     .card {
-      background: var(--glass-strong);
-      backdrop-filter: blur(12px);
-      border-radius: var(--radius);
-      padding: 14px 14px;
-      box-shadow: var(--shadow);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      margin-bottom: 10px;
+      background: var(--glass-strong); backdrop-filter: blur(12px);
+      border-radius: var(--radius); padding: 14px 14px; box-shadow: var(--shadow);
+      border: 1.5px solid rgba(255, 255, 255, 0.9); margin-bottom: 10px;
     }
 
     .stage-tag {
@@ -147,7 +107,7 @@
     .btn-outline { background: rgba(255,255,255,0.9); color: var(--ink); border: 1.5px solid #CBD5E1; box-shadow: none; }
     .btn-row { display: flex; gap: 8px; margin-top: 8px; }
 
-    /* 首頁極致緊湊版（一眼看完） */
+    /* 首頁 */
     .hero-banner { text-align: center; padding: 10px 10px 8px; }
     .hero-logo { max-width: 210px; max-height: 90px; object-fit: contain; display: block; margin: 0 auto 4px; }
     .hero-fallback { display: none; font-size: 26px; font-weight: 900; letter-spacing: 2px; margin: 2px 0; }
@@ -225,7 +185,7 @@
     .role-title-chip { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; color: #fff; margin-bottom: 4px; }
     .role-skill-pill { background: #FFFBEB; border: 1.5px solid #FDE68A; color: #92400E; border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 600; margin-top: 8px; text-align: left; }
 
-    /* 建功狂飆教學與全螢幕街機 */
+    /* 建功狂飆街機 */
     .game-shell { border-radius: 18px; overflow: hidden; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2); border: 2px solid #1E293B; background: #1E293B; }
     .game-hud { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #0F172A, #1E293B); color: #fff; padding: 8px 12px; font-size: 12.5px; font-weight: 800; }
     .hud-goal-bar { height: 4px; background: #334155; width: 100%; }
@@ -297,7 +257,7 @@
     .polaroid-preview-box.show { display: block; }
     .polaroid-preview-box img { width: 100%; max-width: 280px; border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,0.16); }
 
-    /* 3D 雙面徽章與高雅淺色 SSR 切換開關 */
+    /* 3D 雙面徽章（改為觸控/滑鼠拖曳旋轉，徹底修復背透 Bug） */
     .flip-hint-bar {
       display: inline-flex; align-items: center; gap: 5px; background: #FEF3C7; color: #92400E;
       font-size: 11px; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; cursor: pointer;
@@ -306,13 +266,13 @@
       display: inline-flex; align-items: center; gap: 8px; background: #F1F5F9; border: 1.5px solid #CBD5E1;
       padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 10px; cursor: pointer;
     }
-    .badge-scene { perspective: 1200px; width: 254px; height: 360px; margin: 2px auto 12px; cursor: pointer; }
+    .badge-scene { perspective: 1200px; width: 254px; height: 360px; margin: 2px auto 12px; cursor: grab; touch-action: none; }
+    .badge-scene:active { cursor: grabbing; }
     .badge-flipper {
       width: 100%; height: 100%; position: relative;
       transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.15s ease-out;
     }
-    .badge-flipper.flipped { transform: rotateY(180deg); }
 
     .badge-face {
       position: absolute; inset: 0; border-radius: 22px; padding: 16px 14px;
@@ -321,7 +281,6 @@
       box-shadow: 0 14px 32px rgba(36, 41, 51, 0.18);
     }
 
-    /* 一般樣式與高雅淺色 SSR 樣式（清晰好閱讀） */
     .badge-front { background: linear-gradient(145deg, #FFFFFF 0%, #FFF7ED 55%, #E0F2FE 100%); border: 3.5px solid var(--blue); color: var(--ink); }
     .badge-flipper.ssr .badge-front {
       border: 3.5px solid #A855F7;
@@ -435,7 +394,6 @@
     <polygon points="550,4 585,2 572,17" fill="#D94B4B" opacity="0.9"/>
   </svg>
 
-  <!-- 頂部僅留首頁按鈕 -->
   <header class="top-bar">
     <div class="top-bar-inner">
       <button class="brand-home-btn" onclick="goStage(0)">
@@ -448,7 +406,7 @@
 
   <main class="app-wrap">
 
-    <!-- 0. 首頁（超緊湊一眼看完） -->
+    <!-- 0. 首頁 -->
     <section id="stage-0" class="stage-panel active">
       <div class="card hero-banner floating">
         <div class="hero-date-pill">
@@ -550,7 +508,7 @@
       </div>
     </section>
 
-    <!-- 2. 建功狂飆（全螢幕、無邊框純角色、滑鼠手指順滑滑動） -->
+    <!-- 2. 建功狂飆（全螢幕、無邊框純角色、滑動切換、互動教學彈窗） -->
     <section id="stage-2" class="stage-panel">
       <div class="card" style="padding:12px;">
         <span class="stage-tag" style="background: var(--orange);">STAGE 2｜校園衝刺街機</span>
@@ -558,13 +516,6 @@
         <p class="stage-desc" style="margin-bottom:8px;">
           躲避人潮！撐過 <b>25 秒</b>或達 <b>150 分</b>過關。
         </p>
-
-        <!-- 教學說明 -->
-        <div style="background:#FFFBEB; border:1.5px solid #F59E0B; border-radius:12px; padding:10px 12px; margin-bottom:10px; font-size:12px; line-height:1.5; color:#78350F;">
-          <div style="font-weight:900; margin-bottom:2px; color:#B45309;">📖 遊戲玩法：</div>
-          <div>• <b>操作方式：</b> 直接用<b>滑鼠或手指在畫面左右滑動</b>即可無縫切換車道！</div>
-          <div>• <b>道具：</b> 👕 護盾 5s ｜ 🛍️ 麻布袋吸分 ｜ 🐱 貓咪補血。</div>
-        </div>
 
         <div class="cat-switch" id="cat-switch-bar">
           <span>🐱 彩蛋解鎖：CKSH 神秘校慶貓貓</span>
@@ -591,10 +542,18 @@
                 左右滑動畫面閃避人潮，狂掃建功周邊！
               </p>
               <div style="width:100%; max-width:220px; display:flex; flex-direction:column; gap:6px;">
-                <button class="btn btn-orange" onclick="startGame()">🔥 開始遊戲</button>
-                <button class="btn btn-outline" id="fullscreen-btn" onclick="toggleFullscreen()" style="color:#fff; background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.3);">⛶ 放大到全螢幕</button>
+                <button class="btn btn-orange" onclick="startTutorialAndGame()">🔥 開始遊戲</button>
+                <button class="btn btn-outline" onclick="toggleFullscreen()" style="color:#fff; background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.3);">⛶ 放大到全螢幕</button>
                 <button class="btn btn-green" id="ov-btn-next" style="display:none;" onclick="goStage(3)">前往第三關聽音樂 ▶</button>
               </div>
+            </div>
+
+            <!-- 教學互動暫停彈窗 -->
+            <div class="game-overlay hidden" id="tutorial-overlay" style="background:rgba(15,23,42,0.94); z-index:30;">
+              <div style="font-size:40px; margin-bottom:4px;" id="tut-emoji">💡</div>
+              <h3 id="tut-title" style="margin:0 0 6px; font-size:19px; color:#F59E0B;">實戰教學</h3>
+              <p id="tut-desc" style="font-size:13px; line-height:1.6; opacity:0.95; margin:0 0 14px; padding:0 10px;"></p>
+              <button class="btn btn-orange" style="max-width:200px;" onclick="resumeFromTutorial()">我知道了，繼續遊戲 ▶</button>
             </div>
           </div>
         </div>
@@ -644,12 +603,12 @@
       </div>
     </section>
 
-    <!-- 4. 拍立得與相機預覽 -->
+    <!-- 4. 拍立得與相機預覽（修復拍完後即時載入圖框與祝福預覽） -->
     <section id="stage-4" class="stage-panel">
       <div class="card">
         <span class="stage-tag" style="background: var(--green);">STAGE 4｜限定拍立得＋祝福</span>
         <h2 class="stage-title">生成建功 28 數位拍立得</h2>
-        <p class="stage-desc">可直接<b>開啟相機即時對臉拍照</b>，或上傳照片、寫祝福與選相框！</p>
+        <p class="stage-desc">可直接<b>開啟相機即時對臉拍照</b>，拍照後會<b>立即預覽含相框與祝福的畫面</b>！</p>
 
         <div class="btn-row" style="margin-top:0; margin-bottom:8px;">
           <button class="btn btn-primary" onclick="openCameraModal()">📷 開啟相機即時對臉預覽</button>
@@ -659,10 +618,10 @@
         <input type="file" id="photoInput" accept="image/*" class="text-input" style="padding:6px;" onchange="handlePhotoUpload(event)" />
 
         <label class="form-label">你的署名（例：國二小美 / 建功校友）</label>
-        <input type="text" id="blessName" class="text-input" maxlength="16" placeholder="輸入名字或暱稱" />
+        <input type="text" id="blessName" class="text-input" maxlength="16" placeholder="輸入名字或暱稱" oninput="liveUpdatePreview()" />
 
         <label class="form-label">給建功 28 歲的祝福（會印在徽章背面喔！）</label>
-        <input type="text" id="blessText" class="text-input" maxlength="20" placeholder="例：建功 28 歲生日快樂！" />
+        <input type="text" id="blessText" class="text-input" maxlength="20" placeholder="例：建功 28 歲生日快樂！" oninput="liveUpdatePreview()" />
 
         <label class="form-label">挑選限定相框</label>
         <div class="frame-grid">
@@ -672,11 +631,11 @@
           <div class="frame-choice locked" id="vip-frame-btn" data-frame="frame_vip" onclick="selectFrame('frame_vip')">🔒 貓貓慶生 VIP 框</div>
         </div>
 
-        <button class="btn btn-green" onclick="generatePolaroid()">✨ 生成專屬拍立得並送出祝福</button>
+        <button class="btn btn-green" onclick="generatePolaroid()">✨ 確認生成與送出祝福</button>
 
         <div class="polaroid-preview-box" id="polaroid-preview-box">
           <p style="font-size:12px; font-weight:800; color:var(--green); margin-bottom:6px;">
-            🎉 生成完成！手機請直接「長按圖片」存至相簿
+            🎉 預覽完成！手機請直接「長按圖片」存至相簿
           </p>
           <img id="polaroidImg" alt="建功28限定拍立得" />
           <div class="btn-row">
@@ -687,7 +646,7 @@
       </div>
     </section>
 
-    <!-- 5. 終極獎勵（SSR 樣式開關與清晰好閱讀配色） -->
+    <!-- 5. 終極獎勵（滑動旋轉徽章、SSR 貓貓連動） -->
     <section id="stage-5" class="stage-panel">
       <div class="card" style="text-align:center;">
         <span class="stage-tag" style="background: linear-gradient(90deg, var(--orange), var(--red));">FINAL REWARD｜雙面收藏徽章</span>
@@ -701,21 +660,22 @@
 
         <div id="badge-unlocked-view" style="display:none;">
           <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
-            <div class="flip-hint-bar" onclick="toggleBadgeFlip()">
-              🔄 點擊徽章可 180° 翻面！
+            <div class="flip-hint-bar" style="cursor:grab;">
+              ✋ 左右滑動徽章可順暢旋轉翻面！
             </div>
             <div class="ssr-toggle-bar" onclick="toggleSsrStyle()">
               ✨ 樣式：<span id="ssr-mode-lbl">一般樣式</span>（點擊切換）
             </div>
           </div>
 
-          <div class="badge-scene" onclick="toggleBadgeFlip()">
+          <!-- 支援觸控與滑鼠拖曳旋轉的 3D 徽章 -->
+          <div class="badge-scene" id="badgeScene">
             <div class="badge-flipper" id="badge-flipper">
-              <!-- 正面 -->
+              <!-- 正面（一般顯現心理測驗角色，SSR顯現貓貓） -->
               <div class="badge-face badge-front" id="badge-front">
                 <div class="badge-sheen"></div>
                 <div style="z-index:2; width:100%;">
-                  <span class="ssr-tag">✨ SSR 夢幻璀璨版 ✨</span>
+                  <span class="ssr-tag">✨ SSR 夢幻璀璨版 (貓貓降臨) ✨</span>
                   <div style="font-size:10px; font-weight:800; letter-spacing:1.4px; opacity:0.75; margin-top:3px;">CKSH 28TH ANNIVERSARY</div>
                   <div style="font-size:11px; font-weight:900; color:var(--orange); margin-top:1px;">1998 ── 2026</div>
                 </div>
@@ -728,7 +688,7 @@
 
                 <div style="z-index:2; width:100%; border-top:1.5px dashed rgba(148,163,184,0.45); padding-top:8px;">
                   <div style="font-size:11px; font-weight:800; letter-spacing:1.5px;">尊重・創新・宏觀</div>
-                  <div style="font-size:10px; opacity:0.75; margin-top:1px;">點擊翻面查看幸運籤 ↻</div>
+                  <div style="font-size:10px; opacity:0.75; margin-top:1px;">左右拖曳查看背面幸運籤 ↻</div>
                 </div>
               </div>
 
@@ -764,7 +724,7 @@
           </div>
 
           <div class="btn-row" style="margin-top:0; margin-bottom:8px;">
-            <button class="btn btn-outline" onclick="toggleBadgeFlip()">🔄 翻轉看背面</button>
+            <button class="btn btn-outline" onclick="toggleBadgeFlip()">🔄 點擊翻面</button>
             <button class="btn btn-gold" onclick="renderStoryCard()">📸 生成 IG／脆 分享卡</button>
           </div>
 
@@ -803,7 +763,7 @@
     </div>
   </div>
 
-  <!-- 底部可愛 ICON 導覽列（取代右上方重複選單） -->
+  <!-- 底部精簡可愛 ICON 導覽列 -->
   <nav class="bottom-dock">
     <button class="dock-item active" id="dock-0" onclick="goStage(0)">
       <span style="font-size:17px; line-height:1.2;">🏠</span>
@@ -829,18 +789,14 @@
       <span style="font-size:17px; line-height:1.2;">📸</span>
       <span>拍立得</span>
     </button>
-    <button class="dock-item" id="dock-5" onclick="goStage(5)" style="display:none;">
-      <span>🏅</span>
-      <span id="dock-badge-lbl">領徽章</span>
-    </button>
   </nav>
 
-  <!-- 密語彈窗 -->
+  <!-- 密語彈窗（範例改為實用代碼） -->
   <div class="modal-backdrop" id="secretModal" onclick="if(event.target===this) closeSecretModal()">
     <div class="modal-box">
-      <h3 style="margin:0 0 4px; font-size:17px;">🔑 輸入翻翻樂彩蛋密語</h3>
+      <h3 style="margin:0 0 4px; font-size:17px;">🔑 輸入實體「翻翻樂」彩蛋密語</h3>
       <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">在實體翻翻樂牆找到隱藏密語了嗎？輸入解鎖外掛！</p>
-      <input type="text" id="secretInput" class="text-input" placeholder="輸入密語（例: CK28VIP）" style="text-transform:uppercase;" />
+      <input type="text" id="secretInput" class="text-input" placeholder="例: CK28GO 或 CK28VIP" style="text-transform:uppercase;" />
       <button class="btn btn-orange" style="margin-top:8px;" onclick="submitSecretCode()">確認解鎖</button>
       <div class="code-list" id="code-status-list"></div>
       <button class="btn btn-outline" onclick="closeSecretModal()" style="margin-top:6px;">關閉</button>
@@ -853,7 +809,7 @@
   <script>
     const CONFIG = {
       GAS_URL: 'https://script.google.com/macros/s/AKfycbxjITI4hWGAB0ZBFwYa4F8b9f0NkXVdIS84LuxlSfQ83RV8cReTrjAGPFKI_NHlDOlt/exec',
-      BG_PATH: './assets/bg.png', // 自動支援 bg.png 或 bg.jpg
+      BG_PATH: './assets/bg.png',
       LOGO_PATH: './assets/logo.png',
       AUDIO_PATH: './assets/theme.mp3',
       LYRICS_PATH: './assets/lyrics.txt',
@@ -875,9 +831,9 @@
     };
 
     const QUESTIONS = [
-      { q: 'Q1｜12 月 11 日早上 8:20，踏進建功二路 17 號準備迎接「創意進場」與校慶典禮，你的第一秒反應是？', opts: [{ k: 'A', t: 'A. 立刻把加油聲量開到最大，準備幫進場隊伍和啦啦舞歡呼到燒聲！' }, { k: 'B', t: 'B. 先掃描校園哪裡有補給站和好吃的，吃飽才有力氣嗨一整天。' }, { k: 'C', t: 'C. 淡定欣賞紅磚校舍與空中飄揚的彩旗，默默說一句「建功生日快樂」。' }, { k: 'D', t: 'D. 已經拿好手機找最佳光線和構圖，準備拍下全場最炸的創意瞬間。' }] },
+      { q: 'Q1｜運動會準備迎接「創意進場」與「熱血表演」，你的第一秒反應是？', opts: [{ k: 'A', t: 'A. 立刻把加油聲量開到最大，準備幫進場隊伍和啦啦舞歡呼到燒聲！' }, { k: 'B', t: 'B. 先掃描校園哪裡有補給站和好吃的，吃飽才有力氣嗨一整天。' }, { k: 'C', t: 'C. 淡定欣賞熱鬧的校園，默默說一句「建功生日快樂」。' }, { k: 'D', t: 'D. 已經拿好手機找最佳光線和構圖，準備拍下全場最炸的創意瞬間。' }] },
       { q: 'Q2｜走過校園轉角，一陣經典的新竹「九降風」突然迎面吹亂你的頭髮，你會怎麼應對？', opts: [{ k: 'A', t: 'A. 越吹越熱血！順著風張開雙手，假裝自己在拍熱血青春電影。' }, { k: 'B', t: 'B. 雙手護緊手上的飲料跟食物，頭髮可以亂，美食絕對不能飛！' }, { k: 'C', t: 'C. 眼神毫無波瀾地把外套拉鍊拉高——這點風速在建功只是微風。' }, { k: 'D', t: 'D. 趁亂抓拍一張「頭髮失控的魔性自拍」，這才是發限動最棒的素材。' }] },
-      { q: 'Q3｜全校運動會開打，操場邊擠滿觀賽人潮，大家最容易在哪裡找到你？', opts: [{ k: 'A', t: 'A. 貼在跑道最前排揮舞雙手，就算不是自己上場也比選手還緊張。' }, { k: 'B', t: 'B. 在樹蔭下或合作社附近開啟「能量補充模式」，邊吃邊當場外啦啦隊。' }, { k: 'C', t: 'C. 站在制高點或涼爽角落，冷靜分析哪一班的大隊接力會逆轉奪冠。' }, { k: 'D', t: 'D. 穿梭各個角落搜集彩蛋、找同學合照，順便策劃下一個搞笑動作。' }] },
+      { q: 'Q3｜全校運動會開打，操場邊擠滿觀賽人潮，大家最容易在哪裡找到你？', opts: [{ k: 'A', t: 'A. 觀賽搖滾區揮舞雙手，就算不是自己上場也比選手還緊張。' }, { k: 'B', t: 'B. 在休息區開啟「能量補充模式」，邊吃邊當場外啦啦隊。' }, { k: 'C', t: 'C. 站在制高點或涼爽角落，冷靜分析哪一班的大隊接力會逆轉奪冠。' }, { k: 'D', t: 'D. 穿梭各個角落找同學合照，順便策劃下一個搞笑動作。' }] },
       { q: 'Q4｜如果現在可以秒領一件 2026 建功 28 週年限定戰利品，你的直覺首選是？', opts: [{ k: 'A', t: 'A. 純白厚磅認同 T 配上 CKSH 28TH 圓形徽章，全場最亮眼！' }, { k: 'B', t: 'B. 超能裝的 CKSH 2026 麻布袋，逛校慶把所有好康通通裝進去。' }, { k: 'C', t: 'C. 軍綠認同 T 外搭 CKSH 1998 連帽外套，低調百搭又超抗風。' }, { k: 'D', t: 'D. 掛上超萌 CKSH 壓克力貓咪鑰匙圈，走在校園裡回頭率百分百。' }] },
       { q: 'Q5｜今年建功 28 歲了！要在校慶數位拍立得留下一句「意氣風發」宣言，你最想寫？', opts: [{ k: 'A', t: 'A. 「衝就對了！青春就是要毫無保留！」' }, { k: 'B', t: 'B. 「吃好睡好沒煩惱，每天都要很快樂！」' }, { k: 'C', t: 'C. 「不畏強風、保持步調，做最穩的自己。」' }, { k: 'D', t: 'D. 「打破框架、玩出新花樣，未來由我定義！」' }] }
     ];
@@ -906,7 +862,6 @@
       const bgTest = new Image();
       bgTest.onload = () => { document.getElementById('bgLayer').style.backgroundImage = `url('${CONFIG.BG_PATH}')`; };
       bgTest.onerror = () => {
-        // 若 bg.png 找不到嘗試自動切換讀取 bg.jpg
         const bgJpg = new Image();
         bgJpg.onload = () => { document.getElementById('bgLayer').style.backgroundImage = `url('./assets/bg.jpg')`; };
         bgJpg.onerror = () => { document.getElementById('bgLayer').style.background = 'var(--paper)'; };
@@ -1000,9 +955,7 @@
       for (let i = 0; i < 4; i++) {
         const done = !!state.stamps[i];
         if (done) doneCount++;
-        const dot = document.getElementById('hub-dot-' + (i + 1));
-        const dock = document.getElementById('dock-' + (i + 1));
-        if (dot) dot.textContent = done ? '✓ 已完成' : '前往闖關';
+        const dock = document.getElementById('dock-' + i);
         if (dock) dock.classList.toggle('done', done);
       }
 
@@ -1085,7 +1038,7 @@
 
     function restartQuiz() { state.role = null; qIndex = 0; qScores = { A: 0, B: 0, C: 0, D: 0 }; renderQuiz(); }
 
-    /* 建功狂飆引擎（無圓框純角色、手指滑鼠流暢滑動切換） */
+    /* 建功狂飆街機（滑動流暢切換、無邊框純角色、互動暫停教學） */
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
     const W = 390, H = 500, TRACK_TOP = 56, LANE_X = [93, 195, 297];
@@ -1094,6 +1047,9 @@
     let hearts = 3, score = 0, elapsed = 0, shieldTimer = 0, magnetTimer = 0, windSlowTimer = 0, shakeTimer = 0, hitCooldown = 0;
     let passNotified = false, roadOffset = 0, treeOffset = 0, spawnTimer = 0, itemTimer = 0;
     let obstacles = [], collectibles = [], floatTexts = [], particles = [];
+
+    // 教學階段控制旗標
+    let tutorialStep = 0; // 0:未開始, 1:已彈出障礙物教學, 2:已彈出道具教學, 3:教學結束
 
     function activeGameRole() {
       if (state.codes.CK28GO && state.useCat) return 'CAT';
@@ -1114,21 +1070,18 @@
       if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') setPlayerLane(playerLane + 1);
     });
 
-    // 支援滑鼠與手指在畫面上無縫左右滑動切換車道
     let pointerStartX = null;
     canvas.addEventListener('pointerdown', e => {
-      if (!gameRunning || gamePaused) return;
-      pointerStartX = e.clientX;
+      if (!gameRunning || gamePaused) return; pointerStartX = e.clientX;
     });
     canvas.addEventListener('pointermove', e => {
       if (pointerStartX === null || !gameRunning || gamePaused) return;
       const dx = e.clientX - pointerStartX;
-      if (dx < -30) { setPlayerLane(playerLane - 1); pointerStartX = e.clientX; }
-      else if (dx > 30) { setPlayerLane(playerLane + 1); pointerStartX = e.clientX; }
+      if (dx < -25) { setPlayerLane(playerLane - 1); pointerStartX = e.clientX; }
+      else if (dx > 25) { setPlayerLane(playerLane + 1); pointerStartX = e.clientX; }
     });
     window.addEventListener('pointerup', () => { pointerStartX = null; });
 
-    // 全螢幕切換功能
     function toggleFullscreen() {
       const wrap = document.getElementById('canvasWrap');
       if (!document.fullscreenElement) {
@@ -1146,20 +1099,29 @@
       }
     }
 
-    function startGame() {
-      const r = activeGameRole();
+    function startTutorialAndGame() {
+      document.getElementById('game-overlay').classList.add('hidden');
       hearts = 3; score = 0; elapsed = 0; playerLane = 1; playerX = LANE_X[1]; prevPlayerX = playerX;
-      shieldTimer = (r === 'A') ? 5 : (r === 'CAT' ? 3 : 0);
-      magnetTimer = 0; windSlowTimer = 0; shakeTimer = 0; hitCooldown = 0;
+      shieldTimer = 0; magnetTimer = 0; windSlowTimer = 0; shakeTimer = 0; hitCooldown = 0;
       passNotified = state.stamps[1];
       obstacles = []; collectibles = []; floatTexts = []; particles = [];
-      spawnTimer = 0.6; itemTimer = 0.8;
-      document.getElementById('game-overlay').classList.add('hidden');
+      tutorialStep = 1; // 準備觸發障礙物教學
+      spawnTimer = 1.2; itemTimer = 2.5;
+
       gameRunning = true; gamePaused = false; lastTs = performance.now();
       updateHud(); cancelAnimationFrame(animId); animId = requestAnimationFrame(gameLoop);
     }
 
-    function resumeAfterPass() { document.getElementById('game-overlay').classList.add('hidden'); gamePaused = false; lastTs = performance.now(); animId = requestAnimationFrame(gameLoop); }
+    function resumeFromTutorial() {
+      document.getElementById('tutorial-overlay').classList.add('hidden');
+      gamePaused = false; lastTs = performance.now(); animId = requestAnimationFrame(gameLoop);
+    }
+
+    function resumeAfterPass() {
+      document.getElementById('game-overlay').classList.add('hidden');
+      gamePaused = false; lastTs = performance.now(); animId = requestAnimationFrame(gameLoop);
+    }
+
     function pauseGame() { gamePaused = true; cancelAnimationFrame(animId); }
 
     function updateHud() {
@@ -1173,29 +1135,13 @@
     function addFloatText(x, y, txt, color) { floatTexts.push({ x, y, txt, color, life: 0.9 }); }
 
     function spawnObstacle() {
-      const roll = Math.random();
-      if (roll < 0.28) {
-        const lane = Math.floor(Math.random() * 3);
-        obstacles.push({ type: 'queue', lane, x: LANE_X[lane], y: TRACK_TOP - 45, w: 62, h: 88 });
-      } else if (roll < 0.56) {
-        const startLane = Math.random() < 0.5 ? 0 : 1;
-        const centerX = (LANE_X[startLane] + LANE_X[startLane + 1]) / 2;
-        obstacles.push({ type: 'crowd', lane: startLane, x: centerX, y: TRACK_TOP - 30, w: 160, h: 48, swayPhase: Math.random() * 6 });
-      } else if (roll < 0.78) {
-        const lane = Math.floor(Math.random() * 3);
-        obstacles.push({ type: 'wind', lane, x: LANE_X[lane], y: TRACK_TOP - 26, w: 56, h: 48, spin: 0 });
-      } else {
-        const lane = Math.floor(Math.random() * 3);
-        obstacles.push({ type: 'bell', lane, x: LANE_X[lane], y: TRACK_TOP - 26, w: 46, h: 44 });
-      }
+      const lane = Math.floor(Math.random() * 3);
+      obstacles.push({ type: 'queue', lane, x: LANE_X[lane], y: TRACK_TOP - 45, w: 62, h: 88 });
     }
 
     function spawnItem() {
       const lane = Math.floor(Math.random() * 3);
-      const r = Math.random();
-      let type = 'badge';
-      if (r < 0.16) type = 'tshirt'; else if (r < 0.30) type = 'bag'; else if (r < 0.50) type = 'keychain';
-      collectibles.push({ type, lane, x: LANE_X[lane], y: TRACK_TOP - 18, bob: Math.random() * 6 });
+      collectibles.push({ type: 'tshirt', lane, x: LANE_X[lane], y: TRACK_TOP - 18, bob: 0 });
     }
 
     function gameLoop(ts) {
@@ -1220,31 +1166,40 @@
       prevPlayerX = playerX;
       playerX += (LANE_X[playerLane] - playerX) * Math.min(1, dt * 20);
 
-      if (role === 'CAT' && Math.random() < 0.45) {
-        particles.push({ x: playerX + (Math.random() - 0.5) * 22, y: playerY + 20, vx: 0, vy: speed * 0.3, color: '#FDE047', size: 3.5, life: 0.4 });
+      // 教學步驟 1：第一次生成障礙物時自動暫停說明
+      if (tutorialStep === 1 && obstacles.length > 0 && obstacles[0].y > TRACK_TOP + 40) {
+        gamePaused = true;
+        tutorialStep = 2;
+        document.getElementById('tut-emoji').textContent = '🍢';
+        document.getElementById('tut-title').textContent = '【教學 1/2】閃避障礙物';
+        document.getElementById('tut-desc').textContent = '前方出現了「園遊會排隊人龍」！請利用滑鼠或手指在畫面左右滑動來切換跑道，避開障礙物，撞到會扣愛心喔！';
+        document.getElementById('tutorial-overlay').classList.remove('hidden');
+        return;
+      }
+
+      // 教學步驟 2：第一次生成道具時自動暫停說明
+      if (tutorialStep === 2 && collectibles.length > 0 && collectibles[0].y > TRACK_TOP + 40) {
+        gamePaused = true;
+        tutorialStep = 3; // 教學全部完成
+        document.getElementById('tut-emoji').textContent = '👕';
+        document.getElementById('tut-title').textContent = '【教學 2/2】收集限定周邊';
+        document.getElementById('tut-desc').textContent = '路上會隨機出現「AG2400 認同 T」等道具！吃下後可獲得 5 秒無敵護盾，免疫所有障礙物！';
+        document.getElementById('tutorial-overlay').classList.remove('hidden');
+        return;
       }
 
       spawnTimer -= dt;
-      if (spawnTimer <= 0) { spawnObstacle(); spawnTimer = Math.max(0.65, 1.35 - elapsed * 0.014); }
+      if (spawnTimer <= 0) { spawnObstacle(); spawnTimer = 1.4; }
 
       itemTimer -= dt;
-      if (itemTimer <= 0) { spawnItem(); itemTimer = 0.95 + Math.random() * 0.4; }
+      if (itemTimer <= 0) { spawnItem(); itemTimer = 2.2; }
 
       for (let i = collectibles.length - 1; i >= 0; i--) {
         const it = collectibles[i];
-        it.y += speed * 0.92 * dt; it.bob += dt * 6;
+        it.y += speed * 0.92 * dt;
         const dist = Math.hypot(it.x - playerX, it.y - playerY);
-        const canAttract = magnetTimer > 0 || (role === 'B' && Math.abs(it.x - playerX) < 120 && Math.abs(it.y - playerY) < 130);
-        if (canAttract && it.y > TRACK_TOP + 15 && it.y < playerY + 40) {
-          it.x += (playerX - it.x) * Math.min(1, dt * 10);
-          it.y += (playerY - it.y) * Math.min(1, dt * 7);
-        }
         if (dist < 42) {
-          const mult = (role === 'D') ? 1.5 : (role === 'CAT' ? 1.3 : 1);
-          if (it.type === 'tshirt') { shieldTimer = 5; addFloatText(playerX, playerY - 32, '👕 護盾 5s!', '#38BDF8'); spawnParticles(playerX, playerY, '#38BDF8', 10); }
-          else if (it.type === 'bag') { magnetTimer = 5; addFloatText(playerX, playerY - 32, '🛍️ 吸分 5s!', '#FBBF24'); spawnParticles(playerX, playerY, '#FBBF24', 10); }
-          else if (it.type === 'keychain') { const pts = Math.round(30 * mult); score += pts; if (hearts < 3) hearts++; addFloatText(playerX, playerY - 32, `🐱 +${pts} 補血!`, '#F472B6'); spawnParticles(playerX, playerY, '#F472B6', 12); }
-          else { const pts = Math.round(20 * mult); score += pts; addFloatText(playerX, playerY - 32, `🏅 +${pts}`, '#FDE047'); spawnParticles(playerX, playerY, '#FDE047', 8); }
+          shieldTimer = 5; addFloatText(playerX, playerY - 32, '👕 護盾 5s!', '#38BDF8'); spawnParticles(playerX, playerY, '#38BDF8', 10);
           collectibles.splice(i, 1);
         } else if (it.y > H + 50) { collectibles.splice(i, 1); }
       }
@@ -1252,22 +1207,14 @@
       for (let i = obstacles.length - 1; i >= 0; i--) {
         const ob = obstacles[i];
         ob.y += speed * dt;
-        if (ob.type === 'crowd') ob.swayPhase += dt * 5;
-        if (ob.type === 'wind') ob.spin += dt * 8;
-
         const hitX = Math.abs(playerX - ob.x) < (ob.w * 0.4 + 14);
         const hitY = Math.abs(playerY - ob.y) < (ob.h * 0.4 + 16);
 
         if (hitX && hitY) {
           if (shieldTimer > 0) { addFloatText(ob.x, ob.y, '🛡️ 護盾撞飛!', '#38BDF8'); spawnParticles(ob.x, ob.y, '#38BDF8', 8); obstacles.splice(i, 1); continue; }
-          if (ob.type === 'wind') {
-            if (role === 'C') { addFloatText(playerX, playerY - 32, '🍃 抗風無效化!', '#34D399'); }
-            else { windSlowTimer = 2.0; shakeTimer = 0.4; addFloatText(playerX, playerY - 32, '🌪️ 九降風減速!', '#93C5FD'); }
-            obstacles.splice(i, 1); continue;
-          }
           if (hitCooldown <= 0) {
             hearts--; hitCooldown = 1.0; shakeTimer = 0.35;
-            addFloatText(playerX, playerY - 32, '💥 撞到了 -1❤️', '#FCA5A5');
+            addFloatText(ob.x, ob.y, '💥 撞到了 -1❤️', '#FCA5A5');
             spawnParticles(playerX, playerY, '#EF4444', 10);
             obstacles.splice(i, 1);
             if (hearts <= 0) { endGame(); return; }
@@ -1298,15 +1245,6 @@
       showOverlay(state.stamps[1] ? '🏆' : '💪', `本局得分：${finalScore} 分`, `最高紀錄：${state.highScore} 分\n「我建功，我驕傲！選擇建功，海闊天空！」`, '再玩一次', startGame, state.stamps[1]);
     }
 
-    function showOverlay(emoji, title, msg, btnTxt, btnHandler, showNext) {
-      document.getElementById('ov-emoji').textContent = emoji;
-      document.getElementById('ov-title').textContent = title;
-      document.getElementById('ov-msg').textContent = msg;
-      const b = document.getElementById('ov-btn-main'); b.textContent = btnTxt; b.onclick = btnHandler;
-      document.getElementById('ov-btn-next').style.display = showNext ? 'inline-flex' : 'none';
-      document.getElementById('game-overlay').classList.remove('hidden');
-    }
-
     function drawGameFrame() {
       ctx.save();
       if (shakeTimer > 0) ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6);
@@ -1317,9 +1255,6 @@
       const trackGrad = ctx.createLinearGradient(0, TRACK_TOP, 0, H);
       trackGrad.addColorStop(0, '#B84D3E'); trackGrad.addColorStop(1, '#D36252');
       ctx.fillStyle = trackGrad; ctx.fillRect(36, TRACK_TOP, W - 72, H - TRACK_TOP);
-
-      const activeLaneLeft = 36 + playerLane * ((W - 72) / 3);
-      ctx.fillStyle = 'rgba(255, 248, 220, 0.1)'; ctx.fillRect(activeLaneLeft, TRACK_TOP, (W - 72) / 3, H - TRACK_TOP);
 
       ctx.fillStyle = '#FFFDF9'; ctx.fillRect(36, TRACK_TOP, 3.5, H - TRACK_TOP); ctx.fillRect(W - 39.5, TRACK_TOP, 3.5, H - TRACK_TOP);
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.75)'; ctx.lineWidth = 2.5; ctx.setLineDash([20, 24]); ctx.lineDashOffset = -roadOffset;
@@ -1334,39 +1269,21 @@
 
       collectibles.forEach(it => {
         if (it.y < TRACK_TOP - 10) return;
-        const bobY = Math.sin(it.bob) * 3.5;
-        ctx.save(); ctx.translate(it.x, it.y + bobY);
+        ctx.save(); ctx.translate(it.x, it.y);
         ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2);
-        ctx.fillStyle = it.type === 'tshirt' ? '#E0F2FE' : it.type === 'bag' ? '#FEF3C7' : it.type === 'keychain' ? '#FCE7F3' : '#DBEAFE';
-        ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+        ctx.fillStyle = '#E0F2FE'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
         ctx.font = '21px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        const icon = it.type === 'tshirt' ? '👕' : it.type === 'bag' ? '🛍️' : it.type === 'keychain' ? '🐱' : '🏅';
-        ctx.fillText(icon, 0, 1); ctx.restore();
+        ctx.fillText('👕', 0, 1); ctx.restore();
       });
 
       obstacles.forEach(ob => {
         if (ob.y < TRACK_TOP - 30) return;
         ctx.save(); ctx.translate(ob.x, ob.y);
-        if (ob.type === 'queue') {
-          ctx.fillStyle = '#FFFBEB'; ctx.strokeStyle = '#F59B23'; ctx.lineWidth = 2.5;
-          roundRect(ctx, -28, -40, 56, 80, 12, true, true);
-          ctx.fillStyle = '#F59B23'; roundRect(ctx, -28, -40, 56, 20, 10, true, false);
-          ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px "Noto Sans TC"'; ctx.textAlign = 'center';
-          ctx.fillText('園遊會攤位', 0, -26); ctx.font = '16px sans-serif'; ctx.fillText('🍢', 0, -6); ctx.fillText('🧑👩', 0, 14);
-        } else if (ob.type === 'crowd') {
-          const sway = Math.sin(ob.swayPhase) * 4;
-          ctx.fillStyle = '#FEF2F2'; ctx.strokeStyle = '#D94B4B'; ctx.lineWidth = 2.5;
-          roundRect(ctx, -75 + sway, -22, 150, 44, 12, true, true);
-          ctx.font = '17px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🚩🙌🧑👩🙌🚩', sway, -2);
-        } else if (ob.type === 'wind') {
-          ctx.rotate(ob.spin); ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(224, 242, 254, 0.9)'; ctx.fill(); ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2; ctx.stroke();
-          ctx.font = '24px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🌪️', 0, 0);
-        } else {
-          ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2); ctx.fillStyle = '#FEE2E2'; ctx.fill();
-          ctx.lineWidth = 2.5; ctx.strokeStyle = '#EF4444'; ctx.stroke();
-          ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🔔', 0, 1);
-        }
+        ctx.fillStyle = '#FFFBEB'; ctx.strokeStyle = '#F59B23'; ctx.lineWidth = 2.5;
+        roundRect(ctx, -28, -40, 56, 80, 12, true, true);
+        ctx.fillStyle = '#F59B23'; roundRect(ctx, -28, -40, 56, 20, 10, true, false);
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 9.5px "Noto Sans TC"'; ctx.textAlign = 'center';
+        ctx.fillText('園遊會攤位', 0, -26); ctx.font = '16px sans-serif'; ctx.fillText('🍢', 0, -6);
         ctx.restore();
       });
 
@@ -1386,7 +1303,6 @@
       ctx.save(); ctx.translate(x, y);
       ctx.fillStyle = 'rgba(0,0,0,0.14)'; ctx.beginPath(); ctx.ellipse(0, 10, 11, 5, 0, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#2F6E49'; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#53A86E'; ctx.beginPath(); ctx.arc(-2, -2, 8, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
@@ -1394,27 +1310,20 @@
       const sky = ctx.createLinearGradient(0, 0, 0, TRACK_TOP);
       sky.addColorStop(0, '#BAE6FD'); sky.addColorStop(1, '#FEF3C7');
       ctx.fillStyle = sky; ctx.fillRect(0, 0, W, TRACK_TOP);
-
       ctx.fillStyle = '#D97B5D'; ctx.fillRect(32, 18, 326, 38);
-      ctx.fillStyle = '#B85A3F'; ctx.fillRect(148, 8, 94, 48);
-      ctx.fillStyle = '#2368A2'; roundRect(ctx, 136, 4, 118, 18, 8, true, false);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 10px "Noto Sans TC"'; ctx.textAlign = 'center'; ctx.fillText('建功 28・意氣風發', W / 2, 17);
-
       ctx.fillStyle = '#3B7D50'; ctx.fillRect(0, TRACK_TOP - 3, W, 5);
     }
 
     function drawBuffBadges() {
       let bx = 8; const by = TRACK_TOP + 8; const buffs = [];
       if (shieldTimer > 0) buffs.push({ txt: `🛡️ 護盾 ${shieldTimer.toFixed(1)}s`, bg: '#0284C7' });
-      if (magnetTimer > 0) buffs.push({ txt: `🛍️ 吸分 ${magnetTimer.toFixed(1)}s`, bg: '#D97706' });
-      if (windSlowTimer > 0) buffs.push({ txt: `🌪️ 強風減速`, bg: '#475569' });
       buffs.forEach(b => {
         ctx.fillStyle = b.bg; roundRect(ctx, bx, by, 96, 22, 10, true, false);
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px "Noto Sans TC"'; ctx.textAlign = 'center'; ctx.fillText(b.txt, bx + 48, by + 15); bx += 102;
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 11px "Noto Sans TC"'; ctx.textAlign = 'center'; ctx.fillText(b.txt, bx + 48, by + 15);
       });
     }
 
-    // 依照要求：不使用圓框，直接呈現無邊框純角色立繪或Q版
+    // 依照要求：完全沒有圓形框，直接無邊框呈現角色立繪
     function drawPlayer() {
       const rKey = activeGameRole(); const role = ROLES[rKey];
       const bounce = gameRunning && !gamePaused ? Math.abs(Math.sin(elapsed * 14)) * -5 : 0;
@@ -1423,9 +1332,6 @@
       ctx.save(); ctx.translate(playerX, playerY + bounce); ctx.rotate(tilt);
       if (hitCooldown > 0 && Math.floor(hitCooldown * 14) % 2 === 0) ctx.globalAlpha = 0.45;
 
-      if (magnetTimer > 0) {
-        ctx.beginPath(); ctx.arc(0, 0, 40, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(251, 191, 36, 0.9)'; ctx.lineWidth = 2.5; ctx.setLineDash([5, 5]); ctx.stroke(); ctx.setLineDash([]);
-      }
       if (shieldTimer > 0) {
         ctx.beginPath(); ctx.arc(0, 0, 35, 0, Math.PI * 2); ctx.fillStyle = 'rgba(56, 189, 248, 0.28)'; ctx.fill(); ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2.5; ctx.stroke();
       }
@@ -1434,17 +1340,10 @@
 
       const customImg = loadedRoleImgs[rKey];
       if (customImg && customImg.complete && customImg.naturalWidth > 0) {
-        // 直接無邊框呈現角色立繪（加點溫和陰影凸顯立體感）
         ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
         ctx.drawImage(customImg, -30, -38, 60, 60);
       } else {
-        ctx.fillStyle = role.shirtColor; ctx.strokeStyle = role.shirtStroke; ctx.lineWidth = 1.8;
-        roundRect(ctx, -16, -2, 32, 26, 8, true, true);
-        if (rKey === 'CAT') {
-          ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🐱', 0, -10);
-        } else {
-          ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(role.emoji, 0, -10);
-        }
+        ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(role.emoji, 0, -10);
       }
       ctx.restore();
     }
@@ -1456,7 +1355,7 @@
       c.closePath(); if (fill) c.fill(); if (stroke) c.stroke();
     }
 
-    /* 第三關：讀取外部 assets/lyrics.txt 歌詞文字檔 */
+    /* 第三關：音樂 */
     const audioEl = document.getElementById('themeAudio');
     let audioPlaying = false, audioDemoMode = false, listenedSec = 0, cheerCount = 0, listenTimer = null;
 
@@ -1465,12 +1364,12 @@
         .then(res => res.ok ? res.text() : Promise.reject('檔案不存在'))
         .then(txt => { document.getElementById('lyrics-box').textContent = txt; })
         .catch(() => {
-          document.getElementById('lyrics-box').textContent = `【建功 28・意氣風發】校慶主題曲\n\n陽光灑在紅磚牆上\n九降風吹起我們的夢想\n從 1998 到 2026 的篇章\n尊重、創新、宏觀在心裡發光\n\n穿上建功 同心同行\n操場上響起最熱血的聲音\n建功 28 意氣風發\n有你有我 共創榮耀的每一天！`;
+          document.getElementById('lyrics-box').textContent = `【建功 28・意氣風發】校慶主題曲\n\n陽光灑在紅磚牆上\n九降風吹起我們的夢想\n從 1998 到 2026 的篇章\n尊重、創新、宏觀在心裡發光`;
         });
 
       audioEl.src = CONFIG.AUDIO_PATH;
       audioEl.addEventListener('error', () => {
-        audioDemoMode = true; document.getElementById('audio-status').textContent = '（尚未放入 assets/theme.mp3，已啟用模擬計時模式）';
+        audioDemoMode = true; document.getElementById('audio-status').textContent = '（模擬計時中）';
       });
     }
 
@@ -1505,7 +1404,7 @@
       if (listenedSec >= 15 || cheerCount >= 10) unlockStamp(2, '校慶主題曲應援');
     }
 
-    /* 第四關：即時相機預覽與拍立得合成 */
+    /* 第四關：即時相機與拍立得預覽修復 */
     let uploadedImg = null, selectedFrame = 'frame_1', mediaStream = null;
 
     function handlePhotoUpload(e) {
@@ -1514,7 +1413,7 @@
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
-        img.onload = () => { uploadedImg = img; showToast('📷 照片載入完成！'); };
+        img.onload = () => { uploadedImg = img; showToast('📷 照片載入完成！'); liveUpdatePreview(); };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
@@ -1523,13 +1422,13 @@
     function selectFrame(frameId) {
       if (frameId === 'frame_vip' && !state.codes.CK28VIP) {
         showToast('🔒 請先在實體翻翻樂找密語解鎖貓貓 VIP 框！');
-        openSecretModal();
-        return;
+        openSecretModal(); return;
       }
       selectedFrame = frameId;
       document.querySelectorAll('.frame-choice').forEach(el => {
         el.classList.toggle('selected', el.dataset.frame === frameId);
       });
+      if (uploadedImg) liveUpdatePreview();
     }
 
     function openCameraModal() {
@@ -1541,7 +1440,7 @@
 
       navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
         .then(stream => { mediaStream = stream; video.srcObject = stream; })
-        .catch(() => { showToast('無法存取相機，請檢查權限或改用上傳'); modal.classList.remove('open'); });
+        .catch(() => { showToast('無法存取相機，請檢查權限'); modal.classList.remove('open'); });
     }
 
     function closeCameraModal() {
@@ -1555,8 +1454,22 @@
       canvas.width = video.videoWidth || 720; canvas.height = video.videoHeight || 960;
       const ctx = canvas.getContext('2d'); ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
       const img = new Image();
-      img.onload = () => { uploadedImg = img; showToast('✨ 快照成功！'); closeCameraModal(); };
+      img.onload = () => {
+        uploadedImg = img; showToast('✨ 快照成功！已即時載入圖框');
+        closeCameraModal();
+        liveUpdatePreview(); // 拍完立刻即時載入預覽
+      };
       img.src = canvas.toDataURL('image/png');
+    }
+
+    function liveUpdatePreview() {
+      if (!uploadedImg) return;
+      const name = (document.getElementById('blessName').value || '').trim() || '匿名建功人';
+      const text = (document.getElementById('blessText').value || '').trim() || '建功 28 歲生日快樂！';
+      const dataUrl = drawPolaroidCanvas(true, name, text);
+      document.getElementById('polaroidImg').src = dataUrl;
+      document.getElementById('polaroidDownload').href = dataUrl;
+      document.getElementById('polaroid-preview-box').classList.add('show');
     }
 
     function getWrappedLines(context, text, maxWidth) {
@@ -1611,7 +1524,7 @@
         } else {
           g.fillStyle = '#E0F2FE'; g.fillRect(0, 0, 720, 960);
           g.fillStyle = '#2368A2'; g.font = '900 44px "Noto Sans TC"'; g.textAlign = 'center';
-          g.fillText('建功 28 週年快樂！', 360, 480);
+          g.fillText('請上傳照片或相機拍照', 360, 480);
         }
         g.drawImage(customFrame, 0, 0, 720, 960);
         drawCaptionPill(g, frameConf.box, frameConf.accent, text, name, roleTag);
@@ -1641,10 +1554,7 @@
       const text = (document.getElementById('blessText').value || '').trim() || '建功 28 歲生日快樂！';
       state.ownerName = name; state.blessing = text;
 
-      let dataUrl;
-      try { dataUrl = drawPolaroidCanvas(true, name, text); }
-      catch (err) { dataUrl = drawPolaroidCanvas(false, name, text); }
-
+      let dataUrl = drawPolaroidCanvas(true, name, text);
       document.getElementById('polaroidImg').src = dataUrl;
       document.getElementById('polaroidDownload').href = dataUrl;
       document.getElementById('polaroid-preview-box').classList.add('show');
@@ -1660,18 +1570,53 @@
       }).catch(() => {});
     }
 
-    /* 終極獎勵與 SSR 樣式切換開關 */
-    let badgeFlipped = false;
+    /* 終極徽章：支援滑鼠/手指拖曳旋轉、SSR貓貓連動、背面不透光 */
+    let badgeScene = null, isBadgeDragging = false, badgeStartX = 0, currentBadgeRot = 0;
+
+    function initBadgeDraggable() {
+      badgeScene = document.getElementById('badgeScene');
+      if (!badgeScene) return;
+
+      badgeScene.addEventListener('pointerdown', e => {
+        isBadgeDragging = true;
+        badgeStartX = e.clientX;
+      });
+      window.addEventListener('pointermove', e => {
+        if (!isBadgeDragging || !badgeScene) return;
+        const dx = e.clientX - badgeStartX;
+        const flipper = document.getElementById('badge-flipper');
+        if (flipper) {
+          flipper.style.transform = `rotateY(${currentBadgeRot + dx * 0.8}deg)`;
+        }
+      });
+      window.addEventListener('pointerup', e => {
+        if (!isBadgeDragging) return;
+        isBadgeDragging = false;
+        const dx = e.clientX - badgeStartX;
+        currentBadgeRot += dx * 0.8;
+        // 判定最近的面向（0度正面 或 180度背面）
+        const normalized = ((currentBadgeRot % 360) + 360) % 360;
+        const targetRot = (normalized > 90 && normalized < 270) ? 180 : 0;
+        currentBadgeRot = targetRot;
+        const flipper = document.getElementById('badge-flipper');
+        if (flipper) {
+          flipper.style.transform = `rotateY(${targetRot}deg)`;
+          flipper.classList.toggle('flipped', targetRot === 180);
+        }
+      });
+    }
+
     function toggleBadgeFlip() {
-      badgeFlipped = !badgeFlipped;
-      document.getElementById('badge-flipper').classList.toggle('flipped', badgeFlipped);
+      const flipper = document.getElementById('badge-flipper');
+      if (!flipper) return;
+      const isFlipped = flipper.classList.toggle('flipped');
+      currentBadgeRot = isFlipped ? 180 : 0;
+      flipper.style.transform = `rotateY(${currentBadgeRot}deg)`;
     }
 
     function toggleSsrStyle() {
-      state.isSsrStyle = !state.isSsrStyle;
-      saveState();
-      renderBadgeView();
-      showToast(state.isSsrStyle ? '✨ 已切換為 SSR 夢幻璀璨樣式' : '🛡️ 已切換為一般樣式');
+      state.isSsrStyle = !state.isSsrStyle; saveState(); renderBadgeView();
+      showToast(state.isSsrStyle ? '✨ 已切換為 SSR 貓貓璀璨樣式' : '🛡️ 已切換為一般心理測驗角色樣式');
     }
 
     function renderBadgeView() {
@@ -1686,11 +1631,12 @@
       document.getElementById('badge-locked-view').style.display = 'none';
       document.getElementById('badge-unlocked-view').style.display = 'block';
 
-      const rKey = (state.codes.CK28GO && state.useCat) ? 'CAT' : (state.role || 'A');
-      const role = ROLES[rKey];
+      // SSR 樣式下正面強制為貓貓，一般樣式則顯示測驗角色
       const isSsr = state.isSsrStyle;
+      const rKey = isSsr ? 'CAT' : (state.role || 'A');
+      const role = ROLES[rKey];
 
-      document.getElementById('ssr-mode-lbl').textContent = isSsr ? 'SSR 夢幻璀璨樣式' : '一般樣式';
+      document.getElementById('ssr-mode-lbl').textContent = isSsr ? 'SSR 貓貓璀璨樣式' : '一般樣式';
       const flipper = document.getElementById('badge-flipper');
       flipper.classList.toggle('ssr', isSsr);
       if (!isSsr) {
@@ -1715,8 +1661,9 @@
     function drawStoryCardCanvas(useExternalAssets) {
       const c = document.getElementById('exportCanvas'); c.width = 720; c.height = 1280;
       const g = c.getContext('2d');
-      const rKey = (state.codes.CK28GO && state.useCat) ? 'CAT' : (state.role || 'A');
-      const role = ROLES[rKey]; const isSsr = state.isSsrStyle;
+      const isSsr = state.isSsrStyle;
+      const rKey = isSsr ? 'CAT' : (state.role || 'A');
+      const role = ROLES[rKey];
       const fortune = FORTUNES[state.fortuneIdx % FORTUNES.length];
       const codeCount = Object.values(state.codes).filter(Boolean).length;
 
@@ -1726,7 +1673,7 @@
       g.fillStyle = bg; g.fillRect(0, 0, 720, 1280);
 
       g.textAlign = 'center';
-      if (isSsr) { g.fillStyle = '#A855F7'; g.font = '900 24px "Noto Sans TC"'; g.fillText('✨ SSR 夢幻璀璨版 ✨', 360, 80); }
+      if (isSsr) { g.fillStyle = '#A855F7'; g.font = '900 24px "Noto Sans TC"'; g.fillText('✨ SSR 夢幻璀璨版 (貓貓降臨) ✨', 360, 80); }
       g.fillStyle = isSsr ? '#3B0764' : '#2368A2'; g.font = '900 44px "Noto Sans TC"'; g.fillText('建功 28・意氣風發', 360, 140);
       g.fillStyle = isSsr ? '#7E22CE' : '#64748B'; g.font = 'bold 21px "Noto Sans TC"'; g.fillText('新竹市立建功高級中學 28 週年校慶認證卡', 360, 182);
 
@@ -1785,9 +1732,7 @@
     }
 
     function renderStoryCard() {
-      let dataUrl;
-      try { dataUrl = drawStoryCardCanvas(true); }
-      catch (err) { dataUrl = drawStoryCardCanvas(false); }
+      let dataUrl = drawStoryCardCanvas(true);
       document.getElementById('badgeOutputImg').src = dataUrl;
       document.getElementById('badgeDownloadLink').href = dataUrl;
       document.getElementById('badge-img-box').style.display = 'block';
@@ -1807,7 +1752,7 @@
       document.getElementById('secretInput').value = '';
     }
 
-    loadState(); preloadAssets(); initMusicStage(); renderQuiz(); refreshAllUI(); drawGameFrame();
+    loadState(); preloadAssets(); initMusicStage(); renderQuiz(); refreshAllUI(); drawGameFrame(); initBadgeDraggable();
   </script>
 </body>
 </html>
