@@ -147,6 +147,13 @@
     .ctrl-btn:hover { background: #FFF5E6; transform: translateY(-1px); }
     .ctrl-btn:active { transform: scale(0.95); }
     .ctrl-btn.on { background: #EAF3FC; border-color: rgba(36, 116, 181, 0.35); color: var(--blue-d); }
+    .bgm-ctrl-wrap {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tv-vol {
+      width: 64px; accent-color: var(--blue); cursor: pointer; display: none;
+    }
+    .tv-vol.show { display: inline-block; }
 
     /* ---------- 主體左右雙欄（左：祝福牆 54%｜右：狂飆排行榜 46%） ---------- */
     .tv-main {
@@ -376,14 +383,39 @@
       font-weight: 900; color: var(--orange-d); flex-shrink: 0;
     }
 
-    /* ---------- 底部跑馬資訊列 ---------- */
+    /* ---------- 底部跑馬資訊列（支援臨時／排程現場公告） ---------- */
     .tv-footer {
       flex-shrink: 0;
-      background: rgba(255, 251, 244, 0.90);
-      border-top: 1.5px solid rgba(201, 78, 61, 0.12);
+      background: rgba(255, 251, 244, 0.92);
+      border-top: 2px solid rgba(201, 78, 61, 0.14);
       padding: 7px 26px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      font-size: clamp(12.5px, 1.05vw, 15px); font-weight: 800; color: var(--ink);
+      font-size: clamp(12.5px, 1.08vw, 15.5px); font-weight: 800; color: var(--ink);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .tv-footer.scheduled {
+      background: linear-gradient(90deg, #FFF7E0, #FFE8B5, #FFF7E0);
+      border-top-color: #F59B23; color: #7C2D12;
+    }
+    .tv-footer.urgent {
+      background: linear-gradient(90deg, #DC2626, #E11D48, #EA580C);
+      border-top-color: #FDE047; color: #FFFFFF;
+    }
+    .notice-main {
+      display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0;
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+    .notice-pill {
+      display: none; flex-shrink: 0; font-size: 12px; font-weight: 900;
+      padding: 3px 11px; border-radius: 999px; letter-spacing: 0.5px;
+    }
+    .tv-footer.scheduled .notice-pill { display: inline-flex; background: #F59B23; color: #fff; }
+    .tv-footer.urgent .notice-pill { display: inline-flex; background: #FEF08A; color: #991B1B; animation: livePulse 1.6s infinite; }
+    .tv-footer.urgent .tv-clock { background: rgba(255,255,255,0.22); color: #fff; }
+    .note-like {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: rgba(244, 114, 182, 0.16); color: #BE185D;
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900;
     }
     .tv-clock {
       font-variant-numeric: tabular-nums; color: var(--blue-d); font-weight: 900;
@@ -568,8 +600,13 @@
           <span id="countdown-lbl" style="opacity:.75;">(10s)</span>
         </div>
         <button class="ctrl-btn" onclick="manualRefresh()" title="立即更新資料">🔄 更新</button>
-        <button class="ctrl-btn" id="chimeBtn" onclick="toggleChime()" title="有新祝福或新紀錄時播放提示音">🔕 靜音</button>
+        <div class="bgm-ctrl-wrap">
+          <button class="ctrl-btn" id="bgmToggleBtn" onclick="toggleThemeBgm()" title="循環播放校慶主題曲 (assets/theme.mp3)">🎵 主題曲</button>
+          <input type="range" id="tvVolRange" class="tv-vol" min="0.05" max="1" step="0.05" value="0.45" oninput="setThemeVol(this.value)" title="調整主題曲音量" />
+        </div>
+        <button class="ctrl-btn" id="chimeBtn" onclick="toggleChime()" title="有新祝福或新紀錄時播放提示音">🔕 提示音</button>
         <button class="ctrl-btn" onclick="toggleTvFs()" title="切換投屏全螢幕">📺 全螢幕</button>
+        <audio id="tvThemeAudio" loop preload="auto"></audio>
       </div>
     </div>
   </header>
@@ -622,8 +659,11 @@
     </section>
   </main>
 
-  <footer class="tv-footer">
-    <span>📱 掃描右上方 QR Code 參加「建功 28 互動集章護照」，幫你的戰隊集氣、搶排行榜、送拍立得上大螢幕！</span>
+  <footer class="tv-footer" id="tvFooter">
+    <div class="notice-main">
+      <span class="notice-pill" id="noticePill">📢 現場廣播</span>
+      <span id="noticeText">📱 掃描右上方 QR Code 參加「建功 28 互動集章護照」，幫你的戰隊集氣、搶排行榜、送拍立得上大螢幕！</span>
+    </div>
     <span class="tv-clock" id="tvClock">115.12.11 00:00:00</span>
   </footer>
 
@@ -636,6 +676,7 @@
       PASSPORT_URL: '',
       BG_PATH: './assets/bg.png',
       LOGO_PATH: './assets/logo.png',
+      THEME_BGM_PATH: './assets/theme.mp3',
       POLL_SEC: 10,
       SPOTLIGHT_SEC: 6,
       GRID_PAGE_SEC: 12,
@@ -810,8 +851,62 @@
       breakoutTimer = setTimeout(() => wrap.classList.remove('show'), 3600);
     }
 
+    let themeBgmPlaying = false, themeBgmVol = 0.45, themeBgmErr = false, duckRestoreTimer = null;
+    function initThemeBgm() {
+      const a = $('tvThemeAudio');
+      if (!a) return;
+      a.src = CONFIG.THEME_BGM_PATH;
+      a.volume = themeBgmVol;
+      a.addEventListener('error', () => {
+        themeBgmErr = true;
+        themeBgmPlaying = false;
+        updateThemeBgmUI();
+      });
+    }
+    function updateThemeBgmUI() {
+      const btn = $('bgmToggleBtn'), vol = $('tvVolRange');
+      if (btn) {
+        btn.classList.toggle('on', themeBgmPlaying);
+        btn.textContent = themeBgmPlaying ? '⏸ 主題曲播放中' : '🎵 主題曲';
+      }
+      if (vol) vol.classList.toggle('show', themeBgmPlaying);
+    }
+    function toggleThemeBgm() {
+      const a = $('tvThemeAudio');
+      if (!a) return;
+      if (themeBgmErr) {
+        alert('找不到 ./assets/theme.mp3 音檔！請確認校慶主題曲已放進 assets/ 資料夾並命名為 theme.mp3。');
+        return;
+      }
+      if (!themeBgmPlaying) {
+        a.volume = themeBgmVol;
+        a.play().then(() => {
+          themeBgmPlaying = true;
+          updateThemeBgmUI();
+        }).catch(() => {
+          alert('無法播放 ./assets/theme.mp3，請確認音檔是否存在於 assets/ 資料夾中。');
+        });
+      } else {
+        a.pause();
+        themeBgmPlaying = false;
+        updateThemeBgmUI();
+      }
+    }
+    function setThemeVol(val) {
+      themeBgmVol = Math.max(0.05, Math.min(1, parseFloat(val) || 0.45));
+      const a = $('tvThemeAudio');
+      if (a) a.volume = themeBgmVol;
+    }
+
     function playChime() {
       if (!chimeEnabled) return;
+      /* 播放新訊提示音時，短暫微降背景主題曲音量再柔和恢復 */
+      const a = $('tvThemeAudio');
+      if (a && themeBgmPlaying) {
+        a.volume = Math.max(0.08, themeBgmVol * 0.4);
+        clearTimeout(duckRestoreTimer);
+        duckRestoreTimer = setTimeout(() => { if (a) a.volume = themeBgmVol; }, 1100);
+      }
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       try {
@@ -834,7 +929,7 @@
       chimeEnabled = !chimeEnabled;
       const b = $('chimeBtn');
       b.classList.toggle('on', chimeEnabled);
-      b.textContent = chimeEnabled ? '🔔 新訊提示音' : '🔕 靜音';
+      b.textContent = chimeEnabled ? '🔔 新訊提示音' : '🔕 提示音';
       if (chimeEnabled) playChime();
     }
 
@@ -882,17 +977,47 @@
       }).join('');
     }
 
+    /* ---------- 渲染底部現場公告列（支援「臨時廣播」插播 ＋「排程公告」輪播） ---------- */
+    const DEFAULT_FOOTER_MSG = '📱 掃描右上方 QR Code 參加「建功 28 互動集章護照」，幫你的戰隊集氣、搶排行榜、送拍立得上大螢幕！';
+    let liveNotices = [], noticeIdx = 0, lastUrgentSig = '', hasFetchedOnce = false;
+
+    function renderNoticeBar() {
+      const footer = $('tvFooter'), pill = $('noticePill'), txt = $('noticeText');
+      if (!footer || !pill || !txt) return;
+      if (!liveNotices.length) {
+        footer.classList.remove('urgent', 'scheduled');
+        pill.textContent = '📢 現場廣播';
+        txt.textContent = DEFAULT_FOOTER_MSG;
+        return;
+      }
+      const cur = liveNotices[noticeIdx % liveNotices.length];
+      const isUrgent = cur.type === 'urgent';
+      footer.classList.toggle('urgent', isUrgent);
+      footer.classList.toggle('scheduled', !isUrgent);
+      pill.textContent = isUrgent ? '📢 現場緊急廣播' : '⏰ 排程公告';
+      const multiTag = liveNotices.length > 1 ? ` (${(noticeIdx % liveNotices.length) + 1}/${liveNotices.length})` : '';
+      txt.textContent = (cur.text || '') + multiTag;
+    }
+
     /* ---------- 渲染左半：焦點祝福 ＋ 便利貼／拍立得祝福牆 ---------- */
     function renderSpotlight(animate) {
       if (!blessings.length) return;
       const item = blessings[spotIdx % blessings.length];
+      const maxLikes = Math.max(0, ...blessings.map(b => Number(b.likes) || 0));
+      const itemLikes = Number(item.likes) || 0;
       const card = $('spotlightCard'), photoEl = $('spotPhoto');
       const apply = () => {
         const hasPhoto = isValidPhotoSrc(item.photo);
         $('spotAvatar').innerHTML = avatarHtml(item.role);
-        $('spotTag').textContent = hasPhoto
+        let tagStr = hasPhoto
           ? (spotIdx === 0 ? '📸 最新拍立得祝福' : `📸 拍立得祝福 #${(spotIdx % blessings.length) + 1}`)
           : (spotIdx === 0 ? '✨ 最新登場祝福' : `✨ 精選祝福 #${(spotIdx % blessings.length) + 1}`);
+        if (itemLikes > 0 && itemLikes === maxLikes) {
+          tagStr = `🔥 人氣王祝福 ❤️ ${itemLikes}`;
+        } else if (itemLikes > 0) {
+          tagStr += ` · ❤️ ${itemLikes}`;
+        }
+        $('spotTag').textContent = tagStr;
         $('spotQuote').textContent = item.blessing ? `「${item.blessing}」` : '「建功 28 歲生日快樂！」';
         const meta = [item.group, item.role].filter(Boolean).join('・');
         $('spotAuthor').textContent = `— ${item.name || '建功人'}${meta ? '｜' + meta : ''}`;
@@ -912,12 +1037,17 @@
       const totalPages = Math.max(1, Math.ceil(blessings.length / pageSize));
       gridPage = gridPage % totalPages;
       const slice = blessings.slice(gridPage * pageSize, gridPage * pageSize + pageSize);
+      const maxLikes = Math.max(0, ...blessings.map(b => Number(b.likes) || 0));
       $('bless-page-chip').textContent = `第 ${gridPage + 1} / ${totalPages} 頁`;
 
       grid.innerHTML = slice.map(b => {
         const r = roleInfo(b.role);
         const hasPhoto = isValidPhotoSrc(b.photo);
         const tagText = [b.group, b.role].filter(Boolean).join('・') || '建功人';
+        const likes = Number(b.likes) || 0;
+        const likeBadge = likes > 0
+          ? `<span class="note-like">${likes === maxLikes ? '🔥' : '❤️'} ${likes}</span>`
+          : '';
         if (hasPhoto) {
           return `
             <div class="note-card has-photo">
@@ -926,7 +1056,10 @@
                 <div class="note-quote" style="font-size:clamp(13px,1.1vw,16px);">📸 拍立得祝福</div>
                 <div class="note-foot" style="flex-direction:column; align-items:flex-start; gap:4px; margin-top:auto;">
                   <span>— ${escapeHtml(b.name || '建功人')}</span>
-                  <span class="note-role">${r.emoji} ${escapeHtml(tagText)}</span>
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <span class="note-role">${r.emoji} ${escapeHtml(tagText)}</span>
+                    ${likeBadge}
+                  </div>
                 </div>
               </div>
             </div>`;
@@ -936,7 +1069,10 @@
             <div class="note-quote">「${escapeHtml(b.blessing)}」</div>
             <div class="note-foot">
               <span>— ${escapeHtml(b.name || '建功人')}</span>
-              <span class="note-role">${r.emoji} ${escapeHtml(tagText)}</span>
+              <span style="display:inline-flex; align-items:center; gap:5px;">
+                ${likeBadge}
+                <span class="note-role">${r.emoji} ${escapeHtml(tagText)}</span>
+              </span>
             </div>
           </div>`;
       }).join('');
@@ -1019,6 +1155,7 @@
       renderSpotlight(false);
       renderBlessingGrid();
       renderLeaderboard();
+      renderNoticeBar();
     }
 
     /* ---------- 串接 GAS 即時抓取資料並觸發 3 秒快報特寫 ---------- */
@@ -1029,7 +1166,19 @@
         .then(data => {
           isOfflineWarn = false;
           let celebrated = false;
+          let urgentChime = false;
           let breakout = null;
+
+          if (data && Array.isArray(data.notices)) {
+            isLiveSynced = true;
+            liveNotices = data.notices.filter(n => n && n.text);
+            const urgentTexts = liveNotices.filter(n => n.type === 'urgent').map(n => n.text).join('||');
+            if (hasFetchedOnce && urgentTexts && urgentTexts !== lastUrgentSig) {
+              noticeIdx = 0;
+              urgentChime = true;
+            }
+            lastUrgentSig = urgentTexts;
+          }
 
           if (data && Array.isArray(data.groups)) {
             isLiveSynced = true;
@@ -1086,7 +1235,9 @@
             leaderboard = sorted.slice(0, 10);
           }
 
+          hasFetchedOnce = true;
           if (celebrated) { launchConfetti(breakout ? 130 : 85); playChime(); }
+          else if (urgentChime) { playChime(); }
           if (breakout) showBreakoutAlert(breakout.tag, breakout.title, breakout.sub, breakout.photo);
           renderAll();
         })
@@ -1112,6 +1263,7 @@
     /* ---------- 初始化 ---------- */
     preloadAssets();
     initQrCodes();
+    initThemeBgm();
     requestWakeLock();
     renderAll();
     updateClock();
@@ -1140,6 +1292,13 @@
         renderBlessingGrid();
       }
     }, CONFIG.GRID_PAGE_SEC * 1000);
+
+    setInterval(() => {
+      if (liveNotices.length > 1) {
+        noticeIdx = (noticeIdx + 1) % liveNotices.length;
+        renderNoticeBar();
+      }
+    }, 8000);
   </script>
 </body>
 </html>

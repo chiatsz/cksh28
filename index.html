@@ -717,6 +717,86 @@
     .fb-fill { height: 100%; border-radius: 99px; transition: width 0.5s var(--spring); }
     .fb-val { width: 58px; text-align: right; color: var(--brick-d); flex-shrink: 0; font-size: 11px; }
 
+    /* ---------- 12/5 園遊會活動表＆攤位小地圖 ---------- */
+    .event-quick-bar {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px;
+    }
+    .ev-quick-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 8px; border-radius: 17px; cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.95); font-size: 12.5px; font-weight: 900;
+      box-shadow: 0 7px 16px rgba(139, 69, 45, 0.08);
+      transition: transform 0.18s var(--spring);
+    }
+    .ev-quick-btn:active { transform: scale(0.95); }
+    .ev-quick-btn.sched { background: linear-gradient(135deg, #FFFDF7, #FFECCB); color: #9A4A0A; }
+    .ev-quick-btn.map { background: linear-gradient(135deg, #FFFDF9, #DCF6EC); color: var(--green-d); }
+    .ev-timeline { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .ev-row {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: #FFFBF4; border: 1.5px solid #EFE0CC; border-radius: 14px; padding: 9px 11px;
+    }
+    .ev-time {
+      flex-shrink: 0; min-width: 68px; text-align: center;
+      background: linear-gradient(135deg, #FFB53E, #E67E12); color: #fff;
+      font-size: 11.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+    }
+    .ev-info b { display: block; font-size: 13.5px; color: var(--ink); }
+    .ev-info span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .ev-map-wrap { text-align: center; margin-top: 8px; }
+    .ev-map-img {
+      width: 100%; border-radius: 16px; border: 2px solid #E8DAC8; cursor: zoom-in;
+      box-shadow: 0 8px 20px rgba(46, 37, 32, 0.12); display: block;
+    }
+    .ev-map-fb {
+      background: #FFFBF4; border: 2px dashed #E5CFAF; border-radius: 16px;
+      padding: 26px 14px; font-size: 12.5px; color: var(--muted); line-height: 1.7; display: none;
+    }
+
+    /* ---------- 拍立得一鍵氣氛濾鏡 ---------- */
+    .filter-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      margin: 0 auto 10px; max-width: 306px;
+    }
+    .filter-pill {
+      border: 1.5px solid #E5D4BE; background: #FFFDF9; color: var(--muted);
+      border-radius: 11px; padding: 6px 3px; font-size: 11px; font-weight: 800;
+      cursor: pointer; text-align: center; transition: all 0.18s var(--spring);
+    }
+    .filter-pill.active {
+      border-color: var(--pink); background: #FFF0F6; color: #BE185D;
+      box-shadow: 0 4px 10px rgba(236, 92, 138, 0.18);
+    }
+    .cam-filter-pills {
+      display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; margin: 0 0 8px;
+    }
+    .cam-filpill {
+      border: 1.5px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
+      color: #E2E8F0; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .cam-filpill.active { background: var(--pink); border-color: #FBCFE8; color: #fff; }
+
+    /* ---------- 祝福牆按讚與排序 ---------- */
+    .bless-sort-bar {
+      display: flex; gap: 6px; margin-bottom: 9px;
+    }
+    .bsort-btn {
+      flex: 1; border: 1.5px solid #E8DAC8; background: #FFFDF9; color: var(--muted);
+      border-radius: 12px; padding: 6px 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .bsort-btn.active { background: #FFF1F4; border-color: #F472B6; color: #BE185D; }
+    .bf-like-btn {
+      border: 1.5px solid #F7C7D4; background: #FFFDF9; color: #BE185D;
+      border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      transition: transform 0.18s var(--spring), background 0.18s;
+    }
+    .bf-like-btn:active { transform: scale(0.88); }
+    .bf-like-btn.liked {
+      background: linear-gradient(135deg, #F472B6, #E04F54); color: #fff; border-color: transparent;
+      box-shadow: 0 4px 10px rgba(224, 79, 84, 0.28);
+    }
+
     /* 即時相機 Modal */
     .cam-modal {
       position: fixed; inset: 0; background: rgba(20, 24, 34, 0.90);
@@ -1190,6 +1270,10 @@
 
     <!-- 0. 首頁（主視覺已整合至最上方橫 Banner，進度整合至底部選單欄） -->
     <section id="stage-0" class="stage-panel active">
+      <div class="event-quick-bar">
+        <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/5 園遊會流程</button>
+        <button type="button" class="ev-quick-btn map" onclick="openEventModal('map')">🗺️ 園遊會攤位地圖</button>
+      </div>
       <div class="hub-grid">
         <div class="hub-tile t-blue" id="hub-tile-1" onclick="goStage(1)">
           <span class="hub-badge-dot" id="hub-dot-1">未完成</span>
@@ -1456,6 +1540,12 @@
             <input type="range" id="photoZoomRange" min="1" max="2.2" step="0.05" value="1" oninput="onPhotoZoom(this.value)" />
             <button type="button" class="adjust-reset-btn" onclick="resetPhotoAdjust()">↺ 重置</button>
           </div>
+          <div class="filter-row" id="polaroidFilterRow">
+            <button type="button" class="filter-pill active" data-filter="none" onclick="selectPhotoFilter('none')">✨ 原圖</button>
+            <button type="button" class="filter-pill" data-filter="warm" onclick="selectPhotoFilter('warm')">☀️ 日系暖陽</button>
+            <button type="button" class="filter-pill" data-filter="vintage" onclick="selectPhotoFilter('vintage')">🎞️ 底片復古</button>
+            <button type="button" class="filter-pill" data-filter="pastel" onclick="selectPhotoFilter('pastel')">🌸 夢幻粉嫩</button>
+          </div>
           <div class="sticker-box">
             <div class="sticker-head">
               <span>✨ 點選加上可愛貼紙（可直接在圖上拖曳）</span>
@@ -1635,6 +1725,10 @@
         </div>
 
         <div id="comm-pane-bless" style="display:none;">
+          <div class="bless-sort-bar">
+            <button type="button" class="bsort-btn active" id="bsort-latest" onclick="setBlessSort('latest')">🕒 最新祝福</button>
+            <button type="button" class="bsort-btn" id="bsort-hot" onclick="setBlessSort('hot')">🔥 人氣按讚王</button>
+          </div>
           <div class="bless-feed-list" id="comm-bless-list"></div>
           <button type="button" class="btn btn-green" style="margin-top:12px;" onclick="goStage(4)">💌 我也要拍拍立得寫祝福</button>
         </div>
@@ -1647,7 +1741,7 @@
     </footer>
   </main>
 
-  <!-- 即時相機 Modal（即時顯示相框 + 寫祝福對話框疊層 + 同步編輯祝福） -->
+  <!-- 即時相機 Modal（即時顯示相框 + 氣氛濾鏡 + 寫祝福對話框疊層 + 同步編輯祝福） -->
   <div class="cam-modal" id="camModal">
     <div class="cam-box">
       <div class="cam-top-row">
@@ -1671,6 +1765,13 @@
         <button class="cam-fpill" data-cam-frame="frame_2" onclick="selectFrame('frame_2')">🧋 吃貨</button>
         <button class="cam-fpill" data-cam-frame="frame_3" onclick="selectFrame('frame_3')">🍃 九降風</button>
         <button class="cam-fpill" data-cam-frame="frame_vip" id="camVipPill" onclick="selectFrame('frame_vip')">🔒 VIP</button>
+      </div>
+
+      <div class="cam-filter-pills" id="camFilterPills">
+        <button type="button" class="cam-filpill active" data-cam-filter="none" onclick="selectPhotoFilter('none')">✨ 原圖</button>
+        <button type="button" class="cam-filpill" data-cam-filter="warm" onclick="selectPhotoFilter('warm')">☀️ 暖陽</button>
+        <button type="button" class="cam-filpill" data-cam-filter="vintage" onclick="selectPhotoFilter('vintage')">🎞️ 復古</button>
+        <button type="button" class="cam-filpill" data-cam-filter="pastel" onclick="selectPhotoFilter('pastel')">🌸 粉嫩</button>
       </div>
 
       <!-- 相機內即時寫祝福對話框 -->
@@ -1742,6 +1843,33 @@
     </div>
   </div>
 
+  <!-- 12/5 園遊會活動流程表＆攤位小地圖彈窗 -->
+  <div class="modal-backdrop" id="eventModal" onclick="if(event.target===this) closeEventModal()">
+    <div class="modal-box" style="max-width:420px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:18.5px; color:var(--brick-d);">🎪 12/5 建功 28 園遊會指南</h3>
+        <button type="button" class="adjust-reset-btn" onclick="closeEventModal()">✕ 關閉</button>
+      </div>
+      <div class="comm-tabs" style="margin-bottom:10px;">
+        <button type="button" class="comm-tab active" id="ev-tab-schedule" onclick="switchEventTab('schedule')">📅 活動流程表</button>
+        <button type="button" class="comm-tab" id="ev-tab-map" onclick="switchEventTab('map')">🗺️ 攤位小地圖</button>
+      </div>
+      <div id="ev-pane-schedule">
+        <div class="ev-timeline" id="ev-timeline-list"></div>
+      </div>
+      <div id="ev-pane-map" style="display:none;">
+        <div class="ev-map-wrap">
+          <img id="evMapImg" class="ev-map-img" alt="12/5 建功園遊會攤位小地圖" onclick="openPhotoLightbox(this.src, '🗺️ 12/5 建功 28 週年園遊會攤位小地圖')" />
+          <p id="evMapHint" style="font-size:11.5px; font-weight:800; color:var(--green-d); margin:7px 0 0;">🔍 點擊地圖可全畫面放大檢視各班攤位編號！</p>
+          <div id="evMapFallback" class="ev-map-fb">
+            🗺️ <b>尚未偵測到攤位地圖圖片</b><br>
+            請將你做好的園遊會攤位小地圖放進 <code>assets/</code> 資料夾並命名為 <code>map.png</code>（或 <code>map.jpg</code>），重新整理就會自動顯示在這裡喔！
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- 祝福牆拍立得照片放大檢視 Lightbox -->
   <div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
     <img id="photoLightboxImg" alt="放大檢視拍立得祝福" />
@@ -1758,6 +1886,8 @@
       GAS_URL: 'https://script.google.com/macros/s/AKfycbz9sHOR44lGvpfQ3aL5ljZHHcGDO6eJzhGahaanegYbq3C6caZX0a3aIz0tHerFajjk/exec',
       BG_PATH: './assets/bg.png',
       LOGO_PATH: './assets/logo.png',
+      /* 12/5 園遊會攤位小地圖：把你做好的地圖放進 assets/ 命名為 map.png 或 map.jpg 即可自動顯示 */
+      MAP_PATH: './assets/map.png',
       AUDIO_PATH: './assets/theme.mp3',
       LYRICS_PATH: './assets/lyrics.txt',
       /* 自訂背景音樂：把你喜歡的 MP3 放進 assets/ 並命名為 bgm.mp3 / game_bgm.mp3 就會自動優先播放！ */
@@ -1765,6 +1895,14 @@
       GAME_BGM_PATH: './assets/game_bgm.mp3',
       /* 現場服務台兌獎核銷碼（可自行改成校慶當天的密碼） */
       STAFF_PIN: 'CK28',
+      /* 12/5 園遊會活動流程表（時間與內容可隨時直接修改這段陣列） */
+      EVENT_SCHEDULE: [
+        { time: '08:00 - 09:00', title: '🎪 園遊會進場佈置＆早鳥打卡', place: '各班攤位／穿堂服務台' },
+        { time: '09:00 - 09:30', title: '🎉 12/5 園遊會開幕＆熱場表演', place: '活動舞台區' },
+        { time: '09:30 - 12:00', title: '🧋 全校美食園遊會＆集章護照闖關', place: '校園各攤位（集滿 4 章至服務台兌禮）' },
+        { time: '10:00 - 12:00', title: '🎤 建功SUPERSTAR／青春舞台接力演出', place: '中央舞台區' },
+        { time: '13:00 - 14:00', title: '🏆 建功狂飆排行榜＆收攤整理', place: '穿堂大螢幕／各班攤位' }
+      ],
       ROLE_IMAGES: { A: './assets/role_A.png', B: './assets/role_B.png', C: './assets/role_C.png', D: './assets/role_D.png', CAT: './assets/role_CAT.png' },
       FRAMES: {
         frame_1: { name: '🔥 熱血應援框', path: './assets/frame_1.png', accent: '#F59B23', box: { x: 32, y: 740, w: 376, h: 112, align: 'left' } },
@@ -2047,7 +2185,7 @@
     ];
     let state = {
       role: null, stamps: [false, false, false, false], highScore: 0,
-      bestRunSec: 0, bestRunPickups: 0, group: '高中部',
+      bestRunSec: 0, bestRunPickups: 0, group: '高中部', likedIds: [],
       ownerName: '', blessing: '', serialNo: '', fortuneIdx: 0, tutSeen: false,
       codes: { CK28GO: false, CK28VIP: false, CK28SSR: false }, useCat: false, isSsrStyle: false,
       redeemedAt: ''
@@ -2071,7 +2209,12 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          state = { ...state, ...parsed, stamps: Array.isArray(parsed.stamps) ? parsed.stamps : [false, false, false, false], codes: { ...state.codes, ...(parsed.codes || {}) } };
+          state = {
+            ...state, ...parsed,
+            stamps: Array.isArray(parsed.stamps) ? parsed.stamps : [false, false, false, false],
+            likedIds: Array.isArray(parsed.likedIds) ? parsed.likedIds : [],
+            codes: { ...state.codes, ...(parsed.codes || {}) }
+          };
         }
       } catch (e) {}
       if (!state.codes.CK28SSR) state.isSsrStyle = false;
@@ -2867,7 +3010,23 @@
     let uploadedImg = null, selectedFrame = 'frame_1', mediaStream = null, camFacing = 'user';
     let photoZoom = 1, photoOffX = 0, photoOffY = 0;
     let polaroidStickers = [];
+    const PHOTO_FILTERS = {
+      none: 'none',
+      warm: 'brightness(1.07) contrast(1.03) saturate(1.18) sepia(0.14)',
+      vintage: 'contrast(1.08) brightness(0.98) saturate(0.84) sepia(0.28)',
+      pastel: 'brightness(1.10) contrast(0.95) saturate(1.18) hue-rotate(-8deg)'
+    };
+    let selectedFilter = 'none';
 
+    function selectPhotoFilter(fid) {
+      selectedFilter = PHOTO_FILTERS[fid] ? fid : 'none';
+      const cssF = PHOTO_FILTERS[selectedFilter];
+      const v = $('camVideo'); if (v) v.style.filter = cssF;
+      document.querySelectorAll('[data-filter]').forEach(el => el.classList.toggle('active', el.dataset.filter === selectedFilter));
+      document.querySelectorAll('[data-cam-filter]').forEach(el => el.classList.toggle('active', el.dataset.camFilter === selectedFilter));
+      SFX.pop();
+      if (uploadedImg) liveUpdatePreview(true);
+    }
     function resetPhotoAdjust(silent) {
       photoZoom = 1; photoOffX = 0; photoOffY = 0;
       const zr = $('photoZoomRange'); if (zr) zr.value = '1';
@@ -3119,12 +3278,16 @@
       const conf = CONFIG.FRAMES[selectedFrame], frame = useExternal ? loadedFrameImgs[selectedFrame] : null;
       const hasFrame = frame && frame.complete && frame.naturalWidth > 0;
       const roleTag = state.role ? `｜${ROLES[state.role].title}` : '';
+      const activeCssFilter = PHOTO_FILTERS[selectedFilter] || 'none';
 
       if (hasFrame) {
         if (uploadedImg) {
           const r = Math.max(720 / uploadedImg.width, 960 / uploadedImg.height) * photoZoom;
           const dw = uploadedImg.width * r, dh = uploadedImg.height * r;
+          g.save();
+          if ('filter' in g) g.filter = activeCssFilter;
           g.drawImage(uploadedImg, (720 - dw) / 2 + photoOffX, (960 - dh) / 2 + photoOffY, dw, dh);
+          g.restore();
         } else {
           g.fillStyle = '#E0F2FE'; g.fillRect(0, 0, 720, 960);
           g.fillStyle = '#2474B5'; g.font = F('900', 42); g.textAlign = 'center'; g.fillText('請使用相機或上傳照片', 360, 480);
@@ -3141,6 +3304,7 @@
       if (uploadedImg) {
         const r = Math.max(ps / uploadedImg.width, ps / uploadedImg.height) * photoZoom;
         const dw = uploadedImg.width * r, dh = uploadedImg.height * r;
+        if ('filter' in g) g.filter = activeCssFilter;
         g.drawImage(uploadedImg, px + (ps - dw) / 2 + photoOffX, py + (ps - dh) / 2 + photoOffY, dw, dh);
       } else { g.fillStyle = '#BAE6FD'; g.fillRect(px, py, ps, ps); }
       g.restore();
@@ -3671,29 +3835,111 @@
           : '<div style="font-size:12px; color:var(--muted); text-align:center; padding:6px 0;">快邀請同學一起挑戰擠進前十名！</div>';
       }
 
-      /* 祝福牆分頁：支援「拍立得照片卡片（點擊放大）」與「純文字祝福卡片」 */
+      /* 祝福牆分頁：支援「拍立得照片（點擊放大）」、「❤️ 按讚人氣王」與最新／人氣排序 */
       if (!blessingFeed.length) {
         blessBox.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:24px 10px;">目前尚無祝福，快到拍立得關卡寫下第一則祝福吧！💌</div>';
       } else {
-        blessBox.innerHTML = blessingFeed.map(b => {
+        const listData = blessingFeed.map((b, idx) => ({ ...b, _idx: idx, likes: Math.max(0, Math.floor(Number(b.likes) || 0)) }));
+        if (blessSort === 'hot') listData.sort((a, b) => b.likes - a.likes || a._idx - b._idx);
+        const likedSet = new Set(Array.isArray(state.likedIds) ? state.likedIds : []);
+        blessBox.innerHTML = listData.map(b => {
           const hasPhoto = isValidPhotoSrc(b.photo);
           const tagTxt = [b.group, b.role].filter(Boolean).join('・');
           const capTxt = `— ${b.name || '匿名建功人'}${tagTxt ? '｜' + tagTxt : ''}`;
+          const likeKey = b.id ? String(b.id) : `${b.name}|${b.blessing}`;
+          const isLiked = likedSet.has(likeKey);
           return `
           <div class="bf-item">
             ${hasPhoto
               ? `<div class="bf-photo-wrap"><img class="bf-photo" src="${escapeHtml(b.photo)}" data-cap="${escapeHtml(capTxt)}" onclick="openPhotoLightbox(this.src, this.dataset.cap)" alt="${escapeHtml(b.name || '建功拍立得祝福')}" loading="lazy" /></div>`
               : `<div class="bf-quote">「${escapeHtml(b.blessing)}」</div>`}
-            <div class="bf-meta">
-              <span>— ${escapeHtml(b.name || '匿名建功人')}</span>
-              ${tagTxt ? `<span class="bf-role-tag">${hasPhoto ? '📸 點圖放大・' : ''}${escapeHtml(tagTxt)}</span>` : ''}
+            <div class="bf-meta" style="gap:6px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; flex:1; min-width:0;">
+                <span>— ${escapeHtml(b.name || '匿名建功人')}</span>
+                ${tagTxt ? `<span class="bf-role-tag">${hasPhoto ? '📸 ' : ''}${escapeHtml(tagTxt)}</span>` : ''}
+              </div>
+              <button type="button" class="bf-like-btn${isLiked ? ' liked' : ''}" data-lkey="${escapeHtml(likeKey)}" data-bid="${b.id || 0}" onclick="likeBlessing(this.dataset.lkey, Number(this.dataset.bid), ${b._idx})">
+                ${isLiked ? '❤️' : '🤍'} <span>${b.likes}</span>
+              </button>
             </div>
           </div>`;
         }).join('');
       }
     }
+    let blessSort = 'latest';
+    function setBlessSort(mode) {
+      blessSort = mode === 'hot' ? 'hot' : 'latest';
+      const bl = $('bsort-latest'), bh = $('bsort-hot');
+      if (bl) bl.classList.toggle('active', blessSort === 'latest');
+      if (bh) bh.classList.toggle('active', blessSort === 'hot');
+      SFX.pop();
+      renderCommunityStage();
+    }
+    function likeBlessing(likeKey, blessId, feedIdx) {
+      if (!Array.isArray(state.likedIds)) state.likedIds = [];
+      if (state.likedIds.includes(likeKey)) {
+        showToast('❤️ 你已經幫這則祝福按過讚囉！');
+        return;
+      }
+      state.likedIds.push(likeKey);
+      if (blessingFeed[feedIdx]) blessingFeed[feedIdx].likes = (Number(blessingFeed[feedIdx].likes) || 0) + 1;
+      saveState();
+      SFX.pop();
+      renderCommunityStage();
+      if (blessId >= 2 && CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('script.google.com') !== -1) {
+        fetch(CONFIG.GAS_URL, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'like', blessId })
+        }).catch(() => {});
+      }
+    }
+
+    /* ===== 12/5 園遊會活動流程表＆攤位小地圖 ===== */
+    function initEventGuide() {
+      const box = $('ev-timeline-list');
+      if (box && Array.isArray(CONFIG.EVENT_SCHEDULE)) {
+        box.innerHTML = CONFIG.EVENT_SCHEDULE.map(ev => `
+          <div class="ev-row">
+            <span class="ev-time">${escapeHtml(ev.time)}</span>
+            <div class="ev-info">
+              <b>${escapeHtml(ev.title)}</b>
+              <span>📍 ${escapeHtml(ev.place)}</span>
+            </div>
+          </div>`).join('');
+      }
+      const img = $('evMapImg'), hint = $('evMapHint'), fb = $('evMapFallback');
+      if (!img) return;
+      img.onload = () => { img.style.display = 'block'; if (hint) hint.style.display = 'block'; if (fb) fb.style.display = 'none'; };
+      img.onerror = () => {
+        if (!img.dataset.triedJpg) {
+          img.dataset.triedJpg = '1';
+          img.src = './assets/map.jpg';
+        } else {
+          img.style.display = 'none';
+          if (hint) hint.style.display = 'none';
+          if (fb) fb.style.display = 'block';
+        }
+      };
+      img.src = CONFIG.MAP_PATH || './assets/map.png';
+    }
+    function openEventModal(tab) {
+      $('eventModal').classList.add('open');
+      switchEventTab(tab || 'schedule');
+      SFX.pop();
+    }
+    function closeEventModal() { $('eventModal').classList.remove('open'); }
+    function switchEventTab(tab) {
+      const isMap = tab === 'map';
+      const ts = $('ev-tab-schedule'), tm = $('ev-tab-map');
+      const ps = $('ev-pane-schedule'), pm = $('ev-pane-map');
+      if (ts) ts.classList.toggle('active', !isMap);
+      if (tm) tm.classList.toggle('active', isMap);
+      if (ps) ps.style.display = isMap ? 'none' : 'block';
+      if (pm) pm.style.display = isMap ? 'block' : 'none';
+    }
+
     function openPhotoLightbox(src, caption) {
-      if (!isValidPhotoSrc(src)) return;
+      if (!src) return;
       $('photoLightboxImg').src = src;
       $('photoLightboxCap').textContent = (caption ? caption + '（點擊任意處關閉）' : '點擊任意處關閉');
       $('photoLightbox').classList.add('open');
@@ -3794,7 +4040,7 @@
 
     /* ===== 初始化 ===== */
     hydrateIcons(); loadDockImages(); SFX.updateBtnUI(); detectInAppBrowser();
-    loadState(); preloadAssets(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
+    loadState(); preloadAssets(); initEventGuide(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
     renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
     bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
     showStartOverlay(); drawGameFrame(); initBadgeDraggable(); applyBadge(0);
