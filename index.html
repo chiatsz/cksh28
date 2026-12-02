@@ -632,14 +632,32 @@
     .bf-photo {
       width: 100%; max-width: 220px; border-radius: 12px; display: block; margin: 0 auto;
       border: 3px solid #fff; box-shadow: 0 6px 16px rgba(46, 37, 32, 0.16);
+      cursor: zoom-in; transition: transform 0.18s var(--spring);
     }
+    .bf-photo:active { transform: scale(0.97); }
     .bw-stage-row { display: flex; align-items: center; gap: 11px; }
     .bw-thumb {
       width: 48px; height: 64px; object-fit: cover; border-radius: 8px; flex-shrink: 0;
       border: 2px solid #fff; box-shadow: 0 3px 8px rgba(46, 37, 32, 0.15);
-      display: none;
+      display: none; cursor: zoom-in;
     }
     .bw-thumb.show { display: block; }
+    .photo-lightbox {
+      position: fixed; inset: 0; z-index: 1500; display: none;
+      align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+      padding: 20px; background: rgba(18, 16, 15, 0.86); backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px); cursor: zoom-out;
+    }
+    .photo-lightbox.open { display: flex; animation: fadeIn 0.2s ease; }
+    .photo-lightbox img {
+      max-width: 92vw; max-height: 76dvh; border-radius: 18px;
+      border: 4px solid #fff; box-shadow: 0 22px 54px rgba(0,0,0,0.5);
+    }
+    .photo-lightbox-cap {
+      color: #FFFDF9; font-size: 13.5px; font-weight: 800; text-align: center;
+      background: rgba(255,255,255,0.14); padding: 7px 16px; border-radius: 999px;
+      max-width: 90vw;
+    }
 
     /* ---------- 戰隊選擇＆拍立得可愛小貼紙 ---------- */
     .faction-grid {
@@ -1227,7 +1245,7 @@
         </div>
         <div class="bw-stage" id="bw-stage">
           <div class="bw-stage-row">
-            <img id="bw-thumb" class="bw-thumb" alt="祝福拍立得" />
+            <img id="bw-thumb" class="bw-thumb" alt="祝福拍立得" onclick="event.stopPropagation(); openPhotoLightbox(this.src, $('bw-author').textContent)" />
             <div style="flex:1; min-width:0;">
               <div class="bw-quote" id="bw-quote">「建功 28 歲生日快樂！意氣風發！」</div>
               <div class="bw-author" id="bw-author">— 建功校慶小精靈</div>
@@ -1307,7 +1325,7 @@
                     <button type="button" class="ov-fpill" data-faction="師長親友" onclick="selectFaction('師長親友')">🌟 師長親友</button>
                   </div>
                   <div style="display:flex; gap:6px;">
-                    <input type="text" id="ovRankName" maxlength="16" placeholder="輸入暱稱登上全校排行榜" style="flex:1; min-width:0; padding:8px 11px; border-radius:12px; border:1.5px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.12); color:#fff; font-size:13px; font-weight:700; outline:none;" />
+                    <input type="text" id="ovRankName" maxlength="16" placeholder="輸入暱稱登上全校排行榜" oninput="onRankNameInput(this.value)" style="flex:1; min-width:0; padding:8px 11px; border-radius:12px; border:1.5px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.12); color:#fff; font-size:13px; font-weight:700; outline:none;" />
                     <button type="button" class="btn btn-primary btn-sm" style="width:auto; padding:8px 12px; flex-shrink:0;" onclick="submitRankName()">上榜</button>
                   </div>
                 </div>
@@ -1421,46 +1439,15 @@
           <div class="frame-choice locked" id="vip-frame-btn" data-frame="frame_vip" onclick="selectFrame('frame_vip')">🔒 貓貓慶生 VIP 框</div>
         </div>
 
-        <div class="step-head"><span class="step-num">3</span><span>拍照或上傳照片</span></div>
+        <div class="step-head"><span class="step-num">3</span><span>拍照或上傳照片（即時預覽＆貼可愛貼紙）</span></div>
         <div class="photo-action-box">
           <button class="btn btn-primary" onclick="openCameraModal()"><i class="ic" data-icon="camera"></i> 開啟相機即時拍照</button>
           <div class="photo-or-div">── 或上傳自己的相片 ──</div>
           <input type="file" id="photoInput" accept="image/*" class="text-input" style="padding:8px;" onchange="handlePhotoUpload(event)" />
         </div>
 
-        <div class="step-head"><span class="step-num">4</span><span>是否上傳到校慶祝福牆？</span></div>
-        <div class="wall-opt-box">
-          <div class="wall-opt-label">💌 選擇是否公開分享到大螢幕與校慶祝福牆</div>
-          <div class="wall-seg-grid">
-            <button type="button" class="wall-seg-btn active" id="wall-share-yes" onclick="setWallShare(true)">
-              ✅ 是，上傳祝福牆
-              <small>讓全校一起看到祝福</small>
-            </button>
-            <button type="button" class="wall-seg-btn" id="wall-share-no" onclick="setWallShare(false)">
-              🔒 否，僅保留本機
-              <small>一樣可領章＆下載</small>
-            </button>
-          </div>
-          <div class="wall-sub-panel" id="wall-mode-panel">
-            <div class="wall-opt-label" style="margin-bottom:7px;">✨ 選擇要上傳到祝福牆的內容</div>
-            <div class="wall-seg-grid">
-              <button type="button" class="wall-seg-btn active" id="wall-mode-text" onclick="setWallMode('text')">
-                💬 僅上傳文字
-                <small>只顯示署名與祝福語</small>
-              </button>
-              <button type="button" class="wall-seg-btn" id="wall-mode-photo" onclick="setWallMode('photo')">
-                📸 上傳拍立得照片
-                <small>照片內已含祝福語</small>
-              </button>
-            </div>
-            <p class="wall-hint" id="wall-mode-hint">將僅上傳你的署名與祝福文字，照片只會保存在你自己的手機裡。</p>
-          </div>
-        </div>
-
-        <button class="btn btn-green" id="generatePolaroidBtn" onclick="generatePolaroid()"><i class="ic" data-icon="check"></i> 生成拍立得並上傳文字祝福</button>
-
-        <div class="polaroid-preview-box" id="polaroid-preview-box">
-          <p style="font-size:12.5px; font-weight:800; color:var(--green-d); margin-bottom:7px;">🎉 可拖曳照片或貼紙微調位置，完成後可一鍵分享或長按存圖</p>
+        <div class="polaroid-preview-box" id="polaroid-preview-box" style="margin-bottom:14px;">
+          <p style="font-size:12.5px; font-weight:800; color:var(--green-d); margin-bottom:7px;">✨ 先拖曳微調構圖、加上可愛貼紙，滿意後再往下送出祝福！</p>
           <div class="polaroid-drag-wrap" id="polaroidDragWrap">
             <img id="polaroidImg" alt="建功28限定拍立得" draggable="false" />
           </div>
@@ -1492,8 +1479,39 @@
             <button type="button" class="btn btn-primary btn-sm" onclick="sharePolaroidImage()">📤 分享 IG／LINE</button>
             <a id="polaroidDownload" download="CKSH28_Polaroid.png" class="btn btn-outline btn-sm"><i class="ic" data-icon="download"></i> 下載圖片</a>
           </div>
-          <button class="btn btn-gold" style="margin-top:9px;" onclick="goStage(5)"><i class="ic" data-icon="medal"></i> 前往領取雙面徽章 ▶</button>
         </div>
+
+        <div class="step-head"><span class="step-num">4</span><span>選擇是否上傳到校慶祝福牆並領章</span></div>
+        <div class="wall-opt-box">
+          <div class="wall-opt-label">💌 選擇是否公開分享到大螢幕與校慶祝福牆</div>
+          <div class="wall-seg-grid">
+            <button type="button" class="wall-seg-btn active" id="wall-share-yes" onclick="setWallShare(true)">
+              ✅ 是，上傳祝福牆
+              <small>讓全校一起看到祝福</small>
+            </button>
+            <button type="button" class="wall-seg-btn" id="wall-share-no" onclick="setWallShare(false)">
+              🔒 否，僅保留本機
+              <small>一樣可領章＆下載</small>
+            </button>
+          </div>
+          <div class="wall-sub-panel" id="wall-mode-panel">
+            <div class="wall-opt-label" style="margin-bottom:7px;">✨ 選擇要上傳到祝福牆的內容</div>
+            <div class="wall-seg-grid">
+              <button type="button" class="wall-seg-btn active" id="wall-mode-text" onclick="setWallMode('text')">
+                💬 僅上傳文字
+                <small>只顯示署名與祝福語</small>
+              </button>
+              <button type="button" class="wall-seg-btn" id="wall-mode-photo" onclick="setWallMode('photo')">
+                📸 上傳拍立得照片
+                <small>照片內已含祝福語與貼紙</small>
+              </button>
+            </div>
+            <p class="wall-hint" id="wall-mode-hint">將僅上傳你的署名與祝福文字，照片只會保存在你自己的手機裡。</p>
+          </div>
+        </div>
+
+        <button class="btn btn-green" id="generatePolaroidBtn" onclick="generatePolaroid()"><i class="ic" data-icon="check"></i> 生成拍立得並上傳文字祝福</button>
+        <button class="btn btn-gold" id="stage4-next-btn" style="display:none; margin-top:10px;" onclick="goStage(5)"><i class="ic" data-icon="medal"></i> 已獲得拍立得印章！前往領取雙面徽章 ▶</button>
       </div>
     </section>
 
@@ -1722,6 +1740,12 @@
         <button class="btn btn-green btn-sm" onclick="confirmRedeem()">確認核銷</button>
       </div>
     </div>
+  </div>
+
+  <!-- 祝福牆拍立得照片放大檢視 Lightbox -->
+  <div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
+    <img id="photoLightboxImg" alt="放大檢視拍立得祝福" />
+    <div class="photo-lightbox-cap" id="photoLightboxCap">點擊任意處關閉</div>
   </div>
 
   <canvas id="exportCanvas" style="display:none;"></canvas>
@@ -2142,6 +2166,7 @@
       }
 
       if (state.stamps[2]) { $('music-done-lbl').textContent = '✅ 已蓋章'; $('stage3-next-btn').style.display = 'inline-flex'; }
+      if (state.stamps[3]) { const s4n = $('stage4-next-btn'); if (s4n) s4n.style.display = 'inline-flex'; }
 
       const list = $('code-status-list');
       if (list) list.innerHTML = [['CK28GO', '貓貓出戰角色'], ['CK28VIP', '貓貓 VIP 相框'], ['CK28SSR', 'SSR 璀璨徽章']].map(([k, n]) => `${state.codes[k] ? '✅' : '🔒'} ${n}`).join('<br>');
@@ -2261,11 +2286,28 @@
       }
       $('game-overlay').classList.remove('hidden');
     }
+    let rankNameDirty = false;
+    function onRankNameInput(val) {
+      const n = String(val || '').trim();
+      if (n) {
+        state.ownerName = n;
+        $('blessName').value = n;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        rankNameDirty = true;
+      }
+    }
+    function flushRankNameIfDirty() {
+      if (rankNameDirty && state.highScore > 0) {
+        rankNameDirty = false;
+        sendScoreToGAS();
+      }
+    }
     function submitRankName() {
       const n = ($('ovRankName').value || '').trim();
       if (!n) { showToast('請先輸入你的暱稱喔！'); return; }
       state.ownerName = n;
       $('blessName').value = n;
+      rankNameDirty = false;
       saveState();
       sendScoreToGAS();
       SFX.win();
@@ -2329,6 +2371,7 @@
 
     let runPickups = 0;
     function startGame() {
+      flushRankNameIfDirty();
       $('game-overlay').classList.add('hidden'); $('tutorial-overlay').classList.add('hidden');
       const role = activeGameRole();
       maxHearts = role === 'C' ? 4 : 3; hearts = maxHearts;
@@ -3628,25 +3671,36 @@
           : '<div style="font-size:12px; color:var(--muted); text-align:center; padding:6px 0;">快邀請同學一起挑戰擠進前十名！</div>';
       }
 
-      /* 祝福牆分頁：支援「拍立得照片卡片」與「純文字祝福卡片」 */
+      /* 祝福牆分頁：支援「拍立得照片卡片（點擊放大）」與「純文字祝福卡片」 */
       if (!blessingFeed.length) {
         blessBox.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:24px 10px;">目前尚無祝福，快到拍立得關卡寫下第一則祝福吧！💌</div>';
       } else {
         blessBox.innerHTML = blessingFeed.map(b => {
           const hasPhoto = isValidPhotoSrc(b.photo);
           const tagTxt = [b.group, b.role].filter(Boolean).join('・');
+          const capTxt = `— ${b.name || '匿名建功人'}${tagTxt ? '｜' + tagTxt : ''}`;
           return `
           <div class="bf-item">
             ${hasPhoto
-              ? `<div class="bf-photo-wrap"><img class="bf-photo" src="${escapeHtml(b.photo)}" alt="${escapeHtml(b.name || '建功拍立得祝福')}" loading="lazy" /></div>`
+              ? `<div class="bf-photo-wrap"><img class="bf-photo" src="${escapeHtml(b.photo)}" data-cap="${escapeHtml(capTxt)}" onclick="openPhotoLightbox(this.src, this.dataset.cap)" alt="${escapeHtml(b.name || '建功拍立得祝福')}" loading="lazy" /></div>`
               : `<div class="bf-quote">「${escapeHtml(b.blessing)}」</div>`}
             <div class="bf-meta">
               <span>— ${escapeHtml(b.name || '匿名建功人')}</span>
-              ${tagTxt ? `<span class="bf-role-tag">${hasPhoto ? '📸 ' : ''}${escapeHtml(tagTxt)}</span>` : ''}
+              ${tagTxt ? `<span class="bf-role-tag">${hasPhoto ? '📸 點圖放大・' : ''}${escapeHtml(tagTxt)}</span>` : ''}
             </div>
           </div>`;
         }).join('');
       }
+    }
+    function openPhotoLightbox(src, caption) {
+      if (!isValidPhotoSrc(src)) return;
+      $('photoLightboxImg').src = src;
+      $('photoLightboxCap').textContent = (caption ? caption + '（點擊任意處關閉）' : '點擊任意處關閉');
+      $('photoLightbox').classList.add('open');
+      SFX.pop();
+    }
+    function closePhotoLightbox() {
+      $('photoLightbox').classList.remove('open');
     }
     function refreshCommunityNow() {
       const btn = $('comm-refresh-btn');
@@ -3696,22 +3750,52 @@
         });
     }
 
-    /* ===== 密語 ===== */
+    /* ===== 密語（支援手動輸入＋掃描 QR Code 網址 ?code= 自動解鎖） ===== */
     function openSecretModal() { $('secretInput').value = ''; refreshAllUI(); $('secretModal').classList.add('open'); }
     function closeSecretModal() { $('secretModal').classList.remove('open'); }
+    function applySecretCode(rawVal, fromUrl) {
+      const val = String(rawVal || '').trim().toUpperCase();
+      const prefix = fromUrl ? '🎉 掃碼發現隱藏彩蛋！' : '';
+      if (val === 'CKSH28GO' || val === 'CK28GO') {
+        state.codes.CK28GO = true; state.useCat = true; saveState(); SFX.win();
+        showToast(`${prefix}🐱 解鎖成功！已切換為校慶貓貓`);
+        closeSecretModal(); return true;
+      }
+      if (val === 'VIP28' || val === 'CK28VIP') {
+        state.codes.CK28VIP = true; saveState(); SFX.win(); selectFrame('frame_vip');
+        showToast(`${prefix}🐱 解鎖成功！已開啟貓貓 VIP 框`);
+        closeSecretModal(); return true;
+      }
+      if (val === 'SSR28' || val === 'CK28SSR') {
+        state.codes.CK28SSR = true; state.isSsrStyle = true; saveState(); SFX.win();
+        if (currentStage === 5) renderBadgeView();
+        showToast(`${prefix}🌟 解鎖成功！徽章已解鎖璀璨 SSR 樣式`);
+        closeSecretModal(); return true;
+      }
+      if (!fromUrl) { SFX.hit(); showToast('❌ 密語不正確，請再試一次！'); }
+      return false;
+    }
     function submitSecretCode() {
-      const val = ($('secretInput').value || '').trim().toUpperCase();
-      if (val === 'CKSH28GO' || val === 'CK28GO') { state.codes.CK28GO = true; state.useCat = true; saveState(); SFX.win(); showToast('🐱 解鎖成功！已切換為校慶貓貓'); closeSecretModal(); }
-      else if (val === 'VIP28' || val === 'CK28VIP') { state.codes.CK28VIP = true; saveState(); SFX.win(); selectFrame('frame_vip'); showToast('🐱 解鎖成功！已開啟貓貓 VIP 框'); closeSecretModal(); }
-      else if (val === 'SSR28' || val === 'CK28SSR') { state.codes.CK28SSR = true; state.isSsrStyle = true; saveState(); SFX.win(); if (currentStage === 5) renderBadgeView(); showToast('🌟 解鎖成功！徽章已解鎖璀璨 SSR 樣式'); closeSecretModal(); }
-      else { SFX.hit(); showToast('❌ 密語不正確，請再試一次！'); }
+      applySecretCode($('secretInput').value, false);
       $('secretInput').value = '';
+    }
+    function checkUrlSecretCode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get('code');
+        if (code) {
+          applySecretCode(code, true);
+          params.delete('code');
+          const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+          window.history.replaceState({}, '', cleanUrl);
+        }
+      } catch (e) {}
     }
 
     /* ===== 初始化 ===== */
     hydrateIcons(); loadDockImages(); SFX.updateBtnUI(); detectInAppBrowser();
     loadState(); preloadAssets(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
-    renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false);
+    renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
     bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
     showStartOverlay(); drawGameFrame(); initBadgeDraggable(); applyBadge(0);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawGameFrame(); liveUpdatePreview(); });
