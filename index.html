@@ -641,6 +641,64 @@
     }
     .bw-thumb.show { display: block; }
 
+    /* ---------- 戰隊選擇＆拍立得可愛小貼紙 ---------- */
+    .faction-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;
+    }
+    .faction-pill {
+      border: 2px solid #E8DAC8; background: #FFFDF9; color: var(--muted);
+      border-radius: 13px; padding: 7px 3px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; text-align: center; transition: all 0.2s var(--spring);
+    }
+    .faction-pill.active {
+      border-color: var(--orange); background: linear-gradient(135deg, #FFF7E0, #FFE8B5);
+      color: #8A3D08; box-shadow: 0 4px 10px rgba(245, 155, 35, 0.22); transform: translateY(-1px);
+    }
+    .ov-factions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
+    .ov-fpill {
+      border: 1.5px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.10);
+      color: rgba(255,255,255,0.88); border-radius: 10px; padding: 5px 2px;
+      font-size: 10.5px; font-weight: 800; cursor: pointer;
+    }
+    .ov-fpill.active {
+      background: linear-gradient(135deg, #FFB53E, #E67E12); border-color: #FEF08A; color: #fff;
+    }
+
+    .sticker-box {
+      margin: 0 auto 12px; max-width: 306px;
+      background: #FFFBF4; border: 1.5px solid #EBDAC5; border-radius: 15px;
+      padding: 8px 10px; text-align: left;
+    }
+    .sticker-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; font-weight: 900; color: var(--ink); margin-bottom: 6px;
+    }
+    .sticker-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+    .sticker-btn {
+      border: 1.5px solid #E5D4BE; background: #fff; border-radius: 11px;
+      padding: 4px 8px; font-size: 14px; font-weight: 900; cursor: pointer;
+      color: var(--brick-d); transition: transform 0.16s var(--spring);
+      box-shadow: 0 2px 6px rgba(139, 69, 45, 0.08);
+    }
+    .sticker-btn:active { transform: scale(0.88); }
+
+    /* 第六頁：四大戰隊對決榜 */
+    .faction-board {
+      background: linear-gradient(135deg, #FFFDF7, #FFF3E0);
+      border: 1.5px solid #F1D9B8; border-radius: 18px;
+      padding: 10px 12px; margin-bottom: 12px;
+    }
+    .fb-title {
+      font-size: 12px; font-weight: 900; color: #8A3D08; margin-bottom: 7px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .fb-row { display: flex; align-items: center; gap: 7px; margin-bottom: 5px; font-size: 11.5px; font-weight: 800; }
+    .fb-row:last-child { margin-bottom: 0; }
+    .fb-lbl { width: 72px; flex-shrink: 0; color: var(--ink); }
+    .fb-track { flex: 1; height: 9px; background: rgba(139, 69, 45, 0.10); border-radius: 99px; overflow: hidden; }
+    .fb-fill { height: 100%; border-radius: 99px; transition: width 0.5s var(--spring); }
+    .fb-val { width: 58px; text-align: right; color: var(--brick-d); flex-shrink: 0; font-size: 11px; }
+
     /* 即時相機 Modal */
     .cam-modal {
       position: fixed; inset: 0; background: rgba(20, 24, 34, 0.90);
@@ -1241,7 +1299,13 @@
                 <div id="ov-emoji">🏃‍♂️</div>
                 <h3 id="ov-title" style="margin:0 0 6px; font-size:21px;">準備開跑！</h3>
                 <p id="ov-msg" style="font-size:13.5px; line-height:1.65; opacity:0.93; margin:0 0 12px; white-space:pre-line;"></p>
-                <div id="ov-rank-box" style="display:none; width:100%; max-width:270px; margin-bottom:10px;">
+                <div id="ov-rank-box" style="display:none; width:100%; max-width:280px; margin-bottom:10px;">
+                  <div class="ov-factions" id="ov-factions">
+                    <button type="button" class="ov-fpill active" data-faction="高中部" onclick="selectFaction('高中部')">🎒 高中部</button>
+                    <button type="button" class="ov-fpill" data-faction="國中部" onclick="selectFaction('國中部')">📘 國中部</button>
+                    <button type="button" class="ov-fpill" data-faction="校友" onclick="selectFaction('校友')">🎓 校友</button>
+                    <button type="button" class="ov-fpill" data-faction="師長親友" onclick="selectFaction('師長親友')">🌟 師長親友</button>
+                  </div>
                   <div style="display:flex; gap:6px;">
                     <input type="text" id="ovRankName" maxlength="16" placeholder="輸入暱稱登上全校排行榜" style="flex:1; min-width:0; padding:8px 11px; border-radius:12px; border:1.5px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.12); color:#fff; font-size:13px; font-weight:700; outline:none;" />
                     <button type="button" class="btn btn-primary btn-sm" style="width:auto; padding:8px 12px; flex-shrink:0;" onclick="submitRankName()">上榜</button>
@@ -1334,9 +1398,17 @@
         <h2 class="stage-title">建功青春拍立得</h2>
         <p class="stage-desc">先寫下祝福、挑好喜歡的相框，最後再拍照或上傳照片，開相機時就能直接預覽完整構圖！</p>
 
-        <div class="step-head"><span class="step-num">1</span><span>寫下署名與 28 歲祝福</span></div>
+        <div class="step-head"><span class="step-num">1</span><span>寫下署名、身分別與 28 歲祝福</span></div>
         <label class="form-label" for="blessName">你的署名（例：國二小美 / 建功校友）</label>
         <input type="text" id="blessName" class="text-input" maxlength="16" placeholder="輸入名字或暱稱" oninput="syncBlessInputs('page')" />
+
+        <label class="form-label">你的校慶戰隊身分（一起幫陣營衝熱血榜！）</label>
+        <div class="faction-grid" id="stage4-factions">
+          <button type="button" class="faction-pill active" data-faction="高中部" onclick="selectFaction('高中部')">🎒 高中部</button>
+          <button type="button" class="faction-pill" data-faction="國中部" onclick="selectFaction('國中部')">📘 國中部</button>
+          <button type="button" class="faction-pill" data-faction="校友" onclick="selectFaction('校友')">🎓 校友</button>
+          <button type="button" class="faction-pill" data-faction="師長親友" onclick="selectFaction('師長親友')">🌟 師長親友</button>
+        </div>
 
         <label class="form-label" for="blessText">給建功 28 歲的祝福（會印在拍立得與徽章背面喔！）</label>
         <input type="text" id="blessText" class="text-input" maxlength="20" placeholder="例：建功 28 歲生日快樂！" oninput="syncBlessInputs('page')" />
@@ -1388,7 +1460,7 @@
         <button class="btn btn-green" id="generatePolaroidBtn" onclick="generatePolaroid()"><i class="ic" data-icon="check"></i> 生成拍立得並上傳文字祝福</button>
 
         <div class="polaroid-preview-box" id="polaroid-preview-box">
-          <p style="font-size:12.5px; font-weight:800; color:var(--green-d); margin-bottom:7px;">🎉 可直接在圖片上拖曳微調位置，完成後「長按圖片」存至相簿</p>
+          <p style="font-size:12.5px; font-weight:800; color:var(--green-d); margin-bottom:7px;">🎉 可拖曳照片或貼紙微調位置，完成後可一鍵分享或長按存圖</p>
           <div class="polaroid-drag-wrap" id="polaroidDragWrap">
             <img id="polaroidImg" alt="建功28限定拍立得" draggable="false" />
           </div>
@@ -1397,10 +1469,30 @@
             <input type="range" id="photoZoomRange" min="1" max="2.2" step="0.05" value="1" oninput="onPhotoZoom(this.value)" />
             <button type="button" class="adjust-reset-btn" onclick="resetPhotoAdjust()">↺ 重置</button>
           </div>
-          <div class="btn-row">
-            <a id="polaroidDownload" download="CKSH28_Polaroid.png" class="btn btn-outline"><i class="ic" data-icon="download"></i> 下載圖片</a>
-            <button class="btn btn-gold" onclick="goStage(5)"><i class="ic" data-icon="medal"></i> 領取徽章</button>
+          <div class="sticker-box">
+            <div class="sticker-head">
+              <span>✨ 點選加上可愛貼紙（可直接在圖上拖曳）</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="adjust-reset-btn" onclick="undoPolaroidSticker()">↩️ 復原</button>
+                <button type="button" class="adjust-reset-btn" onclick="clearPolaroidStickers()">🗑️</button>
+              </div>
+            </div>
+            <div class="sticker-row">
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('28TH')">28TH</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🐱')">🐱</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🎉')">🎉</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🔥')">🔥</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('❤️')">❤️</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🧋')">🧋</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🍃')">🍃</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('✨')">✨</button>
+            </div>
           </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="sharePolaroidImage()">📤 分享 IG／LINE</button>
+            <a id="polaroidDownload" download="CKSH28_Polaroid.png" class="btn btn-outline btn-sm"><i class="ic" data-icon="download"></i> 下載圖片</a>
+          </div>
+          <button class="btn btn-gold" style="margin-top:9px;" onclick="goStage(5)"><i class="ic" data-icon="medal"></i> 前往領取雙面徽章 ▶</button>
         </div>
       </div>
     </section>
@@ -1475,10 +1567,11 @@
           </div>
 
           <div id="badge-img-box" style="display:none; margin-top:12px;">
-            <p style="font-size:13px; color:var(--green-d); font-weight:800; margin-bottom:8px;">✨ 9:16 分享卡已生成！長按圖片儲存即可發限動</p>
+            <p style="font-size:13px; color:var(--green-d); font-weight:800; margin-bottom:8px;">✨ 9:16 分享卡已生成！可一鍵分享或長按存圖發限動</p>
             <img id="badgeOutputImg" style="width:100%; max-width:270px; border-radius:18px; box-shadow:0 14px 30px rgba(0,0,0,0.22);" />
-            <div style="margin-top:10px;">
-              <a id="badgeDownloadLink" download="CKSH28_StoryCard.png" class="btn btn-outline btn-sm" style="display:inline-flex; width:auto;"><i class="ic" data-icon="download"></i> 下載分享圖</a>
+            <div class="btn-row" style="margin-top:10px; justify-content:center;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="shareStoryCardImage()">📤 分享 IG／LINE</button>
+              <a id="badgeDownloadLink" download="CKSH28_StoryCard.png" class="btn btn-outline btn-sm"><i class="ic" data-icon="download"></i> 下載圖片</a>
             </div>
           </div>
 
@@ -1503,7 +1596,7 @@
       <div class="card">
         <span class="stage-tag" style="background: linear-gradient(135deg, #F59B23, #E04F54);">LIVE BOARD｜全校祝福＆排行榜</span>
         <h2 class="stage-title">建功 28 祝福牆＆狂飆榜</h2>
-        <p class="stage-desc">隨時查看大家的校慶祝福，以及「建功狂飆大挑戰」全校高分排行榜！</p>
+        <p class="stage-desc">隨時查看大家的校慶祝福、四大戰隊即時積分與狂飆高分排行榜！</p>
 
         <div class="comm-tabs" role="tablist">
           <button type="button" class="comm-tab active" id="comm-tab-rank" role="tab" onclick="switchCommTab('rank')">🏆 狂飆排行榜</button>
@@ -1514,6 +1607,8 @@
           <span id="comm-sync-lbl">顯示本機與全校最新紀錄</span>
           <button type="button" class="comm-refresh-btn" id="comm-refresh-btn" onclick="refreshCommunityNow()">🔄 重新整理</button>
         </div>
+
+        <div class="faction-board" id="comm-faction-board"></div>
 
         <div id="comm-pane-rank">
           <div class="mini-podium" id="comm-podium"></div>
@@ -1920,12 +2015,32 @@
 
     /* ===== 狀態 ===== */
     const STORAGE_KEY = 'cksh28_passport_v1';
+    const FACTIONS = [
+      { id: '高中部', ico: '🎒', color: '#2474B5' },
+      { id: '國中部', ico: '📘', color: '#2E9375' },
+      { id: '校友', ico: '🎓', color: '#F59B23' },
+      { id: '師長親友', ico: '🌟', color: '#EC5C8A' }
+    ];
     let state = {
       role: null, stamps: [false, false, false, false], highScore: 0,
+      bestRunSec: 0, bestRunPickups: 0, group: '高中部',
       ownerName: '', blessing: '', serialNo: '', fortuneIdx: 0, tutSeen: false,
       codes: { CK28GO: false, CK28VIP: false, CK28SSR: false }, useCat: false, isSsrStyle: false,
       redeemedAt: ''
     };
+
+    function syncFactionUI() {
+      const cur = state.group || '高中部';
+      document.querySelectorAll('[data-faction]').forEach(el => {
+        el.classList.toggle('active', el.dataset.faction === cur);
+      });
+    }
+    function selectFaction(f) {
+      state.group = f || '高中部';
+      saveState();
+      syncFactionUI();
+      SFX.pop();
+    }
 
     function loadState() {
       try {
@@ -1936,6 +2051,7 @@
         }
       } catch (e) {}
       if (!state.codes.CK28SSR) state.isSsrStyle = false;
+      if (!state.group) state.group = '高中部';
       if (!state.serialNo) {
         state.serialNo = `NO. CK28-${Math.floor(1000 + Math.random() * 9000)}`;
         state.fortuneIdx = Math.floor(Math.random() * FORTUNES.length);
@@ -1943,6 +2059,7 @@
       }
       if (state.ownerName) $('blessName').value = state.ownerName;
       if (state.blessing) $('blessText').value = state.blessing;
+      syncFactionUI();
     }
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -2210,11 +2327,12 @@
 
     function onStartClick() { state.tutSeen ? startGame() : openTutorial('start'); }
 
+    let runPickups = 0;
     function startGame() {
       $('game-overlay').classList.add('hidden'); $('tutorial-overlay').classList.add('hidden');
       const role = activeGameRole();
       maxHearts = role === 'C' ? 4 : 3; hearts = maxHearts;
-      score = 0; elapsed = 0; playerLane = 1; playerX = LANE_X[1]; prevPlayerX = playerX;
+      score = 0; elapsed = 0; runPickups = 0; playerLane = 1; playerX = LANE_X[1]; prevPlayerX = playerX;
       shieldTimer = role === 'A' ? 5 : role === 'CAT' ? 3 : 0; magnetTimer = 0; shakeTimer = 0; hitCooldown = 0;
       passNotified = !!state.stamps[1];
       obstacles = []; collectibles = []; floatTexts = []; particles = [];
@@ -2343,7 +2461,7 @@
           else if (it.type === 'magnet') { magnetTimer = 6; addFloatText(playerX, PLAYER_Y - 36, '🧲 磁鐵 6 秒!', '#A78BFA'); SFX.powerup(); }
           else {
             const m = role === 'D' ? 1.5 : role === 'CAT' ? 1.3 : 1, pts = Math.round(25 * m);
-            score += pts; addFloatText(playerX, PLAYER_Y - 36, `🟢 +${pts}`, '#4ADE80'); SFX.coin();
+            score += pts; runPickups++; addFloatText(playerX, PLAYER_Y - 36, `🟢 +${pts}`, '#4ADE80'); SFX.coin();
           }
           spawnParticles(playerX, PLAYER_Y, it.magnetized ? '#C084FC' : '#4ADE80', 10); collectibles.splice(i, 1);
         } else if (it.y > H + 50) collectibles.splice(i, 1);
@@ -2375,7 +2493,11 @@
 
       if (!passNotified && (elapsed >= 25 || score >= 150)) {
         passNotified = true;
-        if (Math.floor(score) > state.highScore) state.highScore = Math.floor(score);
+        if (Math.floor(score) > state.highScore) {
+          state.highScore = Math.floor(score);
+          state.bestRunSec = Math.max(1, Math.round(elapsed));
+          state.bestRunPickups = runPickups;
+        }
         unlockStamp(1, '建功狂飆過關');
         sendScoreToGAS();
         gamePaused = true; cancelAnimationFrame(animId); SFX.setMode('campus');
@@ -2391,7 +2513,11 @@
       gameRunning = false; gamePaused = false; cancelAnimationFrame(animId);
       SFX.setMode('campus'); SFX.gameOver();
       const finalScore = Math.floor(score);
-      if (finalScore > state.highScore) state.highScore = finalScore;
+      if (finalScore > state.highScore) {
+        state.highScore = finalScore;
+        state.bestRunSec = Math.max(1, Math.round(elapsed));
+        state.bestRunPickups = runPickups;
+      }
       saveState(); updateHud(); drawGameFrame();
       if (state.highScore > 0) {
         sendScoreToGAS();
@@ -2694,9 +2820,10 @@
       if (listenedSec >= 15 || cheerCount >= 10) unlockStamp(2, '校慶主題曲應援');
     }
 
-    /* ===== 第四關：拍立得與即時相機（含祝福對話框即時預覽＋照片縮放拖曳微調） ===== */
+    /* ===== 第四關：拍立得與即時相機（含祝福對話框即時預覽＋照片縮放拖曳＋可愛貼紙＋一鍵分享） ===== */
     let uploadedImg = null, selectedFrame = 'frame_1', mediaStream = null, camFacing = 'user';
     let photoZoom = 1, photoOffX = 0, photoOffY = 0;
+    let polaroidStickers = [];
 
     function resetPhotoAdjust(silent) {
       photoZoom = 1; photoOffX = 0; photoOffY = 0;
@@ -2707,23 +2834,71 @@
       photoZoom = Math.max(1, Math.min(2.2, parseFloat(val) || 1));
       if (uploadedImg) liveUpdatePreview();
     }
+    function addPolaroidSticker(label) {
+      if (polaroidStickers.length >= 6) { showToast('最多可貼 6 張可愛貼紙喔！'); return; }
+      const n = polaroidStickers.length;
+      const presets = [[585, 130, 0.12], [135, 145, -0.14], [595, 620, -0.10], [130, 620, 0.12], [360, 120, 0.05], [470, 210, -0.08]];
+      const [x, y, rot] = presets[n % presets.length];
+      polaroidStickers.push({ label, x, y, rot });
+      SFX.pop();
+      liveUpdatePreview(true);
+      showToast(`✨ 已貼上 ${label}！可直接拖曳移動位置`);
+    }
+    function undoPolaroidSticker() {
+      if (!polaroidStickers.length) return;
+      polaroidStickers.pop();
+      SFX.pop();
+      liveUpdatePreview(true);
+    }
+    function clearPolaroidStickers() {
+      if (!polaroidStickers.length) return;
+      polaroidStickers = [];
+      SFX.pop();
+      liveUpdatePreview(true);
+    }
     function initPolaroidDrag() {
       const wrap = $('polaroidDragWrap');
       if (!wrap) return;
-      let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0, raf = 0;
+      let mode = null, activeSticker = null, sx = 0, sy = 0, ox = 0, oy = 0, raf = 0;
       wrap.addEventListener('pointerdown', e => {
-        if (!uploadedImg) return;
-        dragging = true; sx = e.clientX; sy = e.clientY; ox = photoOffX; oy = photoOffY;
-        try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+        const rect = wrap.getBoundingClientRect();
+        const scale = 720 / Math.max(200, rect.width);
+        const cx = (e.clientX - rect.left) * scale;
+        const cy = (e.clientY - rect.top) * (960 / Math.max(200, rect.height));
+        /* 優先偵測是否點中可愛貼紙 */
+        activeSticker = null;
+        for (let i = polaroidStickers.length - 1; i >= 0; i--) {
+          const st = polaroidStickers[i];
+          if (Math.hypot(cx - st.x, cy - st.y) <= 58) {
+            activeSticker = st;
+            polaroidStickers.splice(i, 1);
+            polaroidStickers.push(st);
+            break;
+          }
+        }
+        if (activeSticker) {
+          mode = 'sticker'; sx = e.clientX; sy = e.clientY; ox = activeSticker.x; oy = activeSticker.y;
+          try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+        } else if (uploadedImg) {
+          mode = 'photo'; sx = e.clientX; sy = e.clientY; ox = photoOffX; oy = photoOffY;
+          try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+        }
       });
       wrap.addEventListener('pointermove', e => {
-        if (!dragging) return;
-        const scale = 720 / Math.max(200, wrap.clientWidth);
-        photoOffX = Math.max(-280, Math.min(280, ox + (e.clientX - sx) * scale));
-        photoOffY = Math.max(-320, Math.min(320, oy + (e.clientY - sy) * scale));
-        if (!raf) raf = requestAnimationFrame(() => { raf = 0; liveUpdatePreview(); });
+        if (!mode) return;
+        const rect = wrap.getBoundingClientRect();
+        const scaleX = 720 / Math.max(200, rect.width);
+        const scaleY = 960 / Math.max(200, rect.height);
+        if (mode === 'sticker' && activeSticker) {
+          activeSticker.x = Math.max(48, Math.min(672, ox + (e.clientX - sx) * scaleX));
+          activeSticker.y = Math.max(48, Math.min(900, oy + (e.clientY - sy) * scaleY));
+        } else if (mode === 'photo') {
+          photoOffX = Math.max(-280, Math.min(280, ox + (e.clientX - sx) * scaleX));
+          photoOffY = Math.max(-320, Math.min(320, oy + (e.clientY - sy) * scaleY));
+        }
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; liveUpdatePreview(true); });
       });
-      const stop = () => { dragging = false; };
+      const stop = () => { mode = null; activeSticker = null; };
       wrap.addEventListener('pointerup', stop);
       wrap.addEventListener('pointercancel', stop);
     }
@@ -2765,7 +2940,7 @@
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
-        img.onload = () => { uploadedImg = img; resetPhotoAdjust(true); SFX.pop(); showToast('📷 照片載入完成！可拖曳或縮放微調位置'); liveUpdatePreview(); };
+        img.onload = () => { uploadedImg = img; resetPhotoAdjust(true); SFX.pop(); showToast('📷 照片載入完成！可拖曳微調或加上可愛貼紙'); liveUpdatePreview(); };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
@@ -2833,15 +3008,15 @@
         setTimeout(() => {
           closeCameraModal();
           liveUpdatePreview();
-          showToast('✨ 拍照完成！可拖曳或縮放微調照片位置');
+          showToast('✨ 拍照完成！可拖曳微調或加上可愛貼紙');
           $('polaroid-preview-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, 180);
       };
       img.src = c.toDataURL('image/png');
     }
 
-    function liveUpdatePreview() {
-      if (!uploadedImg) return;
+    function liveUpdatePreview(force) {
+      if (!uploadedImg && !force) return;
       const name = ($('blessName').value || '').trim() || '匿名建功人';
       const text = ($('blessText').value || '').trim() || '建功 28 歲生日快樂！';
       const url = drawPolaroidCanvas(true, name, text);
@@ -2874,6 +3049,27 @@
         g.font = F('bold', 15); g.fillStyle = '#64748B'; g.fillText(`— ${name}${roleTag}`, tx, box.y + 87);
       }
     }
+    function drawPolaroidStickers(g) {
+      polaroidStickers.forEach(st => {
+        g.save();
+        g.translate(st.x, st.y);
+        g.rotate(st.rot || 0);
+        g.shadowColor = 'rgba(15,23,42,0.28)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
+        if (st.label === '28TH') {
+          const grad = g.createLinearGradient(-56, -26, 56, 26);
+          grad.addColorStop(0, '#F59B23'); grad.addColorStop(1, '#EC5C8A');
+          g.fillStyle = grad; g.strokeStyle = '#FFFFFF'; g.lineWidth = 6;
+          roundRect(g, -60, -28, 120, 56, 28, true, true);
+          g.shadowColor = 'transparent';
+          g.fillStyle = '#FFFFFF'; g.font = F('900', 28); g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText('28TH ✨', 0, 2);
+        } else {
+          g.font = '72px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText(st.label, 0, 2);
+        }
+        g.restore();
+      });
+    }
     function drawPolaroidCanvas(useExternal, name, text) {
       const c = $('exportCanvas'); c.width = 720; c.height = 960;
       const g = c.getContext('2d');
@@ -2892,6 +3088,7 @@
         }
         g.drawImage(frame, 0, 0, 720, 960);
         drawCaptionPill(g, conf.box, conf.accent, text, name, roleTag);
+        drawPolaroidStickers(g);
         return c.toDataURL('image/png');
       }
       g.fillStyle = '#FFFDF9'; g.fillRect(0, 0, 720, 960);
@@ -2907,8 +3104,40 @@
       g.textAlign = 'left'; g.fillStyle = '#1E293B'; g.font = F('bold', 28); g.fillText(`「${text}」`, 45, 760);
       g.fillStyle = '#64748B'; g.font = F('bold', 20); g.fillText(`— ${name}${roleTag}`, 45, 804);
       g.font = F('normal', 17); g.fillStyle = '#2E9375'; g.fillText('新竹市立建功高級中學 28 週年校慶', 45, 876);
+      drawPolaroidStickers(g);
       return c.toDataURL('image/png');
     }
+
+    /* ===== 手機一鍵分享圖片到 IG／LINE（不支援時自動下載） ===== */
+    async function shareImageDataUrl(dataUrl, filename, title, text) {
+      if (!dataUrl || !dataUrl.startsWith('data:image/')) { showToast('請先生成圖片再分享喔！'); return; }
+      try {
+        const res = await fetch(dataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], filename, { type: blob.type || 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title, text });
+          SFX.win();
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+      /* 電腦或內建瀏覽器不支援 Web Share Files 時自動觸發下載 */
+      const a = document.createElement('a');
+      a.href = dataUrl; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      showToast('📥 此瀏覽器不支援直接分享，已為你下載圖片！');
+    }
+    function sharePolaroidImage() {
+      const src = $('polaroidImg').src;
+      shareImageDataUrl(src, 'CKSH28_Polaroid.png', '建功 28・意氣風發拍立得', '建功高中 28 週年校慶快樂！#建功28意氣風發 #CKSH28TH');
+    }
+    function shareStoryCardImage() {
+      const src = $('badgeOutputImg').src;
+      shareImageDataUrl(src, 'CKSH28_StoryCard.png', '建功 28 雙面數位徽章', '我完成建功 28 週年校慶集章護照啦！#建功28意氣風發 #CKSH28TH');
+    }
+
     let shareToWall = true, wallUploadMode = 'text', localSharedPhoto = '';
     function updateWallOptionUI() {
       const y = $('wall-share-yes'), n = $('wall-share-no');
@@ -2921,7 +3150,7 @@
       if (mPhoto) mPhoto.classList.toggle('active', wallUploadMode === 'photo');
       if (hint) {
         hint.textContent = wallUploadMode === 'photo'
-          ? '將上傳你的拍立得合照（照片內已含祝福語），直接展示在全校祝福牆！'
+          ? '將上傳你的拍立得合照（照片內已含祝福語與貼紙），直接展示在全校祝福牆！'
           : '將僅上傳你的署名與祝福文字，照片只會保存在你自己的手機裡。';
       }
       if (btn) {
@@ -2989,14 +3218,24 @@
 
       const roleName = state.role ? ROLES[state.role].name : '建功人';
       if (shareToWall) {
-        addLocalBlessing(name, roleName, text, finalMode, photoData);
+        addLocalBlessing(name, roleName, text, finalMode, photoData, state.group || '高中部');
       }
       unlockStamp(3, '限定拍立得打卡');
       sendToGAS(name, shareToWall ? text : '', finalMode, photoData);
       if (shareToWall) setTimeout(() => fetchCommunityData(false), 1800);
-      if (!shareToWall) showToast('🎉 拍立得已生成（未公開至祝福牆），長按圖片即可儲存！');
+      if (!shareToWall) showToast('🎉 拍立得已生成（未公開至祝福牆），長按或點分享即可傳給好友！');
       else if (finalMode === 'photo') showToast('📸 拍立得已生成，照片已同步上傳至祝福牆！');
       else if (uploadedImg || wallUploadMode === 'text') showToast('💌 拍立得已生成，文字祝福已同步至祝福牆！');
+    }
+
+    function computeRunSig(serialNo, sc, runSec, pickups) {
+      const s = `${serialNo}|${sc}|${runSec}|${pickups}|CKSH28_2026`;
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
     }
     function sendScoreToGAS() {
       if (state.highScore <= 0) return;
@@ -3006,14 +3245,23 @@
     function sendToGAS(name, blessing, wallMode = 'text', photo = '') {
       if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) return;
       const unlocked = Object.keys(state.codes).filter(k => state.codes[k]).join(', ');
+      const sc = Math.max(0, Math.floor(state.highScore || 0));
+      const runSec = Math.max(sc > 0 ? 1 : 0, Math.floor(state.bestRunSec || 0));
+      const pickups = Math.max(0, Math.floor(state.bestRunPickups || 0));
+      const serialNo = state.serialNo || '';
+      const runSig = sc > 0 ? computeRunSig(serialNo, sc, runSec, pickups) : '';
       fetch(CONFIG.GAS_URL, {
         method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
-          serialNo: state.serialNo || '',
+          serialNo,
           name,
           role: state.role ? ROLES[state.role].name : '未測驗',
+          group: state.group || '高中部',
           blessing,
-          highScore: state.highScore,
+          highScore: sc,
+          runSec,
+          pickups,
+          runSig,
           codes: unlocked,
           shareToWall: wallMode !== 'none',
           wallMode,
@@ -3252,10 +3500,10 @@
       clearInterval(bwTimer);
       bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
     }
-    function addLocalBlessing(name, role, blessing, mode = 'text', photo = '') {
+    function addLocalBlessing(name, role, blessing, mode = 'text', photo = '', group = '高中部') {
       if (!blessing && !isValidPhotoSrc(photo)) return;
       const existingIdx = blessingFeed.findIndex(b => b.name === name && b.blessing === blessing);
-      const entry = { name, role, blessing, mode, photo: isValidPhotoSrc(photo) ? photo : '' };
+      const entry = { name, role, group: group || state.group || '高中部', blessing, mode, photo: isValidPhotoSrc(photo) ? photo : '' };
       if (existingIdx >= 0) {
         blessingFeed[existingIdx] = entry;
       } else {
@@ -3265,11 +3513,12 @@
       bwIndex = 0; renderBlessingSlide(false); renderCommunityStage();
     }
 
-    let remoteLeaderboard = [], commTab = 'rank', lastCommunitySync = 0;
+    let remoteLeaderboard = [], remoteGroups = [], commTab = 'rank', lastCommunitySync = 0;
     function getMergedLeaderboard() {
       const merged = remoteLeaderboard.map(r => ({
         name: r.name || '建功人',
         role: r.role || '',
+        group: r.group || '',
         score: Math.floor(Number(r.score) || 0),
         isMe: false
       }));
@@ -3278,7 +3527,7 @@
         const myScore = Math.floor(state.highScore);
         const existing = merged.find(r => r.name === myName && r.score === myScore);
         if (existing) existing.isMe = true;
-        else merged.push({ name: myName, role: state.role ? ROLES[state.role].name : '挑戰者', score: myScore, isMe: true });
+        else merged.push({ name: myName, role: state.role ? ROLES[state.role].name : '挑戰者', group: state.group || '高中部', score: myScore, isMe: true });
       }
       merged.sort((a, b) => b.score - a.score);
       return merged;
@@ -3295,7 +3544,7 @@
       box.innerHTML = merged.slice(0, 5).map((r, i) => `
         <div class="lb-row${r.isMe ? ' me' : ''}">
           <span class="lb-rank">${medals[i] || (i + 1)}</span>
-          <span class="lb-name">${escapeHtml(r.name)}${r.role ? ` <span style="opacity:.7;font-size:11px;">(${escapeHtml(r.role)})</span>` : ''}</span>
+          <span class="lb-name">${escapeHtml(r.name)}${r.group ? ` <span style="opacity:.75;font-size:10.5px;">[${escapeHtml(r.group)}]</span>` : ''}</span>
           <span class="lb-score">${r.score} 分</span>
         </div>`).join('');
     }
@@ -3303,7 +3552,7 @@
       return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
-    /* ===== 第六頁：祝福牆＆狂飆排行榜查詢頁 ===== */
+    /* ===== 第六頁：祝福牆＆狂飆排行榜＆四大戰隊查詢頁 ===== */
     function openCommunityTab(tab) {
       goStage(6);
       switchCommTab(tab);
@@ -3319,9 +3568,35 @@
       SFX.pop();
       renderCommunityStage();
     }
+    function renderFactionBoard() {
+      const el = $('comm-faction-board');
+      if (!el) return;
+      let stats = Array.isArray(remoteGroups) && remoteGroups.length ? remoteGroups : null;
+      if (!stats) {
+        const merged = getMergedLeaderboard();
+        stats = FACTIONS.map(f => {
+          const scoreSum = merged.filter(r => r.group === f.id).reduce((a, b) => a + b.score, 0);
+          const bCount = blessingFeed.filter(b => b.group === f.id).length;
+          return { name: f.id, totalScore: scoreSum, blessings: bCount, power: scoreSum + bCount * 50 };
+        }).sort((a, b) => b.power - a.power);
+      }
+      const maxP = Math.max(100, ...stats.map(s => Number(s.power) || 0));
+      el.innerHTML = `<div class="fb-title"><span>⚔️ 建功四大戰隊熱血榜</span><span style="font-size:10.5px; color:var(--muted);">狂飆總分＋祝福×50</span></div>` +
+        stats.map((s, idx) => {
+          const meta = FACTIONS.find(f => f.id === s.name) || { ico: '🔥', color: '#F59B23' };
+          const pct = Math.max(8, Math.round(((Number(s.power) || 0) / maxP) * 100));
+          return `<div class="fb-row">
+            <span class="fb-lbl">${idx === 0 && s.power > 0 ? '👑 ' : meta.ico + ' '}${escapeHtml(s.name)}</span>
+            <div class="fb-track"><div class="fb-fill" style="width:${pct}%; background:${meta.color};"></div></div>
+            <span class="fb-val">${Math.floor(s.power || 0)} 戰力</span>
+          </div>`;
+        }).join('');
+    }
     function renderCommunityStage() {
       const pod = $('comm-podium'), list = $('comm-rank-list'), blessBox = $('comm-bless-list');
       if (!pod || !list || !blessBox) return;
+
+      renderFactionBoard();
 
       /* 排行榜分頁：Top 3 頒獎台 + 第 4～15 名清單 */
       const merged = getMergedLeaderboard();
@@ -3336,7 +3611,7 @@
             ${crown ? '<div class="mp-crown">👑</div>' : ''}
             <div style="font-size:19px;">${medal}</div>
             <div class="mp-name">${escapeHtml(r.name)}</div>
-            <div style="font-size:10.5px; color:var(--muted); font-weight:700;">${escapeHtml(r.role || '建功挑戰者')}</div>
+            <div style="font-size:10.5px; color:var(--muted); font-weight:700;">${escapeHtml(r.group || r.role || '挑戰者')}</div>
             <div class="mp-score">${r.score} 分</div>
           </div>`;
         };
@@ -3347,7 +3622,7 @@
           ? rest.map((r, i) => `
             <div class="lb-row${r.isMe ? ' me' : ''}">
               <span class="lb-rank">${i + 4}</span>
-              <span class="lb-name">${escapeHtml(r.name)}${r.role ? ` <span style="opacity:.7;font-size:11px;">(${escapeHtml(r.role)})</span>` : ''}</span>
+              <span class="lb-name">${escapeHtml(r.name)}${r.group ? ` <span style="opacity:.75;font-size:10.5px;">[${escapeHtml(r.group)}]</span>` : ''}</span>
               <span class="lb-score">${r.score} 分</span>
             </div>`).join('')
           : '<div style="font-size:12px; color:var(--muted); text-align:center; padding:6px 0;">快邀請同學一起挑戰擠進前十名！</div>';
@@ -3359,6 +3634,7 @@
       } else {
         blessBox.innerHTML = blessingFeed.map(b => {
           const hasPhoto = isValidPhotoSrc(b.photo);
+          const tagTxt = [b.group, b.role].filter(Boolean).join('・');
           return `
           <div class="bf-item">
             ${hasPhoto
@@ -3366,7 +3642,7 @@
               : `<div class="bf-quote">「${escapeHtml(b.blessing)}」</div>`}
             <div class="bf-meta">
               <span>— ${escapeHtml(b.name || '匿名建功人')}</span>
-              ${b.role ? `<span class="bf-role-tag">${hasPhoto ? '📸 ' : ''}${escapeHtml(b.role)}</span>` : ''}
+              ${tagTxt ? `<span class="bf-role-tag">${hasPhoto ? '📸 ' : ''}${escapeHtml(tagTxt)}</span>` : ''}
             </div>
           </div>`;
         }).join('');
@@ -3392,12 +3668,13 @@
         .then(r => r.ok ? r.json() : Promise.reject())
         .then(data => {
           lastCommunitySync = Date.now();
+          if (data && Array.isArray(data.groups)) remoteGroups = data.groups;
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
             blessingFeed = data.blessings
               .filter(b => b && (b.blessing || isValidPhotoSrc(b.photo)) && b.wallMode !== 'none')
               .slice(0, 30);
             if (state.wallShared && (state.blessing || localSharedPhoto)) {
-              addLocalBlessing(state.ownerName || '你', state.role ? ROLES[state.role].name : '建功人', state.blessing, state.wallMode || 'text', localSharedPhoto);
+              addLocalBlessing(state.ownerName || '你', state.role ? ROLES[state.role].name : '建功人', state.blessing, state.wallMode || 'text', localSharedPhoto, state.group || '高中部');
             } else {
               bwIndex = 0; renderBlessingSlide(false);
             }
@@ -3412,7 +3689,7 @@
           if (lbl) lbl.textContent = `已同步全校資料（${pad(now.getHours())}:${pad(now.getMinutes())}）`;
           renderCommunityStage();
           finishBtn();
-          if (manual) { SFX.pop(); showToast('🔄 已更新最新祝福與排行榜！'); }
+          if (manual) { SFX.pop(); showToast('🔄 已更新最新祝福、戰隊與排行榜！'); }
         }).catch(() => {
           finishBtn();
           if (manual) showToast('目前顯示本機快取紀錄');

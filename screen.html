@@ -385,6 +385,104 @@
       flex-shrink: 0;
     }
 
+    /* ---------- 內建掃碼 QR Code 卡片＆放大彈窗 ---------- */
+    .qr-mini-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: #FFFDF9; border: 2px solid #F2B13C; border-radius: 14px;
+      padding: 3px 10px 3px 4px; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(245, 155, 35, 0.22);
+      transition: transform 0.18s var(--spring);
+    }
+    .qr-mini-btn:hover { transform: scale(1.04); }
+    .qr-mini-img { width: 42px; height: 42px; border-radius: 8px; display: block; background: #fff; }
+    .qr-mini-txt { text-align: left; line-height: 1.2; }
+    .qr-mini-txt b { display: block; font-size: 12px; color: var(--brick-d); }
+    .qr-mini-txt span { font-size: 10px; font-weight: 700; color: var(--muted); }
+
+    .qr-modal {
+      position: fixed; inset: 0; z-index: 980; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(25, 20, 18, 0.72); backdrop-filter: blur(8px);
+    }
+    .qr-modal.open { display: flex; animation: cardPop 0.3s var(--spring); }
+    .qr-modal-box {
+      background: #FFFDF9; border: 4px solid #F59B23; border-radius: 32px;
+      padding: 26px 32px; text-align: center; max-width: 420px; width: 92%;
+      box-shadow: 0 28px 64px rgba(0,0,0,0.38);
+    }
+    .qr-big-img {
+      width: 260px; height: 260px; border-radius: 18px; border: 3px solid #F3E5D0;
+      display: block; margin: 14px auto; background: #fff;
+    }
+
+    /* ---------- 全校祝福集氣條 ---------- */
+    .energy-wrap {
+      flex-shrink: 0; margin-bottom: 10px;
+      background: linear-gradient(135deg, #FFFDF7, #FFF1DC);
+      border: 1.5px solid #F3D19C; border-radius: 16px; padding: 8px 13px;
+    }
+    .energy-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px; font-weight: 900; color: var(--brick-d); margin-bottom: 5px;
+    }
+    .energy-track {
+      height: 12px; background: rgba(201, 78, 61, 0.12); border-radius: 99px; overflow: hidden;
+      position: relative;
+    }
+    .energy-fill {
+      height: 100%; width: 10%; border-radius: 99px;
+      background: linear-gradient(90deg, #F59B23, #EC5C8A, #2E9375, #2474B5);
+      background-size: 200% 100%;
+      animation: energyFlow 3s linear infinite;
+      transition: width 0.6s var(--spring);
+    }
+    @keyframes energyFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    /* ---------- 四大戰隊對決條 ---------- */
+    .faction-strip {
+      flex-shrink: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
+      margin-bottom: 10px;
+    }
+    .fac-chip {
+      background: #FFFBF4; border: 1.5px solid #EEDBC4; border-radius: 14px;
+      padding: 6px 8px; text-align: center; position: relative;
+      transition: transform 0.25s var(--spring);
+    }
+    .fac-chip.lead {
+      background: linear-gradient(180deg, #FFFDF2, #FFE9AD);
+      border-color: #F5B82E; box-shadow: 0 5px 14px rgba(245, 155, 35, 0.22);
+    }
+    .fac-name { font-size: 11.5px; font-weight: 900; color: var(--ink); white-space: nowrap; }
+    .fac-val { font-family: var(--font-display); font-size: 14px; font-weight: 900; color: var(--brick-d); margin: 1px 0 3px; }
+    .fac-bar { height: 5px; border-radius: 99px; background: rgba(0,0,0,0.08); overflow: hidden; }
+    .fac-fill { height: 100%; border-radius: 99px; transition: width 0.55s var(--spring); }
+
+    /* ---------- 破紀錄／新合照 3 秒快報特寫 ---------- */
+    .breakout-wrap {
+      position: fixed; inset: 0; z-index: 950; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transform: scale(0.86); transition: opacity 0.3s ease, transform 0.38s var(--spring);
+    }
+    .breakout-wrap.show { opacity: 1; transform: scale(1); }
+    .breakout-card {
+      background: linear-gradient(145deg, #FFFDF7 0%, #FFF1D6 55%, #FFE7F0 100%);
+      border: 4px solid #F59B23; border-radius: 32px;
+      padding: 24px 36px; text-align: center; max-width: 560px; width: 90%;
+      box-shadow: 0 28px 70px rgba(46, 37, 32, 0.36), 0 0 0 8px rgba(245, 155, 35, 0.22);
+    }
+    .breakout-tag {
+      display: inline-block; padding: 5px 16px; border-radius: 999px;
+      background: linear-gradient(135deg, #F59B23, #EC5C8A); color: #fff;
+      font-size: 15px; font-weight: 900; letter-spacing: 1px; margin-bottom: 10px;
+    }
+    .breakout-title { font-size: clamp(24px, 2.8vw, 36px); font-weight: 900; color: var(--ink); line-height: 1.25; }
+    .breakout-sub { font-size: clamp(15px, 1.5vw, 20px); font-weight: 800; color: var(--brick-d); margin-top: 8px; }
+    .breakout-photo {
+      max-height: 290px; width: auto; border-radius: 16px; border: 4px solid #fff;
+      box-shadow: 0 12px 28px rgba(46, 37, 32, 0.26); margin: 12px auto 4px; display: none;
+    }
+    .breakout-photo.show { display: block; }
+
     /* ---------- 窄螢幕自適應（筆電小視窗或平板） ---------- */
     @media (max-width: 960px) {
       body { overflow: auto; height: auto; }
@@ -397,6 +495,27 @@
   <div class="bg-layer" id="bgLayer"></div>
   <div class="bg-veil"></div>
   <canvas id="confettiCanvas"></canvas>
+
+  <!-- 破紀錄／新拍立得 3 秒快報特寫 -->
+  <div class="breakout-wrap" id="breakoutWrap" aria-live="polite">
+    <div class="breakout-card">
+      <div class="breakout-tag" id="boTag">👑 新科建功狂飆王誕生！</div>
+      <div class="breakout-title" id="boTitle">恭喜刷新紀錄！</div>
+      <img class="breakout-photo" id="boPhoto" alt="最新拍立得特寫" />
+      <div class="breakout-sub" id="boSub"></div>
+    </div>
+  </div>
+
+  <!-- 放大掃碼 QR 彈窗（供主持人號召全場掃碼） -->
+  <div class="qr-modal" id="qrModal" onclick="if(event.target===this) toggleQrModal(false)">
+    <div class="qr-modal-box">
+      <div style="font-size:22px; font-weight:900; color:var(--green-d);">📱 掃碼加入建功 28 互動護照</div>
+      <p style="font-size:13.5px; font-weight:700; color:var(--muted); margin:6px 0 0;">拍照留祝福、挑戰狂飆排行榜，馬上登上大螢幕！</p>
+      <img id="qrBigImg" class="qr-big-img" alt="建功28校慶護照 QR Code" />
+      <div id="qrUrlLabel" style="font-size:11.5px; color:var(--muted); word-break:break-all; margin-bottom:14px;"></div>
+      <button class="ctrl-btn on" style="padding:9px 24px; font-size:14px;" onclick="toggleQrModal(false)">關閉視窗</button>
+    </div>
+  </div>
 
   <header class="tv-header">
     <svg class="bunting" viewBox="0 0 900 18" preserveAspectRatio="none" aria-hidden="true">
@@ -430,6 +549,13 @@
       </div>
 
       <div class="tv-controls">
+        <button class="qr-mini-btn" onclick="toggleQrModal(true)" title="點擊放大全場掃碼 QR Code">
+          <img id="qrMiniImg" class="qr-mini-img" alt="掃碼參加" />
+          <div class="qr-mini-txt">
+            <b>📱 掃碼加入</b>
+            <span>點擊放大</span>
+          </div>
+        </button>
         <div class="live-pill">
           <span class="live-dot"></span>
           <span id="live-status-txt">LIVE 即時同步</span>
@@ -443,14 +569,22 @@
   </header>
 
   <main class="tv-main">
-    <!-- 左半邊：即時祝福牆 -->
+    <!-- 左半邊：全校集氣條 ＋ 即時祝福牆 -->
     <section class="panel panel-bless">
-      <div class="panel-head">
+      <div class="panel-head" style="margin-bottom:10px;">
         <div class="panel-title">
           <span class="panel-ico pink">💌</span>
           <span>建功 28 歲祝福牆</span>
         </div>
         <span class="panel-chip" id="bless-page-chip">第 1 / 1 頁</span>
+      </div>
+
+      <div class="energy-wrap">
+        <div class="energy-top">
+          <span id="energy-label">🔥 全校 28 週年祝福集氣：0 / 28 則</span>
+          <span id="energy-pct" style="color:var(--green-d);">0%</span>
+        </div>
+        <div class="energy-track"><div class="energy-fill" id="energyFill"></div></div>
       </div>
 
       <div class="spotlight-card" id="spotlightCard">
@@ -466,23 +600,24 @@
       <div class="bless-grid" id="blessGrid"></div>
     </section>
 
-    <!-- 右半邊：建功狂飆排行榜 -->
+    <!-- 右半邊：四大戰隊對決 ＋ 建功狂飆排行榜 -->
     <section class="panel panel-rank">
-      <div class="panel-head">
+      <div class="panel-head" style="margin-bottom:10px;">
         <div class="panel-title">
           <span class="panel-ico gold">🏆</span>
           <span>建功狂飆即時排行榜</span>
         </div>
-        <span class="panel-chip" id="rank-mode-chip">全校 Top 10</span>
+        <span class="panel-chip" id="rank-mode-chip">⚔️ 戰隊對決＋Top 10</span>
       </div>
 
+      <div class="faction-strip" id="factionStrip"></div>
       <div class="podium" id="podiumStage"></div>
       <div class="rank-list" id="rankList"></div>
     </section>
   </main>
 
   <footer class="tv-footer">
-    <span>📱 掃描現場 QR Code 參加「建功 28 互動集章護照」，留下你的祝福與狂飆高分，馬上登上大螢幕！</span>
+    <span>📱 掃描右上方 QR Code 參加「建功 28 互動集章護照」，幫你的戰隊集氣、搶排行榜、送拍立得上大螢幕！</span>
     <span class="tv-clock" id="tvClock">115.12.11 00:00:00</span>
   </footer>
 
@@ -491,11 +626,20 @@
 
     const CONFIG = {
       GAS_URL: 'https://script.google.com/macros/s/AKfycbz9sHOR44lGvpfQ3aL5ljZHHcGDO6eJzhGahaanegYbq3C6caZX0a3aIz0tHerFajjk/exec',
+      /* 若想手動固定 QR Code 網址可填在這裡；留空會自動抓同一資料夾的 index.html */
+      PASSPORT_URL: '',
       BG_PATH: './assets/bg.png',
       LOGO_PATH: './assets/logo.png',
       POLL_SEC: 10,
       SPOTLIGHT_SEC: 6,
       GRID_PAGE_SEC: 12,
+      MILESTONES: [28, 100, 280, 500, 1000],
+      FACTIONS: [
+        { id: '高中部', ico: '🎒', color: '#2474B5' },
+        { id: '國中部', ico: '📘', color: '#2E9375' },
+        { id: '校友', ico: '🎓', color: '#F59B23' },
+        { id: '師長親友', ico: '🌟', color: '#EC5C8A' }
+      ],
       ROLE_MAP: [
         { match: '熱血', img: './assets/role_A.png', emoji: '🔥' },
         { match: '美食', img: './assets/role_B.png', emoji: '🧋' },
@@ -506,31 +650,33 @@
     };
 
     const DEMO_BLESSINGS = [
-      { name: '建功校慶貓神', role: 'CKSH 神秘校慶貓貓', blessing: '建功 28 歲生日快樂！今天每個人都意氣風發！' },
-      { name: '高二熱血仔', role: '熱血應援王', blessing: '大隊接力衝第一！建功 28 週年超讚啦！' },
-      { name: '國三珍珠控', role: '美食雷達系', blessing: '園遊會每一攤都要吃爆，祝大家玩得開心！' },
-      { name: '紅磚守衛者', role: '九降風駕馭者', blessing: '新竹風再大也吹不倒我們的熱情，生日快樂！' },
-      { name: '攝影社小宇', role: '靈感破框師', blessing: '拍下最美的紅磚青春，祝福建功越來越好！' },
-      { name: '第 18 屆校友', role: '靈感破框師', blessing: '我建功，我驕傲！選擇建功，海闊天空！' }
+      { name: '建功校慶貓神', role: 'CKSH 神秘校慶貓貓', group: '高中部', blessing: '建功 28 歲生日快樂！今天每個人都意氣風發！' },
+      { name: '高二熱血仔', role: '熱血應援王', group: '高中部', blessing: '大隊接力衝第一！建功 28 週年超讚啦！' },
+      { name: '國三珍珠控', role: '美食雷達系', group: '國中部', blessing: '園遊會每一攤都要吃爆，祝大家玩得開心！' },
+      { name: '紅磚守衛者', role: '九降風駕馭者', group: '國中部', blessing: '新竹風再大也吹不倒我們的熱情，生日快樂！' },
+      { name: '導師小宇', role: '靈感破框師', group: '師長親友', blessing: '拍下最美的紅磚青春，祝福建功越來越好！' },
+      { name: '第 18 屆校友', role: '靈感破框師', group: '校友', blessing: '我建功，我驕傲！選擇建功，海闊天空！' }
     ];
     const DEMO_LEADERBOARD = [
-      { name: '建功校慶貓神', role: 'CKSH 神秘校慶貓貓', score: 520 },
-      { name: '操場飛毛腿', role: '熱血應援王', score: 415 },
-      { name: '九降風少年', role: '九降風駕馭者', score: 360 },
-      { name: '合作社閃電俠', role: '美食雷達系', score: 310 },
-      { name: '創意進場王', role: '靈感破框師', score: 275 },
-      { name: '國二小美', role: '熱血應援王', score: 240 },
-      { name: '高一阿凱', role: '美食雷達系', score: 205 },
-      { name: '紅磚跑者', role: '九降風駕馭者', score: 185 },
-      { name: '啦啦隊隊長', role: '熱血應援王', score: 165 },
-      { name: '校慶小幫手', role: '靈感破框師', score: 150 }
+      { name: '建功校慶貓神', role: 'CKSH 神秘校慶貓貓', group: '高中部', score: 520 },
+      { name: '操場飛毛腿', role: '熱血應援王', group: '高中部', score: 415 },
+      { name: '九降風少年', role: '九降風駕馭者', group: '國中部', score: 360 },
+      { name: '合作社閃電俠', role: '美食雷達系', group: '校友', score: 310 },
+      { name: '創意進場王', role: '靈感破框師', group: '高中部', score: 275 },
+      { name: '國二小美', role: '熱血應援王', group: '國中部', score: 240 },
+      { name: '高一阿凱', role: '美食雷達系', group: '高中部', score: 205 },
+      { name: '紅磚跑者', role: '九降風駕馭者', group: '師長親友', score: 185 },
+      { name: '啦啦隊隊長', role: '熱血應援王', group: '國中部', score: 165 },
+      { name: '校慶小幫手', role: '靈感破框師', group: '校友', score: 150 }
     ];
 
     let blessings = [...DEMO_BLESSINGS];
     let leaderboard = [...DEMO_LEADERBOARD];
+    let groupsData = [];
+    let totalBlessingsCount = DEMO_BLESSINGS.length;
     let isLiveSynced = false;
     let spotIdx = 0, gridPage = 0, countdown = CONFIG.POLL_SEC;
-    let lastBlessSig = '', lastTopScore = 0;
+    let lastBlessSig = '', lastTopScore = 0, lastMilestoneReached = 0;
     let chimeEnabled = false;
 
     const validRoleImgs = {};
@@ -556,6 +702,32 @@
       });
     }
 
+    /* ---------- 內建掃碼 QR Code ---------- */
+    function resolvePassportUrl() {
+      if (CONFIG.PASSPORT_URL) return CONFIG.PASSPORT_URL;
+      try {
+        const u = new URL(window.location.href);
+        if (u.protocol === 'http:' || u.protocol === 'https:') {
+          u.pathname = u.pathname.replace(/[^/]*$/, 'index.html');
+          u.search = ''; u.hash = '';
+          return u.toString();
+        }
+      } catch (e) {}
+      return 'https://cksh28.github.io/';
+    }
+    function initQrCodes() {
+      const target = resolvePassportUrl();
+      const enc = encodeURIComponent(target);
+      const mini = $('qrMiniImg'), big = $('qrBigImg'), lbl = $('qrUrlLabel');
+      if (mini) mini.src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=${enc}`;
+      if (big) big.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=6&data=${enc}`;
+      if (lbl) lbl.textContent = target;
+    }
+    function toggleQrModal(open) {
+      const m = $('qrModal');
+      if (m) m.classList.toggle('open', !!open);
+    }
+
     function roleInfo(roleName) {
       const s = String(roleName || '');
       for (const r of CONFIG.ROLE_MAP) {
@@ -575,9 +747,9 @@
       return String(s || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
-    /* ---------- 慶祝彩帶與柔和提示音 ---------- */
+    /* ---------- 慶祝彩帶、柔和提示音與 3 秒快報特寫 ---------- */
     const cfCanvas = $('confettiCanvas'), cfCtx = cfCanvas.getContext('2d');
-    let cfParticles = [], cfAnim = null;
+    let cfParticles = [], cfAnim = null, breakoutTimer = null;
     function resizeConfetti() { cfCanvas.width = window.innerWidth; cfCanvas.height = window.innerHeight; }
     window.addEventListener('resize', resizeConfetti); resizeConfetti();
 
@@ -617,6 +789,21 @@
       }
     }
 
+    function showBreakoutAlert(tag, title, sub, photoUrl) {
+      const wrap = $('breakoutWrap'), ph = $('boPhoto');
+      if (!wrap) return;
+      $('boTag').textContent = tag;
+      $('boTitle').textContent = title;
+      $('boSub').textContent = sub || '';
+      if (ph) {
+        if (isValidPhotoSrc(photoUrl)) { ph.src = photoUrl; ph.classList.add('show'); }
+        else { ph.classList.remove('show'); ph.removeAttribute('src'); }
+      }
+      wrap.classList.add('show');
+      clearTimeout(breakoutTimer);
+      breakoutTimer = setTimeout(() => wrap.classList.remove('show'), 3600);
+    }
+
     function playChime() {
       if (!chimeEnabled) return;
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -654,6 +841,41 @@
       return typeof src === 'string' && (/^data:image\//.test(src) || /^https?:\/\//.test(src));
     }
 
+    /* ---------- 渲染全校祝福集氣條 ---------- */
+    function renderEnergyBar() {
+      const count = Math.max(blessings.length, totalBlessingsCount);
+      const goal = CONFIG.MILESTONES.find(m => count < m) || CONFIG.MILESTONES[CONFIG.MILESTONES.length - 1];
+      const pct = Math.min(100, Math.round((count / goal) * 100));
+      $('energy-label').textContent = `🔥 全校 28 週年祝福集氣：${count} / ${goal} 則`;
+      $('energy-pct').textContent = `${pct}%`;
+      $('energyFill').style.width = `${Math.max(6, pct)}%`;
+    }
+
+    /* ---------- 渲染四大戰隊對決條 ---------- */
+    function renderFactions() {
+      const strip = $('factionStrip');
+      if (!strip) return;
+      let stats = Array.isArray(groupsData) && groupsData.length ? groupsData : null;
+      if (!stats) {
+        stats = CONFIG.FACTIONS.map(f => {
+          const scoreSum = leaderboard.filter(r => r.group === f.id).reduce((a, b) => a + (Number(b.score) || 0), 0);
+          const bCount = blessings.filter(b => b.group === f.id).length;
+          return { name: f.id, totalScore: scoreSum, blessings: bCount, power: scoreSum + bCount * 50 };
+        }).sort((a, b) => b.power - a.power);
+      }
+      const maxP = Math.max(100, ...stats.map(s => Number(s.power) || 0));
+      strip.innerHTML = stats.map((s, idx) => {
+        const meta = CONFIG.FACTIONS.find(f => f.id === s.name) || { ico: '🔥', color: '#F59B23' };
+        const pct = Math.max(10, Math.round(((Number(s.power) || 0) / maxP) * 100));
+        const lead = idx === 0 && (Number(s.power) || 0) > 0;
+        return `<div class="fac-chip${lead ? ' lead' : ''}">
+          <div class="fac-name">${lead ? '👑 ' : meta.ico + ' '}${escapeHtml(s.name)}</div>
+          <div class="fac-val">${Math.floor(s.power || 0)}</div>
+          <div class="fac-bar"><div class="fac-fill" style="width:${pct}%; background:${meta.color};"></div></div>
+        </div>`;
+      }).join('');
+    }
+
     /* ---------- 渲染左半：焦點祝福 ＋ 便利貼／拍立得祝福牆 ---------- */
     function renderSpotlight(animate) {
       if (!blessings.length) return;
@@ -666,7 +888,8 @@
           ? (spotIdx === 0 ? '📸 最新拍立得祝福' : `📸 拍立得祝福 #${(spotIdx % blessings.length) + 1}`)
           : (spotIdx === 0 ? '✨ 最新登場祝福' : `✨ 精選祝福 #${(spotIdx % blessings.length) + 1}`);
         $('spotQuote').textContent = item.blessing ? `「${item.blessing}」` : '「建功 28 歲生日快樂！」';
-        $('spotAuthor').textContent = `— ${item.name || '建功人'}${item.role ? '｜' + item.role : ''}`;
+        const meta = [item.group, item.role].filter(Boolean).join('・');
+        $('spotAuthor').textContent = `— ${item.name || '建功人'}${meta ? '｜' + meta : ''}`;
         if (photoEl) {
           if (hasPhoto) { photoEl.src = item.photo; photoEl.classList.add('show'); }
           else { photoEl.classList.remove('show'); photoEl.removeAttribute('src'); }
@@ -688,6 +911,7 @@
       grid.innerHTML = slice.map(b => {
         const r = roleInfo(b.role);
         const hasPhoto = isValidPhotoSrc(b.photo);
+        const tagText = [b.group, b.role].filter(Boolean).join('・') || '建功人';
         if (hasPhoto) {
           return `
             <div class="note-card has-photo">
@@ -696,7 +920,7 @@
                 <div class="note-quote" style="font-size:clamp(13px,1.1vw,16px);">📸 拍立得祝福</div>
                 <div class="note-foot" style="flex-direction:column; align-items:flex-start; gap:4px; margin-top:auto;">
                   <span>— ${escapeHtml(b.name || '建功人')}</span>
-                  <span class="note-role">${r.emoji} ${escapeHtml(b.role || '建功人')}</span>
+                  <span class="note-role">${r.emoji} ${escapeHtml(tagText)}</span>
                 </div>
               </div>
             </div>`;
@@ -706,7 +930,7 @@
             <div class="note-quote">「${escapeHtml(b.blessing)}」</div>
             <div class="note-foot">
               <span>— ${escapeHtml(b.name || '建功人')}</span>
-              <span class="note-role">${r.emoji} ${escapeHtml(b.role || '建功人')}</span>
+              <span class="note-role">${r.emoji} ${escapeHtml(tagText)}</span>
             </div>
           </div>`;
       }).join('');
@@ -717,7 +941,6 @@
       const sorted = [...leaderboard].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0)).slice(0, 10);
       const podium = $('podiumStage'), list = $('rankList');
 
-      // 頒獎台順序：左 #2、中 #1、右 #3
       const slots = [
         { rank: 2, cls: 'pod-2', label: '🥈 亞軍', data: sorted[1] },
         { rank: 1, cls: 'pod-1', label: '🥇 冠軍', data: sorted[0], crown: true },
@@ -725,13 +948,14 @@
       ];
       podium.innerHTML = slots.map(s => {
         const d = s.data || { name: '虛位以待', role: '快來挑戰！', score: 0 };
+        const sub = [d.group, d.role].filter(Boolean).join('・') || '建功人';
         return `
           <div class="pod-col ${s.cls}">
             ${s.crown ? '<div class="pod-crown">👑</div>' : ''}
             <span class="pod-rank-badge">${s.label}</span>
             <div class="pod-avatar">${avatarHtml(d.role)}</div>
             <div class="pod-name">${escapeHtml(d.name || '挑戰者')}</div>
-            <div class="pod-role">${escapeHtml(d.role || '建功人')}</div>
+            <div class="pod-role">${escapeHtml(sub)}</div>
             <div class="pod-score">${d.score ? Math.floor(d.score) + ' 分' : '—'}</div>
           </div>`;
       }).join('');
@@ -747,47 +971,90 @@
           <span class="rank-ava">${avatarHtml(d.role)}</span>
           <div class="rank-info">
             <span class="rank-name">${escapeHtml(d.name || '挑戰者')}</span>
-            <span class="rank-role">${escapeHtml(d.role || '')}</span>
+            <span class="rank-role">${escapeHtml([d.group, d.role].filter(Boolean).join('・'))}</span>
           </div>
           <span class="rank-score">${Math.floor(d.score || 0)} 分</span>
         </div>`).join('');
     }
 
     function renderAll() {
-      $('stat-bless').textContent = `💌 祝福 ${blessings.length} 則`;
+      const bCount = Math.max(blessings.length, totalBlessingsCount);
+      $('stat-bless').textContent = `💌 祝福 ${bCount} 則`;
       $('stat-players').textContent = `🏃 狂飆上榜 ${leaderboard.length} 位`;
       $('live-status-txt').textContent = isLiveSynced ? 'LIVE 即時同步' : '示範預覽中';
+      renderEnergyBar();
+      renderFactions();
       renderSpotlight(false);
       renderBlessingGrid();
       renderLeaderboard();
     }
 
-    /* ---------- 串接 GAS 即時抓取資料 ---------- */
+    /* ---------- 串接 GAS 即時抓取資料並觸發 3 秒快報特寫 ---------- */
     function fetchLiveData(isManual) {
       if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) return;
       fetch(CONFIG.GAS_URL)
         .then(r => r.ok ? r.json() : Promise.reject())
         .then(data => {
           let celebrated = false;
+          let breakout = null;
+
+          if (data && Array.isArray(data.groups)) {
+            isLiveSynced = true;
+            groupsData = data.groups;
+          }
+
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
             isLiveSynced = true;
             const fresh = data.blessings.filter(b => b && (b.blessing || isValidPhotoSrc(b.photo)) && b.wallMode !== 'none').slice(0, 30);
-            const sig = fresh[0] ? `${fresh[0].name}|${fresh[0].blessing}|${fresh[0].photo ? 1 : 0}|${fresh.length}` : '';
+            const liveTotal = Number(data.totalBlessings) || fresh.length;
+            const sig = fresh[0] ? `${fresh[0].name}|${fresh[0].blessing}|${fresh[0].photo ? 1 : 0}|${liveTotal}` : '';
             if (lastBlessSig && sig !== lastBlessSig) {
               spotIdx = 0; gridPage = 0; celebrated = true;
+              if (fresh[0] && isValidPhotoSrc(fresh[0].photo)) {
+                breakout = {
+                  tag: '📸 最新拍立得空降祝福牆！',
+                  title: `${fresh[0].name || '建功人'} 送上祝福`,
+                  sub: [fresh[0].group, fresh[0].role].filter(Boolean).join('｜'),
+                  photo: fresh[0].photo
+                };
+              }
             }
+            // 檢查是否突破新的集氣里程碑
+            const reached = CONFIG.MILESTONES.filter(m => liveTotal >= m).pop() || 0;
+            if (lastBlessSig && reached > lastMilestoneReached) {
+              celebrated = true;
+              breakout = {
+                tag: '🎆 全校祝福集氣達標！',
+                title: `突破 ${reached} 則校慶祝福！`,
+                sub: '建功二八，意氣風發！繼續集氣衝向下一關！',
+                photo: ''
+              };
+            }
+            lastMilestoneReached = Math.max(lastMilestoneReached, reached);
             lastBlessSig = sig;
+            totalBlessingsCount = liveTotal;
             if (fresh.length) blessings = fresh;
           }
+
           if (data && Array.isArray(data.leaderboard) && data.leaderboard.length) {
             isLiveSynced = true;
             const sorted = data.leaderboard.filter(x => x && Number(x.score) > 0).sort((a, b) => Number(b.score) - Number(a.score));
             const top = sorted[0] ? Number(sorted[0].score) : 0;
-            if (lastTopScore && top > lastTopScore) celebrated = true;
+            if (lastTopScore && top > lastTopScore) {
+              celebrated = true;
+              breakout = {
+                tag: '👑 新科建功狂飆王誕生！',
+                title: `${sorted[0].name || '挑戰者'} 狂飆 ${Math.floor(top)} 分！`,
+                sub: `${sorted[0].group ? '[' + sorted[0].group + '] ' : ''}${sorted[0].role || ''} 刷新全校最高紀錄！`,
+                photo: ''
+              };
+            }
             lastTopScore = top;
             leaderboard = sorted.slice(0, 10);
           }
-          if (celebrated) { launchConfetti(85); playChime(); }
+
+          if (celebrated) { launchConfetti(breakout ? 130 : 85); playChime(); }
+          if (breakout) showBreakoutAlert(breakout.tag, breakout.title, breakout.sub, breakout.photo);
           renderAll();
         })
         .catch(() => {
@@ -809,6 +1076,7 @@
 
     /* ---------- 初始化 ---------- */
     preloadAssets();
+    initQrCodes();
     renderAll();
     updateClock();
     fetchLiveData(false);
