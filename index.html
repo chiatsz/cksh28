@@ -2648,11 +2648,14 @@
         const d = $('dock-' + i); if (d) d.classList.toggle('active', i === n);
       }
       if (n !== 2) { pauseGame(true); SFX.setMode('campus'); }
-      if (n === 2 && !gameRunning) drawGameFrame();
+      if (n === 2) {
+        if (!gameRunning) drawGameFrame();
+        if (Date.now() - lastCommunitySync > 5000) fetchCommunityData(false);
+      }
       if (n === 5) renderBadgeView();
       if (n === 6) {
         renderCommunityStage();
-        if (Date.now() - lastCommunitySync > 15000) fetchCommunityData(false);
+        if (Date.now() - lastCommunitySync > 3000) fetchCommunityData(false);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4136,6 +4139,8 @@
           wallMode,
           photo
         })
+      }).then(() => {
+        setTimeout(() => fetchCommunityData(false), 1800);
       }).catch(() => {});
     }
 
@@ -4266,7 +4271,7 @@
       $('redeemModal').classList.add('open');
 
       if (CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('script.google.com') !== -1) {
-        fetch(`${CONFIG.GAS_URL}?action=check_redeem&serial=${encodeURIComponent(state.serialNo)}`)
+        fetch(`${CONFIG.GAS_URL}?action=check_redeem&serial=${encodeURIComponent(state.serialNo)}&t=${Date.now()}`, { cache: 'no-store' })
           .then(r => r.ok ? r.json() : Promise.reject())
           .then(res => {
             if (!res || !res.ok || !infoEl) return;
@@ -4513,18 +4518,26 @@
     ];
     function getMergedLeaderboard() {
       const merged = remoteLeaderboard.map(r => ({
+        serialNo: r.serialNo || '',
         name: r.name || '建功人',
         role: r.role || '',
         group: r.group || '',
         score: Math.floor(Number(r.score) || 0),
-        isMe: false
+        isMe: !!(r.serialNo && state.serialNo && r.serialNo === state.serialNo)
       }));
       if (state.highScore > 0) {
         const myName = state.ownerName || '你（本機紀錄）';
         const myScore = Math.floor(state.highScore);
-        const existing = merged.find(r => r.name === myName && r.score === myScore);
-        if (existing) existing.isMe = true;
-        else merged.push({ name: myName, role: state.role ? ROLES[state.role].name : '挑戰者', group: state.group || '高中部', score: myScore, isMe: true });
+        const existing = merged.find(r =>
+          (r.serialNo && state.serialNo && r.serialNo === state.serialNo) ||
+          (r.name === myName && r.score === myScore)
+        );
+        if (existing) {
+          existing.isMe = true;
+          if (myScore > existing.score) existing.score = myScore;
+        } else {
+          merged.push({ serialNo: state.serialNo || '', name: myName, role: state.role ? ROLES[state.role].name : '挑戰者', group: state.group || '高中部', score: myScore, isMe: true });
+        }
       }
       merged.sort((a, b) => b.score - a.score);
       return merged;
@@ -4570,6 +4583,7 @@
       if (pBooth) pBooth.style.display = commTab === 'booth' ? 'block' : 'none';
       SFX.pop();
       renderCommunityStage();
+      if (Date.now() - lastCommunitySync > 3000) fetchCommunityData(false);
     }
     function renderFactionBoard() {
       const el = $('comm-faction-board');
@@ -4895,7 +4909,8 @@
         if (manual) showToast('目前已是最新本機紀錄');
         return;
       }
-      fetch(CONFIG.GAS_URL)
+      const fetchUrl = `${CONFIG.GAS_URL}?t=${Date.now()}${manual ? '&nocache=1' : ''}`;
+      fetch(fetchUrl, { cache: 'no-store' })
         .then(r => r.ok ? r.json() : Promise.reject())
         .then(data => {
           lastCommunitySync = Date.now();
@@ -5013,7 +5028,8 @@
     loadState(); preloadAssets(); initEventGuide(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
     renderNoticeBadge(); renderMusicCheerPill(); renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
     bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
-    setInterval(() => { if (!document.hidden) fetchCommunityData(false); }, 30000);
+    setInterval(() => { if (!document.hidden) fetchCommunityData(false); }, 15000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastCommunitySync > 5000) fetchCommunityData(false); });
     showStartOverlay(); drawGameFrame(); initBadgeDraggable(); applyBadge(0);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawGameFrame(); liveUpdatePreview(); });
   </script>

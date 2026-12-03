@@ -1436,7 +1436,8 @@
     /* ---------- 串接 GAS 即時抓取資料並觸發 3 秒快報特寫 ---------- */
     function fetchLiveData(isManual) {
       if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) return;
-      fetch(CONFIG.GAS_URL)
+      const fetchUrl = `${CONFIG.GAS_URL}?t=${Date.now()}${isManual ? '&nocache=1' : ''}`;
+      fetch(fetchUrl, { cache: 'no-store' })
         .then(r => r.ok ? r.json() : Promise.reject())
         .then(data => {
           isOfflineWarn = false;
@@ -1482,21 +1483,30 @@
             isLiveSynced = true;
             const fresh = data.blessings.filter(b => b && (b.blessing || isValidPhotoSrc(b.photo)) && b.wallMode !== 'none').slice(0, 30);
             const liveTotal = Number(data.totalBlessings) || fresh.length;
-            const sig = fresh[0] ? `${fresh[0].name}|${fresh[0].blessing}|${fresh[0].photo ? 1 : 0}|${liveTotal}` : '';
-            if (lastBlessSig && sig !== lastBlessSig) {
-              spotIdx = 0; gridPage = 0; celebrated = true;
-              if (fresh[0] && isValidPhotoSrc(fresh[0].photo)) {
+            const newest = fresh[0];
+            const sig = newest ? `${newest.id || ''}|${newest.time || ''}|${newest.name || ''}|${newest.blessing || ''}|${newest.photo ? 1 : 0}|${liveTotal}` : '';
+            if (hasFetchedOnce && sig && sig !== lastBlessSig) {
+              spotIdx = 0; gridPage = 0; lastSpotSig = ''; celebrated = true;
+              const meta = [newest.group, newest.role].filter(Boolean).join('｜');
+              if (isValidPhotoSrc(newest.photo)) {
                 breakout = {
                   tag: '📸 最新拍立得空降祝福牆！',
-                  title: `${fresh[0].name || '建功人'} 送上祝福`,
-                  sub: [fresh[0].group, fresh[0].role].filter(Boolean).join('｜'),
-                  photo: fresh[0].photo
+                  title: `${newest.name || '建功人'} 送上祝福`,
+                  sub: [newest.blessing ? `「${newest.blessing}」` : '', meta].filter(Boolean).join(' · '),
+                  photo: newest.photo
+                };
+              } else {
+                breakout = {
+                  tag: '💌 最新校慶祝福登場！',
+                  title: `「${newest.blessing || '建功 28 歲生日快樂！'}」`,
+                  sub: `— ${newest.name || '建功人'}${meta ? '｜' + meta : ''}`,
+                  photo: ''
                 };
               }
             }
             // 檢查是否突破新的集氣里程碑
             const reached = CONFIG.MILESTONES.filter(m => liveTotal >= m).pop() || 0;
-            if (lastBlessSig && reached > lastMilestoneReached) {
+            if (hasFetchedOnce && lastBlessSig && reached > lastMilestoneReached) {
               celebrated = true;
               breakout = {
                 tag: '🎆 全校祝福集氣達標！',
@@ -1515,7 +1525,7 @@
             isLiveSynced = true;
             const sorted = data.leaderboard.filter(x => x && Number(x.score) > 0).sort((a, b) => Number(b.score) - Number(a.score));
             const top = sorted[0] ? Number(sorted[0].score) : 0;
-            if (lastTopScore && top > lastTopScore) {
+            if (hasFetchedOnce && lastTopScore && top > lastTopScore) {
               celebrated = true;
               breakout = {
                 tag: '👑 新科建功狂飆王誕生！',
