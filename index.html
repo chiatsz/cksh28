@@ -138,15 +138,15 @@
     }
     .top-bar-inner {
       max-width: 480px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      display: flex; flex-direction: column; align-items: stretch; gap: 5px;
       padding: 4px 12px 7px;
     }
     .brand {
-      display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;
+      display: flex; align-items: center; gap: 8px; min-width: 0; width: 100%;
       cursor: pointer; text-align: left;
     }
     .banner-logo {
-      height: 38px; max-width: 104px; width: auto; object-fit: contain; flex-shrink: 0; display: block;
+      height: 34px; max-width: 92px; width: auto; object-fit: contain; flex-shrink: 0; display: block;
       filter: drop-shadow(0 2px 5px rgba(181, 72, 58, 0.16));
       transition: transform 0.2s var(--spring);
     }
@@ -168,17 +168,12 @@
     }
     .banner-meta { min-width: 0; flex: 1; line-height: 1.25; }
     .banner-date {
-      font-size: 11px; font-weight: 900; color: var(--green-d);
+      font-size: clamp(12px, 3.5vw, 13.5px); font-weight: 900; color: var(--green-d);
       line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .banner-sub {
-      font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 1px;
+      font-size: clamp(10px, 2.8vw, 11px); font-weight: 700; color: var(--muted); margin-top: 1px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    @media (max-width: 420px) {
-      .banner-logo { height: 28px; max-width: 68px; }
-      .banner-date { font-size: 10px; }
-      .bgm-chip { font-size: 10.5px; padding: 4px 7px; }
     }
     @keyframes badgeWobble {
       0%, 84%, 100% { transform: rotate(0deg) scale(1); }
@@ -186,12 +181,15 @@
       93% { transform: rotate(8deg) scale(1.05); }
       97% { transform: rotate(-4deg) scale(1.02); }
     }
-    .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .top-actions {
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+      width: 100%; flex-shrink: 0;
+    }
     .bgm-chip {
       display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
       background: #FFFDF9; border: 1.5px solid rgba(36, 116, 181, 0.22);
-      border-radius: 999px; padding: 4px 9px; cursor: pointer;
-      font-size: 11px; font-weight: 800; color: var(--blue-d);
+      border-radius: 999px; padding: 4px 10px; cursor: pointer;
+      font-size: clamp(10.5px, 2.9vw, 11.5px); font-weight: 800; color: var(--blue-d);
       box-shadow: 0 2px 6px rgba(36, 116, 181, 0.10);
       transition: transform 0.18s var(--spring), background 0.2s, border-color 0.2s;
     }
@@ -220,7 +218,7 @@
       background: linear-gradient(135deg, #FFF0B8, #FFD26A);
       border: 1.8px solid #EA8C15;
       border-radius: 999px; padding: 4px 10px; cursor: pointer;
-      font-size: 11px; font-weight: 900; color: #8A3208; white-space: nowrap;
+      font-size: clamp(10.5px, 2.9vw, 11.5px); font-weight: 900; color: #8A3208; white-space: nowrap;
       box-shadow: 0 3px 10px rgba(245, 155, 35, 0.28);
       transition: transform 0.18s var(--spring);
     }
@@ -239,7 +237,7 @@
     /* 右上角現場公告鈴鐺＋未讀紅點數字 */
     .notice-bell-btn {
       position: relative; display: inline-flex; align-items: center; justify-content: center;
-      width: 31px; height: 28px; border-radius: 999px; cursor: pointer;
+      width: 31px; height: 28px; border-radius: 999px; cursor: pointer; flex-shrink: 0;
       background: #FFFDF9; border: 1.5px solid rgba(201, 78, 61, 0.30);
       font-size: 14px; color: var(--brick-d);
       box-shadow: 0 2px 6px rgba(201, 78, 61, 0.12);
@@ -286,6 +284,7 @@
     .inapp-dl-preview {
       width: 100%; max-width: 210px; border-radius: 14px; display: block; margin: 8px auto 4px;
       border: 2px solid #EBDAC5; box-shadow: 0 8px 18px rgba(46, 37, 32, 0.16);
+      -webkit-touch-callout: default; user-select: auto;
     }
 
     .app-wrap { max-width: 480px; margin: 0 auto; padding: 12px 14px 24px; }
@@ -313,13 +312,14 @@
     }
 
     .stage-tag {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 13px;
-      border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #fff;
-      margin-bottom: 8px; letter-spacing: 0.5px;
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px;
+      border-radius: 999px; font-size: clamp(10px, 2.85vw, 11.5px); font-weight: 800; color: #fff;
+      margin-bottom: 8px; letter-spacing: 0.3px; max-width: 100%; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
       box-shadow: 0 3px 8px rgba(100, 76, 52, 0.14);
     }
     .stage-title {
-      font-size: clamp(18.5px, 4.9vw, 22px); font-weight: 900; margin: 0 0 8px; letter-spacing: 0.2px; color: var(--blue-d);
+      font-size: clamp(16px, 4.35vw, 21px); font-weight: 900; margin: 0 0 8px; letter-spacing: 0; color: var(--blue-d);
       position: relative; display: inline-block; padding-bottom: 6px; line-height: 1.3; max-width: 100%;
     }
     .stage-title::after {
@@ -331,9 +331,9 @@
 
     /* ---------- 手繪 Q彈立體按鈕 ---------- */
     .btn {
-      width: 100%; padding: 13px 14px; border: 2px solid rgba(59, 48, 40, 0.14); border-radius: 17px 20px 18px 19px / 19px 17px 20px 18px;
-      font-size: 14.5px; font-weight: 800; cursor: pointer; letter-spacing: 0.3px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 12px 10px; border: 2px solid rgba(59, 48, 40, 0.14); border-radius: 17px 20px 18px 19px / 19px 17px 20px 18px;
+      font-size: clamp(12.5px, 3.55vw, 14.5px); font-weight: 800; cursor: pointer; letter-spacing: 0.15px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       transition: transform 0.16s var(--spring), box-shadow 0.16s, filter 0.16s;
       text-decoration: none; position: relative; overflow: hidden; line-height: 1.25;
     }
@@ -364,18 +364,18 @@
     .btn-gold:active { box-shadow: 0 1px 0 #9C4261, 0 4px 10px rgba(220, 110, 130, 0.24); }
     .btn-outline { background: #FFFDF6; color: var(--ink); border: 2px solid #D5C3AA; box-shadow: 0 3px 0 #DFCEB5; }
     .btn-outline:active { box-shadow: 0 1px 0 #DFCEB5; }
-    .btn-row { display: flex; gap: 9px; margin-top: 10px; }
-    .btn-row .btn { padding: 11px 10px; font-size: clamp(12.5px, 3.6vw, 14px); white-space: nowrap; }
-    .btn-sm { padding: 9px 12px; font-size: 13px; border-radius: 14px; }
+    .btn-row { display: flex; gap: 7px; margin-top: 10px; }
+    .btn-row .btn { padding: 10px 6px; font-size: clamp(11px, 3.15vw, 13.5px); white-space: nowrap; gap: 4px; }
+    .btn-sm { padding: 9px 10px; font-size: clamp(11.5px, 3.15vw, 13px); border-radius: 14px; }
 
     /* ---------- 首頁四關：色鉛筆手繪蠟筆圖塊（零卡頓純 CSS 繪本邊框） ---------- */
-    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 13px; }
+    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 13px; }
     .hub-tile {
       background:
         repeating-linear-gradient(-38deg, rgba(255, 255, 255, 0.42) 0 2px, transparent 2px 6px),
         #FFFDF6;
       border: 2.8px solid var(--tile-crayon, var(--crayon-blue));
-      border-radius: 19px 23px 20px 22px / 22px 18px 23px 19px; padding: 14px 12px 13px; text-align: left; cursor: pointer;
+      border-radius: 19px 23px 20px 22px / 22px 18px 23px 19px; padding: 13px 10px 12px; text-align: left; cursor: pointer;
       box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.72), 0 0 0 1.5px rgba(138, 108, 80, 0.12), 0 7px 18px rgba(124, 96, 66, 0.09);
       position: relative; overflow: hidden;
       transition: transform 0.22s var(--spring), box-shadow 0.22s;
@@ -425,12 +425,12 @@
     }
 
     .hub-icon-box {
-      width: 46px; height: 46px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 10px; color: #fff; position: relative;
+      width: 44px; height: 44px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 9px; color: #fff; position: relative;
       border: 2px solid rgba(255, 255, 255, 0.85);
       box-shadow: inset 0 2px 4px rgba(255,255,255,0.4);
     }
-    .hub-icon-box .ico { width: 24px; height: 24px; }
+    .hub-icon-box .ico { width: 23px; height: 23px; }
     .c-blue { background: linear-gradient(135deg, #6EA8CC, #3F7E9E); box-shadow: 0 6px 14px rgba(63, 126, 158, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
     .c-orange { background: linear-gradient(135deg, #F0BC56, #D68B29); box-shadow: 0 6px 14px rgba(214, 139, 41, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
     .c-red { background: linear-gradient(135deg, #E2857B, #C25852); box-shadow: 0 6px 14px rgba(194, 88, 82, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
@@ -462,14 +462,14 @@
       91% { transform: scale(0.94) rotate(5deg); }
     }
 
-    .hub-tile h3 { margin: 0 0 3px; font-size: clamp(13.5px, 3.8vw, 15px); font-weight: 900; color: var(--ink); white-space: nowrap; }
+    .hub-tile h3 { margin: 0 0 3px; font-size: clamp(12.5px, 3.55vw, 15px); font-weight: 900; color: var(--ink); white-space: nowrap; }
     .hub-tile p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 
     /* ---------- 終極徽章橫幅 + 密語票券橫幅（手繪質感框） ---------- */
     .reward-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: linear-gradient(135deg, #324A68, #4B6A8E); color: #fff; border-radius: 19px 22px 20px 21px / 21px 19px 22px 20px;
-      padding: 14px 16px; cursor: pointer; position: relative; overflow: hidden;
+      padding: 13px 14px; cursor: pointer; position: relative; overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.25);
       box-shadow: 0 9px 22px rgba(50, 74, 104, 0.22); margin-bottom: 12px;
       transition: transform 0.2s var(--spring);
@@ -491,18 +491,18 @@
       50% { box-shadow: 0 10px 30px rgba(227, 155, 56, 0.56); }
     }
     .reward-ico {
-      width: 46px; height: 46px; border-radius: 15px; background: rgba(255,255,255,0.2);
+      width: 44px; height: 44px; border-radius: 15px; background: rgba(255,255,255,0.2);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       animation: iconBob 3s ease-in-out infinite;
     }
-    .reward-ico .ico { width: 25px; height: 25px; }
+    .reward-ico .ico { width: 24px; height: 24px; }
 
     .secret-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       background:
         repeating-linear-gradient(-38deg, rgba(217, 176, 91, 0.14) 0 2px, transparent 2px 6px),
         linear-gradient(135deg, #FFFBF0 0%, #FDECC2 60%, #FADAB8 100%);
-      border: 2.8px solid #D99B38; border-radius: 19px 23px 20px 22px / 22px 18px 23px 19px; padding: 12px 14px; cursor: pointer;
+      border: 2.8px solid #D99B38; border-radius: 19px 23px 20px 22px / 22px 18px 23px 19px; padding: 12px 12px; cursor: pointer;
       margin-bottom: 12px;
       box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.65), 0 7px 18px rgba(217, 155, 56, 0.20);
       transition: transform 0.2s var(--spring), box-shadow 0.2s;
@@ -511,9 +511,9 @@
     .secret-banner:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.65), 0 10px 24px rgba(217, 155, 56, 0.30); }
     .secret-banner:active { transform: scale(0.98); }
     .secret-cta-pill {
-      flex-shrink: 0; font-size: 12px; font-weight: 900; color: #fff;
+      flex-shrink: 0; font-size: clamp(10.5px, 2.9vw, 12px); font-weight: 900; color: #fff;
       background: linear-gradient(135deg, #E39B38, #D16258);
-      padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+      padding: 6px 10px; border-radius: 999px; white-space: nowrap;
       box-shadow: 0 4px 10px rgba(209, 98, 88, 0.26);
     }
     .secret-tip-box {
@@ -1632,6 +1632,60 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.75; }
 
+    /* ---------- 第四關：生成後專屬「長按存相簿」拍立得成品區（比照第五關徽章分享卡） ---------- */
+    .polaroid-result-box {
+      display: none; margin-top: 14px; padding: 14px 12px; text-align: center;
+      background: linear-gradient(155deg, #FFFDF8, #EDFBF4);
+      border: 2.2px dashed var(--green); border-radius: 20px;
+      box-shadow: 0 10px 24px rgba(46, 147, 117, 0.14);
+    }
+    .polaroid-result-box.show { display: block; animation: polaroidPrint 0.45s var(--spring); }
+    .polaroid-save-tip {
+      display: inline-block; margin: 0 0 10px; padding: 5px 12px; border-radius: 999px;
+      background: #DCFCE7; color: #166534; font-size: clamp(11px, 3.1vw, 12.5px);
+      font-weight: 900; line-height: 1.4;
+    }
+    .polaroid-final-img {
+      width: 100%; max-width: 286px; border-radius: 16px; display: block; margin: 0 auto 10px;
+      box-shadow: 0 14px 32px rgba(46, 37, 32, 0.22); border: 3px solid #fff;
+      -webkit-touch-callout: default !important; user-select: auto !important; -webkit-user-select: auto !important;
+      touch-action: auto !important; cursor: default;
+    }
+    .photo-lightbox img {
+      -webkit-touch-callout: default !important; user-select: auto !important; -webkit-user-select: auto !important;
+      touch-action: auto !important; cursor: default;
+    }
+    .photo-lightbox-close {
+      border: 1.5px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.16); color: #fff;
+      padding: 6px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+
+    /* ---------- 窄螢幕手機（320px~400px）全方位防跑版微調 ---------- */
+    .flip-hint-bar, .ssr-toggle-bar { font-size: clamp(10.5px, 3vw, 12px); padding: 6px 11px; white-space: nowrap; }
+    .dock-item { white-space: nowrap; }
+    .comm-refresh-btn, .adjust-reset-btn, .adjust-done-btn { white-space: nowrap; flex-shrink: 0; }
+    .bw-head, .lb-head, .comm-toolbar, .booth-quota-bar { gap: 5px; font-size: clamp(11px, 3.1vw, 12.5px); }
+    .bw-head > span, .lb-head > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .bw-badge { white-space: nowrap; flex-shrink: 0; font-size: 10px; padding: 2px 6px; }
+    .stage5-gift-pill { font-size: clamp(11px, 3.1vw, 12.5px); }
+    .faction-pill, .filter-pill { letter-spacing: -0.2px; }
+
+    @media (max-width: 400px) {
+      .app-wrap { padding: 10px 10px 22px; }
+      .card { padding: 15px 12px; }
+      .top-bar-inner { padding: 3px 10px 6px; gap: 4px; }
+      .banner-logo { height: 28px; max-width: 72px; }
+      .bgm-chip, .top-secret-chip { padding: 3px 8px; }
+      .g-pill-btn { height: 28px; padding: 0 8px; font-size: 11px; }
+      .g-pill-btn.icon-only { width: 28px; font-size: 13px; }
+      .g-hearts-pill { font-size: 12px; padding: 3px 7px; }
+      .g-score-pill { font-size: 11.5px; padding: 3px 8px; }
+      .hub-tile { padding: 11px 9px 10px; }
+      .hub-badge-dot { top: 8px; right: 8px; font-size: 9.5px; padding: 1.5px 6px; }
+      .dock-item { font-size: 10px; }
+      .bw-badge { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
@@ -1735,12 +1789,12 @@
       </div>
 
       <div class="secret-banner" onclick="openSecretModal()">
-        <div style="display:flex; gap:10px; align-items:center; min-width:0; flex:1;">
-          <span class="key-anim" style="color:#C2410C; font-size:24px; flex-shrink:0;"><i class="ic" data-icon="key"></i></span>
+        <div style="display:flex; gap:8px; align-items:center; min-width:0; flex:1;">
+          <span class="key-anim" style="color:#C2410C; font-size:22px; flex-shrink:0;"><i class="ic" data-icon="key"></i></span>
           <div style="min-width:0;">
-            <div style="font-size:14.5px; font-weight:900; color:#8A2E08;">🔑 輸入「建功翻翻樂」彩蛋碼</div>
-            <div style="font-size:11.8px; font-weight:800; color:#9A3412; margin-top:2px; line-height:1.4;">📍 彩蛋碼請從旁邊的「建功翻翻樂」尋找並領取！</div>
-            <div id="home-secret-sub" style="font-size:11px; font-weight:700; color:#B45309; margin-top:2px;">已解鎖 0 / 3 個隱藏外掛（貓神角色／VIP 框／SSR 徽章）</div>
+            <div style="font-size:clamp(12px, 3.45vw, 14.5px); font-weight:900; color:#8A2E08; white-space:nowrap;">🔑 輸入「建功翻翻樂」彩蛋碼</div>
+            <div style="font-size:clamp(10.5px, 2.95vw, 11.8px); font-weight:800; color:#9A3412; margin-top:2px; line-height:1.4;">📍 請從旁邊的「建功翻翻樂」尋找並領取！</div>
+            <div id="home-secret-sub" style="font-size:10.5px; font-weight:700; color:#B45309; margin-top:2px;">已解鎖 0 / 3 個隱藏外掛（貓神角色／VIP 框／SSR 徽章）</div>
           </div>
         </div>
         <span class="secret-cta-pill">點我輸入 ›</span>
@@ -1748,12 +1802,12 @@
 
       <div class="reward-banner" id="home-reward-banner" onclick="goStage(5)">
         <div class="reward-ico"><i class="ic" data-icon="medal"></i></div>
-        <div style="flex:1; position:relative; z-index:1;">
-          <div style="font-size:10.5px; font-weight:800; opacity:0.86; letter-spacing:1.4px;">FINAL REWARD</div>
-          <div style="font-size:16px; font-weight:900; margin:1px 0;">建功 28 雙面翻轉數位徽章</div>
-          <div id="home-reward-sub" style="font-size:12px; opacity:0.92;">集滿 4 章解鎖炫光卡＋幸運籤</div>
+        <div style="flex:1; min-width:0; position:relative; z-index:1;">
+          <div style="font-size:10px; font-weight:800; opacity:0.86; letter-spacing:1.2px;">FINAL REWARD</div>
+          <div style="font-size:clamp(13.5px, 3.85vw, 16px); font-weight:900; margin:1px 0; white-space:nowrap;">建功 28 雙面翻轉數位徽章</div>
+          <div id="home-reward-sub" style="font-size:clamp(11px, 3.1vw, 12px); opacity:0.92;">集滿 4 章解鎖炫光卡＋幸運籤</div>
         </div>
-        <i class="ic" data-icon="arrow" style="position:relative; z-index:1;"></i>
+        <i class="ic" data-icon="arrow" style="position:relative; z-index:1; flex-shrink:0;"></i>
       </div>
 
       <!-- 建功 28 祝福輪播牆 -->
@@ -1767,7 +1821,7 @@
         </div>
         <div class="bw-stage" id="bw-stage">
           <div class="bw-stage-row">
-            <img id="bw-thumb" class="bw-thumb" alt="祝福拍立得" onclick="event.stopPropagation(); openPhotoLightbox(this.src, $('bw-author').textContent)" />
+            <img id="bw-thumb" class="bw-thumb" alt="祝福拍立得" onclick="event.stopPropagation(); openPhotoLightbox(this.src, `${$('bw-quote').textContent} ${$('bw-author').textContent}`)" />
             <div style="flex:1; min-width:0;">
               <div class="bw-quote" id="bw-quote">「建功 28 歲生日快樂！意氣風發！」</div>
               <div class="bw-author" id="bw-author">— 建功校慶小精靈</div>
@@ -1928,8 +1982,8 @@
         </div>
 
         <div class="btn-row" style="margin-top:0;">
-          <button class="btn btn-red" id="play-btn" onclick="toggleAudio()">▶ 播放主題曲</button>
-          <button class="btn btn-orange" onclick="tapCheer(event)"><span style="white-space:nowrap;">📣 應援打Call (<b id="cheer-num">0</b>/10)</span></button>
+          <button class="btn btn-red" id="play-btn" style="flex:0.88;" onclick="toggleAudio()">▶ 播放主題曲</button>
+          <button class="btn btn-orange" style="flex:1.18;" onclick="tapCheer(event)"><span style="white-space:nowrap;">📣 應援打Call (<b id="cheer-num">0</b>/10)</span></button>
         </div>
 
         <div class="audio-scrubber hidden" id="audioScrubber">
@@ -2038,9 +2092,10 @@
             </div>
           </div>
           <div class="btn-row">
-            <button type="button" class="btn btn-primary btn-sm" onclick="sharePolaroidImage()">📤 分享 IG／LINE</button>
-            <a id="polaroidDownload" download="CKSH28_Polaroid.png" class="btn btn-outline btn-sm" onclick="return handleImageDownloadClick(event, 'polaroidImg', 'CKSH28_Polaroid.png')"><i class="ic" data-icon="download"></i> 下載圖片</a>
+            <button type="button" class="btn btn-primary btn-sm" onclick="sharePolaroidImage()">📤 分享／存相簿</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openPhotoLightbox($('polaroidImg').src, '👆 長按圖片 2 秒即可直接儲存到手機相簿！')">🔍 放大長按存圖</button>
           </div>
+          <a id="polaroidDownload" download="CKSH28_Polaroid.png" style="display:none;"></a>
         </div>
 
         <div class="step-head"><span class="step-num">4</span><span>選擇是否上傳到校慶祝福牆並領章</span></div>
@@ -2073,6 +2128,20 @@
         </div>
 
         <button class="btn btn-green" id="generatePolaroidBtn" onclick="generatePolaroid()"><i class="ic" data-icon="check"></i> 生成拍立得並上傳照片到祝福牆</button>
+
+        <!-- 生成完成成品區：比照第五關徽章分享卡，純淨無遮罩可直接長按存入相簿！ -->
+        <div class="polaroid-result-box" id="polaroid-result-box">
+          <div class="polaroid-save-tip">✨ 拍立得已生成！長按下方圖片即可直接存入相簿</div>
+          <img id="polaroidFinalImg" class="polaroid-final-img" alt="建功28限定拍立得（長按儲存到相簿）" />
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="sharePolaroidImage()">📤 分享／存相簿</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openPhotoLightbox($('polaroidFinalImg').src, '👆 長按圖片 2 秒即可直接儲存到手機相簿！')">🔍 放大長按存圖</button>
+          </div>
+          <div style="margin-top:7px;">
+            <a id="polaroidFinalDownload" download="CKSH28_Polaroid.png" style="font-size:11.5px; font-weight:800; color:var(--muted); text-decoration:underline; cursor:pointer;" onclick="return handleImageDownloadClick(event, 'polaroidFinalImg', 'CKSH28_Polaroid.png')">⬇️ 電腦／另存 PNG 檔案</a>
+          </div>
+        </div>
+
         <button class="btn btn-gold" id="stage4-next-btn" style="display:none; margin-top:10px;" onclick="goStage(5)"><i class="ic" data-icon="medal"></i> 已獲得拍立得印章！前往領取雙面徽章 ▶</button>
       </div>
     </section>
@@ -2175,7 +2244,7 @@
     <!-- 6. 祝福牆＆狂飆排行榜查詢頁 -->
     <section id="stage-6" class="stage-panel">
       <div class="card">
-        <span class="stage-tag" style="background: linear-gradient(135deg, #F59B23, #E04F54);">LIVE BOARD｜全校祝福・狂飆榜・攤位應援</span>
+        <span class="stage-tag" style="background: linear-gradient(135deg, #F59B23, #E04F54);">LIVE BOARD｜祝福牆・狂飆榜・應援</span>
         <h2 class="stage-title">建功 28 祝福牆・狂飆＆攤位榜</h2>
         <p class="stage-desc">隨時查看大家的校慶祝福、四大戰隊積分、狂飆高分排行榜與各班攤位應援！</p>
 
@@ -2406,10 +2475,11 @@
     </div>
   </div>
 
-  <!-- 祝福牆拍立得照片放大檢視 Lightbox -->
+  <!-- 祝福牆與拍立得照片放大檢視 Lightbox（支援長按直接儲存至相簿） -->
   <div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
-    <img id="photoLightboxImg" alt="放大檢視拍立得祝福" />
-    <div class="photo-lightbox-cap" id="photoLightboxCap">點擊任意處關閉</div>
+    <img id="photoLightboxImg" alt="放大檢視拍立得祝福（長按儲存到相簿）" onclick="event.stopPropagation()" />
+    <div class="photo-lightbox-cap" id="photoLightboxCap" onclick="event.stopPropagation()">👆 長按圖片 2 秒可直接儲存到手機相簿</div>
+    <button type="button" class="photo-lightbox-close" onclick="closePhotoLightbox()">✕ 關閉預覽</button>
   </div>
 
   <!-- 全螢幕滿版應援特效層（歌曲應援＋各班攤位應援共用） -->
@@ -2436,10 +2506,10 @@
       /* 12/5 園遊會活動流程表（時間與內容可隨時直接修改這段陣列） */
       EVENT_SCHEDULE: [
         { time: '08:30 - 09:00', title: '🎪 園遊會進場佈置＆早鳥打卡', place: '各班攤位／穿堂服務台' },
-        { time: '09:00 - 09:30', title: '🎉 12/5 園遊會開幕＆社團熱場表演', place: '活動舞台區' },
+        { time: '09:00 - 09:30', title: '🎉 12/5 園遊會開幕＆熱場表演', place: '活動舞台區' },
         { time: '09:30 - 13:00', title: '🧋 全校美食園遊會＆集章護照闖關', place: '校園各攤位（集滿 4 章至服務台兌禮）' },
-        { time: '10:30 - 12:00', title: '🎤 建功好聲音／青春舞台接力演出', place: '中央舞台區' },
-        { time: '13:00 - 13:30', title: '🏆 建功狂飆排行榜頒獎＆收攤整理', place: '穿堂大螢幕／各班攤位' }
+        { time: '10:30 - 12:00', title: '🎤 建功SUPERSTAR／青春舞台接力演出', place: '中央舞台區' },
+        { time: '13:00 - 13:30', title: '🏆 建功狂飆排行榜結算＆收攤整理', place: '穿堂大螢幕／各班攤位' }
       ],
       ROLE_IMAGES: { A: './assets/role_A.png', B: './assets/role_B.png', C: './assets/role_C.png', D: './assets/role_D.png', CAT: './assets/role_CAT.png' },
       FRAMES: {
@@ -4189,6 +4259,11 @@
       const text = ($('blessText').value || '').trim() || '建功 28 歲生日快樂！';
       const url = drawPolaroidCanvas(true, name, text);
       $('polaroidImg').src = url; $('polaroidDownload').href = url;
+      const finImg = $('polaroidFinalImg'), finDl = $('polaroidFinalDownload');
+      if (finImg && $('polaroid-result-box').classList.contains('show')) {
+        finImg.src = url;
+        if (finDl) finDl.href = url;
+      }
       $('polaroid-preview-box').classList.add('show');
       if (skipOverlayRebuild) updateStickerSelBoxStyle();
       else renderStickerOverlay();
@@ -4204,19 +4279,20 @@
     }
     function drawCaptionPill(g, box, accent, text, name, roleTag) {
       g.save(); g.shadowColor = 'rgba(15,23,42,0.18)'; g.shadowBlur = 14; g.shadowOffsetY = 4;
-      g.fillStyle = 'rgba(255,255,255,0.93)'; g.strokeStyle = accent; g.lineWidth = 3.5;
+      g.fillStyle = 'rgba(255,255,255,0.96)'; g.strokeStyle = accent; g.lineWidth = 3.5;
       roundRect(g, box.x, box.y, box.w, box.h, 18, true, true); g.restore();
-      const padX = 16, maxW = box.w - padX * 2;
-      g.font = F('bold', 20); g.textBaseline = 'alphabetic';
+      const padX = 14, maxW = box.w - padX * 2;
+      g.font = F('900', 22); g.textBaseline = 'alphabetic';
       const lines = getWrappedLines(g, `「${text}」`, maxW).slice(0, 2);
       const center = box.align === 'center', tx = center ? box.x + box.w / 2 : box.x + padX;
-      g.textAlign = center ? 'center' : 'left'; g.fillStyle = '#1E293B';
+      g.textAlign = center ? 'center' : 'left'; g.fillStyle = '#0F172A';
       if (lines.length === 1) {
-        g.fillText(lines[0], tx, box.y + 42);
-        g.font = F('bold', 16); g.fillStyle = '#64748B'; g.fillText(`— ${name}${roleTag}`, tx, box.y + 75);
+        g.fillText(lines[0], tx, box.y + 46);
+        g.font = F('800', 17); g.fillStyle = '#475569'; g.fillText(`— ${name}${roleTag}`, tx, box.y + 82);
       } else {
-        g.fillText(lines[0], tx, box.y + 32); g.fillText(lines[1], tx, box.y + 59);
-        g.font = F('bold', 15); g.fillStyle = '#64748B'; g.fillText(`— ${name}${roleTag}`, tx, box.y + 87);
+        g.font = F('900', 20);
+        g.fillText(lines[0], tx, box.y + 34); g.fillText(lines[1], tx, box.y + 62);
+        g.font = F('800', 16); g.fillStyle = '#475569'; g.fillText(`— ${name}${roleTag}`, tx, box.y + 92);
       }
     }
     function drawPolaroidStickers(g) {
@@ -4390,22 +4466,40 @@
       updateWallOptionUI();
     }
     function makeCompactPolaroidJpeg() {
-      /* 將 720x960 拍立得壓縮成適合祝福牆／GAS 傳輸的輕量 JPEG（自動控制在 44KB 字串內） */
+      /* 優先以 WebP 高畫質編碼（比 JPEG 省約 40% 容量且文字更銳利），精準控制在 GAS 試算表 48.2KB 上限內 */
       const src = $('exportCanvas');
-      const tries = [[360, 480, 0.72], [300, 400, 0.64], [240, 320, 0.56]];
+      const MAX_LEN = 48200;
+      const probe = document.createElement('canvas');
+      probe.width = 2; probe.height = 2;
+      const webpOk = probe.toDataURL('image/webp', 0.8).startsWith('data:image/webp');
+      const mime = webpOk ? 'image/webp' : 'image/jpeg';
+      const tries = webpOk
+        ? [
+            [600, 800, 0.84], [600, 800, 0.74], [540, 720, 0.82], [540, 720, 0.70],
+            [480, 640, 0.80], [480, 640, 0.68], [420, 560, 0.76], [360, 480, 0.72]
+          ]
+        : [
+            [540, 720, 0.78], [480, 640, 0.76], [480, 640, 0.66],
+            [420, 560, 0.74], [420, 560, 0.64], [360, 480, 0.74], [360, 480, 0.62], [300, 400, 0.66]
+          ];
       for (const [w, h, q] of tries) {
         const tmp = document.createElement('canvas');
         tmp.width = w; tmp.height = h;
         const g = tmp.getContext('2d');
+        g.imageSmoothingEnabled = true;
+        g.imageSmoothingQuality = 'high';
         g.fillStyle = '#FFFDF9'; g.fillRect(0, 0, w, h);
         g.drawImage(src, 0, 0, w, h);
-        const dataUrl = tmp.toDataURL('image/jpeg', q);
-        if (dataUrl.length <= 44000) return dataUrl;
+        const dataUrl = tmp.toDataURL(mime, q);
+        if (dataUrl.length <= MAX_LEN) return dataUrl;
       }
       const fallback = document.createElement('canvas');
-      fallback.width = 210; fallback.height = 280;
-      fallback.getContext('2d').drawImage(src, 0, 0, 210, 280);
-      return fallback.toDataURL('image/jpeg', 0.5);
+      fallback.width = 300; fallback.height = 400;
+      const fg = fallback.getContext('2d');
+      fg.imageSmoothingEnabled = true;
+      fg.imageSmoothingQuality = 'high';
+      fg.drawImage(src, 0, 0, 300, 400);
+      return fallback.toDataURL(mime, 0.54);
     }
 
     function generatePolaroid() {
@@ -4415,6 +4509,16 @@
       const url = drawPolaroidCanvas(true, name, text);
       $('polaroidImg').src = url; $('polaroidDownload').href = url;
       $('polaroid-preview-box').classList.add('show');
+
+      const finImg = $('polaroidFinalImg'), finDl = $('polaroidFinalDownload'), resBox = $('polaroid-result-box');
+      if (finImg) finImg.src = url;
+      if (finDl) finDl.href = url;
+      if (resBox) {
+        resBox.classList.remove('show');
+        void resBox.offsetWidth;
+        resBox.classList.add('show');
+        setTimeout(() => resBox.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+      }
 
       let finalMode = 'none', photoData = '';
       if (shareToWall) {
@@ -4442,9 +4546,9 @@
       unlockStamp(3, '限定拍立得打卡');
       sendToGAS(name, shareToWall ? text : '', finalMode, photoData);
       if (shareToWall) setTimeout(() => fetchCommunityData(false), 1800);
-      if (!shareToWall) showToast('🎉 拍立得已生成（未公開至祝福牆），長按或點分享即可傳給好友！');
-      else if (finalMode === 'photo') showToast('📸 拍立得已生成，照片已同步上傳至祝福牆！');
-      else if (uploadedImg || wallUploadMode === 'text') showToast('💌 拍立得已生成，文字祝福已同步至祝福牆！');
+      if (!shareToWall) showToast('🎉 拍立得已生成！長按下方圖片即可直接存入相簿');
+      else if (finalMode === 'photo') showToast('📸 拍立得已生成並上傳祝福牆！長按圖片即可存入相簿');
+      else if (uploadedImg || wallUploadMode === 'text') showToast('💌 拍立得已生成並送出祝福！長按圖片即可存入相簿');
     }
 
     function computeRunSig(serialNo, sc, runSec, pickups) {
@@ -5081,7 +5185,8 @@
         blessBox.innerHTML = listData.map(b => {
           const hasPhoto = isValidPhotoSrc(b.photo);
           const tagTxt = [b.group, b.role].filter(Boolean).join('・');
-          const capTxt = `— ${b.name || '匿名建功人'}${tagTxt ? '｜' + tagTxt : ''}`;
+          const blessPart = b.blessing ? `「${b.blessing}」 ` : '';
+          const capTxt = `${blessPart}— ${b.name || '匿名建功人'}${tagTxt ? '｜' + tagTxt : ''}`;
           const likeKey = b.id ? String(b.id) : `${b.name}|${b.blessing}`;
           const isLiked = likedSet.has(likeKey);
           return `
@@ -5231,7 +5336,7 @@
     function openPhotoLightbox(src, caption) {
       if (!src) return;
       $('photoLightboxImg').src = src;
-      $('photoLightboxCap').textContent = (caption ? caption + '（點擊任意處關閉）' : '點擊任意處關閉');
+      $('photoLightboxCap').textContent = caption || '👆 長按圖片 2 秒可直接儲存到手機相簿';
       $('photoLightbox').classList.add('open');
       SFX.pop();
     }
