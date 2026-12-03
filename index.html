@@ -153,9 +153,9 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     @media (max-width: 420px) {
-      .banner-logo { height: 32px; max-width: 78px; }
-      .banner-date { font-size: 10.5px; }
-      #bgmLbl { display: none; }
+      .banner-logo { height: 30px; max-width: 72px; }
+      .banner-date { font-size: 10px; }
+      .bgm-chip { font-size: 10.5px; padding: 4px 7px; }
     }
     @keyframes badgeWobble {
       0%, 84%, 100% { transform: rotate(0deg) scale(1); }
@@ -165,12 +165,22 @@
     }
     .top-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .bgm-chip {
-      display: inline-flex; align-items: center; gap: 3px;
+      display: inline-flex; align-items: center; gap: 3px; white-space: nowrap;
       background: #FFFDF9; border: 1.5px solid rgba(36, 116, 181, 0.22);
-      border-radius: 999px; padding: 4px 8px; cursor: pointer;
+      border-radius: 999px; padding: 4px 9px; cursor: pointer;
       font-size: 11px; font-weight: 800; color: var(--blue-d);
       box-shadow: 0 2px 6px rgba(36, 116, 181, 0.10);
       transition: transform 0.18s var(--spring), background 0.2s, border-color 0.2s;
+    }
+    .bgm-chip.prompt {
+      background: linear-gradient(135deg, #FFF3D1, #FFE09E);
+      border-color: #F59B23; color: #9A4A0A;
+      box-shadow: 0 3px 10px rgba(245, 155, 35, 0.28);
+      animation: bgmPromptPulse 2s ease-in-out infinite;
+    }
+    @keyframes bgmPromptPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 3px 10px rgba(245, 155, 35, 0.25); }
+      50% { transform: scale(1.04); box-shadow: 0 4px 14px rgba(245, 155, 35, 0.45); }
     }
     .bgm-chip.on {
       background: linear-gradient(135deg, #E8F5FF, #D6ECFF);
@@ -181,7 +191,7 @@
     }
     .bgm-chip:active { transform: scale(0.93); }
     .bgm-note { display: inline-block; }
-    .bgm-chip.on .bgm-note { animation: iconBeat 1.5s ease-in-out infinite; }
+    .bgm-chip.on .bgm-note, .bgm-chip.prompt .bgm-note { animation: iconBeat 1.5s ease-in-out infinite; }
     .top-secret-chip {
       display: inline-flex; align-items: center; gap: 3px;
       background: linear-gradient(135deg, #FFF7E0, #FFE9B8);
@@ -199,6 +209,57 @@
       85% { transform: rotate(-16deg); }
       90% { transform: rotate(14deg); }
       95% { transform: rotate(-8deg); }
+    }
+    /* 右上角現場公告鈴鐺＋未讀紅點數字 */
+    .notice-bell-btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      width: 31px; height: 28px; border-radius: 999px; cursor: pointer;
+      background: #FFFDF9; border: 1.5px solid rgba(201, 78, 61, 0.30);
+      font-size: 14px; color: var(--brick-d);
+      box-shadow: 0 2px 6px rgba(201, 78, 61, 0.12);
+      transition: transform 0.16s var(--spring);
+    }
+    .notice-bell-btn:active { transform: scale(0.9); }
+    .notice-bell-btn.has-unread {
+      background: linear-gradient(135deg, #FFF5F5, #FFE4E6);
+      border-color: #EF4444;
+      animation: keyJingle 2.6s ease-in-out infinite;
+    }
+    .notice-badge {
+      position: absolute; top: -6px; right: -6px;
+      min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+      background: #EF4444; color: #fff; border: 2px solid #FFFDF9;
+      font-size: 10px; font-weight: 900; line-height: 13px; text-align: center;
+      display: none; box-shadow: 0 2px 6px rgba(239, 68, 68, 0.45);
+    }
+    .notice-badge.show { display: inline-block; }
+    .notice-list { display: flex; flex-direction: column; gap: 9px; margin: 10px 0 12px; }
+    .notice-card {
+      border-radius: 16px; padding: 11px 13px; text-align: left;
+      border: 1.5px solid #F2D091; background: linear-gradient(135deg, #FFFDF5, #FFF4DC);
+    }
+    .notice-card.urgent {
+      border-color: #F87171; background: linear-gradient(135deg, #FFF5F5, #FEE2E2);
+    }
+    .notice-card-tag {
+      display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 9px;
+      border-radius: 999px; margin-bottom: 5px; background: #F59B23; color: #fff;
+    }
+    .notice-card.urgent .notice-card-tag { background: #DC2626; }
+    .notice-card-txt { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.5; }
+    .stage3-done-cta {
+      display: none; margin: 12px 0 4px; width: 100%;
+      animation: bgmPromptPulse 1.8s ease-in-out infinite;
+      box-shadow: 0 10px 22px rgba(46, 147, 117, 0.34);
+    }
+    .inapp-dl-steps {
+      background: #FFF8EB; border: 1.5px solid #F3C47D; border-radius: 15px;
+      padding: 10px 12px; margin: 10px 0; text-align: left;
+      font-size: 12.5px; font-weight: 700; color: #7C3A06; line-height: 1.6;
+    }
+    .inapp-dl-preview {
+      width: 100%; max-width: 210px; border-radius: 14px; display: block; margin: 8px auto 4px;
+      border: 2px solid #EBDAC5; box-shadow: 0 8px 18px rgba(46, 37, 32, 0.16);
     }
 
     .app-wrap { max-width: 480px; margin: 0 auto; padding: 12px 14px 24px; }
@@ -1451,9 +1512,13 @@
         </div>
       </div>
       <div class="top-actions">
-        <button class="bgm-chip on" id="bgmBtn" onclick="toggleBgm()" aria-label="切換背景音樂與音效">
+        <button type="button" class="notice-bell-btn" id="noticeBellBtn" onclick="openNoticeModal()" title="查看現場即時公告" aria-label="查看現場即時公告">
+          🔔
+          <span class="notice-badge" id="noticeUnreadBadge">0</span>
+        </button>
+        <button class="bgm-chip prompt" id="bgmBtn" onclick="toggleBgm()" aria-label="切換背景音樂與音效">
           <span class="bgm-note" id="bgmIcon">🎵</span>
-          <span id="bgmLbl">音樂</span>
+          <span id="bgmLbl">點我播放背景音樂</span>
         </button>
         <button class="top-secret-chip" onclick="openSecretModal()">
           <span class="key-anim"><i class="ic" data-icon="key"></i></span>
@@ -1693,9 +1758,9 @@
           <span id="music-done-lbl">尚未蓋章</span>
         </div>
 
-        <div class="lyrics-box" id="lyrics-box">載入歌詞中...</div>
+        <button class="btn btn-green stage3-done-cta" id="stage3-next-btn" onclick="goStage(4)">🎉 音樂應援印章到手！點我前往下一關：拍立得 ▶</button>
 
-        <button class="btn btn-green" id="stage3-next-btn" style="display:none;" onclick="goStage(4)">已獲得音樂印章！前往拍立得 ▶</button>
+        <div class="lyrics-box" id="lyrics-box">載入歌詞中...</div>
       </div>
     </section>
 
@@ -1788,7 +1853,7 @@
           </div>
           <div class="btn-row">
             <button type="button" class="btn btn-primary btn-sm" onclick="sharePolaroidImage()">📤 分享 IG／LINE</button>
-            <a id="polaroidDownload" download="CKSH28_Polaroid.png" class="btn btn-outline btn-sm"><i class="ic" data-icon="download"></i> 下載圖片</a>
+            <a id="polaroidDownload" download="CKSH28_Polaroid.png" class="btn btn-outline btn-sm" onclick="return handleImageDownloadClick(event, 'polaroidImg', 'CKSH28_Polaroid.png')"><i class="ic" data-icon="download"></i> 下載圖片</a>
           </div>
         </div>
 
@@ -1808,20 +1873,20 @@
           <div class="wall-sub-panel" id="wall-mode-panel">
             <div class="wall-opt-label" style="margin-bottom:7px;">✨ 選擇要上傳到祝福牆的內容</div>
             <div class="wall-seg-grid">
-              <button type="button" class="wall-seg-btn active" id="wall-mode-text" onclick="setWallMode('text')">
-                💬 僅上傳文字
-                <small>只顯示署名與祝福語</small>
-              </button>
-              <button type="button" class="wall-seg-btn" id="wall-mode-photo" onclick="setWallMode('photo')">
+              <button type="button" class="wall-seg-btn active" id="wall-mode-photo" onclick="setWallMode('photo')">
                 📸 上傳拍立得照片
                 <small>照片內已含祝福語與貼紙</small>
               </button>
+              <button type="button" class="wall-seg-btn" id="wall-mode-text" onclick="setWallMode('text')">
+                💬 僅上傳文字
+                <small>只顯示署名與祝福語</small>
+              </button>
             </div>
-            <p class="wall-hint" id="wall-mode-hint">將僅上傳你的署名與祝福文字，照片只會保存在你自己的手機裡。</p>
+            <p class="wall-hint" id="wall-mode-hint">將上傳你的拍立得合照（照片內已含祝福語與貼紙），直接展示在全校祝福牆！</p>
           </div>
         </div>
 
-        <button class="btn btn-green" id="generatePolaroidBtn" onclick="generatePolaroid()"><i class="ic" data-icon="check"></i> 生成拍立得並上傳文字祝福</button>
+        <button class="btn btn-green" id="generatePolaroidBtn" onclick="generatePolaroid()"><i class="ic" data-icon="check"></i> 生成拍立得並上傳照片到祝福牆</button>
         <button class="btn btn-gold" id="stage4-next-btn" style="display:none; margin-top:10px;" onclick="goStage(5)"><i class="ic" data-icon="medal"></i> 已獲得拍立得印章！前往領取雙面徽章 ▶</button>
       </div>
     </section>
@@ -1900,7 +1965,7 @@
             <img id="badgeOutputImg" style="width:100%; max-width:270px; border-radius:18px; box-shadow:0 14px 30px rgba(0,0,0,0.22);" />
             <div class="btn-row" style="margin-top:10px; justify-content:center;">
               <button type="button" class="btn btn-primary btn-sm" onclick="shareStoryCardImage()">📤 分享 IG／LINE</button>
-              <a id="badgeDownloadLink" download="CKSH28_StoryCard.png" class="btn btn-outline btn-sm"><i class="ic" data-icon="download"></i> 下載圖片</a>
+              <a id="badgeDownloadLink" download="CKSH28_StoryCard.png" class="btn btn-outline btn-sm" onclick="return handleImageDownloadClick(event, 'badgeOutputImg', 'CKSH28_StoryCard.png')"><i class="ic" data-icon="download"></i> 下載圖片</a>
             </div>
           </div>
 
@@ -1923,9 +1988,9 @@
     <!-- 6. 祝福牆＆狂飆排行榜查詢頁 -->
     <section id="stage-6" class="stage-panel">
       <div class="card">
-        <span class="stage-tag" style="background: linear-gradient(135deg, #F59B23, #E04F54);">LIVE BOARD｜全校祝福＆排行榜</span>
-        <h2 class="stage-title">建功 28 祝福牆＆狂飆榜</h2>
-        <p class="stage-desc">隨時查看大家的校慶祝福、四大戰隊即時積分與狂飆高分排行榜！</p>
+        <span class="stage-tag" style="background: linear-gradient(135deg, #F59B23, #E04F54);">LIVE BOARD｜全校祝福・狂飆榜・攤位應援</span>
+        <h2 class="stage-title">建功 28 祝福牆・狂飆榜＆攤位應援</h2>
+        <p class="stage-desc">隨時查看大家的校慶祝福、四大戰隊積分、狂飆高分排行榜與各班攤位應援！</p>
 
         <div class="comm-tabs three-col" role="tablist">
           <button type="button" class="comm-tab active" id="comm-tab-rank" role="tab" onclick="switchCommTab('rank')">🏆 狂飆榜</button>
@@ -2107,6 +2172,46 @@
           </div>
         </div>
         <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="jumpToBoothVote()">📣 前往各班攤位應援＆查詢排名</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 現場即時公告＆訊息中心 Modal（同步大螢幕公告＋未讀紅點提示） -->
+  <div class="modal-backdrop" id="noticeModal" onclick="if(event.target===this) closeNoticeModal()">
+    <div class="modal-box" style="max-width:410px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <h3 style="margin:0; font-size:18.5px; color:var(--brick-d);">🔔 校慶現場即時公告</h3>
+        <button type="button" class="adjust-reset-btn" onclick="closeNoticeModal()">✕ 關閉</button>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; font-size:11.5px; font-weight:700; color:var(--muted);">
+        <span id="noticeSyncLbl">與大螢幕即時同步最新廣播與排程公告</span>
+        <button type="button" class="comm-refresh-btn" id="noticeRefreshBtn" onclick="refreshNoticesNow()">🔄 更新</button>
+      </div>
+      <div class="notice-list" id="noticeModalList"></div>
+      <div class="btn-row" style="margin-top:8px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeNoticeModal(); openEventModal('schedule')">📅 12/5 園遊會流程</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeNoticeModal()">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINE／IG 內建瀏覽器無法下載圖片提示彈窗 -->
+  <div class="modal-backdrop" id="inappDlModal" onclick="if(event.target===this) closeInAppDlModal()">
+    <div class="modal-box" style="max-width:400px; text-align:center;">
+      <h3 style="margin:0 0 6px; font-size:18.5px; color:#B45309;">⚠️ 請使用外部瀏覽器開啟下載</h3>
+      <p style="font-size:12.5px; color:var(--muted); margin:0; line-height:1.55;">
+        偵測到您目前使用 <b>LINE（或 IG／FB）內建瀏覽器</b>開啟，系統會阻擋圖片直接下載！
+      </p>
+      <div class="inapp-dl-steps">
+        <b>📌 正常下載方法（二選一）：</b><br>
+        1️⃣ <b>改用 Safari／Chrome 開啟</b>：點畫面右上角或右下角「<b>⋯</b>／<b>分享</b>」→ 選「<b>以預設瀏覽器開啟</b>」即可正常下載。<br>
+        2️⃣ <b>直接長按下方圖片儲存</b>：長按圖片 2 秒 → 點「<b>儲存圖片</b>」也能立刻存到手機相簿！
+      </div>
+      <img id="inappDlPreviewImg" class="inapp-dl-preview" alt="長按此圖片儲存至相簿" />
+      <p style="font-size:11px; font-weight:800; color:var(--green-d); margin:4px 0 10px;">👆 也可以直接長按上方圖片存到相簿喔！</p>
+      <div class="btn-row" style="margin-top:0;">
+        <button type="button" class="btn btn-orange btn-sm" onclick="copyCurrentPageUrl()">📋 複製網址</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeInAppDlModal()">關閉</button>
       </div>
     </div>
   </div>
@@ -2355,10 +2460,20 @@
       function updateBtnUI() {
         const btn = $('bgmBtn'), ic = $('bgmIcon'), lbl = $('bgmLbl');
         if (!btn) return;
-        btn.classList.toggle('on', enabled);
+        const waitingTap = enabled && !unlocked;
+        btn.classList.toggle('prompt', waitingTap);
+        btn.classList.toggle('on', enabled && unlocked);
         btn.classList.toggle('muted', !enabled);
-        ic.textContent = enabled ? (mode === 'game' ? '🎮' : '🎵') : '🔇';
-        lbl.textContent = enabled ? (mode === 'game' ? '配樂' : '音樂') : '靜音';
+        if (waitingTap) {
+          ic.textContent = '🎵';
+          lbl.textContent = '點我播放背景音樂';
+        } else if (enabled) {
+          ic.textContent = mode === 'game' ? '🎮' : '🎵';
+          lbl.textContent = mode === 'game' ? '配樂中' : '音樂中';
+        } else {
+          ic.textContent = '🔇';
+          lbl.textContent = '已靜音';
+        }
       }
 
       function unlock() {
@@ -2381,6 +2496,13 @@
       }
 
       function toggle() {
+        if (!unlocked) {
+          enabled = true;
+          ensureCtx(); unlocked = true; syncBgmPlayback();
+          showToast('🎵 背景音樂已開始播放！');
+          updateBtnUI();
+          return;
+        }
         enabled = !enabled;
         if (enabled) {
           ensureCtx(); unlocked = true; syncBgmPlayback();
@@ -2417,7 +2539,10 @@
       };
     })();
     function toggleBgm() { SFX.toggle(); }
-    ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => SFX.unlock(), { once: true }));
+    ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, e => {
+      if (e && e.target && e.target.closest && e.target.closest('#bgmBtn')) return;
+      SFX.unlock();
+    }, { once: true }));
 
     /* ===== 狀態 ===== */
     const STORAGE_KEY = 'cksh28_passport_v1';
@@ -3306,7 +3431,15 @@
     function updateMusicProgress() {
       $('music-bar').style.width = Math.min(100, Math.max((listenedSec / 15) * 100, (cheerCount / 10) * 100)) + '%';
       $('listen-sec-lbl').textContent = `進度：${Math.min(15, Math.floor(listenedSec))} / 15 秒`;
-      if (listenedSec >= 15 || cheerCount >= 10) unlockStamp(2, '校慶主題曲應援');
+      if (listenedSec >= 15 || cheerCount >= 10) {
+        const firstDone = !state.stamps[2];
+        unlockStamp(2, '校慶主題曲應援');
+        if (firstDone && currentStage === 3) {
+          const btn = $('stage3-next-btn');
+          if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => showToast('🎉 音樂應援達標！點上方綠色按鈕前往下一關「拍立得」▶'), 350);
+        }
+      }
     }
 
     /* ===== 第四關：拍立得與即時相機（雙擊裁切鎖定＋貼圖虛線選取／縮放／單一刪除＋氣氛濾鏡） ===== */
@@ -3767,7 +3900,45 @@
       return c.toDataURL('image/png');
     }
 
-    /* ===== 手機一鍵分享圖片到 IG／LINE（不支援時自動下載） ===== */
+    /* ===== 手機一鍵分享圖片到 IG／LINE ＋ LINE 內建瀏覽器下載提醒 ===== */
+    function isInAppBrowser() {
+      const ua = navigator.userAgent || '';
+      return /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+    }
+    function openInAppDlModal(imgSrc) {
+      const imgEl = $('inappDlPreviewImg');
+      if (imgEl && imgSrc) { imgEl.src = imgSrc; imgEl.style.display = 'block'; }
+      else if (imgEl) { imgEl.style.display = 'none'; }
+      $('inappDlModal').classList.add('open');
+      SFX.pop();
+    }
+    function closeInAppDlModal() { $('inappDlModal').classList.remove('open'); }
+    function copyCurrentPageUrl() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast('📋 已複製網址！請貼到 Safari 或 Chrome 開啟'))
+          .catch(() => showToast('請手動複製網址列貼到 Safari 或 Chrome 開啟'));
+      } else {
+        showToast('請手動複製網址列貼到 Safari 或 Chrome 開啟');
+      }
+    }
+    function handleImageDownloadClick(e, imgId, filename) {
+      const imgEl = $(imgId);
+      const src = imgEl ? imgEl.src : '';
+      if (!src || !src.startsWith('data:image/')) {
+        if (e) e.preventDefault();
+        showToast('請先生成圖片再下載喔！');
+        return false;
+      }
+      if (isInAppBrowser()) {
+        if (e) e.preventDefault();
+        openInAppDlModal(src);
+        return false;
+      }
+      return true;
+    }
+
     async function shareImageDataUrl(dataUrl, filename, title, text) {
       if (!dataUrl || !dataUrl.startsWith('data:image/')) { showToast('請先生成圖片再分享喔！'); return; }
       try {
@@ -3782,7 +3953,11 @@
       } catch (err) {
         if (err && err.name === 'AbortError') return;
       }
-      /* 電腦或內建瀏覽器不支援 Web Share Files 時自動觸發下載 */
+      if (isInAppBrowser()) {
+        openInAppDlModal(dataUrl);
+        return;
+      }
+      /* 電腦瀏覽器不支援 Web Share Files 時自動觸發下載 */
       const a = document.createElement('a');
       a.href = dataUrl; a.download = filename;
       document.body.appendChild(a); a.click(); a.remove();
@@ -3797,7 +3972,7 @@
       shareImageDataUrl(src, 'CKSH28_StoryCard.png', '建功 28 雙面數位徽章', '我完成建功 28 週年校慶集章護照啦！#建功28意氣風發 #CKSH28TH');
     }
 
-    let shareToWall = true, wallUploadMode = 'text', localSharedPhoto = '';
+    let shareToWall = true, wallUploadMode = 'photo', localSharedPhoto = '';
     function updateWallOptionUI() {
       const y = $('wall-share-yes'), n = $('wall-share-no');
       const panel = $('wall-mode-panel'), mText = $('wall-mode-text'), mPhoto = $('wall-mode-photo');
@@ -4530,6 +4705,60 @@
       if (pm) pm.style.display = isMap ? 'block' : 'none';
     }
 
+    /* ===== 現場即時公告＆訊息中心（同步大螢幕公告＋未讀紅點數字） ===== */
+    let remoteNotices = [];
+    function getNoticeSig(n) {
+      return `${n.type || 'scheduled'}|${String(n.text || '').trim()}`;
+    }
+    function getUnreadNoticesCount() {
+      const readSet = new Set(Array.isArray(state.readNoticeSigs) ? state.readNoticeSigs : []);
+      return remoteNotices.filter(n => n && n.text && !readSet.has(getNoticeSig(n))).length;
+    }
+    function renderNoticeBadge() {
+      const bell = $('noticeBellBtn'), badge = $('noticeUnreadBadge');
+      if (!bell || !badge) return;
+      const unread = getUnreadNoticesCount();
+      bell.classList.toggle('has-unread', unread > 0);
+      badge.classList.toggle('show', unread > 0);
+      badge.textContent = unread > 9 ? '9+' : String(unread);
+    }
+    function renderNoticeModal() {
+      const list = $('noticeModalList');
+      if (!list) return;
+      if (!remoteNotices.length) {
+        list.innerHTML = '<div style="text-align:center; padding:22px 12px; background:#FFFBF4; border:1.5px dashed #EBDAC5; border-radius:16px; font-size:13px; font-weight:800; color:var(--muted); line-height:1.6;">📭 目前沒有現場即時公告<br><span style="font-size:11.5px; font-weight:700;">有緊急廣播或活動時段提醒時，右上角 🔔 會立刻亮紅點通知你！</span></div>';
+        return;
+      }
+      list.innerHTML = remoteNotices.map(n => {
+        const isUrgent = n.type === 'urgent';
+        return `
+          <div class="notice-card${isUrgent ? ' urgent' : ''}">
+            <span class="notice-card-tag">${isUrgent ? '📢 現場緊急廣播' : '⏰ 排程活動公告'}</span>
+            <div class="notice-card-txt">${escapeHtml(n.text)}</div>
+          </div>`;
+      }).join('');
+    }
+    function markAllNoticesRead() {
+      if (!remoteNotices.length) return;
+      const set = new Set(Array.isArray(state.readNoticeSigs) ? state.readNoticeSigs : []);
+      remoteNotices.forEach(n => { if (n && n.text) set.add(getNoticeSig(n)); });
+      state.readNoticeSigs = [...set].slice(-50);
+      saveState();
+      renderNoticeBadge();
+    }
+    function openNoticeModal() {
+      renderNoticeModal();
+      $('noticeModal').classList.add('open');
+      markAllNoticesRead();
+      SFX.pop();
+    }
+    function closeNoticeModal() { $('noticeModal').classList.remove('open'); }
+    function refreshNoticesNow() {
+      const btn = $('noticeRefreshBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '更新中...'; }
+      fetchCommunityData(true);
+    }
+
     function openPhotoLightbox(src, caption) {
       if (!src) return;
       $('photoLightboxImg').src = src;
@@ -4550,6 +4779,8 @@
       const finishBtn = () => {
         const btn = $('comm-refresh-btn');
         if (btn) { btn.disabled = false; btn.textContent = '🔄 重新整理'; }
+        const nbtn = $('noticeRefreshBtn');
+        if (nbtn) { nbtn.disabled = false; nbtn.textContent = '🔄 更新'; }
       };
       if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) {
         finishBtn();
@@ -4560,6 +4791,22 @@
         .then(r => r.ok ? r.json() : Promise.reject())
         .then(data => {
           lastCommunitySync = Date.now();
+          if (data && Array.isArray(data.notices)) {
+            const prevUnread = getUnreadNoticesCount();
+            remoteNotices = data.notices.filter(n => n && n.text);
+            const modalOpen = $('noticeModal') && $('noticeModal').classList.contains('open');
+            renderNoticeModal();
+            if (modalOpen) {
+              markAllNoticesRead();
+            } else {
+              renderNoticeBadge();
+              const nextUnread = getUnreadNoticesCount();
+              const hasUrgent = remoteNotices.some(n => n.type === 'urgent');
+              if (nextUnread > prevUnread && hasUrgent) {
+                showToast('📢 收到新的現場緊急公告！點右上角 🔔 查看');
+              }
+            }
+          }
           if (data && Array.isArray(data.groups)) remoteGroups = data.groups;
           if (data && Array.isArray(data.booths) && data.booths.length) remoteBooths = data.booths;
           if (data && typeof data.musicCheers === 'number') {
@@ -4582,11 +4829,14 @@
             renderLeaderboard();
           }
           const now = new Date(), pad = n => String(n).padStart(2, '0');
+          const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
           const lbl = $('comm-sync-lbl');
-          if (lbl) lbl.textContent = `已同步全校資料（${pad(now.getHours())}:${pad(now.getMinutes())}）`;
+          if (lbl) lbl.textContent = `已同步全校資料（${timeStr}）`;
+          const nlbl = $('noticeSyncLbl');
+          if (nlbl) nlbl.textContent = `已同步最新公告（${timeStr}）`;
           renderCommunityStage();
           finishBtn();
-          if (manual) { SFX.pop(); showToast('🔄 已更新最新祝福、各班應援與排行榜！'); }
+          if (manual) { SFX.pop(); showToast('🔄 已更新最新公告、祝福、各班應援與排行榜！'); }
         }).catch(() => {
           finishBtn();
           if (manual) showToast('目前顯示本機快取紀錄');
@@ -4640,8 +4890,9 @@
     /* ===== 初始化 ===== */
     hydrateIcons(); loadDockImages(); SFX.updateBtnUI(); detectInAppBrowser();
     loadState(); preloadAssets(); initEventGuide(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
-    renderMusicCheerPill(); renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
+    renderNoticeBadge(); renderMusicCheerPill(); renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
     bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
+    setInterval(() => { if (!document.hidden) fetchCommunityData(false); }, 30000);
     showStartOverlay(); drawGameFrame(); initBadgeDraggable(); applyBadge(0);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawGameFrame(); liveUpdatePreview(); });
   </script>
