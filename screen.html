@@ -563,8 +563,14 @@
     .qr-zone-cap { font-size: 10px; font-weight: 900; color: var(--blue-d); margin-top: 2px; }
     .qr-zone-rules { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
     .qr-zone-title {
-      font-size: clamp(12.5px, 1.04vw, 15px); font-weight: 900; color: var(--blue-d);
-      display: flex; align-items: center; gap: 5px; line-height: 1.2;
+      font-size: clamp(12.2px, 1vw, 14.8px); font-weight: 900; color: var(--blue-d);
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; line-height: 1.2;
+    }
+    .qr-egg-tip {
+      flex-shrink: 0; white-space: nowrap;
+      font-size: clamp(9.5px, 0.74vw, 10.8px); font-weight: 900; color: #9A3412;
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border: 1px solid #F59B23; border-radius: 999px; padding: 1.5px 8px;
     }
     .qr-rule-list { display: flex; flex-direction: column; gap: 3px; }
     .qr-rule-item {
@@ -590,6 +596,11 @@
       border: 1.5px solid #F3BC50; border-radius: 11px;
       padding: 5px 9px;
       display: flex; flex-direction: column; gap: 4px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .qr-reward-card.soldout {
+      background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+      border-color: #CBD5E1;
     }
     .qr-reward-top {
       display: flex; align-items: center; gap: 6px; min-width: 0;
@@ -599,12 +610,21 @@
       font-size: clamp(10.2px, 0.8vw, 12px); font-weight: 900; color: #7C2D12;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .qr-reward-card.soldout .qr-reward-desc { color: #475569; }
     .qr-limit-tag {
       flex-shrink: 0; white-space: nowrap;
       font-size: clamp(9.5px, 0.75vw, 11px); font-weight: 900; color: #fff;
       background: linear-gradient(135deg, #DC2626, #EA580C);
       padding: 1.5px 8px; border-radius: 999px;
       box-shadow: 0 2px 6px rgba(220, 38, 38, 0.24);
+    }
+    .qr-limit-tag.low {
+      background: linear-gradient(135deg, #B91C1C, #DC2626);
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.28);
+    }
+    .qr-limit-tag.soldout {
+      background: linear-gradient(135deg, #475569, #64748B);
+      box-shadow: none;
     }
     .qr-cond-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
@@ -810,17 +830,20 @@
           <div class="qr-zone-cap">🔍 點擊放大掃碼</div>
         </div>
         <div class="qr-zone-rules">
-          <div class="qr-zone-title">🎮 掃描 QR Code 玩「建功 28 互動集章護照」</div>
+          <div class="qr-zone-title">
+            <span>🎮 掃描 QR Code 玩「建功 28 互動集章護照」</span>
+            <span class="qr-egg-tip">🔑 彩蛋碼請從旁邊「建功翻翻樂」尋找並領取</span>
+          </div>
           <div class="qr-rule-list">
             <div class="qr-rule-item"><span class="qr-step-pill">① 測驗＆狂飆</span><span class="qr-rule-txt">測校慶角色、挑戰「建功狂飆」衝上大螢幕排行榜！</span></div>
             <div class="qr-rule-item"><span class="qr-step-pill">② 應援＆拍立得</span><span class="qr-rule-txt">聽主題曲＆幫各班攤位應援，拍限定拍立得送祝福上牆！</span></div>
             <div class="qr-rule-item"><span class="qr-step-pill">③ 集滿 4 章兌禮</span><span class="qr-rule-txt">集滿 4 個校慶印章解鎖雙面數位徽章，讓大家看到你今天在建功的運勢！</span></div>
           </div>
-          <div class="qr-reward-card">
+          <div class="qr-reward-card" id="qrRewardCard">
             <div class="qr-reward-top">
               <span class="qr-step-pill gold">④ 完成任務轉好禮</span>
-              <span class="qr-reward-desc">達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物！</span>
-              <span class="qr-limit-tag">🎁 限量 50 份</span>
+              <span class="qr-reward-desc" id="qrRewardDesc">達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物！</span>
+              <span class="qr-limit-tag" id="qrGiftLimitTag">🎁 限量 50 份</span>
             </div>
             <div class="qr-cond-grid">
               <span class="qr-cond-chip">✅ (1) 完成建功護照所有任務</span>
@@ -1162,7 +1185,7 @@
     }
 
     /* ---------- 渲染底部現場公告列（支援「臨時廣播」插播 ＋「排程公告」輪播） ---------- */
-    const DEFAULT_FOOTER_MSG = '📱 掃描右上方 QR Code 參加「建功 28 互動集章護照」，幫你的戰隊集氣、搶排行榜、送拍立得上大螢幕！';
+    const DEFAULT_FOOTER_MSG = '📱 掃描 QR Code 玩「建功 28 互動集章護照」集章轉好禮！🔑 隱藏彩蛋碼請從旁邊的「建功翻翻樂」尋找並領取！';
     let liveNotices = [], noticeIdx = 0, lastUrgentSig = '', hasFetchedOnce = false;
 
     function renderNoticeBar() {
@@ -1374,6 +1397,27 @@
       setHtmlIfChanged(bBox, boothHtml);
     }
 
+    let giftTotal = 50, giftRemaining = 50, giftStockSynced = false;
+    function renderGiftStock() {
+      const card = $('qrRewardCard'), desc = $('qrRewardDesc'), tag = $('qrGiftLimitTag');
+      if (!tag) return;
+      const soldOut = giftStockSynced && giftRemaining <= 0;
+      const lowStock = giftStockSynced && giftRemaining > 0 && giftRemaining <= 10;
+      if (card) card.classList.toggle('soldout', soldOut);
+      tag.classList.toggle('soldout', soldOut);
+      tag.classList.toggle('low', lowStock);
+      if (soldOut) {
+        tag.textContent = '🎉 小禮物已兌換完畢';
+        if (desc) desc.textContent = '本場限量小禮物已兌換完畢，仍歡迎繼續集章解鎖數位徽章＆衝榜！';
+      } else if (giftStockSynced) {
+        tag.textContent = `🎁 限量 ${giftTotal} 份｜剩餘 ${giftRemaining} 份`;
+        if (desc) desc.textContent = '達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物！';
+      } else {
+        tag.textContent = `🎁 限量 ${giftTotal} 份`;
+        if (desc) desc.textContent = '達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物！';
+      }
+    }
+
     function renderAll() {
       const bCount = Math.max(blessings.length, totalBlessingsCount);
       $('stat-bless').textContent = `💌 祝福 ${bCount} 則`;
@@ -1382,6 +1426,7 @@
       renderEnergyBar();
       renderFactions();
       renderCheerZone();
+      renderGiftStock();
       renderSpotlight(false);
       renderBlessingGrid();
       renderLeaderboard();
@@ -1417,6 +1462,16 @@
           if (data && typeof data.musicCheers === 'number') {
             isLiveSynced = true;
             musicCheersCount = Math.max(0, Math.floor(data.musicCheers));
+          }
+          if (data && typeof data.giftRemaining === 'number') {
+            isLiveSynced = true;
+            giftStockSynced = true;
+            giftRemaining = Math.max(0, Math.floor(data.giftRemaining));
+            if (typeof data.giftTotal === 'number') {
+              giftTotal = Math.max(0, Math.floor(data.giftTotal));
+            } else if (typeof data.redeemedCount === 'number') {
+              giftTotal = Math.max(giftRemaining, giftRemaining + Math.max(0, Math.floor(data.redeemedCount)));
+            }
           }
           if (data && Array.isArray(data.booths) && data.booths.length) {
             isLiveSynced = true;

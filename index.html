@@ -193,17 +193,20 @@
     .bgm-note { display: inline-block; }
     .bgm-chip.on .bgm-note, .bgm-chip.prompt .bgm-note { animation: iconBeat 1.5s ease-in-out infinite; }
     .top-secret-chip {
-      display: inline-flex; align-items: center; gap: 3px;
-      background: linear-gradient(135deg, #FFF7E0, #FFE9B8);
-      border: 1.5px solid rgba(245, 155, 35, 0.45);
-      border-radius: 999px; padding: 4px 9px; cursor: pointer;
-      font-size: 11px; font-weight: 800; color: #9A4A0A;
-      box-shadow: 0 2px 7px rgba(245, 155, 35, 0.14);
+      display: inline-flex; align-items: center; gap: 4px;
+      background: linear-gradient(135deg, #FFF0B8, #FFD26A);
+      border: 1.8px solid #EA8C15;
+      border-radius: 999px; padding: 4px 10px; cursor: pointer;
+      font-size: 11px; font-weight: 900; color: #8A3208; white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(245, 155, 35, 0.28);
       transition: transform 0.18s var(--spring);
     }
-    .top-secret-chip:hover { transform: translateY(-1px) scale(1.03); }
+    .top-secret-chip.attn {
+      animation: bgmPromptPulse 2.1s ease-in-out infinite;
+    }
+    .top-secret-chip:hover { transform: translateY(-1px) scale(1.04); }
     .top-secret-chip:active { transform: scale(0.95); }
-    .top-secret-chip .key-anim { display: inline-flex; animation: keyJingle 3.6s ease-in-out infinite; }
+    .top-secret-chip .key-anim { display: inline-flex; animation: keyJingle 3.2s ease-in-out infinite; }
     @keyframes keyJingle {
       0%, 80%, 100% { transform: rotate(0deg); }
       85% { transform: rotate(-16deg); }
@@ -440,13 +443,37 @@
 
     .secret-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: linear-gradient(135deg, #FFFBF0, #FFF1D6);
-      border: 2px dashed #F2B13C; border-radius: 20px; padding: 13px 15px; cursor: pointer;
-      box-shadow: 0 6px 16px rgba(242, 177, 60, 0.14);
-      transition: transform 0.2s var(--spring);
+      background: linear-gradient(135deg, #FFF9E6 0%, #FFE7A8 58%, #FFD6B0 100%);
+      border: 2.2px solid #F59B23; border-radius: 20px; padding: 12px 14px; cursor: pointer;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 22px rgba(245, 155, 35, 0.24);
+      transition: transform 0.2s var(--spring), box-shadow 0.2s;
+      position: relative; overflow: hidden;
     }
-    .secret-banner:hover { transform: translateY(-2px); }
+    .secret-banner:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(245, 155, 35, 0.34); }
     .secret-banner:active { transform: scale(0.98); }
+    .secret-cta-pill {
+      flex-shrink: 0; font-size: 12px; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, #F59B23, #E04F54);
+      padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(224, 79, 84, 0.28);
+    }
+    .secret-tip-box {
+      background: linear-gradient(135deg, #FFF7E0, #FFE8B5);
+      border: 1.8px solid #F59B23; border-radius: 14px;
+      padding: 10px 12px; margin: 8px 0 12px; text-align: left;
+      font-size: 12.5px; line-height: 1.55; color: #7C2D12; font-weight: 700;
+    }
+    .stage5-gift-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border: 1.5px solid #F59B23; color: #9A3412;
+      font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .stage5-gift-pill.soldout {
+      background: #F1F5F9; border-color: #CBD5E1; color: #475569;
+    }
 
     /* ---------- 心理測驗 ---------- */
     .q-progress { height: 10px; background: #EFE6DA; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
@@ -1520,9 +1547,9 @@
           <span class="bgm-note" id="bgmIcon">🎵</span>
           <span id="bgmLbl">點我播放背景音樂</span>
         </button>
-        <button class="top-secret-chip" onclick="openSecretModal()">
+        <button class="top-secret-chip attn" id="topSecretBtn" onclick="openSecretModal()" title="從旁邊「建功翻翻樂」尋找彩蛋碼並輸入解鎖">
           <span class="key-anim"><i class="ic" data-icon="key"></i></span>
-          <span id="top-secret-lbl">0/3</span>
+          <span id="top-secret-lbl">彩蛋碼 0/3</span>
         </button>
       </div>
     </div>
@@ -1567,6 +1594,18 @@
         </div>
       </div>
 
+      <div class="secret-banner" onclick="openSecretModal()">
+        <div style="display:flex; gap:10px; align-items:center; min-width:0; flex:1;">
+          <span class="key-anim" style="color:#C2410C; font-size:24px; flex-shrink:0;"><i class="ic" data-icon="key"></i></span>
+          <div style="min-width:0;">
+            <div style="font-size:14.5px; font-weight:900; color:#8A2E08;">🔑 輸入「建功翻翻樂」彩蛋碼</div>
+            <div style="font-size:11.8px; font-weight:800; color:#9A3412; margin-top:2px; line-height:1.4;">📍 彩蛋碼請從旁邊的「建功翻翻樂」尋找並領取！</div>
+            <div id="home-secret-sub" style="font-size:11px; font-weight:700; color:#B45309; margin-top:2px;">已解鎖 0 / 3 個隱藏外掛（貓神角色／VIP 框／SSR 徽章）</div>
+          </div>
+        </div>
+        <span class="secret-cta-pill">點我輸入 ›</span>
+      </div>
+
       <div class="reward-banner" id="home-reward-banner" onclick="goStage(5)">
         <div class="reward-ico"><i class="ic" data-icon="medal"></i></div>
         <div style="flex:1; position:relative; z-index:1;">
@@ -1575,17 +1614,6 @@
           <div id="home-reward-sub" style="font-size:12px; opacity:0.92;">集滿 4 章解鎖炫光卡＋幸運籤</div>
         </div>
         <i class="ic" data-icon="arrow" style="position:relative; z-index:1;"></i>
-      </div>
-
-      <div class="secret-banner" onclick="openSecretModal()">
-        <div style="display:flex; gap:11px; align-items:center;">
-          <span class="key-anim" style="color:#C2410C; font-size:21px;"><i class="ic" data-icon="key"></i></span>
-          <div>
-            <div style="font-size:13.5px; font-weight:900; color:#8A3D08;">輸入實體「翻翻樂」彩蛋密語</div>
-            <div id="home-secret-sub" style="font-size:12px; color:#B45309; margin-top:2px;">已解鎖 0 / 3 個隱藏外掛</div>
-          </div>
-        </div>
-        <span style="font-size:12.5px; font-weight:900; color:#C2410C; background:rgba(255,255,255,0.75); padding:4px 10px; border-radius:999px;">輸入 ›</span>
       </div>
 
       <!-- 建功 28 祝福輪播牆 -->
@@ -1971,9 +1999,10 @@
 
           <!-- 服務台現場兌獎核銷 -->
           <div class="redeem-box" id="redeem-box">
+            <div class="stage5-gift-pill" id="stage5-gift-pill">🎁 學務處扭蛋小禮物：限量 50 份</div>
             <div id="redeem-pending">
               <div style="font-size:13px; font-weight:900; color:#8A3D08; margin-bottom:4px;">🎁 實體校慶攤位兌獎核銷</div>
-              <p style="font-size:11.5px; color:var(--muted); margin:0 0 10px; line-height:1.5;">請出示此畫面給現場工作人員核銷兌換限定小禮（請勿自行點擊喔！）</p>
+              <p style="font-size:11.5px; color:var(--muted); margin:0 0 10px; line-height:1.5;">完成建功護照所有任務且「建功狂飆」達 1200 分，即可至學務處轉扭蛋！（請勿自行點擊核銷喔！）</p>
               <button class="btn btn-orange btn-sm" onclick="openRedeemModal()">🎫 工作人員核銷蓋章</button>
             </div>
             <div id="redeem-done" style="display:none;">
@@ -2124,10 +2153,13 @@
   <!-- 密語彈窗 -->
   <div class="modal-backdrop" id="secretModal" onclick="if(event.target===this) closeSecretModal()">
     <div class="modal-box">
-      <h3 style="margin:0 0 4px; font-size:19px;">🔑 輸入「翻翻樂」彩蛋密語</h3>
-      <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">在實體翻翻樂牆找到隱藏密語了嗎？輸入解鎖校慶隱藏外掛！</p>
-      <input type="text" id="secretInput" class="text-input" placeholder="例: CKSH28GO 或 VIP28" style="text-transform:uppercase;" />
-      <button class="btn btn-orange" style="margin-top:11px;" onclick="submitSecretCode()">確認解鎖</button>
+      <h3 style="margin:0 0 4px; font-size:19.5px; color:#8A2E08;">🔑 輸入「建功翻翻樂」彩蛋碼</h3>
+      <div class="secret-tip-box">
+        📍 <b>彩蛋碼去哪裡找？</b><br>
+        請從旁邊的實體<b>「建功翻翻樂」</b>尋找並領取彩蛋碼，輸入即可解鎖限定隱藏外掛！
+      </div>
+      <input type="text" id="secretInput" class="text-input" placeholder="請輸入從「建功翻翻樂」找到的彩蛋碼" style="text-transform:uppercase;" />
+      <button class="btn btn-orange" style="margin-top:11px;" onclick="submitSecretCode()">✨ 確認輸入並解鎖</button>
       <div class="code-list" id="code-status-list"></div>
       <button class="btn btn-outline" onclick="closeSecretModal()">關閉</button>
     </div>
@@ -2662,8 +2694,12 @@
       $('home-reward-sub').textContent = doneCount === 4 ? '🎉 已解鎖！點此翻轉徽章並生成分享卡' : `目前 ${doneCount}/4 章，集滿解鎖炫光卡`;
 
       const codeCount = Object.values(state.codes).filter(Boolean).length;
-      $('home-secret-sub').textContent = `已解鎖 ${codeCount} / 3 個隱藏外掛`;
-      $('top-secret-lbl').textContent = `${codeCount}/3`;
+      $('home-secret-sub').textContent = codeCount === 3
+        ? '🎉 已全數解鎖 3 / 3 個隱藏外掛！'
+        : `已解鎖 ${codeCount} / 3 個隱藏外掛（貓神角色／VIP 框／SSR 徽章）`;
+      $('top-secret-lbl').textContent = `彩蛋碼 ${codeCount}/3`;
+      const topSecBtn = $('topSecretBtn');
+      if (topSecBtn) topSecBtn.classList.toggle('attn', codeCount < 3);
 
       $('cat-switch-bar').classList.toggle('show', !!state.codes.CK28GO);
       $('use-cat-chk').checked = !!state.useCat;
@@ -3728,7 +3764,7 @@
     }
 
     function selectFrame(id) {
-      if (id === 'frame_vip' && !state.codes.CK28VIP) { showToast('🔒 請先在實體翻翻樂找密語解鎖貓貓 VIP 框！'); openSecretModal(); return; }
+      if (id === 'frame_vip' && !state.codes.CK28VIP) { showToast('🔒 請從旁邊的「建功翻翻樂」尋找並領取彩蛋碼來解鎖貓貓 VIP 框！'); openSecretModal(); return; }
       selectedFrame = id;
       document.querySelectorAll('.frame-choice').forEach(el => el.classList.toggle('selected', el.dataset.frame === id));
       document.querySelectorAll('.cam-fpill').forEach(el => el.classList.toggle('active', el.dataset.camFrame === id));
@@ -4149,7 +4185,7 @@
 
     function toggleSsrStyle() {
       if (!state.codes.CK28SSR) {
-        showToast('🔒 請先輸入實體「翻翻樂」彩蛋密語解鎖 SSR 璀璨徽章！');
+        showToast('🔒 請從旁邊的「建功翻翻樂」尋找並領取彩蛋碼來解鎖 SSR 璀璨徽章！');
         openSecretModal();
         return;
       }
@@ -4812,6 +4848,19 @@
           if (data && typeof data.musicCheers === 'number') {
             remoteMusicCheers = Math.max(remoteMusicCheers, Math.floor(data.musicCheers));
             renderMusicCheerPill();
+          }
+          if (data && typeof data.giftRemaining === 'number') {
+            const rem = Math.max(0, Math.floor(data.giftRemaining));
+            const tot = (typeof data.giftTotal === 'number')
+              ? Math.max(0, Math.floor(data.giftTotal))
+              : Math.max(rem, rem + Math.max(0, Math.floor(Number(data.redeemedCount) || 0)));
+            const gp = $('stage5-gift-pill');
+            if (gp) {
+              gp.classList.toggle('soldout', rem <= 0);
+              gp.textContent = rem <= 0
+                ? '🎉 小禮物已兌換完畢'
+                : `🎁 學務處限量 ${tot} 份｜目前剩餘 ${rem} 份`;
+            }
           }
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
             blessingFeed = data.blessings
