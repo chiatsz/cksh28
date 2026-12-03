@@ -2169,10 +2169,10 @@
   <div class="modal-backdrop" id="redeemModal" onclick="if(event.target===this) closeRedeemModal()">
     <div class="modal-box">
       <h3 style="margin:0 0 4px; font-size:19px;">🎫 服務台核銷確認</h3>
-      <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">請由校慶服務台工作人員確認序號並輸入核銷碼，核銷後將同步記帳至試算表。</p>
+      <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">請由學務處／服務台工作人員確認序號並輸入核銷密碼，密碼將直接由雲端驗證並同步記帳。</p>
       <div class="redeem-cloud-info" id="redeemCloudInfo">⏳ 正在連線試算表確認序號與贈品庫存...</div>
-      <input type="password" id="redeemPinInput" class="text-input" placeholder="輸入工作人員核銷碼" style="text-transform:uppercase; margin-bottom:8px;" />
-      <input type="text" id="redeemNoteInput" class="text-input" maxlength="40" placeholder="核銷備註（選填，例：已領紀念徽章）" />
+      <input type="password" id="redeemPinInput" class="text-input" placeholder="輸入學務處核銷密碼" style="text-transform:uppercase; margin-bottom:8px;" onkeydown="if(event.key==='Enter') confirmRedeem()" />
+      <input type="text" id="redeemNoteInput" class="text-input" maxlength="40" placeholder="核銷備註（選填，例：已領扭蛋小禮）" onkeydown="if(event.key==='Enter') confirmRedeem()" />
       <div class="btn-row" style="margin-top:12px;">
         <button class="btn btn-outline btn-sm" onclick="closeRedeemModal()">取消</button>
         <button class="btn btn-green btn-sm" id="redeemConfirmBtn" onclick="confirmRedeem()">確認核銷並記帳</button>
@@ -2274,8 +2274,7 @@
       /* 自訂背景音樂：把你喜歡的 MP3 放進 assets/ 並命名為 bgm.mp3 / game_bgm.mp3 就會自動優先播放！ */
       BGM_PATH: './assets/bgm.mp3',
       GAME_BGM_PATH: './assets/game_bgm.mp3',
-      /* 現場服務台兌獎核銷碼（可自行改成校慶當天的密碼） */
-      STAFF_PIN: 'CK28',
+      /* 學務處核銷密碼已移至後端驗證：請直接在 Google 試算表「兌獎紀錄」分頁的 O1 儲存格設定／修改（前端不含密碼） */
       /* 12/5 園遊會活動流程表（時間與內容可隨時直接修改這段陣列） */
       EVENT_SCHEDULE: [
         { time: '08:30 - 09:00', title: '🎪 園遊會進場佈置＆早鳥打卡', place: '各班攤位／穿堂服務台' },
@@ -4244,6 +4243,16 @@
       done.style.display = isDone ? 'block' : 'none';
       if (isDone) $('redeem-time-lbl').textContent = `核銷時間：${state.redeemedAt}（${state.serialNo}）`;
     }
+    function updateStage5GiftPill(remaining, total) {
+      const gp = $('stage5-gift-pill');
+      if (!gp) return;
+      const rem = Math.max(0, Math.floor(Number(remaining) || 0));
+      const tot = Math.max(rem, Math.floor(Number(total) || 50));
+      gp.classList.toggle('soldout', rem <= 0);
+      gp.textContent = rem <= 0
+        ? '🎉 小禮物已兌換完畢'
+        : `🎁 學務處限量 ${tot} 份｜目前剩餘 ${rem} 份`;
+    }
     function openRedeemModal() {
       if (state.redeemedAt) { showToast('✅ 此裝置已經完成兌換囉！'); return; }
       $('redeemPinInput').value = '';
@@ -4261,51 +4270,114 @@
           .then(r => r.ok ? r.json() : Promise.reject())
           .then(res => {
             if (!res || !res.ok || !infoEl) return;
+            if (typeof res.remaining === 'number') updateStage5GiftPill(res.remaining, res.stockTotal);
             if (res.redeemed) {
               infoEl.classList.add('warn');
               infoEl.textContent = `⚠️ 警告：雲端紀錄顯示序號 ${state.serialNo} 已於 ${res.redeemedAt || '先前'} 兌換過！不可重複領取。`;
               if (btn) { btn.disabled = true; btn.textContent = '已兌換（禁止重複）'; }
               state.redeemedAt = res.redeemedAt || '已於雲端核銷';
               saveState(); renderRedeemStatus();
+            } else if (typeof res.remaining === 'number' && res.remaining <= 0) {
+              infoEl.classList.add('warn');
+              infoEl.textContent = `🎉 本場限量小禮物已全數兌換完畢（剩餘 0 / ${res.stockTotal || 50} 份）。`;
+              if (btn) { btn.disabled = true; btn.textContent = '小禮物已兌換完畢'; }
             } else {
               infoEl.classList.remove('warn');
               infoEl.textContent = `✅ 序號 ${state.serialNo} 尚未兌換｜📦 已發放 ${res.totalRedeemed || 0} 份・剩餘庫存 ${res.remaining} / ${res.stockTotal} 份`;
             }
           })
           .catch(() => {
-            if (infoEl) infoEl.textContent = `🪪 護照序號：${state.serialNo}（離線核銷模式，輸入核銷碼即可蓋章）`;
+            if (infoEl) {
+              infoEl.classList.add('warn');
+              infoEl.textContent = `⚠️ 無法連線試算表確認庫存，請確認網路連線後再進行核銷。`;
+            }
           });
       }
     }
     function closeRedeemModal() { $('redeemModal').classList.remove('open'); }
     function confirmRedeem() {
       const pin = ($('redeemPinInput').value || '').trim().toUpperCase();
-      if (pin !== String(CONFIG.STAFF_PIN || 'CK28').toUpperCase()) {
-        SFX.hit(); showToast('❌ 核銷碼不正確，請交由服務台人員操作'); return;
+      if (!pin) {
+        SFX.hit(); showToast('請由學務處人員輸入核銷密碼！'); return;
       }
-      const note = (($('redeemNoteInput') && $('redeemNoteInput').value) || '').trim();
-      const now = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      state.redeemedAt = `${now.getMonth() + 1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-      saveState(); renderRedeemStatus(); closeRedeemModal();
-      SFX.win();
+      if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) {
+        SFX.hit(); showToast('⚠️ 尚未設定雲端後端網址，無法驗證核銷碼'); return;
+      }
 
-      if (CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('script.google.com') !== -1) {
-        fetch(CONFIG.GAS_URL, {
-          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'redeem',
-            serialNo: state.serialNo || '',
-            name: state.ownerName || '建功榮譽成員',
-            group: state.group || '高中部',
-            role: state.role ? ROLES[state.role].name : '建功人',
-            note
-          })
-        }).catch(() => {});
-        showToast('🎉 兌獎核銷完成並已同步記帳至試算表！');
-      } else {
-        showToast('🎉 現場兌獎核銷完成！祝校慶玩得開心！');
-      }
+      const btn = $('redeemConfirmBtn'), infoEl = $('redeemCloudInfo');
+      const note = (($('redeemNoteInput') && $('redeemNoteInput').value) || '').trim();
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 雲端驗證中...'; }
+
+      fetch(CONFIG.GAS_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'redeem',
+          pin: pin,
+          serialNo: state.serialNo || '',
+          name: state.ownerName || '建功榮譽成員',
+          group: state.group || '高中部',
+          role: state.role ? ROLES[state.role].name : '建功人',
+          note: note
+        })
+      })
+        .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+        .then(res => {
+          if (!res || !res.ok) throw new Error((res && res.error) || '驗證失敗');
+          if (res.validPin === false) {
+            SFX.hit();
+            $('redeemPinInput').value = '';
+            if (btn) { btn.disabled = false; btn.textContent = '確認核銷並記帳'; }
+            if (infoEl) {
+              infoEl.classList.add('warn');
+              infoEl.textContent = '❌ 核銷密碼不正確，請確認學務處最新密碼後再試一次。';
+            }
+            showToast('❌ 核銷密碼不正確，請交由學務處人員操作');
+            return;
+          }
+          if (typeof res.remaining === 'number') updateStage5GiftPill(res.remaining, res.stockTotal);
+          if (res.alreadyRedeemed) {
+            SFX.hit();
+            state.redeemedAt = res.redeemedAt || '已於雲端核銷';
+            saveState(); renderRedeemStatus();
+            if (infoEl) {
+              infoEl.classList.add('warn');
+              infoEl.textContent = `⚠️ 序號 ${state.serialNo} 已於 ${state.redeemedAt} 兌換過！不可重複領取。`;
+            }
+            if (btn) { btn.disabled = true; btn.textContent = '已兌換（禁止重複）'; }
+            showToast('⚠️ 此序號已兌換過，不可重複領取！');
+            return;
+          }
+          if (res.soldOut) {
+            SFX.hit();
+            if (infoEl) {
+              infoEl.classList.add('warn');
+              infoEl.textContent = '🎉 本場限量小禮物已全數兌換完畢！';
+            }
+            if (btn) { btn.disabled = true; btn.textContent = '小禮物已兌換完畢'; }
+            showToast('🎉 本場限量小禮物已兌換完畢！');
+            return;
+          }
+
+          const now = new Date(), pad = n => String(n).padStart(2, '0');
+          state.redeemedAt = res.redeemedAt || `${now.getMonth() + 1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+          saveState(); renderRedeemStatus(); closeRedeemModal();
+          SFX.win();
+          const remTxt = typeof res.remaining === 'number'
+            ? (res.remaining <= 0 ? '（本場最後一份已兌換完畢！）' : `（剩餘 ${res.remaining} / ${res.stockTotal} 份）`)
+            : '';
+          showToast(`🎉 兌獎核銷成功並已記帳！${remTxt}`);
+        })
+        .catch(() => {
+          SFX.hit();
+          if (btn) { btn.disabled = false; btn.textContent = '確認核銷並記帳'; }
+          if (infoEl) {
+            infoEl.classList.add('warn');
+            infoEl.textContent = '⚠️ 網路連線異常，無法完成雲端密碼驗證，請確認網路後重試。';
+          }
+          showToast('⚠️ 連線異常，無法驗證密碼，請確認網路後再試');
+        });
     }
 
     function drawStoryCardCanvas(useExternal) {
