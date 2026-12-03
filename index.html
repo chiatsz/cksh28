@@ -169,14 +169,14 @@
     .banner-meta { min-width: 0; flex: 1; line-height: 1.25; }
     .banner-date {
       font-size: 11px; font-weight: 900; color: var(--green-d);
-      line-height: 1.25;
+      line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .banner-sub {
       font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 1px;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     @media (max-width: 420px) {
-      .banner-logo { height: 30px; max-width: 72px; }
+      .banner-logo { height: 28px; max-width: 68px; }
       .banner-date { font-size: 10px; }
       .bgm-chip { font-size: 10.5px; padding: 4px 7px; }
     }
@@ -301,46 +301,41 @@
       50% { transform: translateY(-6px) rotate(0.6deg); }
     }
 
-    /* ---------- 可愛手繪色鉛筆卡片與標題（參考繪本風） ---------- */
+    /* ---------- 可愛手繪色鉛筆卡片與標題（零卡頓純 CSS 繪本風） ---------- */
     .card {
       background:
         repeating-linear-gradient(-38deg, rgba(188, 162, 126, 0.032) 0 2px, transparent 2px 7px),
-        linear-gradient(180deg, rgba(255, 253, 246, 0.96), rgba(252, 248, 236, 0.96));
-      border-radius: var(--radius); padding: 20px 17px;
-      box-shadow: 0 9px 22px rgba(124, 96, 66, 0.09);
-      border: 2.5px solid transparent;
+        linear-gradient(180deg, rgba(255, 253, 246, 0.97), rgba(252, 248, 236, 0.97));
+      border-radius: 21px 25px 22px 24px / 24px 20px 25px 21px; padding: 19px 16px;
+      border: 2.8px solid rgba(136, 176, 123, 0.78);
+      box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.85), 0 0 0 1.5px rgba(136, 176, 123, 0.22), 0 9px 22px rgba(124, 96, 66, 0.09);
       margin-bottom: 14px; position: relative;
-    }
-    .card::before {
-      content: ''; position: absolute; inset: -1px; border-radius: inherit;
-      border: 3px solid rgba(136, 176, 123, 0.78);
-      filter: url(#crayon-edge); pointer-events: none; z-index: 2;
     }
 
     .stage-tag {
       display: inline-flex; align-items: center; gap: 6px; padding: 4px 13px;
       border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #fff;
-      margin-bottom: 8px; letter-spacing: 0.6px;
+      margin-bottom: 8px; letter-spacing: 0.5px;
       box-shadow: 0 3px 8px rgba(100, 76, 52, 0.14);
     }
     .stage-title {
-      font-size: 24px; font-weight: 900; margin: 0 0 8px; letter-spacing: 0.8px; color: var(--blue-d);
-      position: relative; display: inline-block; padding-bottom: 6px;
+      font-size: clamp(18.5px, 4.9vw, 22px); font-weight: 900; margin: 0 0 8px; letter-spacing: 0.2px; color: var(--blue-d);
+      position: relative; display: inline-block; padding-bottom: 6px; line-height: 1.3; max-width: 100%;
     }
     .stage-title::after {
-      content: ''; position: absolute; left: 0; bottom: 0; width: 78%; height: 5px;
-      background: linear-gradient(90deg, #E2B857, rgba(226, 184, 87, 0.35));
-      border-radius: 99px; filter: url(#crayon-edge);
+      content: ''; position: absolute; left: 0; bottom: 0; width: 76%; height: 4.5px;
+      background: linear-gradient(90deg, #E2B857 0%, rgba(226, 184, 87, 0.32) 100%);
+      border-radius: 80% 40% 60% 50% / 100% 60% 100% 70%;
     }
     .stage-desc { font-size: 13.5px; color: var(--muted); margin: 2px 0 14px; line-height: 1.65; }
 
     /* ---------- 手繪 Q彈立體按鈕 ---------- */
     .btn {
-      width: 100%; padding: 13px 16px; border: 2px solid rgba(59, 48, 40, 0.14); border-radius: 18px;
-      font-size: 15px; font-weight: 800; cursor: pointer; letter-spacing: 0.6px;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 14px; border: 2px solid rgba(59, 48, 40, 0.14); border-radius: 17px 20px 18px 19px / 19px 17px 20px 18px;
+      font-size: 14.5px; font-weight: 800; cursor: pointer; letter-spacing: 0.3px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: transform 0.16s var(--spring), box-shadow 0.16s, filter 0.16s;
-      text-decoration: none; position: relative; overflow: hidden;
+      text-decoration: none; position: relative; overflow: hidden; line-height: 1.25;
     }
     .btn::after {
       content: ''; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
@@ -369,26 +364,23 @@
     .btn-gold:active { box-shadow: 0 1px 0 #9C4261, 0 4px 10px rgba(220, 110, 130, 0.24); }
     .btn-outline { background: #FFFDF6; color: var(--ink); border: 2px solid #D5C3AA; box-shadow: 0 3px 0 #DFCEB5; }
     .btn-outline:active { box-shadow: 0 1px 0 #DFCEB5; }
-    .btn-row { display: flex; gap: 10px; margin-top: 10px; }
-    .btn-sm { padding: 9px 13px; font-size: 13.5px; border-radius: 14px; }
+    .btn-row { display: flex; gap: 9px; margin-top: 10px; }
+    .btn-row .btn { padding: 11px 10px; font-size: clamp(12.5px, 3.6vw, 14px); white-space: nowrap; }
+    .btn-sm { padding: 9px 12px; font-size: 13px; border-radius: 14px; }
 
-    /* ---------- 首頁四關：色鉛筆手繪蠟筆圖塊 ---------- */
-    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-bottom: 13px; }
+    /* ---------- 首頁四關：色鉛筆手繪蠟筆圖塊（零卡頓純 CSS 繪本邊框） ---------- */
+    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 13px; }
     .hub-tile {
       background:
         repeating-linear-gradient(-38deg, rgba(255, 255, 255, 0.42) 0 2px, transparent 2px 6px),
         #FFFDF6;
-      border: 2.5px solid transparent;
-      border-radius: 20px; padding: 15px 13px 14px; text-align: left; cursor: pointer;
-      box-shadow: 0 7px 18px rgba(124, 96, 66, 0.09); position: relative;
+      border: 2.8px solid var(--tile-crayon, var(--crayon-blue));
+      border-radius: 19px 23px 20px 22px / 22px 18px 23px 19px; padding: 14px 12px 13px; text-align: left; cursor: pointer;
+      box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.72), 0 0 0 1.5px rgba(138, 108, 80, 0.12), 0 7px 18px rgba(124, 96, 66, 0.09);
+      position: relative; overflow: hidden;
       transition: transform 0.22s var(--spring), box-shadow 0.22s;
     }
-    .hub-tile::before {
-      content: ''; position: absolute; inset: -1.5px; border-radius: inherit;
-      border: 3.2px solid var(--tile-crayon, var(--crayon-blue));
-      filter: url(#crayon-edge); pointer-events: none; z-index: 2;
-    }
-    .hub-tile:hover { transform: translateY(-4px) rotate(-0.5deg) scale(1.015); box-shadow: 0 12px 24px rgba(124, 96, 66, 0.14); }
+    .hub-tile:hover { transform: translateY(-4px) rotate(-0.5deg) scale(1.015); box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.72), 0 12px 24px rgba(124, 96, 66, 0.14); }
     .hub-tile:active { transform: scale(0.96); }
     .hub-tile::after {
       content: ''; position: absolute; right: -10px; bottom: -10px; width: 54px; height: 54px;
@@ -419,13 +411,13 @@
     .hub-tile.done {
       --tile-crayon: #5B9A6E;
       background: repeating-linear-gradient(-38deg, rgba(91, 154, 110, 0.08) 0 2px, transparent 2px 6px), linear-gradient(155deg, #FFFFFF 35%, #E9F7EC 100%);
-      box-shadow: 0 9px 20px rgba(74, 137, 90, 0.14);
+      box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.72), 0 9px 20px rgba(74, 137, 90, 0.14);
     }
     .hub-badge-dot {
-      position: absolute; top: 10px; right: 10px; font-size: 10.5px; font-weight: 800;
-      padding: 2.5px 9px; border-radius: 999px; background: rgba(255, 252, 244, 0.9);
+      position: absolute; top: 10px; right: 10px; font-size: 10px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; background: rgba(255, 252, 244, 0.92);
       border: 1.5px solid rgba(138, 108, 80, 0.22); color: var(--muted);
-      transition: all 0.25s var(--spring); z-index: 3;
+      transition: all 0.25s var(--spring); z-index: 3; white-space: nowrap;
     }
     .hub-tile.done .hub-badge-dot {
       background: linear-gradient(135deg, #68AD7A, #448454); color: #fff; border-color: transparent;
@@ -433,12 +425,12 @@
     }
 
     .hub-icon-box {
-      width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      width: 46px; height: 46px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
       margin-bottom: 10px; color: #fff; position: relative;
       border: 2px solid rgba(255, 255, 255, 0.85);
       box-shadow: inset 0 2px 4px rgba(255,255,255,0.4);
     }
-    .hub-icon-box .ico { width: 25px; height: 25px; }
+    .hub-icon-box .ico { width: 24px; height: 24px; }
     .c-blue { background: linear-gradient(135deg, #6EA8CC, #3F7E9E); box-shadow: 0 6px 14px rgba(63, 126, 158, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
     .c-orange { background: linear-gradient(135deg, #F0BC56, #D68B29); box-shadow: 0 6px 14px rgba(214, 139, 41, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
     .c-red { background: linear-gradient(135deg, #E2857B, #C25852); box-shadow: 0 6px 14px rgba(194, 88, 82, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
@@ -470,13 +462,13 @@
       91% { transform: scale(0.94) rotate(5deg); }
     }
 
-    .hub-tile h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 900; color: var(--ink); }
-    .hub-tile p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .hub-tile h3 { margin: 0 0 3px; font-size: clamp(13.5px, 3.8vw, 15px); font-weight: 900; color: var(--ink); white-space: nowrap; }
+    .hub-tile p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
 
     /* ---------- 終極徽章橫幅 + 密語票券橫幅（手繪質感框） ---------- */
     .reward-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: linear-gradient(135deg, #324A68, #4B6A8E); color: #fff; border-radius: 20px;
+      background: linear-gradient(135deg, #324A68, #4B6A8E); color: #fff; border-radius: 19px 22px 20px 21px / 21px 19px 22px 20px;
       padding: 14px 16px; cursor: pointer; position: relative; overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.25);
       box-shadow: 0 9px 22px rgba(50, 74, 104, 0.22); margin-bottom: 12px;
@@ -510,17 +502,13 @@
       background:
         repeating-linear-gradient(-38deg, rgba(217, 176, 91, 0.14) 0 2px, transparent 2px 6px),
         linear-gradient(135deg, #FFFBF0 0%, #FDECC2 60%, #FADAB8 100%);
-      border: 2.5px solid transparent; border-radius: 20px; padding: 12px 14px; cursor: pointer;
+      border: 2.8px solid #D99B38; border-radius: 19px 23px 20px 22px / 22px 18px 23px 19px; padding: 12px 14px; cursor: pointer;
       margin-bottom: 12px;
-      box-shadow: 0 7px 18px rgba(217, 155, 56, 0.20);
+      box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.65), 0 7px 18px rgba(217, 155, 56, 0.20);
       transition: transform 0.2s var(--spring), box-shadow 0.2s;
       position: relative;
     }
-    .secret-banner::before {
-      content: ''; position: absolute; inset: -1.5px; border-radius: inherit;
-      border: 3.2px solid #D99B38; filter: url(#crayon-edge); pointer-events: none; z-index: 2;
-    }
-    .secret-banner:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(217, 155, 56, 0.30); }
+    .secret-banner:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px rgba(255, 253, 246, 0.65), 0 10px 24px rgba(217, 155, 56, 0.30); }
     .secret-banner:active { transform: scale(0.98); }
     .secret-cta-pill {
       flex-shrink: 0; font-size: 12px; font-weight: 900; color: #fff;
@@ -630,10 +618,10 @@
     .g-pill-btn:active { transform: scale(0.92); }
     .g-hearts-pill {
       display: inline-flex; align-items: center; gap: 2px;
-      background: rgba(18, 32, 62, 0.68); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: rgba(24, 34, 52, 0.84);
+      border: 1.5px solid rgba(255, 255, 255, 0.30);
       padding: 4px 9px; border-radius: 999px; font-size: 14px; letter-spacing: 1px;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.24);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.24);
     }
     .g-hearts-pill.pulse { animation: heartBump 0.35s var(--spring); }
     @keyframes heartBump { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
@@ -642,7 +630,7 @@
       background: linear-gradient(135deg, rgba(254, 243, 199, 0.96), rgba(253, 230, 138, 0.96));
       border: 2px solid #F59E0B; color: #78350F;
       padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 900;
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.26);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.24);
       font-variant-numeric: tabular-nums;
     }
     .g-coin-dot {
@@ -656,10 +644,10 @@
     .game-float-bot {
       position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 12;
       display: flex; align-items: center; gap: 8px;
-      background: rgba(18, 32, 62, 0.72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
-      border: 1.5px solid rgba(255, 255, 255, 0.22); border-radius: 999px;
+      background: rgba(24, 34, 52, 0.86);
+      border: 1.5px solid rgba(255, 255, 255, 0.24); border-radius: 999px;
       padding: 5px 9px; color: #fff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.30);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.28);
     }
     .g-bot-btn {
       width: 28px; height: 28px; border-radius: 50%; border: none; flex-shrink: 0;
@@ -671,9 +659,11 @@
     .g-bot-btn:active { transform: scale(0.92); }
     .g-bot-track-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
     .g-bot-lbl {
-      display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.88);
-      line-height: 1.1;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.92);
+      line-height: 1.15; white-space: nowrap;
     }
+    .g-bot-lbl span:first-child { overflow: hidden; text-overflow: ellipsis; }
     .hud-goal-bar { height: 7px; background: rgba(255, 255, 255, 0.20); width: 100%; border-radius: 99px; overflow: hidden; }
     .hud-goal-fill {
       height: 100%; width: 0%; border-radius: 99px;
@@ -683,13 +673,12 @@
     .hud-goal-fill.gacha { background: linear-gradient(90deg, #F59B23, #EC5C8A, #FDE047); }
     .g-time-pill {
       flex-shrink: 0; font-size: 11px; font-weight: 900; color: #FEF08A;
-      background: rgba(255,255,255,0.12); padding: 3px 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.14); padding: 3px 8px; border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
 
     .game-overlay {
-      position: absolute; inset: 0; background: rgba(24, 41, 78, 0.86);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      position: absolute; inset: 0; background: rgba(24, 41, 78, 0.88);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 16px; text-align: center; color: #fff; z-index: 20; overflow-y: auto;
     }
@@ -728,13 +717,13 @@
     .vinyl-deck { position: relative; width: 210px; height: 184px; display: flex; align-items: center; justify-content: center; }
     .vinyl-disc {
       width: 174px; height: 174px; border-radius: 50%;
-      background: radial-gradient(circle at center, #FFFDF9 0 12px, #E04F54 12px 52px, #27272A 52px 56px, #14171F 56px 68px, #2E323D 68px 70px, #14171F 70px 83px, #2E323D 83px 85px, #14171F 85px 100%);
+      background: radial-gradient(circle at center, #FFFDF9 0 6px, #27272A 6px 8px, #E04F54 8px 54px, #27272A 54px 57px, #14171F 57px 68px, #2E323D 68px 70px, #14171F 70px 83px, #2E323D 83px 85px, #14171F 85px 100%);
       box-shadow: 0 16px 32px rgba(46, 37, 32, 0.24), 0 0 0 5px rgba(255, 255, 255, 0.85);
       display: flex; align-items: center; justify-content: center;
       animation: spin 5.5s linear infinite; animation-play-state: paused;
     }
     .vinyl-disc.playing { animation-play-state: running; }
-    .vinyl-label { color: #fff; font-size: 12px; font-weight: 900; text-align: center; line-height: 1.3; letter-spacing: 0.5px; }
+    .vinyl-label { color: #fff; font-size: 11px; font-weight: 900; text-align: center; line-height: 2.15; letter-spacing: 0.4px; text-shadow: 0 1px 2px rgba(0,0,0,0.28); }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* 唱臂 */
@@ -797,9 +786,9 @@
     .text-input:focus { border-color: var(--green); background: #fff; box-shadow: 0 0 0 4px rgba(46, 147, 117, 0.14); }
     .frame-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 6px; }
     .frame-choice {
-      padding: 12px 8px; border-radius: 16px; border: 2px solid #EAE0D4; background: #FFFBF5;
-      font-size: 12.5px; font-weight: 800; text-align: center; cursor: pointer;
-      transition: all 0.2s var(--spring);
+      padding: 11px 6px; border-radius: 16px; border: 2px solid #EAE0D4; background: #FFFBF5;
+      font-size: clamp(11px, 3.1vw, 12.5px); font-weight: 800; text-align: center; cursor: pointer;
+      white-space: nowrap; transition: all 0.2s var(--spring);
     }
     .frame-choice:hover { transform: translateY(-2px); }
     .frame-choice.selected {
@@ -827,11 +816,11 @@
     .wall-seg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .wall-seg-btn {
       border: 2px solid #E8DAC8; background: #FFFDF9; color: var(--muted);
-      border-radius: 14px; padding: 9px 8px; font-size: 12.5px; font-weight: 800;
+      border-radius: 14px; padding: 9px 5px; font-size: clamp(11px, 3.1vw, 12.5px); font-weight: 800;
       cursor: pointer; text-align: center; line-height: 1.35;
       transition: all 0.2s var(--spring);
     }
-    .wall-seg-btn small { display: block; font-size: 10.5px; font-weight: 700; opacity: 0.78; margin-top: 2px; }
+    .wall-seg-btn small { display: block; font-size: 10px; font-weight: 700; opacity: 0.78; margin-top: 2px; }
     .wall-seg-btn.active {
       border-color: var(--green); background: #EAFBF3; color: var(--green-d);
       box-shadow: 0 5px 12px rgba(46, 147, 117, 0.16);
@@ -879,12 +868,12 @@
 
     /* ---------- 戰隊選擇＆拍立得可愛小貼紙 ---------- */
     .faction-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px;
     }
     .faction-pill {
       border: 2px solid #E8DAC8; background: #FFFDF9; color: var(--muted);
-      border-radius: 13px; padding: 7px 3px; font-size: 11.5px; font-weight: 800;
-      cursor: pointer; text-align: center; transition: all 0.2s var(--spring);
+      border-radius: 13px; padding: 7px 2px; font-size: clamp(10px, 2.75vw, 11.5px); font-weight: 800;
+      cursor: pointer; text-align: center; white-space: nowrap; transition: all 0.2s var(--spring);
     }
     .faction-pill.active {
       border-color: var(--orange); background: linear-gradient(135deg, #FFF7E0, #FFE8B5);
@@ -894,7 +883,7 @@
     .ov-fpill {
       border: 1.5px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.10);
       color: rgba(255,255,255,0.88); border-radius: 10px; padding: 5px 2px;
-      font-size: 10.5px; font-weight: 800; cursor: pointer;
+      font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .ov-fpill.active {
       background: linear-gradient(135deg, #FFB53E, #E67E12); border-color: #FEF08A; color: #fff;
@@ -953,9 +942,10 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px;
     }
     .ev-quick-btn {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 8px; border-radius: 17px; cursor: pointer;
-      border: 2px solid rgba(255,255,255,0.95); font-size: 12.5px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 10px 6px; border-radius: 17px; cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.95); font-size: clamp(11.5px, 3.2vw, 13px); font-weight: 900;
+      white-space: nowrap;
       box-shadow: 0 7px 16px rgba(139, 69, 45, 0.08);
       transition: transform 0.18s var(--spring);
     }
@@ -995,12 +985,12 @@
       display: flex; align-items: center; gap: 5px;
     }
     .filter-row {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
     }
     .filter-pill {
       border: 1.5px solid #E5D4BE; background: #FFFDF9; color: var(--muted);
-      border-radius: 11px; padding: 6px 3px; font-size: 11px; font-weight: 800;
-      cursor: pointer; text-align: center; transition: all 0.18s var(--spring);
+      border-radius: 11px; padding: 6px 2px; font-size: clamp(9.5px, 2.65vw, 11px); font-weight: 800;
+      cursor: pointer; text-align: center; white-space: nowrap; transition: all 0.18s var(--spring);
     }
     .filter-pill.active {
       border-color: var(--pink); background: #FFE4F0; color: #BE185D;
@@ -1182,8 +1172,8 @@
     .badge-flipper.ssr .fortune-box { background: rgba(255,255,255,0.65); border-color: #EC4899; }
     .back-blessing-quote { width: 100%; background: rgba(46, 147, 117, 0.10); border-radius: 13px; padding: 8px; font-size: 12px; line-height: 1.5; font-weight: 700; }
     .badge-flipper.ssr .back-blessing-quote { background: rgba(168,85,247,0.10); color: #581C87; }
-    .back-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; font-size: 11.5px; font-weight: 700; }
-    .back-stat-pill { background: rgba(46, 37, 32, 0.06); padding: 6px; border-radius: 10px; }
+    .back-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .back-stat-pill { background: rgba(46, 37, 32, 0.06); padding: 6px 4px; border-radius: 10px; }
     .badge-flipper.ssr .back-stat-pill { background: rgba(168,85,247,0.10); color: #581C87; }
 
     /* ---------- 底部整合「建功冒險護照＋選單狀態欄」 ---------- */
@@ -1289,8 +1279,8 @@
     }
     .comm-tabs.three-col { grid-template-columns: repeat(3, 1fr); gap: 4px; }
     .comm-tab {
-      border: none; background: transparent; border-radius: 14px; padding: 9px 6px;
-      font-size: 13px; font-weight: 900; color: var(--muted); cursor: pointer;
+      border: none; background: transparent; border-radius: 14px; padding: 9px 4px;
+      font-size: clamp(11.5px, 3.2vw, 13px); font-weight: 900; color: var(--muted); cursor: pointer;
       transition: all 0.22s var(--spring); white-space: nowrap;
     }
     .comm-tab.active {
@@ -1617,19 +1607,20 @@
       border: 3px solid #D9B05B; position: relative;
     }
     .code-list { margin: 12px 0; padding: 11px 13px; background: #FFF7EB; border: 1.8px dashed #D9B05B; border-radius: 16px; font-size: 13px; line-height: 1.95; }
-    .ev-quick-btn { position: relative; border-width: 2px !important; }
+    .ev-quick-btn { position: relative; border-width: 2.2px !important; border-radius: 16px 20px 17px 19px / 19px 16px 20px 17px !important; }
     .ev-quick-btn::before {
-      content: ''; position: absolute; inset: -1.5px; border-radius: inherit;
-      border: 2.8px solid currentColor; opacity: 0.45; filter: url(#crayon-edge); pointer-events: none;
+      content: ''; position: absolute; inset: 2.5px; border-radius: inherit;
+      border: 1.5px dashed currentColor; opacity: 0.34; pointer-events: none;
     }
     .blessing-wall {
       position: relative;
       background: repeating-linear-gradient(-38deg, rgba(216, 140, 126, 0.06) 0 2px, transparent 2px 6px), linear-gradient(155deg, #FFFDF8, #FDF3EE) !important;
-      border: 2.5px solid transparent !important;
+      border: 2.5px solid rgba(216, 140, 126, 0.80) !important;
+      border-radius: 21px 25px 22px 24px / 24px 20px 25px 21px !important;
     }
     .blessing-wall::before {
-      content: ''; position: absolute; inset: -1.5px; border-radius: inherit;
-      border: 3px solid rgba(216, 140, 126, 0.82); filter: url(#crayon-edge); pointer-events: none; z-index: 2;
+      content: ''; position: absolute; inset: 3px; border-radius: inherit;
+      border: 1.5px dashed rgba(216, 140, 126, 0.45); pointer-events: none; z-index: 2;
     }
 
     .toast {
@@ -1647,16 +1638,6 @@
   </style>
 </head>
 <body>
-  <!-- 色鉛筆手繪邊框濾鏡（僅套用於邊框偽元素，維持內文字體清晰銳利） -->
-  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
-    <defs>
-      <filter id="crayon-edge" x="-6%" y="-6%" width="112%" height="112%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="7" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
-
   <div class="bg-layer" id="bgLayer"></div>
   <div class="bg-veil"></div>
   <div class="paper-grain" aria-hidden="true"></div>
@@ -1693,7 +1674,7 @@
           <span class="banner-fb-title">建功28</span>
         </div>
         <div class="banner-meta">
-          <div class="banner-date">建功二八，意氣風發！｜28周年校慶系列活動</div>
+          <div class="banner-date">建功二八，意氣風發！｜28週年校慶</div>
           <div class="banner-sub">集滿 4 章領雙面數位徽章</div>
         </div>
       </div>
@@ -1948,7 +1929,7 @@
 
         <div class="btn-row" style="margin-top:0;">
           <button class="btn btn-red" id="play-btn" onclick="toggleAudio()">▶ 播放主題曲</button>
-          <button class="btn btn-orange" onclick="tapCheer(event)">📣 應援打Call (<span id="cheer-num">0</span>/10)</button>
+          <button class="btn btn-orange" onclick="tapCheer(event)"><span style="white-space:nowrap;">📣 應援打Call (<b id="cheer-num">0</b>/10)</span></button>
         </div>
 
         <div class="audio-scrubber hidden" id="audioScrubber">
@@ -1963,7 +1944,7 @@
           <span id="music-done-lbl">尚未蓋章</span>
         </div>
 
-        <button class="btn btn-green stage3-done-cta" id="stage3-next-btn" onclick="goStage(4)">🎉 音樂應援印章到手！點我前往下一關：拍立得 ▶</button>
+        <button class="btn btn-green stage3-done-cta" id="stage3-next-btn" onclick="goStage(4)">🎉 音樂印章到手！前往第四關：拍立得 ▶</button>
 
         <div class="lyrics-box" id="lyrics-box">載入歌詞中...</div>
       </div>
@@ -2195,7 +2176,7 @@
     <section id="stage-6" class="stage-panel">
       <div class="card">
         <span class="stage-tag" style="background: linear-gradient(135deg, #F59B23, #E04F54);">LIVE BOARD｜全校祝福・狂飆榜・攤位應援</span>
-        <h2 class="stage-title">建功 28 祝福牆・狂飆榜＆攤位應援</h2>
+        <h2 class="stage-title">建功 28 祝福牆・狂飆＆攤位榜</h2>
         <p class="stage-desc">隨時查看大家的校慶祝福、四大戰隊積分、狂飆高分排行榜與各班攤位應援！</p>
 
         <div class="comm-tabs three-col" role="tablist">
@@ -2949,21 +2930,21 @@
     function restartQuiz() { state.role = null; qIndex = 0; qScores = { A: 0, B: 0, C: 0, D: 0 }; saveState(); renderQuiz(); }
 
     /* ===================================================================
-       建功狂飆街機（可愛動態星夜街機版：雙側捲動磚牆＋28木牌＋星星軌跡＋1200扭蛋條）
+       建功狂飆街機（60fps 流暢紅土三跑道版：清晰跑道＋半透明大分數浮水印＋1200扭蛋條）
        =================================================================== */
     const canvas = $('gameCanvas'), ctx = canvas.getContext('2d');
     const stageBox = $('stageBox');
     const W = 390, H = 540, TRACK_TOP = 0, WALL_W = 46, LANE_X = [98, 195, 292], PLAYER_Y = 436;
     const WALKERS = ['🚶‍♂️', '🚶‍♀️', '🧍‍♂️', '🏃‍♀️', '🧑‍🎓'];
     const FOODS = ['🍢', '🍗', '🧋', '🌭', '🍡', '🍟'];
-    const bgStars = Array.from({ length: 40 }, () => ({
-      x: WALL_W + 10 + Math.random() * (W - WALL_W * 2 - 20),
-      y: Math.random() * H,
-      sz: 1.5 + Math.random() * 2.8,
-      sp: 0.25 + Math.random() * 0.65,
-      tw: Math.random() * Math.PI * 2,
-      col: ['#FFFFFF', '#FEF08A', '#BAE6FD', '#FBCFE8'][Math.floor(Math.random() * 4)]
-    }));
+    const trackGrad = ctx.createLinearGradient(0, 0, 0, H);
+    trackGrad.addColorStop(0, '#B54A3C');
+    trackGrad.addColorStop(0.55, '#CC5B4B');
+    trackGrad.addColorStop(1, '#DC6C5A');
+    const trackGradGold = ctx.createLinearGradient(0, 0, 0, H);
+    trackGradGold.addColorStop(0, '#BC5334');
+    trackGradGold.addColorStop(0.55, '#D46B42');
+    trackGradGold.addColorStop(1, '#E3814E');
 
     let gameRunning = false, gamePaused = false, animId = null, lastTs = 0, lastSpeed = 260;
     let playerLane = 1, playerX = LANE_X[1], prevPlayerX = LANE_X[1];
@@ -3182,9 +3163,10 @@
     function addFloatText(x, y, txt, color) { floatTexts.push({ x, y, txt, color, life: 0.95 }); }
     function spawnRing(x, y, color, maxR = 46) { rings.push({ x, y, r: 10, maxR, color, life: 0.36, maxLife: 0.36 }); }
     function spawnParticles(x, y, color, count) {
-      for (let i = 0; i < count; i++) {
+      const cap = Math.min(count, Math.max(0, 42 - particles.length));
+      for (let i = 0; i < cap; i++) {
         const a = Math.random() * Math.PI * 2, s = 55 + Math.random() * 130;
-        particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, color, size: 2.8 + Math.random() * 3.4, life: 0.42 + Math.random() * 0.22, square: Math.random() < 0.55 });
+        particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, color, size: 2.8 + Math.random() * 3.2, life: 0.38 + Math.random() * 0.2, square: Math.random() < 0.55 });
       }
     }
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -3235,27 +3217,21 @@
       const speed = (240 + Math.min(340, elapsed * 8.2)) * (role === 'CAT' ? 1.06 : 1);
       lastSpeed = speed;
       roadOffset = (roadOffset + speed * dt) % 48;
-      treeOffset = (treeOffset + speed * 0.85 * dt) % 128;
-
-      bgStars.forEach(s => {
-        s.y += speed * s.sp * dt;
-        s.tw += dt * 4;
-        if (s.y > H + 8) { s.y = -8; s.x = WALL_W + 10 + Math.random() * (W - WALL_W * 2 - 20); }
-      });
+      treeOffset = (treeOffset + speed * 0.85 * dt) % 120;
 
       prevPlayerX = playerX; playerX += (LANE_X[playerLane] - playerX) * Math.min(1, dt * 20);
 
-      /* 可愛星星噴射尾跡 */
-      if (Math.random() < (role === 'CAT' ? 0.72 : 0.46)) {
-        const trailCols = role === 'CAT' ? ['#FDE047', '#F472B6', '#7DD3FC'] : ['#FFFFFF', '#FEF08A', '#93C5FD'];
+      /* 輕量可愛衝刺星星尾跡（上限控管確保 60fps） */
+      if (particles.length < 36 && Math.random() < (role === 'CAT' ? 0.52 : 0.30)) {
+        const trailCols = role === 'CAT' ? ['#FDE047', '#F472B6', '#7DD3FC'] : ['#FFFFFF', '#FEF08A', '#FED7AA'];
         particles.push({
-          x: playerX + (Math.random() - 0.5) * 20,
+          x: playerX + (Math.random() - 0.5) * 18,
           y: PLAYER_Y + 20,
-          vx: (Math.random() - 0.5) * 24,
+          vx: (Math.random() - 0.5) * 20,
           vy: speed * 0.36 + 20,
           color: pick(trailCols),
-          size: 2.2 + Math.random() * 2.6,
-          life: 0.36,
+          size: 2.2 + Math.random() * 2.4,
+          life: 0.32,
           square: true
         });
       }
@@ -3396,86 +3372,68 @@
       c.closePath(); if (fill) c.fill(); if (stroke) c.stroke();
     }
 
-    /* 可愛雙側捲動校園像素綠磚圍牆（仿街機參考圖的節奏感＋校慶紅磚點綴） */
+    /* 輕量可愛校園綠地＋園遊會小帳篷＆圓樹（零卡頓、清楚襯托中央三跑道） */
     function drawSideWalls() {
-      const tileH = 32;
-      const offset = treeOffset % (tileH * 4);
-      const drawWallCol = (startX, isRight) => {
-        ctx.fillStyle = '#1E4A2E';
-        ctx.fillRect(startX, 0, WALL_W, H);
-        for (let row = -4; row <= Math.ceil(H / tileH) + 2; row++) {
-          const y = row * tileH + offset;
-          const isBrick = (((row % 4) + 4) % 4) === 0;
-          const isLight = (((row % 2) + 2) % 2) === 0;
-          // 外側像素方塊格
-          const c1 = isBrick ? '#B84B3E' : (isLight ? '#3B7A4B' : '#2D623B');
-          const c2 = isBrick ? '#D46252' : (isLight ? '#4E945F' : '#3A7949');
-          const cHi = isBrick ? '#F29A8C' : '#80C48D';
-          // 兩列立體磚格
-          for (let col = 0; col < 2; col++) {
-            const bx = startX + col * 21 + 2;
-            const bw = 19, bh = tileH - 3;
-            ctx.fillStyle = (col === 0) ? c1 : c2;
-            ctx.fillRect(bx, y + 1, bw, bh);
-            ctx.fillStyle = cHi;
-            ctx.fillRect(bx + 2, y + 3, bw - 5, 3);
-            ctx.fillStyle = 'rgba(0,0,0,0.18)';
-            ctx.fillRect(bx, y + bh - 2, bw, 3);
-          }
-          // 靠賽道邊緣的白色衝刺節奏刻度條
-          const tickX = isRight ? startX : (startX + WALL_W - 10);
-          ctx.fillStyle = isLight ? 'rgba(255,255,255,0.92)' : 'rgba(254,240,138,0.45)';
-          ctx.fillRect(tickX, y + 10, 10, 4);
-        }
-        // 內側亮白邊線
-        ctx.fillStyle = 'rgba(255,255,255,0.28)';
-        ctx.fillRect(isRight ? startX : startX + WALL_W - 2, 0, 2, H);
-      };
-      drawWallCol(0, false);
-      drawWallCol(W - WALL_W, true);
+      // 雙側暖綠草地底色與內側紅白跑道緣石
+      ctx.fillStyle = '#7BB66D';
+      ctx.fillRect(0, 0, WALL_W, H);
+      ctx.fillRect(W - WALL_W, 0, WALL_W, H);
+      ctx.fillStyle = '#5E9953';
+      ctx.fillRect(WALL_W - 5, 0, 5, H);
+      ctx.fillRect(W - WALL_W, 0, 5, H);
+
+      const step = 120;
+      const offset = treeOffset % step;
+      const tentCols = ['#F59B23', '#4BA3EA', '#EC5C8A'];
+      for (let i = -1; i <= Math.ceil(H / step) + 1; i++) {
+        const y = i * step + offset;
+        const cLeft = tentCols[((i % 3) + 3) % 3];
+        const cRight = tentCols[(((i + 1) % 3) + 3) % 3];
+
+        // 左側：可愛園遊會小帳篷頂
+        ctx.fillStyle = '#FFFDF6';
+        ctx.fillRect(6, y, 30, 26);
+        ctx.fillStyle = cLeft;
+        ctx.fillRect(6, y, 30, 10);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.fillRect(14, y, 6, 10);
+        ctx.fillRect(26, y, 6, 10);
+
+        // 左側：圓滾滾小樹
+        ctx.fillStyle = '#4B8B47';
+        ctx.beginPath(); ctx.arc(21, y + 66, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#97D080';
+        ctx.beginPath(); ctx.arc(18, y + 62, 7, 0, Math.PI * 2); ctx.fill();
+
+        // 右側：圓滾滾小樹＋園遊會小帳篷頂（錯位更活潑）
+        ctx.fillStyle = '#4B8B47';
+        ctx.beginPath(); ctx.arc(W - 21, y + 14, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#97D080';
+        ctx.beginPath(); ctx.arc(W - 24, y + 10, 7, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = '#FFFDF6';
+        ctx.fillRect(W - 36, y + 54, 30, 26);
+        ctx.fillStyle = cRight;
+        ctx.fillRect(W - 36, y + 54, 30, 10);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.fillRect(W - 28, y + 54, 6, 10);
+        ctx.fillRect(W - 16, y + 54, 6, 10);
+      }
     }
 
-    /* 中央漂浮「28」巨型浮水印＋可愛木質「建功 28 校慶」招牌（仿參考圖焦點動態感） */
-    function drawCenterEmblem(now) {
-      const bob = Math.sin(now / 520) * 4.5;
-      const pulse = 1 + emblemPulse * 0.22;
-      const cy = 178 + bob;
+    /* 中央僅保留乾淨半透明巨型即時分數（完全不遮擋視線！） */
+    function drawScoreWatermark() {
+      const val = String(Math.floor(score));
+      const pulse = 1 + emblemPulse * 0.14;
+      const sz = val.length >= 4 ? 88 : 108;
       ctx.save();
-      ctx.translate(W / 2, cy);
+      ctx.translate(W / 2, 224);
       ctx.scale(pulse, pulse);
-
-      // 背景半透明巨型「28」
-      ctx.font = F('900', 112);
+      ctx.font = F('900', sz);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = score >= 1200 ? 'rgba(253, 224, 71, 0.24)' : 'rgba(255, 255, 255, 0.14)';
-      ctx.fillText('28', 0, 4);
-
-      // 中央可愛手繪木質招牌
-      const bw = 126, bh = 54;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
-      roundRect(ctx, -bw / 2 + 3, -bh / 2 + 5, bw, bh, 11, true, false);
-
-      const wood = ctx.createLinearGradient(0, -bh / 2, 0, bh / 2);
-      wood.addColorStop(0, '#784A2C');
-      wood.addColorStop(1, '#5A341C');
-      ctx.fillStyle = wood;
-      ctx.strokeStyle = score >= 1200 ? '#FDE047' : '#E6C27A';
-      ctx.lineWidth = 2.6;
-      roundRect(ctx, -bw / 2, -bh / 2, bw, bh, 10, true, true);
-
-      // 招牌小鉚釘
-      ctx.fillStyle = '#F6D99B';
-      [[-bw / 2 + 7, -bh / 2 + 7], [bw / 2 - 7, -bh / 2 + 7], [-bw / 2 + 7, bh / 2 - 7], [bw / 2 - 7, bh / 2 - 7]].forEach(([rx, ry]) => {
-        ctx.beginPath(); ctx.arc(rx, ry, 2, 0, Math.PI * 2); ctx.fill();
-      });
-
-      ctx.fillStyle = '#FFFDF6';
-      ctx.font = F('900', 16);
-      ctx.fillText('✨ 建功 28 ✨', 0, -6);
-      ctx.fillStyle = '#FDE68A';
-      ctx.font = F('800', 10.5);
-      ctx.fillText(comboCount >= 3 ? `🔥 COMBO x${comboCount} 🔥` : 'CKSH 28TH RUN', 0, 12);
+      ctx.fillStyle = score >= 1200 ? 'rgba(254, 240, 138, 0.30)' : 'rgba(255, 255, 255, 0.24)';
+      ctx.fillText(val, 0, 0);
       ctx.restore();
     }
 
@@ -3484,41 +3442,33 @@
       ctx.save();
       if (shakeTimer > 0) ctx.translate((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 7);
 
-      /* 1. 深邃星夜藍漸層天空（隨分數提升微微轉暖璀璨） */
-      const sky = ctx.createLinearGradient(0, 0, 0, H);
-      if (score >= 1200) {
-        sky.addColorStop(0, '#2A3F80');
-        sky.addColorStop(0.55, '#3E5FA8');
-        sky.addColorStop(1, '#5178C4');
-      } else {
-        sky.addColorStop(0, '#223E78');
-        sky.addColorStop(0.55, '#31569C');
-        sky.addColorStop(1, '#416CB8');
-      }
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, W, H);
+      /* 1. 清晰高對比「建功紅土三跑道」（預快取漸層，零每幀配置） */
+      ctx.fillStyle = score >= 1200 ? trackGradGold : trackGrad;
+      ctx.fillRect(WALL_W, 0, W - WALL_W * 2, H);
 
-      /* 2. 動態閃爍像素星點＆輕微跑道虛線 */
-      bgStars.forEach(s => {
-        const a = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(s.tw));
-        ctx.globalAlpha = a;
-        ctx.fillStyle = s.col;
-        ctx.fillRect(s.x - s.sz / 2, s.y - s.sz / 2, s.sz, s.sz);
-      });
-      ctx.globalAlpha = 1;
+      /* 中央跑道微亮區分，一眼辨識左／中／右三條跑道 */
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.065)';
+      ctx.fillRect(146, 0, 98, H);
 
-      /* 柔和三跑道導引虛線 */
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([12, 22]);
+      /* 2. 清晰白色雙側邊線＋明顯捲動三跑道虛線 */
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.fillRect(WALL_W + 1, 0, 3.5, H);
+      ctx.fillRect(W - WALL_W - 4.5, 0, 3.5, H);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.86)';
+      ctx.lineWidth = 3.5;
+      ctx.setLineDash([22, 26]);
       ctx.lineDashOffset = -roadOffset;
-      [146, 244].forEach(lx => { ctx.beginPath(); ctx.moveTo(lx, 46); ctx.lineTo(lx, H - 46); ctx.stroke(); });
+      ctx.beginPath();
+      ctx.moveTo(146, 0); ctx.lineTo(146, H);
+      ctx.moveTo(244, 0); ctx.lineTo(244, H);
+      ctx.stroke();
       ctx.setLineDash([]);
 
-      /* 3. 中央漂浮 28 浮水印與木質招牌 */
-      drawCenterEmblem(now);
+      /* 3. 中央半透明大大分數浮水印（不遮視線） */
+      drawScoreWatermark();
 
-      /* 4. 雙側捲動校園像素綠磚圍牆 */
+      /* 4. 雙側校園草地與園遊會小帳篷 */
       drawSideWalls();
 
       /* 5. 擴散光波環與閃亮粒子 */
@@ -3544,29 +3494,27 @@
         const power = it.type === 'shield' || it.type === 'magnet';
         if (it.magnetized) {
           ctx.save();
-          ctx.strokeStyle = 'rgba(216,180,254,0.75)'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = 'rgba(216,180,254,0.85)'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 5]);
           ctx.beginPath(); ctx.moveTo(it.x, it.y); ctx.lineTo(playerX, PLAYER_Y); ctx.stroke();
           ctx.restore();
         }
-        const bobY = Math.sin(now / 170 + it.x) * 3.5;
+        const bobY = Math.sin(now / 170 + it.x) * 3;
         ctx.save(); ctx.translate(it.x, it.y + bobY);
-        // 柔和外發光光環
-        ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2);
-        ctx.fillStyle = it.magnetized ? 'rgba(216,180,254,0.28)' : (power ? 'rgba(125,211,252,0.28)' : 'rgba(253,224,71,0.26)');
+        ctx.beginPath(); ctx.arc(0, 0, 23, 0, Math.PI * 2);
+        ctx.fillStyle = it.magnetized ? 'rgba(216,180,254,0.30)' : (power ? 'rgba(125,211,252,0.32)' : 'rgba(134,239,172,0.34)');
         ctx.fill();
-        // 圓潤徽章底
-        ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2);
-        ctx.fillStyle = it.magnetized ? '#F5F3FF' : (power ? '#E0F2FE' : '#FEF9C3');
+        ctx.beginPath(); ctx.arc(0, 0, 18.5, 0, Math.PI * 2);
+        ctx.fillStyle = it.magnetized ? '#F5F3FF' : (power ? '#E0F2FE' : '#ECFDF5');
         ctx.fill();
         ctx.lineWidth = 2.8;
-        ctx.strokeStyle = it.magnetized ? '#A855F7' : (power ? '#38BDF8' : '#F59E0B');
+        ctx.strokeStyle = it.magnetized ? '#A855F7' : (power ? '#0284C7' : '#22C55E');
         ctx.stroke();
         ctx.font = '21px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText({ tshirt: '👕', bag: '🛍️', badge: '🏅', shield: '🛡️', magnet: '🧲' }[it.type], 0, 1);
         ctx.restore();
       });
 
-      /* 7. 側牆紅白彈出警告三角（仿參考圖）＋ 活潑障礙物 */
+      /* 7. 側牆紅白彈出警告三角＋活潑障礙物 */
       obstacles.forEach(ob => {
         ctx.save();
         if (ob.warn > 0) {
@@ -3576,7 +3524,6 @@
           const edgeX = dir > 0 ? WALL_W : (W - WALL_W);
           ctx.globalAlpha = pulse;
 
-          // 貼牆彈出的鮮明紅白尖角（直接致敬街機參考圖！）
           ctx.beginPath();
           ctx.moveTo(edgeX, ob.y - 16);
           ctx.lineTo(edgeX + dir * 24, ob.y);
@@ -3585,7 +3532,6 @@
           ctx.fillStyle = '#EF4444'; ctx.fill();
           ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.2; ctx.stroke();
 
-          // 牆上警示倒數圓徽
           const cx = dir > 0 ? (WALL_W - 22) : (W - WALL_W + 22);
           ctx.fillStyle = '#DC2626';
           ctx.beginPath(); ctx.arc(cx, ob.y, 14, 0, Math.PI * 2); ctx.fill();
@@ -3598,7 +3544,7 @@
         ctx.translate(ob.x, ob.y);
         ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.beginPath(); ctx.ellipse(0, 21, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
         ctx.beginPath(); ctx.arc(0, 0, ob.r + 5, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(254,226,226,0.92)'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#F87171'; ctx.stroke();
+        ctx.fillStyle = 'rgba(254,226,226,0.94)'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#DC2626'; ctx.stroke();
         if (ob.kind === 'food') { ctx.rotate(ob.rot); }
         else { ctx.translate(0, Math.sin(ob.t * 15) * 2.5); ctx.scale(ob.face, 1); }
         ctx.font = (ob.kind === 'walker' ? 32 : 27) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -3682,7 +3628,7 @@
         ctx.rotate(now / 450);
         ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2);
         ctx.setLineDash([6, 6]);
-        ctx.strokeStyle = magLow ? (magFlash ? '#F59B23' : 'rgba(216,180,254,0.3)') : 'rgba(216,180,254,0.85)';
+        ctx.strokeStyle = magLow ? (magFlash ? '#F59B23' : 'rgba(216,180,254,0.3)') : 'rgba(216,180,254,0.92)';
         ctx.lineWidth = 2.5; ctx.stroke();
         ctx.restore();
       }
@@ -3718,15 +3664,14 @@
         ctx.globalAlpha = blinkOff ? 0.24 : 1.0;
       }
 
-      // 腳底柔光陰影＋可愛衝刺底座光暈
-      ctx.beginPath(); ctx.ellipse(0, 27 - bounce * 0.4, 20, 6.5, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.34)'; ctx.fill();
-      ctx.beginPath(); ctx.arc(0, -6, 30, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'; ctx.fill();
+      // 腳底柔光陰影＋可愛衝刺底座光暈（零 shadowBlur 高斯模糊，鎖定 60fps）
+      ctx.beginPath(); ctx.ellipse(0, 27 - bounce * 0.4, 21, 7, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(42, 16, 12, 0.36)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -6, 31, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)'; ctx.fill();
 
       const img = loadedRoleImgs[rKey];
       if (img && img.complete && img.naturalWidth > 0) {
-        ctx.shadowColor = 'rgba(15,23,42,0.42)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
         ctx.drawImage(img, -32, -40, 64, 64);
       } else {
         ctx.font = '36px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
