@@ -15,29 +15,46 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&family=LXGW+WenKai+TC:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- 內海字體（NaikaiFont）雲端高速分片 CDN：免上傳大檔案到 GitHub、手機秒載！ -->
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/701/main/result.css" />
   <style>
+    /* 內海字體官方 jsDelivr 精簡版（僅 2.1MB 繁中常用字，雙重備援不中斷） */
+    @font-face {
+      font-family: 'NaikaiFontLite';
+      src: url('https://cdn.jsdelivr.net/gh/max32002/naikaifont@1.89/webfont/NaikaiFont-Regular-Lite.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --font: 'Fredoka', 'Huninn', 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-      --font-display: 'Fredoka', 'Zen Maru Gothic', 'Huninn', 'Noto Sans TC', sans-serif;
-      --paper: #FFF9F0;
-      --surface: rgba(255, 253, 249, 0.92);
-      --brick: #C94E3D;
-      --brick-d: #A33728;
-      --blue: #2474B5;
-      --blue-d: #165285;
-      --orange: #F59B23;
-      --orange-d: #D4780B;
-      --red: #E04F54;
-      --red-d: #B93238;
-      --green: #2E9375;
-      --green-d: #1D6E55;
-      --pink: #EC5C8A;
-      --ink: #2E2520;
-      --muted: #756860;
-      --line: rgba(163, 78, 52, 0.12);
-      --radius: 26px;
-      --shadow: 0 12px 30px rgba(139, 69, 45, 0.10), 0 2px 6px rgba(139, 69, 45, 0.05);
+      --font: 'NaikaiFont', 'NaikaiFontLite', 'Huninn', 'LXGW WenKai TC', 'Zen Maru Gothic', 'Fredoka', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-display: 'NaikaiFont', 'NaikaiFontLite', 'Huninn', 'LXGW WenKai TC', 'Zen Maru Gothic', 'Fredoka', 'Noto Sans TC', sans-serif;
+      --paper: #FAF5E8;
+      --surface: rgba(255, 253, 246, 0.94);
+      --brick: #C76B5A;
+      --brick-d: #9C483A;
+      --blue: #3F7E9E;
+      --blue-d: #2A5B75;
+      --orange: #E39B38;
+      --orange-d: #B9721A;
+      --red: #D96B6B;
+      --red-d: #AE4545;
+      --green: #5B9A6E;
+      --green-d: #3B724C;
+      --pink: #D97E98;
+      --ink: #3B3028;
+      --muted: #786A5E;
+      --line: rgba(138, 108, 80, 0.18);
+      --crayon-blue: #7FAAC7;
+      --crayon-coral: #D88C7E;
+      --crayon-green: #88B07B;
+      --crayon-gold: #D9B05B;
+      --crayon-purple: #AD93BE;
+      --radius: 22px;
+      --shadow: 0 10px 24px rgba(124, 96, 66, 0.10), 0 2px 6px rgba(124, 96, 66, 0.05);
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --safe-b: env(safe-area-inset-bottom, 0px);
     }
@@ -58,16 +75,22 @@
     button, input { font-family: inherit; }
     h1, h2, h3, .stage-title, .brand { font-family: var(--font-display); }
 
-    /* ---------- 背景與柔和飄落裝飾 ---------- */
+    /* ---------- 溫潤水彩手繪紙質背景 ---------- */
     .bg-layer { position: fixed; inset: 0; z-index: -3; background: var(--paper) center/cover no-repeat; }
     .bg-veil {
       position: fixed; inset: 0; z-index: -2;
       background:
-        radial-gradient(640px 360px at 96% -4%, rgba(245, 155, 35, 0.22), transparent 62%),
-        radial-gradient(640px 360px at -6% 8%, rgba(36, 116, 181, 0.18), transparent 62%),
-        radial-gradient(500px 320px at 50% 95%, rgba(236, 92, 138, 0.10), transparent 60%),
-        linear-gradient(180deg, rgba(255, 249, 240, 0.72) 0%, rgba(255, 249, 240, 0.86) 55%, rgba(255, 246, 234, 0.94) 100%);
-      backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
+        radial-gradient(620px 340px at 96% -4%, rgba(217, 176, 91, 0.20), transparent 62%),
+        radial-gradient(620px 340px at -6% 10%, rgba(127, 170, 199, 0.18), transparent 62%),
+        radial-gradient(500px 320px at 50% 96%, rgba(136, 176, 123, 0.14), transparent 62%),
+        repeating-linear-gradient(-32deg, rgba(164, 134, 98, 0.025) 0 2px, transparent 2px 7px),
+        linear-gradient(180deg, rgba(250, 245, 232, 0.78) 0%, rgba(250, 244, 230, 0.90) 55%, rgba(247, 239, 222, 0.95) 100%);
+      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+    }
+    .paper-grain {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: 0.24;
+      background-image: radial-gradient(rgba(130, 102, 70, 0.22) 0.65px, transparent 0.65px);
+      background-size: 16px 16px;
     }
     .ambient-confetti {
       position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
@@ -278,28 +301,42 @@
       50% { transform: translateY(-6px) rotate(0.6deg); }
     }
 
-    /* ---------- 卡片與標題 ---------- */
+    /* ---------- 可愛手繪色鉛筆卡片與標題（參考繪本風） ---------- */
     .card {
-      background: var(--surface);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background:
+        repeating-linear-gradient(-38deg, rgba(188, 162, 126, 0.032) 0 2px, transparent 2px 7px),
+        linear-gradient(180deg, rgba(255, 253, 246, 0.96), rgba(252, 248, 236, 0.96));
       border-radius: var(--radius); padding: 20px 17px;
-      box-shadow: var(--shadow);
-      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 9px 22px rgba(124, 96, 66, 0.09);
+      border: 2.5px solid transparent;
       margin-bottom: 14px; position: relative;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: -1px; border-radius: inherit;
+      border: 3px solid rgba(136, 176, 123, 0.78);
+      filter: url(#crayon-edge); pointer-events: none; z-index: 2;
     }
 
     .stage-tag {
-      display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 13px;
       border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #fff;
       margin-bottom: 8px; letter-spacing: 0.6px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 3px 8px rgba(100, 76, 52, 0.14);
     }
-    .stage-title { font-size: 23px; font-weight: 900; margin: 0 0 5px; letter-spacing: 0.6px; color: var(--ink); }
-    .stage-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; line-height: 1.65; }
+    .stage-title {
+      font-size: 24px; font-weight: 900; margin: 0 0 8px; letter-spacing: 0.8px; color: var(--blue-d);
+      position: relative; display: inline-block; padding-bottom: 6px;
+    }
+    .stage-title::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 78%; height: 5px;
+      background: linear-gradient(90deg, #E2B857, rgba(226, 184, 87, 0.35));
+      border-radius: 99px; filter: url(#crayon-edge);
+    }
+    .stage-desc { font-size: 13.5px; color: var(--muted); margin: 2px 0 14px; line-height: 1.65; }
 
-    /* ---------- Q彈立體按鈕 ---------- */
+    /* ---------- 手繪 Q彈立體按鈕 ---------- */
     .btn {
-      width: 100%; padding: 13px 16px; border: none; border-radius: 18px;
+      width: 100%; padding: 13px 16px; border: 2px solid rgba(59, 48, 40, 0.14); border-radius: 18px;
       font-size: 15px; font-weight: 800; cursor: pointer; letter-spacing: 0.6px;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       transition: transform 0.16s var(--spring), box-shadow 0.16s, filter 0.16s;
@@ -320,66 +357,92 @@
     .btn:hover { transform: translateY(-2px); filter: brightness(1.03); }
     .btn:active { transform: translateY(2px) scale(0.98); }
 
-    .btn-primary { background: linear-gradient(135deg, #3B93D8, #1C629C); color: #fff; box-shadow: 0 4px 0 #144975, 0 8px 18px rgba(28, 98, 156, 0.28); }
-    .btn-primary:active { box-shadow: 0 1px 0 #144975, 0 3px 8px rgba(28, 98, 156, 0.25); }
-    .btn-orange { background: linear-gradient(135deg, #FFB53E, #E67E12); color: #fff; box-shadow: 0 4px 0 #B85E06, 0 8px 18px rgba(230, 126, 18, 0.30); }
-    .btn-orange:active { box-shadow: 0 1px 0 #B85E06, 0 3px 8px rgba(230, 126, 18, 0.25); }
-    .btn-red { background: linear-gradient(135deg, #F06266, #C9373D); color: #fff; box-shadow: 0 4px 0 #99242A, 0 8px 18px rgba(201, 55, 61, 0.28); }
-    .btn-red:active { box-shadow: 0 1px 0 #99242A, 0 3px 8px rgba(201, 55, 61, 0.25); }
-    .btn-green { background: linear-gradient(135deg, #3EB996, #227D62); color: #fff; box-shadow: 0 4px 0 #175C47, 0 8px 18px rgba(34, 125, 98, 0.28); }
-    .btn-green:active { box-shadow: 0 1px 0 #175C47, 0 3px 8px rgba(34, 125, 98, 0.25); }
-    .btn-gold { background: linear-gradient(135deg, #F7A31C, #E6526A, #7B5AF0); color: #fff; box-shadow: 0 4px 0 #9F2B50, 0 10px 22px rgba(230, 82, 106, 0.32); }
-    .btn-gold:active { box-shadow: 0 1px 0 #9F2B50, 0 4px 10px rgba(230, 82, 106, 0.28); }
-    .btn-outline { background: #FFFDF9; color: var(--ink); border: 2px solid #E5D7C8; box-shadow: 0 3px 0 #DFCEBC; }
-    .btn-outline:active { box-shadow: 0 1px 0 #DFCEBC; }
+    .btn-primary { background: linear-gradient(135deg, #5A9CC0, #3A7496); color: #fff; box-shadow: 0 4px 0 #285672, 0 7px 16px rgba(58, 116, 150, 0.24); }
+    .btn-primary:active { box-shadow: 0 1px 0 #285672, 0 3px 8px rgba(58, 116, 150, 0.22); }
+    .btn-orange { background: linear-gradient(135deg, #F0AF4A, #D68424); color: #fff; box-shadow: 0 4px 0 #A86114, 0 7px 16px rgba(214, 132, 36, 0.26); }
+    .btn-orange:active { box-shadow: 0 1px 0 #A86114, 0 3px 8px rgba(214, 132, 36, 0.22); }
+    .btn-red { background: linear-gradient(135deg, #E27A76, #C0504C); color: #fff; box-shadow: 0 4px 0 #943431, 0 7px 16px rgba(192, 80, 76, 0.24); }
+    .btn-red:active { box-shadow: 0 1px 0 #943431, 0 3px 8px rgba(192, 80, 76, 0.22); }
+    .btn-green { background: linear-gradient(135deg, #6EB07E, #4A895A); color: #fff; box-shadow: 0 4px 0 #32643F, 0 7px 16px rgba(74, 137, 90, 0.24); }
+    .btn-green:active { box-shadow: 0 1px 0 #32643F, 0 3px 8px rgba(74, 137, 90, 0.22); }
+    .btn-gold { background: linear-gradient(135deg, #EBAC43, #DC6E82, #8B75C9); color: #fff; box-shadow: 0 4px 0 #9C4261, 0 9px 18px rgba(220, 110, 130, 0.26); }
+    .btn-gold:active { box-shadow: 0 1px 0 #9C4261, 0 4px 10px rgba(220, 110, 130, 0.24); }
+    .btn-outline { background: #FFFDF6; color: var(--ink); border: 2px solid #D5C3AA; box-shadow: 0 3px 0 #DFCEB5; }
+    .btn-outline:active { box-shadow: 0 1px 0 #DFCEB5; }
     .btn-row { display: flex; gap: 10px; margin-top: 10px; }
     .btn-sm { padding: 9px 13px; font-size: 13.5px; border-radius: 14px; }
 
-    /* ---------- 首頁四關活潑圖塊 ---------- */
-    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 13px; }
+    /* ---------- 首頁四關：色鉛筆手繪蠟筆圖塊 ---------- */
+    .hub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-bottom: 13px; }
     .hub-tile {
-      background: rgba(255, 253, 249, 0.94); border: 2px solid rgba(255, 255, 255, 0.96);
-      border-radius: 24px; padding: 15px 13px 14px; text-align: left; cursor: pointer;
-      box-shadow: 0 10px 22px rgba(139, 69, 45, 0.09); position: relative; overflow: hidden;
+      background:
+        repeating-linear-gradient(-38deg, rgba(255, 255, 255, 0.42) 0 2px, transparent 2px 6px),
+        #FFFDF6;
+      border: 2.5px solid transparent;
+      border-radius: 20px; padding: 15px 13px 14px; text-align: left; cursor: pointer;
+      box-shadow: 0 7px 18px rgba(124, 96, 66, 0.09); position: relative;
       transition: transform 0.22s var(--spring), box-shadow 0.22s;
     }
-    .hub-tile:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 14px 28px rgba(139, 69, 45, 0.14); }
+    .hub-tile::before {
+      content: ''; position: absolute; inset: -1.5px; border-radius: inherit;
+      border: 3.2px solid var(--tile-crayon, var(--crayon-blue));
+      filter: url(#crayon-edge); pointer-events: none; z-index: 2;
+    }
+    .hub-tile:hover { transform: translateY(-4px) rotate(-0.5deg) scale(1.015); box-shadow: 0 12px 24px rgba(124, 96, 66, 0.14); }
     .hub-tile:active { transform: scale(0.96); }
     .hub-tile::after {
-      content: ''; position: absolute; right: -16px; bottom: -16px; width: 64px; height: 64px;
-      border-radius: 50%; opacity: 0.08; pointer-events: none; transition: transform 0.3s;
+      content: ''; position: absolute; right: -10px; bottom: -10px; width: 54px; height: 54px;
+      border-radius: 50%; opacity: 0.12; pointer-events: none; transition: transform 0.3s;
     }
-    .hub-tile:hover::after { transform: scale(1.25); }
-    .hub-tile.t-blue::after { background: var(--blue); }
-    .hub-tile.t-orange::after { background: var(--orange); }
-    .hub-tile.t-red::after { background: var(--red); }
-    .hub-tile.t-green::after { background: var(--green); }
+    .hub-tile:hover::after { transform: scale(1.22); }
+    .hub-tile.t-blue {
+      --tile-crayon: #7FAAC7;
+      background: repeating-linear-gradient(-38deg, rgba(127, 170, 199, 0.10) 0 2px, transparent 2px 6px), linear-gradient(160deg, #FDFEFF, #EAF4FA);
+    }
+    .hub-tile.t-orange {
+      --tile-crayon: #D9B05B;
+      background: repeating-linear-gradient(-38deg, rgba(217, 176, 91, 0.11) 0 2px, transparent 2px 6px), linear-gradient(160deg, #FFFDF7, #FCF3DC);
+    }
+    .hub-tile.t-red {
+      --tile-crayon: #D88C7E;
+      background: repeating-linear-gradient(-38deg, rgba(216, 140, 126, 0.11) 0 2px, transparent 2px 6px), linear-gradient(160deg, #FFFDFB, #FBECE8);
+    }
+    .hub-tile.t-green {
+      --tile-crayon: #88B07B;
+      background: repeating-linear-gradient(-38deg, rgba(136, 176, 123, 0.11) 0 2px, transparent 2px 6px), linear-gradient(160deg, #FCFFFA, #ECF6E9);
+    }
+    .hub-tile.t-blue::after { background: var(--crayon-blue); }
+    .hub-tile.t-orange::after { background: var(--crayon-gold); }
+    .hub-tile.t-red::after { background: var(--crayon-coral); }
+    .hub-tile.t-green::after { background: var(--crayon-green); }
 
     .hub-tile.done {
-      background: linear-gradient(155deg, #FFFFFF 35%, #EAFBF3 100%);
-      border-color: rgba(46, 147, 117, 0.35);
-      box-shadow: 0 10px 22px rgba(46, 147, 117, 0.14);
+      --tile-crayon: #5B9A6E;
+      background: repeating-linear-gradient(-38deg, rgba(91, 154, 110, 0.08) 0 2px, transparent 2px 6px), linear-gradient(155deg, #FFFFFF 35%, #E9F7EC 100%);
+      box-shadow: 0 9px 20px rgba(74, 137, 90, 0.14);
     }
     .hub-badge-dot {
-      position: absolute; top: 11px; right: 11px; font-size: 10.5px; font-weight: 800;
-      padding: 3px 9px; border-radius: 999px; background: #F5EFE6; color: var(--muted);
-      transition: all 0.25s var(--spring);
+      position: absolute; top: 10px; right: 10px; font-size: 10.5px; font-weight: 800;
+      padding: 2.5px 9px; border-radius: 999px; background: rgba(255, 252, 244, 0.9);
+      border: 1.5px solid rgba(138, 108, 80, 0.22); color: var(--muted);
+      transition: all 0.25s var(--spring); z-index: 3;
     }
     .hub-tile.done .hub-badge-dot {
-      background: linear-gradient(135deg, #34B58D, #227D62); color: #fff;
-      box-shadow: 0 3px 8px rgba(46, 147, 117, 0.30);
+      background: linear-gradient(135deg, #68AD7A, #448454); color: #fff; border-color: transparent;
+      box-shadow: 0 3px 8px rgba(74, 137, 90, 0.28);
     }
 
     .hub-icon-box {
-      width: 48px; height: 48px; border-radius: 17px; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 11px; color: #fff; position: relative;
+      width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px; color: #fff; position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.85);
       box-shadow: inset 0 2px 4px rgba(255,255,255,0.4);
     }
     .hub-icon-box .ico { width: 25px; height: 25px; }
-    .c-blue { background: linear-gradient(135deg, #4BA3EA, #1F6AA5); box-shadow: 0 7px 15px rgba(36, 116, 181, 0.32), inset 0 2px 3px rgba(255,255,255,0.4); }
-    .c-orange { background: linear-gradient(135deg, #FFC04D, #E67E12); box-shadow: 0 7px 15px rgba(230, 126, 18, 0.32), inset 0 2px 3px rgba(255,255,255,0.4); }
-    .c-red { background: linear-gradient(135deg, #F57379, #CA3840); box-shadow: 0 7px 15px rgba(202, 56, 64, 0.32), inset 0 2px 3px rgba(255,255,255,0.4); }
-    .c-green { background: linear-gradient(135deg, #4AC9A4, #227E63); box-shadow: 0 7px 15px rgba(46, 147, 117, 0.32), inset 0 2px 3px rgba(255,255,255,0.4); }
+    .c-blue { background: linear-gradient(135deg, #6EA8CC, #3F7E9E); box-shadow: 0 6px 14px rgba(63, 126, 158, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
+    .c-orange { background: linear-gradient(135deg, #F0BC56, #D68B29); box-shadow: 0 6px 14px rgba(214, 139, 41, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
+    .c-red { background: linear-gradient(135deg, #E2857B, #C25852); box-shadow: 0 6px 14px rgba(194, 88, 82, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
+    .c-green { background: linear-gradient(135deg, #7BB687, #4B8D5C); box-shadow: 0 6px 14px rgba(75, 141, 92, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
 
     /* 各區圖示專屬活潑動態 */
     .anim-bob { animation: iconBob 3.2s ease-in-out infinite; }
@@ -407,15 +470,16 @@
       91% { transform: scale(0.94) rotate(5deg); }
     }
 
-    .hub-tile h3 { margin: 0 0 3px; font-size: 15px; font-weight: 900; color: var(--ink); }
+    .hub-tile h3 { margin: 0 0 3px; font-size: 15.5px; font-weight: 900; color: var(--ink); }
     .hub-tile p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
 
-    /* ---------- 終極徽章橫幅 + 密語票券橫幅 ---------- */
+    /* ---------- 終極徽章橫幅 + 密語票券橫幅（手繪質感框） ---------- */
     .reward-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: linear-gradient(135deg, #273452, #3A4B7A); color: #fff; border-radius: 22px;
-      padding: 15px 16px; cursor: pointer; position: relative; overflow: hidden;
-      box-shadow: 0 10px 24px rgba(39, 52, 82, 0.24); margin-bottom: 12px;
+      background: linear-gradient(135deg, #324A68, #4B6A8E); color: #fff; border-radius: 20px;
+      padding: 14px 16px; cursor: pointer; position: relative; overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 9px 22px rgba(50, 74, 104, 0.22); margin-bottom: 12px;
       transition: transform 0.2s var(--spring);
     }
     .reward-banner:hover { transform: translateY(-2px); }
@@ -427,12 +491,12 @@
     }
     @keyframes bannerSweep { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
     .reward-banner.ready {
-      background: linear-gradient(135deg, #F59B23, #EC5C8A, #5B6CF0);
+      background: linear-gradient(135deg, #E39B38, #DC6E82, #7A72C6);
       animation: pulseGlow 2s ease-in-out infinite;
     }
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 8px 22px rgba(236, 92, 138, 0.36); }
-      50% { box-shadow: 0 10px 32px rgba(245, 155, 35, 0.62); }
+      0%, 100% { box-shadow: 0 8px 22px rgba(220, 110, 130, 0.34); }
+      50% { box-shadow: 0 10px 30px rgba(227, 155, 56, 0.56); }
     }
     .reward-ico {
       width: 46px; height: 46px; border-radius: 15px; background: rgba(255,255,255,0.2);
@@ -443,20 +507,26 @@
 
     .secret-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: linear-gradient(135deg, #FFF9E6 0%, #FFE7A8 58%, #FFD6B0 100%);
-      border: 2.2px solid #F59B23; border-radius: 20px; padding: 12px 14px; cursor: pointer;
+      background:
+        repeating-linear-gradient(-38deg, rgba(217, 176, 91, 0.14) 0 2px, transparent 2px 6px),
+        linear-gradient(135deg, #FFFBF0 0%, #FDECC2 60%, #FADAB8 100%);
+      border: 2.5px solid transparent; border-radius: 20px; padding: 12px 14px; cursor: pointer;
       margin-bottom: 12px;
-      box-shadow: 0 8px 22px rgba(245, 155, 35, 0.24);
+      box-shadow: 0 7px 18px rgba(217, 155, 56, 0.20);
       transition: transform 0.2s var(--spring), box-shadow 0.2s;
-      position: relative; overflow: hidden;
+      position: relative;
     }
-    .secret-banner:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(245, 155, 35, 0.34); }
+    .secret-banner::before {
+      content: ''; position: absolute; inset: -1.5px; border-radius: inherit;
+      border: 3.2px solid #D99B38; filter: url(#crayon-edge); pointer-events: none; z-index: 2;
+    }
+    .secret-banner:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(217, 155, 56, 0.30); }
     .secret-banner:active { transform: scale(0.98); }
     .secret-cta-pill {
       flex-shrink: 0; font-size: 12px; font-weight: 900; color: #fff;
-      background: linear-gradient(135deg, #F59B23, #E04F54);
+      background: linear-gradient(135deg, #E39B38, #D16258);
       padding: 7px 12px; border-radius: 999px; white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(224, 79, 84, 0.28);
+      box-shadow: 0 4px 10px rgba(209, 98, 88, 0.26);
     }
     .secret-tip-box {
       background: linear-gradient(135deg, #FFF7E0, #FFE8B5);
@@ -527,38 +597,98 @@
       margin-top: 11px; text-align: left; line-height: 1.55;
     }
 
-    /* ---------- 遊戲（已完全移除全螢幕功能，精緻街機框） ---------- */
+    /* ---------- 遊戲（可愛動態街機框：仿參考圖浮動膠囊HUD＋雙側捲動牆＋底進度條） ---------- */
     .game-shell {
       border-radius: 24px; overflow: hidden;
-      box-shadow: 0 14px 30px rgba(46, 37, 32, 0.24);
-      border: 3px solid #2D384C; background: #1E293B;
+      box-shadow: 0 14px 32px rgba(32, 52, 92, 0.28);
+      border: 3.5px solid #2A4365; background: #1E3563;
+      position: relative;
     }
-    .game-hud {
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      background: linear-gradient(90deg, #1E293B, #2D3F5E); color: #fff;
-      padding: 9px 12px; font-size: 13.5px; font-weight: 800;
-    }
-    .hud-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      background: rgba(255,255,255,0.12); padding: 3px 9px; border-radius: 999px;
-    }
-    .hud-btn {
-      width: 32px; height: 32px; border-radius: 11px; border: none;
-      background: rgba(255,255,255,0.16); color: #fff;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px;
-      transition: transform 0.16s var(--spring), background 0.16s;
-    }
-    .hud-btn:hover { background: rgba(255,255,255,0.26); transform: scale(1.06); }
-    .hud-btn:active { transform: scale(0.92); }
-    .hud-goal-bar { height: 6px; background: #334155; width: 100%; }
-    .hud-goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #F59B23, #4ADE80); transition: width 0.2s; }
-
-    .canvas-wrap { position: relative; width: 100%; background: #14202B; }
-    .stage-box { position: relative; width: 100%; aspect-ratio: 390 / 500; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .canvas-wrap { position: relative; width: 100%; background: #1E3563; }
+    .stage-box { position: relative; width: 100%; aspect-ratio: 390 / 540; margin: 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; }
     #gameCanvas { width: 100%; height: 100%; display: block; }
 
+    /* 畫面上方浮動膠囊 HUD（左：返回／音效／說明；右：立體跳動愛心＋金幣分數） */
+    .game-float-top {
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 12;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      pointer-events: none;
+    }
+    .game-float-left, .game-float-right {
+      display: flex; align-items: center; gap: 6px; pointer-events: auto;
+    }
+    .g-pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      height: 32px; padding: 0 11px; border-radius: 999px; border: 2px solid rgba(30, 53, 99, 0.22);
+      background: rgba(255, 253, 246, 0.94); color: #243B64;
+      font-size: 12.5px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.26);
+      transition: transform 0.16s var(--spring), background 0.16s;
+    }
+    .g-pill-btn.icon-only { width: 32px; padding: 0; font-size: 14px; }
+    .g-pill-btn:hover { background: #fff; transform: scale(1.06); }
+    .g-pill-btn:active { transform: scale(0.92); }
+    .g-hearts-pill {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: rgba(18, 32, 62, 0.68); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 9px; border-radius: 999px; font-size: 14px; letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.24);
+    }
+    .g-hearts-pill.pulse { animation: heartBump 0.35s var(--spring); }
+    @keyframes heartBump { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
+    .g-score-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.96), rgba(253, 230, 138, 0.96));
+      border: 2px solid #F59E0B; color: #78350F;
+      padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 900;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.26);
+      font-variant-numeric: tabular-nums;
+    }
+    .g-coin-dot {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 17px; height: 17px; border-radius: 5px;
+      background: linear-gradient(135deg, #FBBF24, #D97706); color: #FFFBEB;
+      font-size: 11px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    /* 畫面底部互動街機進度條（左：暫停；中：過關＆1200扭蛋進度條；右：計時＆倍速） */
+    .game-float-bot {
+      position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 12;
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(18, 32, 62, 0.72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      border: 1.5px solid rgba(255, 255, 255, 0.22); border-radius: 999px;
+      padding: 5px 9px; color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.30);
+    }
+    .g-bot-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: none; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.20); color: #fff; font-size: 13px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: transform 0.15s var(--spring), background 0.15s;
+    }
+    .g-bot-btn:hover { background: rgba(255, 255, 255, 0.32); transform: scale(1.08); }
+    .g-bot-btn:active { transform: scale(0.92); }
+    .g-bot-track-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .g-bot-lbl {
+      display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; color: rgba(255,255,255,0.88);
+      line-height: 1.1;
+    }
+    .hud-goal-bar { height: 7px; background: rgba(255, 255, 255, 0.20); width: 100%; border-radius: 99px; overflow: hidden; }
+    .hud-goal-fill {
+      height: 100%; width: 0%; border-radius: 99px;
+      background: linear-gradient(90deg, #FBBF24, #4ADE80);
+      transition: width 0.2s; position: relative;
+    }
+    .hud-goal-fill.gacha { background: linear-gradient(90deg, #F59B23, #EC5C8A, #FDE047); }
+    .g-time-pill {
+      flex-shrink: 0; font-size: 11px; font-weight: 900; color: #FEF08A;
+      background: rgba(255,255,255,0.12); padding: 3px 8px; border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
     .game-overlay {
-      position: absolute; inset: 0; background: rgba(20, 29, 46, 0.86);
+      position: absolute; inset: 0; background: rgba(24, 41, 78, 0.86);
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 16px; text-align: center; color: #fff; z-index: 20; overflow-y: auto;
@@ -1478,16 +1608,35 @@
     }
 
     /* ---------- Modal & Toast ---------- */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(25, 22, 20, 0.56); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 1200; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(45, 36, 28, 0.52); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 1200; display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
-    .modal-box { background: #FFFDF9; width: 100%; max-width: 380px; border-radius: 28px; padding: 22px; box-shadow: 0 24px 50px rgba(0,0,0,0.28); max-height: 86vh; overflow-y: auto; border: 2px solid rgba(255,255,255,0.9); }
-    .code-list { margin: 12px 0; padding: 11px 13px; background: #FFF7EB; border: 1.5px dashed #F2C879; border-radius: 16px; font-size: 13px; line-height: 1.95; }
+    .modal-box {
+      background: repeating-linear-gradient(-38deg, rgba(188, 162, 126, 0.03) 0 2px, transparent 2px 7px), #FFFDF6;
+      width: 100%; max-width: 380px; border-radius: 24px; padding: 22px;
+      box-shadow: 0 24px 50px rgba(45, 36, 28, 0.28); max-height: 86vh; overflow-y: auto;
+      border: 3px solid #D9B05B; position: relative;
+    }
+    .code-list { margin: 12px 0; padding: 11px 13px; background: #FFF7EB; border: 1.8px dashed #D9B05B; border-radius: 16px; font-size: 13px; line-height: 1.95; }
+    .ev-quick-btn { position: relative; border-width: 2px !important; }
+    .ev-quick-btn::before {
+      content: ''; position: absolute; inset: -1.5px; border-radius: inherit;
+      border: 2.8px solid currentColor; opacity: 0.45; filter: url(#crayon-edge); pointer-events: none;
+    }
+    .blessing-wall {
+      position: relative;
+      background: repeating-linear-gradient(-38deg, rgba(216, 140, 126, 0.06) 0 2px, transparent 2px 6px), linear-gradient(155deg, #FFFDF8, #FDF3EE) !important;
+      border: 2.5px solid transparent !important;
+    }
+    .blessing-wall::before {
+      content: ''; position: absolute; inset: -1.5px; border-radius: inherit;
+      border: 3px solid rgba(216, 140, 126, 0.82); filter: url(#crayon-edge); pointer-events: none; z-index: 2;
+    }
 
     .toast {
       position: fixed; bottom: calc(122px + var(--safe-b)); left: 50%; transform: translateX(-50%) translateY(14px);
-      background: #2B2320; color: #fff; padding: 11px 19px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+      background: #3B3028; color: #FFFDF6; padding: 11px 19px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
       opacity: 0; pointer-events: none; transition: all 0.28s var(--spring); z-index: 2000; max-width: 90vw; text-align: center;
-      box-shadow: 0 12px 26px rgba(43, 35, 32, 0.32);
+      box-shadow: 0 12px 26px rgba(59, 48, 40, 0.32);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.75; }
@@ -1498,9 +1647,19 @@
   </style>
 </head>
 <body>
+  <!-- 色鉛筆手繪邊框濾鏡（僅套用於邊框偽元素，維持內文字體清晰銳利） -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="crayon-edge" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
 
   <div class="bg-layer" id="bgLayer"></div>
   <div class="bg-veil"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
 
   <!-- 輕盈活潑的校慶飄浮小星光 -->
   <div class="ambient-confetti" aria-hidden="true">
@@ -1683,17 +1842,35 @@
         </div>
 
         <div class="game-shell" id="gameShell">
-          <div class="game-hud">
-            <span id="hud-hearts">❤️❤️❤️</span>
-            <span class="hud-pill" id="hud-score">分數：0</span>
-            <span class="hud-pill" id="hud-time">0s / 25s</span>
-            <button class="hud-btn" onclick="openTutorial(gameRunning && !gamePaused ? 'resume' : 'idle')" aria-label="玩法教學"><i class="ic" data-icon="help"></i></button>
-          </div>
-          <div class="hud-goal-bar"><div class="hud-goal-fill" id="hud-goal-fill"></div></div>
-
           <div class="canvas-wrap" id="canvasWrap">
             <div class="stage-box" id="stageBox">
-              <canvas id="gameCanvas" width="390" height="500"></canvas>
+              <canvas id="gameCanvas" width="390" height="540"></canvas>
+
+              <!-- 上方浮動膠囊 HUD（仿街機參考圖：左返回/音效/說明，右愛心/金幣分數） -->
+              <div class="game-float-top">
+                <div class="game-float-left">
+                  <button type="button" class="g-pill-btn" onclick="goStage(0)" aria-label="返回首頁">‹ 返回</button>
+                  <button type="button" class="g-pill-btn icon-only" id="gameSoundBtn" onclick="toggleGameSoundBtn()" aria-label="切換遊戲音效">🔊</button>
+                  <button type="button" class="g-pill-btn icon-only" onclick="openTutorial(gameRunning && !gamePaused ? 'resume' : 'idle')" aria-label="玩法教學">❓</button>
+                </div>
+                <div class="game-float-right">
+                  <span class="g-hearts-pill" id="hud-hearts">❤️❤️❤️</span>
+                  <span class="g-score-pill"><span class="g-coin-dot">★</span><span id="hud-score">0</span></span>
+                </div>
+              </div>
+
+              <!-- 底部互動進度＆暫停列（過關後自動升級為 1200 分扭蛋進度條！） -->
+              <div class="game-float-bot">
+                <button type="button" class="g-bot-btn" id="gamePauseBtn" onclick="toggleGamePauseBtn()" aria-label="暫停或繼續">⏸</button>
+                <div class="g-bot-track-wrap">
+                  <div class="g-bot-lbl">
+                    <span id="hud-goal-lbl">🏁 過關門檻：25秒 或 150分</span>
+                    <span id="hud-goal-pct">0%</span>
+                  </div>
+                  <div class="hud-goal-bar"><div class="hud-goal-fill" id="hud-goal-fill"></div></div>
+                </div>
+                <span class="g-time-pill" id="hud-time">0s</span>
+              </div>
 
               <div class="game-overlay" id="game-overlay">
                 <div id="ov-emoji">🏃‍♂️</div>
@@ -2292,8 +2469,8 @@
       }
     };
 
-    /* ===== 可愛圓體字型（Canvas 繪圖同步共用） ===== */
-    const FONT_FAMILY = '"Fredoka","Huninn","Zen Maru Gothic","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+    /* ===== 自訂字型＋可愛手繪字型（Canvas 遊戲、拍立得與分享卡同步共用） ===== */
+    const FONT_FAMILY = '"NaikaiFont","NaikaiFontLite","Huninn","LXGW WenKai TC","Zen Maru Gothic","Fredoka","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
     const F = (w, s) => `${w} ${s}px ${FONT_FAMILY}`;
 
     /* ===== 活潑圓潤雙色圖示 ===== */
@@ -2490,6 +2667,8 @@
 
       function updateBtnUI() {
         const btn = $('bgmBtn'), ic = $('bgmIcon'), lbl = $('bgmLbl');
+        const gsb = $('gameSoundBtn');
+        if (gsb) gsb.textContent = enabled ? '🔊' : '🔇';
         if (!btn) return;
         const waitingTap = enabled && !unlocked;
         btn.classList.toggle('prompt', waitingTap);
@@ -2770,19 +2949,28 @@
     function restartQuiz() { state.role = null; qIndex = 0; qScores = { A: 0, B: 0, C: 0, D: 0 }; saveState(); renderQuiz(); }
 
     /* ===================================================================
-       建功狂飆街機（已移除所有全螢幕邏輯）
+       建功狂飆街機（可愛動態星夜街機版：雙側捲動磚牆＋28木牌＋星星軌跡＋1200扭蛋條）
        =================================================================== */
     const canvas = $('gameCanvas'), ctx = canvas.getContext('2d');
     const stageBox = $('stageBox');
-    const W = 390, H = 500, TRACK_TOP = 56, LANE_X = [93, 195, 297], PLAYER_Y = 416;
+    const W = 390, H = 540, TRACK_TOP = 0, WALL_W = 46, LANE_X = [98, 195, 292], PLAYER_Y = 436;
     const WALKERS = ['🚶‍♂️', '🚶‍♀️', '🧍‍♂️', '🏃‍♀️', '🧑‍🎓'];
     const FOODS = ['🍢', '🍗', '🧋', '🌭', '🍡', '🍟'];
+    const bgStars = Array.from({ length: 40 }, () => ({
+      x: WALL_W + 10 + Math.random() * (W - WALL_W * 2 - 20),
+      y: Math.random() * H,
+      sz: 1.5 + Math.random() * 2.8,
+      sp: 0.25 + Math.random() * 0.65,
+      tw: Math.random() * Math.PI * 2,
+      col: ['#FFFFFF', '#FEF08A', '#BAE6FD', '#FBCFE8'][Math.floor(Math.random() * 4)]
+    }));
 
     let gameRunning = false, gamePaused = false, animId = null, lastTs = 0, lastSpeed = 260;
     let playerLane = 1, playerX = LANE_X[1], prevPlayerX = LANE_X[1];
     let hearts = 3, maxHearts = 3, score = 0, elapsed = 0, shieldTimer = 0, magnetTimer = 0, shakeTimer = 0, hitCooldown = 0;
     let passNotified = false, roadOffset = 0, treeOffset = 0, spawnTimer = 0, itemTimer = 0, powerTimer = 0;
-    let obstacles = [], collectibles = [], floatTexts = [], particles = [];
+    let hopTimer = 0, comboCount = 0, emblemPulse = 0;
+    let obstacles = [], collectibles = [], floatTexts = [], particles = [], rings = [];
 
     function activeGameRole() { return (state.codes.CK28GO && state.useCat) ? 'CAT' : (state.role || 'A'); }
     function toggleCatRole() {
@@ -2790,9 +2978,29 @@
       showToast(state.useCat ? '🐱 已切換為校慶貓貓！' : '已切回心理測驗角色');
       if (!gameRunning) drawGameFrame();
     }
+    function syncGameControlIcons() {
+      SFX.updateBtnUI();
+      const pb = $('gamePauseBtn');
+      if (pb) pb.textContent = (gameRunning && !gamePaused) ? '⏸' : '▶';
+    }
+    function toggleGameSoundBtn() {
+      toggleBgm();
+      syncGameControlIcons();
+    }
+    function toggleGamePauseBtn() {
+      if (!gameRunning) { onStartClick(); return; }
+      if (gamePaused) resumeGame();
+      else pauseGame(true);
+      syncGameControlIcons();
+    }
     function setPlayerLane(i) {
       const next = Math.max(0, Math.min(2, i));
-      if (next !== playerLane) { playerLane = next; SFX.swipe(); }
+      if (next !== playerLane) {
+        playerLane = next;
+        hopTimer = 0.20;
+        spawnParticles(playerX, PLAYER_Y + 18, '#FEF08A', 5);
+        SFX.swipe();
+      }
     }
 
     window.addEventListener('keydown', e => {
@@ -2927,17 +3135,20 @@
       maxHearts = role === 'C' ? 4 : 3; hearts = maxHearts;
       score = 0; elapsed = 0; runPickups = 0; playerLane = 1; playerX = LANE_X[1]; prevPlayerX = playerX;
       shieldTimer = role === 'A' ? 5 : role === 'CAT' ? 3 : 0; magnetTimer = 0; shakeTimer = 0; hitCooldown = 0;
+      hopTimer = 0; comboCount = 0; emblemPulse = 0;
       passNotified = !!state.stamps[1];
-      obstacles = []; collectibles = []; floatTexts = []; particles = [];
+      obstacles = []; collectibles = []; floatTexts = []; particles = []; rings = [];
       spawnTimer = 1.05; itemTimer = 0.6; powerTimer = 7;
       gameRunning = true; gamePaused = false; lastTs = performance.now();
       SFX.unlock(); SFX.setMode('game'); SFX.powerup();
+      syncGameControlIcons();
       updateHud(); cancelAnimationFrame(animId); animId = requestAnimationFrame(gameLoop);
     }
     function pauseGame(showOv) {
       if (!gameRunning || gamePaused) return;
       gamePaused = true; cancelAnimationFrame(animId);
       SFX.setMode('campus');
+      syncGameControlIcons();
       if (showOv) showOverlay('⏸', '遊戲暫停', '準備好了就繼續！', '繼續遊戲 ▶', resumeGame, null, false);
     }
     function resumeGame() {
@@ -2945,27 +3156,43 @@
       if (!gameRunning) return;
       gamePaused = false; lastTs = performance.now();
       SFX.setMode('game');
+      syncGameControlIcons();
       animId = requestAnimationFrame(gameLoop);
     }
 
     function updateHud() {
-      $('hud-hearts').textContent = '❤️'.repeat(Math.max(0, hearts)) + '🖤'.repeat(Math.max(0, maxHearts - hearts));
-      $('hud-score').textContent = `分數：${Math.floor(score)}`;
-      $('hud-time').textContent = state.stamps[1] ? `${Math.floor(elapsed)}s` : `${Math.min(25, Math.floor(elapsed))}s / 25s`;
-      $('hud-goal-fill').style.width = Math.min(100, Math.max((elapsed / 25) * 100, (score / 150) * 100)) + '%';
+      const heartsEl = $('hud-hearts');
+      if (heartsEl) heartsEl.textContent = '❤️'.repeat(Math.max(0, hearts)) + '🤍'.repeat(Math.max(0, maxHearts - hearts));
+      $('hud-score').textContent = `${Math.floor(score)}`;
+      $('hud-time').textContent = `${Math.floor(elapsed)}s`;
+      const fillEl = $('hud-goal-fill'), lblEl = $('hud-goal-lbl'), pctEl = $('hud-goal-pct');
+      const passed = !!state.stamps[1] || passNotified;
+      if (!passed) {
+        const pct = Math.min(100, Math.round(Math.max((elapsed / 25) * 100, (score / 150) * 100)));
+        if (fillEl) { fillEl.style.width = pct + '%'; fillEl.classList.remove('gacha'); }
+        if (lblEl) lblEl.textContent = '🏁 集章過關：25秒 或 150分';
+        if (pctEl) pctEl.textContent = `${pct}%`;
+      } else {
+        const pct = Math.min(100, Math.round((score / 1200) * 100));
+        if (fillEl) { fillEl.style.width = pct + '%'; fillEl.classList.add('gacha'); }
+        if (lblEl) lblEl.textContent = score >= 1200 ? '🎉 已達 1200 分扭蛋門檻！' : '🎁 衝刺學務處扭蛋：1200分';
+        if (pctEl) pctEl.textContent = `${Math.floor(score)}/1200`;
+      }
     }
-    function addFloatText(x, y, txt, color) { floatTexts.push({ x, y, txt, color, life: 0.9 }); }
+    function addFloatText(x, y, txt, color) { floatTexts.push({ x, y, txt, color, life: 0.95 }); }
+    function spawnRing(x, y, color, maxR = 46) { rings.push({ x, y, r: 10, maxR, color, life: 0.36, maxLife: 0.36 }); }
     function spawnParticles(x, y, color, count) {
       for (let i = 0; i < count; i++) {
-        const a = Math.random() * Math.PI * 2, s = 60 + Math.random() * 120;
-        particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, color, size: 3 + Math.random() * 3, life: 0.4 + Math.random() * 0.2 });
+        const a = Math.random() * Math.PI * 2, s = 55 + Math.random() * 130;
+        particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, color, size: 2.8 + Math.random() * 3.4, life: 0.42 + Math.random() * 0.22, square: Math.random() < 0.55 });
       }
     }
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
     function spawnObstacle(forceFromLeft, extraWarn = 0) {
       const fromLeft = typeof forceFromLeft === 'boolean' ? forceFromLeft : (Math.random() < 0.5);
-      const y0 = TRACK_TOP + 24 + (extraWarn > 0 ? 22 : 0), x0 = fromLeft ? 22 : W - 22;
+      const y0 = 76 + Math.random() * 44 + (extraWarn > 0 ? 28 : 0);
+      const x0 = fromLeft ? WALL_W - 6 : W - WALL_W + 6;
       /* 警示時間隨難度略微加快，但保有下限 0.48s 確保一定看得到警示 */
       const warnDur = Math.max(0.48, 0.78 - elapsed * 0.006) + extraWarn;
       const estSpeed = lastSpeed || 240;
@@ -2973,7 +3200,7 @@
       if (Math.random() < 0.5) {
         const sp = 85 + Math.min(130, elapsed * 3.2) + Math.random() * 35;
         const vx = fromLeft ? sp : -sp;
-        obstacles.push({ kind: 'walker', emoji: pick(WALKERS), x: x0, y: y0, vx, face: fromLeft ? 1 : -1, warn: warnDur, warnMax: warnDur, r: 22, t: 0 });
+        obstacles.push({ kind: 'walker', emoji: pick(WALKERS), x: x0, y: y0, vx, face: fromLeft ? 1 : -1, warn: warnDur, warnMax: warnDur, r: 21, t: 0 });
       } else {
         const targetX = LANE_X[Math.floor(Math.random() * 3)];
         let vx = (targetX - x0) / flight;
@@ -2985,11 +3212,11 @@
     }
     function spawnItem() {
       const lane = Math.floor(Math.random() * 3);
-      collectibles.push({ type: pick(['tshirt', 'bag', 'badge']), x: LANE_X[lane], y: TRACK_TOP - 18, magnetized: false });
+      collectibles.push({ type: pick(['tshirt', 'bag', 'badge']), x: LANE_X[lane], y: 36, magnetized: false });
     }
     function spawnPower() {
       const lane = Math.floor(Math.random() * 3);
-      collectibles.push({ type: Math.random() < 0.5 ? 'shield' : 'magnet', x: LANE_X[lane], y: TRACK_TOP - 18, magnetized: false });
+      collectibles.push({ type: Math.random() < 0.5 ? 'shield' : 'magnet', x: LANE_X[lane], y: 36, magnetized: false });
     }
 
     function gameLoop(ts) {
@@ -3002,15 +3229,36 @@
 
       shieldTimer = Math.max(0, shieldTimer - dt); magnetTimer = Math.max(0, magnetTimer - dt);
       shakeTimer = Math.max(0, shakeTimer - dt); hitCooldown = Math.max(0, hitCooldown - dt);
+      hopTimer = Math.max(0, hopTimer - dt); emblemPulse = Math.max(0, emblemPulse - dt);
 
       /* 隨時間明顯加速（240px/s 起跑，一路爬升至高速 580px/s） */
       const speed = (240 + Math.min(340, elapsed * 8.2)) * (role === 'CAT' ? 1.06 : 1);
       lastSpeed = speed;
-      roadOffset = (roadOffset + speed * dt) % 48; treeOffset = (treeOffset + speed * 0.7 * dt) % 120;
+      roadOffset = (roadOffset + speed * dt) % 48;
+      treeOffset = (treeOffset + speed * 0.85 * dt) % 128;
+
+      bgStars.forEach(s => {
+        s.y += speed * s.sp * dt;
+        s.tw += dt * 4;
+        if (s.y > H + 8) { s.y = -8; s.x = WALL_W + 10 + Math.random() * (W - WALL_W * 2 - 20); }
+      });
 
       prevPlayerX = playerX; playerX += (LANE_X[playerLane] - playerX) * Math.min(1, dt * 20);
 
-      if (role === 'CAT' && Math.random() < 0.45) particles.push({ x: playerX + (Math.random() - 0.5) * 22, y: PLAYER_Y + 20, vx: 0, vy: speed * 0.3, color: '#FDE047', size: 3.5, life: 0.4 });
+      /* 可愛星星噴射尾跡 */
+      if (Math.random() < (role === 'CAT' ? 0.72 : 0.46)) {
+        const trailCols = role === 'CAT' ? ['#FDE047', '#F472B6', '#7DD3FC'] : ['#FFFFFF', '#FEF08A', '#93C5FD'];
+        particles.push({
+          x: playerX + (Math.random() - 0.5) * 20,
+          y: PLAYER_Y + 20,
+          vx: (Math.random() - 0.5) * 24,
+          vy: speed * 0.36 + 20,
+          color: pick(trailCols),
+          size: 2.2 + Math.random() * 2.6,
+          life: 0.36,
+          square: true
+        });
+      }
 
       /* 隨時間障礙物越來越密，22 秒後有機率出現對側錯開雙連發 */
       spawnTimer -= dt;
@@ -3030,7 +3278,7 @@
       powerTimer -= dt;
       if (powerTimer <= 0) { spawnPower(); powerTimer = 8 + Math.random() * 4; }
 
-      /* 磁鐵物理修正：一旦進入吸附範圍便停止跑道下推，直接高速追蹤到角色身上，不再吸在身後吃不到 */
+      /* 磁鐵物理：進入吸附範圍直接高速追蹤至角色身上 */
       const magnetR = magnetTimer > 0 ? 185 : (role === 'B' ? 115 : role === 'CAT' ? 95 : 0);
       for (let i = collectibles.length - 1; i >= 0; i--) {
         const it = collectibles[i];
@@ -3050,13 +3298,20 @@
 
         const pickupR = it.magnetized ? 48 : 42;
         if (Math.hypot(it.x - playerX, it.y - PLAYER_Y) < pickupR) {
-          if (it.type === 'shield') { shieldTimer = 5; addFloatText(playerX, PLAYER_Y - 36, '🛡️ 護盾 5 秒!', '#38BDF8'); SFX.powerup(); }
-          else if (it.type === 'magnet') { magnetTimer = 6; addFloatText(playerX, PLAYER_Y - 36, '🧲 磁鐵 6 秒!', '#A78BFA'); SFX.powerup(); }
-          else {
+          if (it.type === 'shield') {
+            shieldTimer = 5; addFloatText(playerX, PLAYER_Y - 38, '🛡️ 護盾 5 秒!', '#7DD3FC');
+            spawnRing(playerX, PLAYER_Y, '#38BDF8', 58); SFX.powerup();
+          } else if (it.type === 'magnet') {
+            magnetTimer = 6; addFloatText(playerX, PLAYER_Y - 38, '🧲 磁鐵 6 秒!', '#D8B4FE');
+            spawnRing(playerX, PLAYER_Y, '#A855F7', 58); SFX.powerup();
+          } else {
             const m = role === 'D' ? 1.5 : role === 'CAT' ? 1.3 : 1, pts = Math.round(25 * m);
-            score += pts; runPickups++; addFloatText(playerX, PLAYER_Y - 36, `🟢 +${pts}`, '#4ADE80'); SFX.coin();
+            score += pts; runPickups++; comboCount++; emblemPulse = 0.28;
+            const comboTag = comboCount >= 3 ? ` ✨x${comboCount}` : '';
+            addFloatText(playerX, PLAYER_Y - 38, `+${pts}${comboTag}`, '#FDE047');
+            spawnRing(playerX, PLAYER_Y, '#FDE047', 46); SFX.coin();
           }
-          spawnParticles(playerX, PLAYER_Y, it.magnetized ? '#C084FC' : '#4ADE80', 10); collectibles.splice(i, 1);
+          spawnParticles(playerX, PLAYER_Y, it.magnetized ? '#D8B4FE' : '#FDE047', 12); collectibles.splice(i, 1);
         } else if (it.y > H + 50) collectibles.splice(i, 1);
       }
 
@@ -3068,10 +3323,18 @@
         if (ob.kind === 'food') ob.rot += dt * 9;
         if (ob.x < -40 || ob.x > W + 40 || ob.y > H + 60) { obstacles.splice(i, 1); continue; }
         if (Math.hypot(playerX - ob.x, PLAYER_Y - ob.y) < ob.r + 16) {
-          if (shieldTimer > 0) { addFloatText(ob.x, ob.y, '🛡️ 撞飛!', '#38BDF8'); spawnParticles(ob.x, ob.y, '#38BDF8', 8); SFX.shieldBash(); obstacles.splice(i, 1); continue; }
+          if (shieldTimer > 0) {
+            addFloatText(ob.x, ob.y, '🛡️ 撞飛!', '#7DD3FC');
+            spawnRing(ob.x, ob.y, '#38BDF8', 54);
+            spawnParticles(ob.x, ob.y, '#7DD3FC', 12); SFX.shieldBash(); obstacles.splice(i, 1); continue;
+          }
           if (hitCooldown <= 0) {
-            hearts--; hitCooldown = 1.2; shakeTimer = 0.36; score = Math.max(0, score - 15);
-            addFloatText(playerX, PLAYER_Y - 40, '🔴 −1❤️ 無敵保護!', '#EF4444'); spawnParticles(playerX, PLAYER_Y, '#EF4444', 14);
+            hearts--; hitCooldown = 1.2; shakeTimer = 0.36; comboCount = 0; score = Math.max(0, score - 15);
+            addFloatText(playerX, PLAYER_Y - 42, '💔 −1❤️ 無敵保護!', '#FCA5A5');
+            spawnRing(playerX, PLAYER_Y, '#EF4444', 56);
+            spawnParticles(playerX, PLAYER_Y, '#EF4444', 16);
+            const hEl = $('hud-hearts');
+            if (hEl) { hEl.classList.remove('pulse'); void hEl.offsetWidth; hEl.classList.add('pulse'); }
             SFX.hit();
             obstacles.splice(i, 1);
             if (hearts <= 0) { endGame(); return; }
@@ -3081,7 +3344,9 @@
 
       particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; });
       particles = particles.filter(p => p.life > 0);
-      floatTexts.forEach(f => { f.y -= 38 * dt; f.life -= dt; });
+      rings.forEach(r => { r.life -= dt; r.r = r.maxR * (1 - Math.max(0, r.life / r.maxLife)); });
+      rings = rings.filter(r => r.life > 0);
+      floatTexts.forEach(f => { f.y -= 42 * dt; f.life -= dt; });
       floatTexts = floatTexts.filter(f => f.life > 0);
 
       if (!passNotified && (elapsed >= 25 || score >= 150)) {
@@ -3094,8 +3359,9 @@
         unlockStamp(1, '建功狂飆過關');
         sendScoreToGAS();
         gamePaused = true; cancelAnimationFrame(animId); SFX.setMode('campus');
+        syncGameControlIcons();
         updateHud(); drawGameFrame();
-        showOverlay('🎉', '第二關集章成功！', `你已達成校慶狂飆門檻（${Math.floor(score)} 分）！\n要繼續狂飆衝高分，還是前往下一關？`, '繼續狂飆 🔥', resumeGame, '前往第三關 ▶', false, false);
+        showOverlay('🎉', '第二關集章成功！', `你已達成校慶狂飆門檻（${Math.floor(score)} 分）！\n繼續狂飆達 1200 分還可到學務處轉扭蛋！`, '繼續衝 1200 分 🔥', resumeGame, '前往第三關 ▶', false, false);
         return;
       }
 
@@ -3105,6 +3371,7 @@
     function endGame() {
       gameRunning = false; gamePaused = false; cancelAnimationFrame(animId);
       SFX.setMode('campus'); SFX.gameOver();
+      syncGameControlIcons();
       const finalScore = Math.floor(score);
       if (finalScore > state.highScore) {
         state.highScore = finalScore;
@@ -3118,7 +3385,7 @@
       }
       const passed = state.stamps[1];
       showOverlay(passed ? '🏆' : '💪', `本局得分：${finalScore} 分`,
-        `最高紀錄：${state.highScore} 分\n${passed ? '已取得狂飆印章！' : '再撐久一點或拿到 150 分就能過關蓋章！'}\n「我建功，我驕傲！」`,
+        `最高紀錄：${state.highScore} 分\n${passed ? (state.highScore >= 1200 ? '🎁 已達 1200 分學務處扭蛋門檻！' : '已取得狂飆印章！繼續挑戰 1200 分轉扭蛋！') : '再撐久一點或拿到 150 分就能過關蓋章！'}\n「我建功，我驕傲！」`,
         '🔁 再玩一次', startGame, passed ? '前往第三關 ▶' : '先去第三關 ▶', true, state.highScore > 0);
     }
 
@@ -3129,119 +3396,240 @@
       c.closePath(); if (fill) c.fill(); if (stroke) c.stroke();
     }
 
-    function drawTent(x, y, color) {
-      ctx.save(); ctx.translate(x, y);
-      ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(-12, 12, 26, 4);
-      ctx.fillStyle = '#FFF7ED'; ctx.fillRect(-11, 2, 22, 12);
-      ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(-14, 3); ctx.lineTo(0, -11); ctx.lineTo(14, 3); ctx.closePath(); ctx.fill();
-      ctx.restore();
+    /* 可愛雙側捲動校園像素綠磚圍牆（仿街機參考圖的節奏感＋校慶紅磚點綴） */
+    function drawSideWalls() {
+      const tileH = 32;
+      const offset = treeOffset % (tileH * 4);
+      const drawWallCol = (startX, isRight) => {
+        ctx.fillStyle = '#1E4A2E';
+        ctx.fillRect(startX, 0, WALL_W, H);
+        for (let row = -4; row <= Math.ceil(H / tileH) + 2; row++) {
+          const y = row * tileH + offset;
+          const isBrick = (((row % 4) + 4) % 4) === 0;
+          const isLight = (((row % 2) + 2) % 2) === 0;
+          // 外側像素方塊格
+          const c1 = isBrick ? '#B84B3E' : (isLight ? '#3B7A4B' : '#2D623B');
+          const c2 = isBrick ? '#D46252' : (isLight ? '#4E945F' : '#3A7949');
+          const cHi = isBrick ? '#F29A8C' : '#80C48D';
+          // 兩列立體磚格
+          for (let col = 0; col < 2; col++) {
+            const bx = startX + col * 21 + 2;
+            const bw = 19, bh = tileH - 3;
+            ctx.fillStyle = (col === 0) ? c1 : c2;
+            ctx.fillRect(bx, y + 1, bw, bh);
+            ctx.fillStyle = cHi;
+            ctx.fillRect(bx + 2, y + 3, bw - 5, 3);
+            ctx.fillStyle = 'rgba(0,0,0,0.18)';
+            ctx.fillRect(bx, y + bh - 2, bw, 3);
+          }
+          // 靠賽道邊緣的白色衝刺節奏刻度條
+          const tickX = isRight ? startX : (startX + WALL_W - 10);
+          ctx.fillStyle = isLight ? 'rgba(255,255,255,0.92)' : 'rgba(254,240,138,0.45)';
+          ctx.fillRect(tickX, y + 10, 10, 4);
+        }
+        // 內側亮白邊線
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        ctx.fillRect(isRight ? startX : startX + WALL_W - 2, 0, 2, H);
+      };
+      drawWallCol(0, false);
+      drawWallCol(W - WALL_W, true);
     }
-    function drawSideTree(x, y) {
-      ctx.save(); ctx.translate(x, y);
-      ctx.fillStyle = 'rgba(0,0,0,0.14)'; ctx.beginPath(); ctx.ellipse(0, 10, 11, 5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#2F6E49'; ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#3F8A5C'; ctx.beginPath(); ctx.arc(-3, -3, 6, 0, Math.PI * 2); ctx.fill();
+
+    /* 中央漂浮「28」巨型浮水印＋可愛木質「建功 28 校慶」招牌（仿參考圖焦點動態感） */
+    function drawCenterEmblem(now) {
+      const bob = Math.sin(now / 520) * 4.5;
+      const pulse = 1 + emblemPulse * 0.22;
+      const cy = 178 + bob;
+      ctx.save();
+      ctx.translate(W / 2, cy);
+      ctx.scale(pulse, pulse);
+
+      // 背景半透明巨型「28」
+      ctx.font = F('900', 112);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = score >= 1200 ? 'rgba(253, 224, 71, 0.24)' : 'rgba(255, 255, 255, 0.14)';
+      ctx.fillText('28', 0, 4);
+
+      // 中央可愛手繪木質招牌
+      const bw = 126, bh = 54;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+      roundRect(ctx, -bw / 2 + 3, -bh / 2 + 5, bw, bh, 11, true, false);
+
+      const wood = ctx.createLinearGradient(0, -bh / 2, 0, bh / 2);
+      wood.addColorStop(0, '#784A2C');
+      wood.addColorStop(1, '#5A341C');
+      ctx.fillStyle = wood;
+      ctx.strokeStyle = score >= 1200 ? '#FDE047' : '#E6C27A';
+      ctx.lineWidth = 2.6;
+      roundRect(ctx, -bw / 2, -bh / 2, bw, bh, 10, true, true);
+
+      // 招牌小鉚釘
+      ctx.fillStyle = '#F6D99B';
+      [[-bw / 2 + 7, -bh / 2 + 7], [bw / 2 - 7, -bh / 2 + 7], [-bw / 2 + 7, bh / 2 - 7], [bw / 2 - 7, bh / 2 - 7]].forEach(([rx, ry]) => {
+        ctx.beginPath(); ctx.arc(rx, ry, 2, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.fillStyle = '#FFFDF6';
+      ctx.font = F('900', 16);
+      ctx.fillText('✨ 建功 28 ✨', 0, -6);
+      ctx.fillStyle = '#FDE68A';
+      ctx.font = F('800', 10.5);
+      ctx.fillText(comboCount >= 3 ? `🔥 COMBO x${comboCount} 🔥` : 'CKSH 28TH RUN', 0, 12);
       ctx.restore();
     }
 
     function drawGameFrame() {
+      const now = performance.now();
       ctx.save();
-      if (shakeTimer > 0) ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 6);
+      if (shakeTimer > 0) ctx.translate((Math.random() - 0.5) * 9, (Math.random() - 0.5) * 7);
 
-      ctx.fillStyle = '#4B9762'; ctx.fillRect(0, TRACK_TOP, W, H - TRACK_TOP);
-      for (let y = TRACK_TOP - 60 + treeOffset; y < H + 30; y += 120) {
-        drawSideTree(14, y); drawTent(W - 16, y + 24, '#EF4444');
-        drawTent(16, y + 66, '#F59B23'); drawSideTree(W - 14, y + 90);
+      /* 1. 深邃星夜藍漸層天空（隨分數提升微微轉暖璀璨） */
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      if (score >= 1200) {
+        sky.addColorStop(0, '#2A3F80');
+        sky.addColorStop(0.55, '#3E5FA8');
+        sky.addColorStop(1, '#5178C4');
+      } else {
+        sky.addColorStop(0, '#223E78');
+        sky.addColorStop(0.55, '#31569C');
+        sky.addColorStop(1, '#416CB8');
       }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
 
-      const g = ctx.createLinearGradient(0, TRACK_TOP, 0, H);
-      g.addColorStop(0, '#B84D3E'); g.addColorStop(1, '#D36252');
-      ctx.fillStyle = g; ctx.fillRect(36, TRACK_TOP, W - 72, H - TRACK_TOP);
-      ctx.fillStyle = '#FFFDF9'; ctx.fillRect(36, TRACK_TOP, 3.5, H - TRACK_TOP); ctx.fillRect(W - 39.5, TRACK_TOP, 3.5, H - TRACK_TOP);
-      ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 2.5; ctx.setLineDash([20, 24]); ctx.lineDashOffset = -roadOffset;
-      [144, 246].forEach(lx => { ctx.beginPath(); ctx.moveTo(lx, TRACK_TOP); ctx.lineTo(lx, H); ctx.stroke(); });
-      ctx.setLineDash([]);
-
-      particles.forEach(p => { ctx.globalAlpha = Math.max(0, p.life * 2); ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); });
+      /* 2. 動態閃爍像素星點＆輕微跑道虛線 */
+      bgStars.forEach(s => {
+        const a = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(s.tw));
+        ctx.globalAlpha = a;
+        ctx.fillStyle = s.col;
+        ctx.fillRect(s.x - s.sz / 2, s.y - s.sz / 2, s.sz, s.sz);
+      });
       ctx.globalAlpha = 1;
 
+      /* 柔和三跑道導引虛線 */
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([12, 22]);
+      ctx.lineDashOffset = -roadOffset;
+      [146, 244].forEach(lx => { ctx.beginPath(); ctx.moveTo(lx, 46); ctx.lineTo(lx, H - 46); ctx.stroke(); });
+      ctx.setLineDash([]);
+
+      /* 3. 中央漂浮 28 浮水印與木質招牌 */
+      drawCenterEmblem(now);
+
+      /* 4. 雙側捲動校園像素綠磚圍牆 */
+      drawSideWalls();
+
+      /* 5. 擴散光波環與閃亮粒子 */
+      rings.forEach(r => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, r.life / r.maxLife);
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      });
+      particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life * 2.2);
+        ctx.fillStyle = p.color;
+        if (p.square) ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+        else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
+      });
+      ctx.globalAlpha = 1;
+
+      /* 6. 可愛閃耀加分道具（發光金幣光環＋漂浮） */
       collectibles.forEach(it => {
-        if (it.y < TRACK_TOP - 10) return;
+        if (it.y < 14) return;
         const power = it.type === 'shield' || it.type === 'magnet';
         if (it.magnetized) {
           ctx.save();
-          ctx.strokeStyle = 'rgba(192,132,252,0.55)'; ctx.lineWidth = 2.2; ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(216,180,254,0.75)'; ctx.lineWidth = 2.4; ctx.setLineDash([5, 5]);
           ctx.beginPath(); ctx.moveTo(it.x, it.y); ctx.lineTo(playerX, PLAYER_Y); ctx.stroke();
           ctx.restore();
         }
-        ctx.save(); ctx.translate(it.x, it.y + Math.sin(performance.now() / 180 + it.x) * 2);
-        ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2);
-        ctx.fillStyle = it.magnetized ? '#F3E8FF' : (power ? '#E0F2FE' : '#DCFCE7'); ctx.fill();
-        ctx.lineWidth = 3; ctx.strokeStyle = it.magnetized ? '#A855F7' : (power ? '#38BDF8' : '#22C55E'); ctx.stroke();
-        ctx.font = '22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const bobY = Math.sin(now / 170 + it.x) * 3.5;
+        ctx.save(); ctx.translate(it.x, it.y + bobY);
+        // 柔和外發光光環
+        ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2);
+        ctx.fillStyle = it.magnetized ? 'rgba(216,180,254,0.28)' : (power ? 'rgba(125,211,252,0.28)' : 'rgba(253,224,71,0.26)');
+        ctx.fill();
+        // 圓潤徽章底
+        ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2);
+        ctx.fillStyle = it.magnetized ? '#F5F3FF' : (power ? '#E0F2FE' : '#FEF9C3');
+        ctx.fill();
+        ctx.lineWidth = 2.8;
+        ctx.strokeStyle = it.magnetized ? '#A855F7' : (power ? '#38BDF8' : '#F59E0B');
+        ctx.stroke();
+        ctx.font = '21px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText({ tshirt: '👕', bag: '🛍️', badge: '🏅', shield: '🛡️', magnet: '🧲' }[it.type], 0, 1);
         ctx.restore();
       });
 
+      /* 7. 側牆紅白彈出警告三角（仿參考圖）＋ 活潑障礙物 */
       obstacles.forEach(ob => {
         ctx.save();
         if (ob.warn > 0) {
-          /* 純側邊警示（無軌跡預測線，保留街機刺激感） */
           const ratio = Math.max(0, Math.min(1, ob.warn / (ob.warnMax || 0.7)));
-          const pulse = 0.65 + 0.35 * Math.sin(ob.t * 24);
-          const wx = Math.max(24, Math.min(W - 24, ob.x));
+          const pulse = 0.72 + 0.28 * Math.sin(ob.t * 26);
           const dir = ob.vx > 0 ? 1 : -1;
+          const edgeX = dir > 0 ? WALL_W : (W - WALL_W);
           ctx.globalAlpha = pulse;
-          ctx.fillStyle = '#EF4444'; ctx.beginPath(); ctx.arc(wx, ob.y, 17, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 3;
-          ctx.beginPath(); ctx.arc(wx, ob.y, 20, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio); ctx.stroke();
-          ctx.fillStyle = '#fff'; ctx.font = F('900', 20); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('!', wx, ob.y + 1);
-          ctx.fillStyle = '#FEF08A'; ctx.font = F('900', 14);
-          ctx.fillText(dir > 0 ? '▸' : '◂', wx + dir * 27, ob.y + 1);
+
+          // 貼牆彈出的鮮明紅白尖角（直接致敬街機參考圖！）
+          ctx.beginPath();
+          ctx.moveTo(edgeX, ob.y - 16);
+          ctx.lineTo(edgeX + dir * 24, ob.y);
+          ctx.lineTo(edgeX, ob.y + 16);
+          ctx.closePath();
+          ctx.fillStyle = '#EF4444'; ctx.fill();
+          ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.2; ctx.stroke();
+
+          // 牆上警示倒數圓徽
+          const cx = dir > 0 ? (WALL_W - 22) : (W - WALL_W + 22);
+          ctx.fillStyle = '#DC2626';
+          ctx.beginPath(); ctx.arc(cx, ob.y, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(cx, ob.y, 17, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio); ctx.stroke();
+          ctx.fillStyle = '#fff'; ctx.font = F('900', 17); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('!', cx, ob.y + 1);
           ctx.restore(); return;
         }
         ctx.translate(ob.x, ob.y);
-        ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(0, 20, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.beginPath(); ctx.arc(0, 0, ob.r + 6, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(254,226,226,0.85)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#EF4444'; ctx.stroke();
+        ctx.fillStyle = 'rgba(15,23,42,0.28)'; ctx.beginPath(); ctx.ellipse(0, 21, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 0, ob.r + 5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(254,226,226,0.92)'; ctx.fill(); ctx.lineWidth = 2.8; ctx.strokeStyle = '#F87171'; ctx.stroke();
         if (ob.kind === 'food') { ctx.rotate(ob.rot); }
-        else { ctx.translate(0, Math.sin(ob.t * 14) * 2); ctx.scale(ob.face, 1); }
-        ctx.font = (ob.kind === 'walker' ? 34 : 28) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        else { ctx.translate(0, Math.sin(ob.t * 15) * 2.5); ctx.scale(ob.face, 1); }
+        ctx.font = (ob.kind === 'walker' ? 32 : 27) + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(ob.emoji, 0, 1);
         ctx.restore();
       });
 
-      drawPlayer(); drawSchoolHorizon(); drawBuffBadges();
+      /* 8. 主角與 Buff 狀態膠囊 */
+      drawPlayer();
+      drawBuffBadges();
 
-      /* 受傷瞬間螢幕邊緣紅框閃光提醒 */
+      /* 受傷瞬間螢幕邊緣紅光提醒 */
       if (shakeTimer > 0) {
         ctx.save();
-        ctx.strokeStyle = `rgba(239,68,68,${Math.min(0.85, shakeTimer * 2.2)})`;
+        ctx.strokeStyle = `rgba(248,113,113,${Math.min(0.85, shakeTimer * 2.3)})`;
         ctx.lineWidth = 14;
-        ctx.strokeRect(0, TRACK_TOP, W, H - TRACK_TOP);
+        ctx.strokeRect(0, 0, W, H);
         ctx.restore();
       }
 
+      /* 9. 漂浮加分文字 */
       floatTexts.forEach(f => {
-        ctx.globalAlpha = Math.max(0, f.life); ctx.font = F('900', 15); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = '#0F172A'; ctx.fillText(f.txt, f.x + 1, f.y + 1); ctx.fillStyle = f.color; ctx.fillText(f.txt, f.x, f.y);
+        ctx.globalAlpha = Math.max(0, f.life); ctx.font = F('900', 16); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = 'rgba(15,23,42,0.8)'; ctx.fillText(f.txt, f.x + 1.5, f.y + 1.5);
+        ctx.fillStyle = f.color; ctx.fillText(f.txt, f.x, f.y);
       });
       ctx.globalAlpha = 1; ctx.restore();
     }
 
-    function drawSchoolHorizon() {
-      const sky = ctx.createLinearGradient(0, 0, 0, TRACK_TOP);
-      sky.addColorStop(0, '#BAE6FD'); sky.addColorStop(1, '#FEF3C7');
-      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, TRACK_TOP);
-      ctx.fillStyle = '#C8664A'; ctx.fillRect(28, 14, 334, 42);
-      ctx.fillStyle = '#A9503A'; ctx.fillRect(28, 14, 334, 5);
-      ctx.fillStyle = '#FEF3C7';
-      for (let i = 0; i < 12; i++) { ctx.fillRect(40 + i * 27, 26, 14, 10); ctx.fillRect(40 + i * 27, 42, 14, 8); }
-      ctx.fillStyle = '#3B7D50'; ctx.fillRect(0, TRACK_TOP - 3, W, 5);
-    }
     function drawBuffBadges() {
-      let bx = 8; const by = TRACK_TOP + 8;
+      let bx = WALL_W + 6; const by = 52;
       const flashTick = Math.floor(performance.now() / 110) % 2 === 0;
       const buffs = [];
       if (shieldTimer > 0) {
@@ -3249,7 +3637,7 @@
         buffs.push({
           txt: low ? `⚠️🛡️ ${shieldTimer.toFixed(1)}s` : `🛡️ ${shieldTimer.toFixed(1)}s`,
           bg: low ? (flashTick ? '#EA580C' : '#DC2626') : '#0284C7',
-          w: low ? 92 : 78
+          w: low ? 88 : 74
         });
       }
       if (magnetTimer > 0) {
@@ -3257,79 +3645,93 @@
         buffs.push({
           txt: low ? `⚠️🧲 ${magnetTimer.toFixed(1)}s` : `🧲 ${magnetTimer.toFixed(1)}s`,
           bg: low ? (flashTick ? '#D97706' : '#7C3AED') : '#7C3AED',
-          w: low ? 92 : 78
+          w: low ? 88 : 74
         });
       }
       if (hitCooldown > 0) {
         buffs.push({
           txt: `✨ 無敵 ${hitCooldown.toFixed(1)}s`,
           bg: flashTick ? '#F59B23' : '#475569',
-          w: 88
+          w: 84
         });
       }
       buffs.forEach(b => {
         ctx.fillStyle = b.bg; roundRect(ctx, bx, by, b.w, 22, 11, true, false);
         ctx.fillStyle = '#fff'; ctx.font = F('bold', 11); ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(b.txt, bx + b.w / 2, by + 15);
-        bx += b.w + 6;
+        bx += b.w + 5;
       });
     }
+
     function drawPlayer() {
       const rKey = activeGameRole(), role = ROLES[rKey];
-      const bounce = gameRunning && !gamePaused ? Math.abs(Math.sin(elapsed * 14)) * -5 : 0;
-      const tilt = Math.max(-0.2, Math.min(0.2, (playerX - prevPlayerX) * 0.03));
       const now = performance.now();
-      ctx.save(); ctx.translate(playerX, PLAYER_Y + bounce); ctx.rotate(tilt);
+      const runBounce = gameRunning && !gamePaused ? Math.abs(Math.sin(elapsed * 15)) * -6 : Math.sin(now / 360) * 3;
+      const hopLift = hopTimer > 0 ? Math.sin((hopTimer / 0.20) * Math.PI) * -10 : 0;
+      const bounce = runBounce + hopLift;
+      const tilt = Math.max(-0.32, Math.min(0.32, (playerX - prevPlayerX) * 0.042));
+      const sx = hopTimer > 0 ? 1.10 : 1;
+      const sy = hopTimer > 0 ? 0.92 : 1;
 
-      /* 磁鐵啟動光環（快到期時閃爍） */
+      ctx.save(); ctx.translate(playerX, PLAYER_Y + bounce); ctx.rotate(tilt); ctx.scale(sx, sy);
+
+      /* 磁鐵啟動光環 */
       if (magnetTimer > 0) {
         const magLow = magnetTimer <= 1.5;
         const magFlash = Math.floor(now / 95) % 2 === 0;
         ctx.save();
-        ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2);
+        ctx.rotate(now / 450);
+        ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2);
         ctx.setLineDash([6, 6]);
-        ctx.strokeStyle = magLow ? (magFlash ? '#F59B23' : 'rgba(167,139,250,0.3)') : 'rgba(167,139,250,0.72)';
-        ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.strokeStyle = magLow ? (magFlash ? '#F59B23' : 'rgba(216,180,254,0.3)') : 'rgba(216,180,254,0.85)';
+        ctx.lineWidth = 2.5; ctx.stroke();
         ctx.restore();
       }
 
-      /* 護盾光罩：剩餘 <= 1.8 秒時黃／藍交替快速閃爍提醒 */
+      /* 護盾光罩 */
       if (shieldTimer > 0) {
         const shieldLow = shieldTimer <= 1.8;
         const warnOn = Math.floor(now / 85) % 2 === 0;
         ctx.save();
-        ctx.beginPath(); ctx.arc(0, 0, 36, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(0, -4, 38, 0, Math.PI * 2);
         if (shieldLow) {
-          ctx.fillStyle = warnOn ? 'rgba(250,204,21,0.36)' : 'rgba(56,189,248,0.10)';
+          ctx.fillStyle = warnOn ? 'rgba(250,204,21,0.36)' : 'rgba(56,189,248,0.12)';
           ctx.fill();
           ctx.setLineDash([7, 5]);
           ctx.strokeStyle = warnOn ? '#F59B23' : '#7DD3FC';
-          ctx.lineWidth = 3.2;
-          ctx.stroke();
+          ctx.lineWidth = 3.2; ctx.stroke();
         } else {
           ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fill();
-          ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2.8; ctx.stroke();
+          ctx.strokeStyle = '#7DD3FC'; ctx.lineWidth = 3; ctx.stroke();
         }
         ctx.restore();
       }
 
-      /* 受傷後 1.2 秒無敵保護：角色強烈閃爍＋金白虛線保護圈 */
+      /* 受傷後 1.2 秒無敵保護 */
       if (hitCooldown > 0) {
         const blinkOff = Math.floor(hitCooldown * 14) % 2 === 0;
         ctx.save();
-        ctx.beginPath(); ctx.arc(0, -4, 34, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(0, -4, 36, 0, Math.PI * 2);
         ctx.setLineDash([5, 5]);
         ctx.strokeStyle = blinkOff ? '#FFFFFF' : '#FDE047';
         ctx.lineWidth = 3; ctx.stroke();
         ctx.restore();
-        ctx.globalAlpha = blinkOff ? 0.22 : 1.0;
+        ctx.globalAlpha = blinkOff ? 0.24 : 1.0;
       }
 
-      ctx.beginPath(); ctx.ellipse(0, 28 - bounce, 18, 6, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fill();
+      // 腳底柔光陰影＋可愛衝刺底座光暈
+      ctx.beginPath(); ctx.ellipse(0, 27 - bounce * 0.4, 20, 6.5, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.34)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, -6, 30, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'; ctx.fill();
+
       const img = loadedRoleImgs[rKey];
       if (img && img.complete && img.naturalWidth > 0) {
-        ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
-        ctx.drawImage(img, -30, -38, 60, 60);
-      } else { ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(role.emoji, 0, -10); }
+        ctx.shadowColor = 'rgba(15,23,42,0.42)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+        ctx.drawImage(img, -32, -40, 64, 64);
+      } else {
+        ctx.font = '36px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(role.emoji, 0, -8);
+      }
       ctx.restore();
     }
 

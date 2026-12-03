@@ -7,26 +7,38 @@
   <link rel="icon" type="image/png" href="./assets/role_CAT.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&family=LXGW+WenKai+TC:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- 內海字體（NaikaiFont）雲端高速分片 CDN：免上傳大檔案到 GitHub！ -->
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/701/main/result.css" />
   <style>
+    /* 內海字體官方 jsDelivr 精簡版（僅 2.1MB 繁中常用字，雙重備援不中斷） */
+    @font-face {
+      font-family: 'NaikaiFontLite';
+      src: url('https://cdn.jsdelivr.net/gh/max32002/naikaifont@1.89/webfont/NaikaiFont-Regular-Lite.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --font: 'Fredoka', 'Huninn', 'Zen Maru Gothic', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-      --font-display: 'Fredoka', 'Zen Maru Gothic', 'Huninn', 'Noto Sans TC', sans-serif;
-      --paper: #FFF9F0;
-      --surface: rgba(255, 253, 249, 0.90);
-      --brick: #C94E3D;
-      --brick-d: #9D3426;
-      --blue: #2474B5;
-      --blue-d: #165285;
-      --orange: #F59B23;
-      --orange-d: #CF7208;
-      --red: #E04F54;
-      --green: #2E9375;
-      --green-d: #1C6C54;
-      --pink: #EC5C8A;
-      --ink: #2E2520;
-      --muted: #756860;
-      --shadow: 0 14px 34px rgba(139, 69, 45, 0.11), 0 3px 8px rgba(139, 69, 45, 0.05);
+      --font: 'NaikaiFont', 'NaikaiFontLite', 'Huninn', 'LXGW WenKai TC', 'Zen Maru Gothic', 'Fredoka', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-display: 'NaikaiFont', 'NaikaiFontLite', 'Huninn', 'LXGW WenKai TC', 'Zen Maru Gothic', 'Fredoka', 'Noto Sans TC', sans-serif;
+      --paper: #FAF5E8;
+      --surface: rgba(255, 253, 246, 0.94);
+      --brick: #C76B5A;
+      --brick-d: #9C483A;
+      --blue: #3F7E9E;
+      --blue-d: #2A5B75;
+      --orange: #E39B38;
+      --orange-d: #B9721A;
+      --red: #D96B6B;
+      --green: #5B9A6E;
+      --green-d: #3B724C;
+      --pink: #D97E98;
+      --ink: #3B3028;
+      --muted: #786A5E;
+      --shadow: 0 10px 26px rgba(124, 96, 66, 0.10), 0 2px 6px rgba(124, 96, 66, 0.05);
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -44,16 +56,17 @@
     h1, h2, h3 { font-family: var(--font-display); margin: 0; }
     button { font-family: inherit; }
 
-    /* ---------- 背景 ---------- */
+    /* ---------- 溫潤水彩手繪紙質背景 ---------- */
     .bg-layer { position: fixed; inset: 0; z-index: -3; background: var(--paper) center/cover no-repeat; }
     .bg-veil {
       position: fixed; inset: 0; z-index: -2;
       background:
-        radial-gradient(900px 460px at 95% -5%, rgba(245, 155, 35, 0.24), transparent 62%),
-        radial-gradient(900px 460px at -5% 10%, rgba(36, 116, 181, 0.20), transparent 62%),
-        radial-gradient(700px 400px at 50% 100%, rgba(236, 92, 138, 0.12), transparent 60%),
-        linear-gradient(180deg, rgba(255, 249, 240, 0.72) 0%, rgba(255, 249, 240, 0.85) 55%, rgba(255, 245, 232, 0.92) 100%);
-      backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+        radial-gradient(900px 460px at 95% -5%, rgba(217, 176, 91, 0.22), transparent 62%),
+        radial-gradient(900px 460px at -5% 10%, rgba(127, 170, 199, 0.18), transparent 62%),
+        radial-gradient(700px 400px at 50% 100%, rgba(136, 176, 123, 0.14), transparent 60%),
+        repeating-linear-gradient(-32deg, rgba(164, 134, 98, 0.025) 0 2px, transparent 2px 7px),
+        linear-gradient(180deg, rgba(250, 245, 232, 0.78) 0%, rgba(250, 244, 230, 0.88) 55%, rgba(247, 239, 222, 0.94) 100%);
+      backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
     }
     #confettiCanvas {
       position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 900;
@@ -159,27 +172,38 @@
     /* ---------- 主體左右雙欄（左：祝福牆｜右：狂飆排行榜） ---------- */
     .tv-main {
       flex: 1; min-height: 0;
-      display: grid; grid-template-columns: 1.18fr 1fr; gap: 18px;
-      padding: 12px 24px 10px;
+      display: grid; grid-template-columns: 1.18fr 1fr; gap: 16px;
+      padding: 8px 24px 6px;
       max-width: 1920px; width: 100%; margin: 0 auto;
     }
 
     .panel {
-      background: var(--surface);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border: 2.5px solid rgba(255, 255, 255, 0.96);
-      border-radius: 26px; box-shadow: var(--shadow);
-      padding: 14px 18px;
+      background:
+        repeating-linear-gradient(-38deg, rgba(188, 162, 126, 0.032) 0 2px, transparent 2px 7px),
+        var(--surface);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 2.5px solid rgba(255, 253, 246, 0.96);
+      border-radius: 24px; box-shadow: var(--shadow);
+      padding: 13px 17px;
       display: flex; flex-direction: column; min-height: 0; overflow: hidden;
       position: relative;
     }
     .panel::before {
-      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px;
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 2;
     }
-    .panel-bless::before { background: linear-gradient(90deg, #EC5C8A, #F59B23, #4AC9A4); }
-    .panel-rank::before { background: linear-gradient(90deg, #F59B23, #E04F54, #2474B5); }
-    .panel-cheer::before { background: linear-gradient(90deg, #EC5C8A, #FF6B6B, #F59B23); }
-    .panel-qr-zone::before { background: linear-gradient(90deg, #2474B5, #2E9375, #4AC9A4); }
+    .panel::after {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+      border: 3px solid var(--panel-crayon, rgba(136, 176, 123, 0.72));
+      filter: url(#crayon-edge);
+    }
+    .panel-bless { --panel-crayon: rgba(216, 140, 126, 0.78); }
+    .panel-rank { --panel-crayon: rgba(217, 176, 91, 0.80); }
+    .panel-cheer { --panel-crayon: rgba(217, 126, 152, 0.78); }
+    .panel-qr-zone { --panel-crayon: rgba(127, 170, 199, 0.82); }
+    .panel-bless::before { background: linear-gradient(90deg, #D97E98, #E39B38, #88B07B); }
+    .panel-rank::before { background: linear-gradient(90deg, #E39B38, #D96B6B, #7FAAC7); }
+    .panel-cheer::before { background: linear-gradient(90deg, #D97E98, #D88C7E, #E39B38); }
+    .panel-qr-zone::before { background: linear-gradient(90deg, #7FAAC7, #88B07B, #D9B05B); }
 
     .panel-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -673,6 +697,15 @@
   </style>
 </head>
 <body>
+  <!-- 色鉛筆手繪邊框濾鏡（僅套用於外框偽元素，維持所有文字清晰） -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="crayon-edge" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
   <div class="bg-layer" id="bgLayer"></div>
   <div class="bg-veil"></div>
   <canvas id="confettiCanvas"></canvas>
