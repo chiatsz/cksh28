@@ -13,12 +13,11 @@
   <meta property="og:description" content="測出你的建功靈魂角色、挑戰建功狂飆、聆聽主題曲與拍立得打卡，集滿 4 章領取專屬雙面數位徽章！" />
   <meta property="og:image" content="./assets/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Huninn&family=LXGW+WenKai+TC:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
-  <!-- 內海字體（NaikaiFont）雲端高速分片 CDN：免上傳大檔案到 GitHub、手機秒載！ -->
-  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/701/main/result.css" />
+  <!-- 內海字體（NaikaiFont）非阻塞雲端分片載入：不卡首屏、不搶頻寬，讓地圖與遊戲圖片秒開！ -->
+  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/701/main/result.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fontsapi.zeoseven.com/701/main/result.css" /></noscript>
   <style>
     /* 內海字體官方 jsDelivr 精簡版（僅 2.1MB 繁中常用字，雙重備援不中斷） */
     @font-face {
@@ -30,8 +29,8 @@
     }
 
     :root {
-      --font: 'NaikaiFont', 'NaikaiFontLite', 'Huninn', 'LXGW WenKai TC', 'Zen Maru Gothic', 'Fredoka', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-      --font-display: 'NaikaiFont', 'NaikaiFontLite', 'Huninn', 'LXGW WenKai TC', 'Zen Maru Gothic', 'Fredoka', 'Noto Sans TC', sans-serif;
+      --font: 'NaikaiFont', 'NaikaiFontLite', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+      --font-display: 'NaikaiFont', 'NaikaiFontLite', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
       --paper: #FAF5E8;
       --surface: rgba(255, 253, 246, 0.94);
       --brick: #C76B5A;
@@ -2423,11 +2422,18 @@
       </div>
       <div id="ev-pane-map" style="display:none;">
         <div class="ev-map-wrap">
-          <img id="evMapImg" class="ev-map-img" alt="12/5 建功園遊會攤位小地圖" onclick="openPhotoLightbox(this.src, '🗺️ 12/5 建功 28 週年園遊會攤位小地圖')" />
-          <p id="evMapHint" style="font-size:11.5px; font-weight:800; color:var(--green-d); margin:7px 0 0;">🔍 點擊地圖可全畫面放大檢視各班攤位編號！</p>
+          <div id="evMapLoading" class="ev-map-loading">
+            ⏳ 正在載入園遊會攤位地圖⋯<br>
+            <span style="font-size:11px; font-weight:700;">若圖片較大或網路較慢請稍候幾秒</span>
+          </div>
+          <img id="evMapImg" class="ev-map-img" alt="12/5 建功園遊會攤位小地圖" decoding="async" fetchpriority="high" onclick="openPhotoLightbox(this.src, '🗺️ 12/5 建功 28 週年園遊會攤位小地圖')" />
+          <p id="evMapHint" style="display:none; font-size:11.5px; font-weight:800; color:var(--green-d); margin:7px 0 0;">🔍 點擊地圖可全畫面放大檢視各班攤位編號！</p>
           <div id="evMapFallback" class="ev-map-fb">
             🗺️ <b>尚未偵測到攤位地圖圖片</b><br>
-            請將你做好的園遊會攤位小地圖放進 <code>assets/</code> 資料夾並命名為 <code>map.png</code>（或 <code>map.jpg</code>），重新整理就會自動顯示在這裡喔！
+            請將園遊會攤位小地圖放進 <code>assets/</code> 資料夾並命名為 <code>map.png</code>（或 <code>map.jpg</code>），若剛上傳請點下方按鈕重試！
+            <div style="margin-top:10px;">
+              <button type="button" class="btn btn-outline btn-sm" style="width:auto; padding:6px 14px;" onclick="retryLoadEventMap(true)">🔄 重新載入地圖</button>
+            </div>
           </div>
         </div>
         <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="jumpToBoothVote()">📣 前往各班攤位應援＆查詢排名</button>
@@ -5236,6 +5242,32 @@
     }
 
     /* ===== 12/5 園遊會活動流程表＆攤位小地圖 ===== */
+    let evMapLoaded = false, evMapLoading = false, evMapTryIdx = 0;
+    const EV_MAP_CANDIDATES = [
+      CONFIG.MAP_PATH || './assets/map.png',
+      './assets/map.jpg',
+      './assets/map.jpeg',
+      './assets/map.webp',
+      './assets/map.PNG',
+      './assets/map.JPG'
+    ];
+    function showEventMapState(mode) {
+      const img = $('evMapImg'), hint = $('evMapHint'), fb = $('evMapFallback'), ld = $('evMapLoading');
+      if (ld) ld.style.display = mode === 'loading' ? 'block' : 'none';
+      if (img) img.style.display = mode === 'ready' ? 'block' : 'none';
+      if (hint) hint.style.display = mode === 'ready' ? 'block' : 'none';
+      if (fb) fb.style.display = mode === 'fallback' ? 'block' : 'none';
+    }
+    function retryLoadEventMap(bustCache) {
+      const img = $('evMapImg');
+      if (!img) return;
+      evMapLoaded = false;
+      evMapLoading = true;
+      evMapTryIdx = 0;
+      showEventMapState('loading');
+      const src = EV_MAP_CANDIDATES[0] + (bustCache ? (EV_MAP_CANDIDATES[0].includes('?') ? '&' : '?') + 'v=' + Date.now() : '');
+      img.src = src;
+    }
     function initEventGuide() {
       const box = $('ev-timeline-list');
       if (box && Array.isArray(CONFIG.EVENT_SCHEDULE)) {
@@ -5248,20 +5280,33 @@
             </div>
           </div>`).join('');
       }
-      const img = $('evMapImg'), hint = $('evMapHint'), fb = $('evMapFallback');
+      const img = $('evMapImg');
       if (!img) return;
-      img.onload = () => { img.style.display = 'block'; if (hint) hint.style.display = 'block'; if (fb) fb.style.display = 'none'; };
-      img.onerror = () => {
-        if (!img.dataset.triedJpg) {
-          img.dataset.triedJpg = '1';
-          img.src = './assets/map.jpg';
-        } else {
-          img.style.display = 'none';
-          if (hint) hint.style.display = 'none';
-          if (fb) fb.style.display = 'block';
+      img.onload = () => {
+        if (img.naturalWidth > 0) {
+          evMapLoaded = true;
+          evMapLoading = false;
+          showEventMapState('ready');
         }
       };
-      img.src = CONFIG.MAP_PATH || './assets/map.png';
+      img.onerror = () => {
+        evMapTryIdx++;
+        if (evMapTryIdx < EV_MAP_CANDIDATES.length) {
+          img.src = EV_MAP_CANDIDATES[evMapTryIdx];
+        } else {
+          evMapLoaded = false;
+          evMapLoading = false;
+          showEventMapState('fallback');
+        }
+      };
+      showEventMapState('loading');
+      evMapLoading = true;
+      img.src = EV_MAP_CANDIDATES[0];
+      if (img.complete && img.naturalWidth > 0) {
+        evMapLoaded = true;
+        evMapLoading = false;
+        showEventMapState('ready');
+      }
     }
     function openEventModal(tab) {
       $('eventModal').classList.add('open');
@@ -5277,6 +5322,16 @@
       if (tm) tm.classList.toggle('active', isMap);
       if (ps) ps.style.display = isMap ? 'none' : 'block';
       if (pm) pm.style.display = isMap ? 'block' : 'none';
+      if (isMap) {
+        const img = $('evMapImg');
+        if (img && img.complete && img.naturalWidth > 0) {
+          evMapLoaded = true;
+          evMapLoading = false;
+          showEventMapState('ready');
+        } else if (!evMapLoaded && !evMapLoading) {
+          retryLoadEventMap(true);
+        }
+      }
     }
 
     /* ===== 現場即時公告＆訊息中心（同步大螢幕公告＋未讀紅點數字） ===== */
@@ -5477,7 +5532,7 @@
 
     /* ===== 初始化 ===== */
     hydrateIcons(); loadDockImages(); SFX.updateBtnUI(); detectInAppBrowser();
-    loadState(); preloadAssets(); initEventGuide(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
+    loadState(); initEventGuide(); preloadAssets(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
     renderNoticeBadge(); renderMusicCheerPill(); renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
     bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
     setInterval(() => { if (!document.hidden) fetchCommunityData(false); }, 15000);
