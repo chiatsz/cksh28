@@ -333,11 +333,11 @@
     .pod-1 .pod-avatar { width: 54px; height: 54px; font-size: 28px; border-color: #FFFBEB; }
     .pod-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .pod-name {
-      font-size: clamp(13px, 1.08vw, 16px); font-weight: 900; color: var(--ink);
+      font-size: clamp(12px, 0.98vw, 14.5px); font-weight: 900; color: var(--ink);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .pod-role {
-      font-size: 10.5px; font-weight: 700; color: var(--muted);
+      font-size: 10px; font-weight: 700; color: var(--muted);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
     }
     .pod-score {
@@ -349,39 +349,39 @@
     .rank-list {
       flex: 1; min-height: 0;
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 6px;
+      grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 5px;
     }
     .rank-row {
-      display: flex; align-items: center; gap: 7px;
-      background: #FFFBF5; border: 1.5px solid #F1E2CE; border-radius: 13px;
-      padding: 4px 10px; min-height: 0; overflow: hidden;
+      display: flex; align-items: center; gap: 6px;
+      background: #FFFBF5; border: 1.5px solid #F1E2CE; border-radius: 12px;
+      padding: 2px 9px; min-height: 0; overflow: hidden;
       box-shadow: 0 2px 6px rgba(139, 69, 45, 0.05);
       animation: cardPop 0.4s var(--spring) backwards;
     }
     .rank-num {
-      width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0;
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
       background: linear-gradient(135deg, #F5EFE6, #EBDCC9); color: var(--ink);
       display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 900;
+      font-size: 11px; font-weight: 900;
     }
     .rank-ava {
-      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
-      background: #FFF3E0; border: 2px solid #fff; overflow: hidden;
-      display: flex; align-items: center; justify-content: center; font-size: 15px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: #FFF3E0; border: 1.5px solid #fff; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 13px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
     .rank-ava img { width: 100%; height: 100%; object-fit: cover; }
-    .rank-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+    .rank-info { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 5px; overflow: hidden; }
     .rank-name {
-      font-size: clamp(12.5px, 1.05vw, 15.5px); font-weight: 900; color: var(--ink);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+      font-size: clamp(11px, 0.88vw, 13.5px); font-weight: 900; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 0; line-height: 1.25;
     }
     .rank-role {
-      font-size: 10.5px; font-weight: 700; color: var(--muted);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15;
+      font-size: clamp(9px, 0.72vw, 10.5px); font-weight: 700; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 2; min-width: 0; line-height: 1.2;
     }
     .rank-score {
-      font-family: var(--font-display); font-size: clamp(13.5px, 1.15vw, 18px);
+      font-family: var(--font-display); font-size: clamp(12.5px, 1.05vw, 16px);
       font-weight: 900; color: var(--orange-d); flex-shrink: 0;
     }
 
@@ -553,31 +553,41 @@
 
     /* 右側：掃描 QR Code 玩遊戲專區 */
     .qr-zone-wrap {
-      display: flex; align-items: center; gap: 14px; height: 100%;
+      display: flex; align-items: center; gap: 12px; height: 100%;
     }
     .qr-zone-box {
-      flex-shrink: 0; background: #fff; border: 2.5px solid #2474B5; border-radius: 16px;
-      padding: 6px; text-align: center; cursor: pointer;
+      flex-shrink: 0; background: #fff; border: 2.5px solid #2474B5; border-radius: 15px;
+      padding: 5px; text-align: center; cursor: pointer;
       box-shadow: 0 6px 16px rgba(36, 116, 181, 0.16);
       transition: transform 0.18s var(--spring);
     }
     .qr-zone-box:hover { transform: scale(1.04); }
-    .qr-zone-img { width: clamp(82px, 8.2vh, 108px); height: clamp(82px, 8.2vh, 108px); display: block; border-radius: 8px; }
-    .qr-zone-cap { font-size: 10.5px; font-weight: 900; color: var(--blue-d); margin-top: 2px; }
-    .qr-zone-rules { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .qr-zone-img { width: clamp(78px, 8vh, 104px); height: clamp(78px, 8vh, 104px); display: block; border-radius: 8px; }
+    .qr-zone-cap { font-size: 10px; font-weight: 900; color: var(--blue-d); margin-top: 2px; }
+    .qr-zone-rules { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
     .qr-zone-title {
-      font-size: clamp(13.5px, 1.15vw, 17px); font-weight: 900; color: var(--blue-d);
-      display: flex; align-items: center; gap: 6px;
+      font-size: clamp(12.5px, 1.05vw, 15.5px); font-weight: 900; color: var(--blue-d);
+      display: flex; align-items: center; gap: 5px;
     }
-    .qr-rule-list { display: flex; flex-direction: column; gap: 4px; }
+    .qr-rule-list { display: flex; flex-direction: column; gap: 3px; }
     .qr-rule-item {
-      display: flex; align-items: center; gap: 7px;
-      font-size: clamp(11.5px, 0.94vw, 13.5px); font-weight: 700; color: var(--ink); line-height: 1.3;
+      display: flex; align-items: flex-start; gap: 6px;
+      font-size: clamp(10.5px, 0.84vw, 12.5px); font-weight: 700; color: var(--ink); line-height: 1.28;
     }
     .qr-step-pill {
-      flex-shrink: 0; font-size: 10.5px; font-weight: 900; color: #fff;
+      flex-shrink: 0; font-size: clamp(9.5px, 0.78vw, 11px); font-weight: 900; color: #fff;
       background: linear-gradient(135deg, #2474B5, #2E9375);
-      padding: 2px 8px; border-radius: 999px;
+      padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+    }
+    .qr-step-pill.gold {
+      background: linear-gradient(135deg, #F59B23, #E04F54);
+    }
+    .qr-cond-line {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;
+      font-size: clamp(10px, 0.8vw, 11.8px); font-weight: 900; color: #9A3412;
+    }
+    .qr-cond-chip {
+      background: #FEF3C7; border: 1px solid #F5B82E; border-radius: 999px; padding: 0 7px;
     }
     .fac-fill { height: 100%; border-radius: 99px; transition: width 0.55s var(--spring); }
 
@@ -777,7 +787,17 @@
           <div class="qr-rule-list">
             <div class="qr-rule-item"><span class="qr-step-pill">① 測驗＆狂飆</span><span>測校慶角色、挑戰「建功狂飆」衝上大螢幕排行榜！</span></div>
             <div class="qr-rule-item"><span class="qr-step-pill">② 應援＆拍立得</span><span>聽主題曲＆幫各班攤位應援，拍限定拍立得送祝福上牆！</span></div>
-            <div class="qr-rule-item"><span class="qr-step-pill">③ 集滿 4 章兌禮</span><span>集滿 4 個校慶印章解鎖雙面數位徽章，至服務台核銷領限量好禮！</span></div>
+            <div class="qr-rule-item"><span class="qr-step-pill">③ 集滿 4 章兌禮</span><span>集滿 4 個校慶印章解鎖雙面數位徽章，讓大家看到你今天在建功的運勢！</span></div>
+            <div class="qr-rule-item">
+              <span class="qr-step-pill gold">④ 完成任務轉好禮</span>
+              <div>
+                <div>只要達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物（限量 50 份）！</div>
+                <div class="qr-cond-line">
+                  <span class="qr-cond-chip">(1) 完成建功護照所有任務</span>
+                  <span class="qr-cond-chip">(2)「建功狂飆」分數達到 1200 分</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
