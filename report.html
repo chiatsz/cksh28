@@ -285,7 +285,7 @@
         <div class="tb-checks">
           <label><input type="checkbox" checked onchange="toggleSec('sec-kpi', this.checked)" /> 📊 總覽戰報</label>
           <label><input type="checkbox" checked onchange="toggleSec('sec-rank', this.checked)" /> ⚔️ 戰隊＆排行榜</label>
-          <label><input type="checkbox" checked onchange="toggleSec('sec-booth', this.checked)" /> 🎪 人氣攤位榜</label>
+          <label><input type="checkbox" checked onchange="toggleSec('sec-booth', this.checked)" /> 📣 班級攤位應援榜</label>
           <label><input type="checkbox" checked onchange="toggleSec('sec-hot', this.checked)" /> 🔥 人氣按讚 Top 10</label>
           <label><input type="checkbox" checked onchange="toggleSec('sec-photos', this.checked)" /> 📸 拍立得照片牆</label>
           <label><input type="checkbox" checked onchange="toggleSec('sec-allbless', this.checked)" /> 💌 全體祝福語錄</label>
@@ -325,7 +325,7 @@
           <div class="kpi-card pink"><div class="kpi-val" id="kpi-photos">0</div><div class="kpi-lbl">📸 拍立得合照數</div></div>
           <div class="kpi-card"><div class="kpi-val" id="kpi-likes">0</div><div class="kpi-lbl">❤️ 祝福累計按讚</div></div>
           <div class="kpi-card blue"><div class="kpi-val" id="kpi-players">0</div><div class="kpi-lbl">🏃 狂飆挑戰人次</div></div>
-          <div class="kpi-card"><div class="kpi-val" id="kpi-votes">0</div><div class="kpi-lbl">🎪 攤位票選總票</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="kpi-votes">0</div><div class="kpi-lbl">📣 攤位＋歌曲應援</div></div>
           <div class="kpi-card green"><div class="kpi-val" id="kpi-redeemed">0</div><div class="kpi-lbl">🎁 紀念品已兌換</div></div>
         </div>
       </section>
@@ -351,14 +351,14 @@
         </div>
       </section>
 
-      <!-- 3. 12/5 園遊會人氣攤位最終榜 -->
+      <!-- 3. 12/5 園遊會各班攤位應援最終榜 -->
       <section class="sec-block" id="sec-booth">
         <div class="sec-head">
-          <h2 class="sec-title">🎪 12/5 園遊會最夯人氣攤位榜</h2>
-          <span class="sec-sub" id="boothSummarySub">共 0 個參賽攤位</span>
+          <h2 class="sec-title">📣 12/5 園遊會各班攤位應援榜</h2>
+          <span class="sec-sub" id="boothSummarySub">共 0 個參賽班級攤位</span>
         </div>
         <table class="data-table">
-          <thead><tr><th>名次</th><th>編號</th><th>班級／主辦</th><th>攤位名稱</th><th>分類／位置</th><th class="num-col">得票數</th></tr></thead>
+          <thead><tr><th>名次</th><th>班級</th><th>攤位名稱</th><th class="num-col">應援次數</th></tr></thead>
           <tbody id="boothReportBody"></tbody>
         </table>
       </section>
@@ -463,13 +463,15 @@
       const now = new Date(), pad = n => String(n).padStart(2, '0');
       $('exportTimestamp').textContent = `彙整時間：${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 
+      const totalMusicC = Math.max(0, Math.floor(Number(s.totalMusicCheers ?? reportData.musicCheers ?? 0)));
+      const totalBoothC = Math.max(0, Math.floor(Number(s.totalBoothVotes || 0)));
       $('kpi-bless').textContent = s.totalBlessings || 0;
       $('kpi-photos').textContent = s.totalPhotos || 0;
       $('kpi-likes').textContent = s.totalLikes || 0;
       $('kpi-players').textContent = s.totalPlayers || 0;
-      $('kpi-votes').textContent = s.totalBoothVotes || 0;
+      $('kpi-votes').textContent = totalBoothC + totalMusicC;
       $('kpi-redeemed').textContent = s.totalRedeemed || 0;
-      $('stockSubLbl').textContent = `服務台紀念品：已發放 ${s.totalRedeemed || 0} 份 ／ 總庫存 ${s.stockTotal || 300} 份（剩餘 ${s.remainingStock ?? 0} 份）`;
+      $('stockSubLbl').textContent = `🎵 歌曲應援 ${totalMusicC} 次｜📣 攤位應援 ${totalBoothC} 次｜🎁 紀念品已發 ${s.totalRedeemed || 0} / ${s.stockTotal || 300} 份`;
 
       // 四戰隊
       const groups = Array.isArray(reportData.groups) ? reportData.groups : [];
@@ -497,18 +499,16 @@
           <td class="num-col">${Math.floor(Number(r.score) || 0)} 分</td>
         </tr>`).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--muted);">尚無狂飆紀錄</td></tr>';
 
-      // 人氣攤位榜
+      // 各班攤位應援榜
       const booths = Array.isArray(reportData.booths) ? reportData.booths : [];
-      $('boothSummarySub').textContent = `共 ${booths.length} 個參與攤位，總計 ${s.totalBoothVotes || 0} 票`;
+      $('boothSummarySub').textContent = `共 ${booths.length} 個班級攤位，累計 ${totalBoothC} 次攤位應援｜🎵 歌曲應援 ${totalMusicC} 次`;
       $('boothReportBody').innerHTML = booths.length ? booths.map((b, i) => `
         <tr>
           <td>${i < 3 && (Number(b.votes) || 0) > 0 ? medals[i] : '#' + (i + 1)}</td>
-          <td>${escapeHtml(b.id)}</td>
-          <td>${escapeHtml(b.host)}</td>
-          <td><b>${escapeHtml(b.name)}</b></td>
-          <td>${escapeHtml([b.category, b.loc].filter(Boolean).join('｜'))}</td>
-          <td class="num-col">${Math.floor(Number(b.votes) || 0)} 票</td>
-        </tr>`).join('') : '<tr><td colspan="6" style="text-align:center; color:var(--muted);">尚無園遊會攤位資料</td></tr>';
+          <td><b>${escapeHtml(b.host || b.id)}</b></td>
+          <td>${escapeHtml(b.name)}</td>
+          <td class="num-col">${Math.floor(Number(b.votes) || 0)} 次</td>
+        </tr>`).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--muted);">尚無園遊會攤位資料</td></tr>';
 
       // 人氣按讚 Top 10
       const allBless = Array.isArray(reportData.blessings) ? reportData.blessings : [];

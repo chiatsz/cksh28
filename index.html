@@ -688,7 +688,7 @@
       padding: 8px 10px; text-align: left;
     }
     .sticker-head {
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
       font-size: 11.5px; font-weight: 900; color: var(--ink); margin-bottom: 6px;
     }
     .sticker-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
@@ -699,6 +699,19 @@
       box-shadow: 0 2px 6px rgba(139, 69, 45, 0.08);
     }
     .sticker-btn:active { transform: scale(0.88); }
+    .selected-sticker-bar {
+      display: none; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-top: 8px; padding: 7px 9px; border-radius: 12px;
+      background: linear-gradient(135deg, #EEF6FF, #FFF4E6);
+      border: 1.5px dashed var(--blue); font-size: 11.5px; font-weight: 800; color: var(--ink);
+    }
+    .selected-sticker-bar.show { display: flex; }
+    .selected-sticker-bar input[type="range"] { flex: 1; min-width: 84px; accent-color: var(--blue); cursor: pointer; }
+    .st-del-pill {
+      border: none; background: #EF4444; color: #fff; border-radius: 999px;
+      padding: 4px 9px; font-size: 11px; font-weight: 900; cursor: pointer;
+    }
+    .st-del-pill:active { transform: scale(0.92); }
 
     /* 第六頁：四大戰隊對決榜 */
     .faction-board {
@@ -753,10 +766,18 @@
       padding: 26px 14px; font-size: 12.5px; color: var(--muted); line-height: 1.7; display: none;
     }
 
-    /* ---------- 拍立得一鍵氣氛濾鏡 ---------- */
+    /* ---------- 拍立得一鍵氣氛濾鏡（含清楚的相框／濾鏡分類標示） ---------- */
+    .filter-box {
+      margin: 0 auto 10px; max-width: 306px;
+      background: #FFF7FA; border: 1.5px solid #F7D4E4; border-radius: 15px;
+      padding: 7px 9px; text-align: left;
+    }
+    .filter-box-lbl {
+      font-size: 11.5px; font-weight: 900; color: #BE185D; margin-bottom: 5px;
+      display: flex; align-items: center; gap: 5px;
+    }
     .filter-row {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
-      margin: 0 auto 10px; max-width: 306px;
     }
     .filter-pill {
       border: 1.5px solid #E5D4BE; background: #FFFDF9; color: var(--muted);
@@ -764,15 +785,29 @@
       cursor: pointer; text-align: center; transition: all 0.18s var(--spring);
     }
     .filter-pill.active {
-      border-color: var(--pink); background: #FFF0F6; color: #BE185D;
+      border-color: var(--pink); background: #FFE4F0; color: #BE185D;
       box-shadow: 0 4px 10px rgba(236, 92, 138, 0.18);
     }
+    .cam-opt-row {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 6px 8px; margin-bottom: 7px;
+    }
+    .cam-opt-tag {
+      flex-shrink: 0; font-size: 11px; font-weight: 900; padding: 4px 8px;
+      border-radius: 999px; white-space: nowrap;
+    }
+    .cam-opt-tag.frame { background: rgba(46, 147, 117, 0.28); color: #6EE7B7; border: 1px solid rgba(110, 231, 183, 0.45); }
+    .cam-opt-tag.filter { background: rgba(236, 92, 138, 0.28); color: #FBCFE8; border: 1px solid rgba(251, 207, 232, 0.45); }
+    .cam-frame-pills {
+      display: flex; gap: 5px; flex-wrap: wrap; align-items: center; flex: 1; padding: 0; justify-content: flex-start;
+    }
     .cam-filter-pills {
-      display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; margin: 0 0 8px;
+      display: flex; gap: 5px; flex-wrap: wrap; align-items: center; flex: 1; margin: 0; justify-content: flex-start;
     }
     .cam-filpill {
       border: 1.5px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08);
-      color: #E2E8F0; border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+      color: #E2E8F0; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
     .cam-filpill.active { background: var(--pink); border-color: #FBCFE8; color: #fff; }
 
@@ -855,12 +890,9 @@
     @keyframes shutterFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
 
     /* 相機內即時相框與祝福對話框輸入區 */
-    .cam-frame-pills {
-      display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 8px; justify-content: center; flex-wrap: wrap;
-    }
     .cam-fpill {
       border: 1.5px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
-      color: #E2E8F0; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+      color: #E2E8F0; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
     .cam-fpill.active { background: var(--green); border-color: #6EE7B7; color: #fff; }
 
@@ -1084,7 +1116,82 @@
     .booth-bar-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
     .booth-bar-track { flex: 1; height: 7px; border-radius: 99px; background: #EFE5D8; overflow: hidden; }
     .booth-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #F59B23, #EC5C8A); transition: width 0.35s ease; }
-    .booth-votes-lbl { font-size: 11.5px; font-weight: 900; color: var(--brick-d); min-width: 44px; text-align: right; }
+    .booth-votes-lbl { font-size: 11.5px; font-weight: 900; color: var(--brick-d); min-width: 56px; text-align: right; }
+    .booth-class-tag {
+      font-size: 11.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      background: linear-gradient(135deg, #2474B5, #1B6099); color: #fff; flex-shrink: 0;
+    }
+    .booth-search-input {
+      width: 100%; padding: 8px 12px; border-radius: 13px; margin-bottom: 9px;
+      border: 1.5px solid #E4D4C0; background: #FFFDF9; font-size: 13px; font-weight: 700;
+      color: var(--ink); outline: none;
+    }
+    .booth-search-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(245, 155, 35, 0.14); }
+    .music-total-cheer-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #FFF0F6, #FFE4EC);
+      border: 1.5px solid #F7B4CC; color: #BE185D;
+      border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 900;
+      margin: 0 auto 10px;
+    }
+    /* 全螢幕滿版應援特效（歌曲應援＋各班攤位應援共用） */
+    .cheer-burst-overlay {
+      position: fixed; inset: 0; z-index: 2600; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; visibility: hidden; transition: opacity 0.18s ease;
+      overflow: hidden;
+    }
+    .cheer-burst-overlay.show { opacity: 1; visibility: visible; }
+    .cheer-burst-overlay.music {
+      background: radial-gradient(circle at center, rgba(255, 240, 248, 0.86) 0%, rgba(236, 92, 138, 0.42) 55%, rgba(245, 155, 35, 0.28) 100%);
+    }
+    .cheer-burst-overlay.booth {
+      background: radial-gradient(circle at center, rgba(255, 250, 235, 0.88) 0%, rgba(245, 155, 35, 0.44) 55%, rgba(224, 79, 84, 0.30) 100%);
+    }
+    .cheer-burst-card {
+      position: relative; z-index: 3; text-align: center;
+      padding: 24px 28px; border-radius: 32px; max-width: 88vw;
+      background: rgba(255, 253, 249, 0.96);
+      border: 4px solid #F59B23;
+      box-shadow: 0 24px 60px rgba(154, 52, 18, 0.32), 0 0 0 10px rgba(255, 255, 255, 0.42);
+      transform: scale(0.65); opacity: 0;
+    }
+    .cheer-burst-overlay.music .cheer-burst-card { border-color: #EC5C8A; box-shadow: 0 24px 60px rgba(190, 24, 93, 0.34), 0 0 0 10px rgba(255, 255, 255, 0.45); }
+    .cheer-burst-overlay.show .cheer-burst-card { animation: cheerPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes cheerPop {
+      0% { transform: scale(0.45) rotate(-6deg); opacity: 0; }
+      22% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+      38% { transform: scale(0.98) rotate(0deg); opacity: 1; }
+      82% { transform: scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: scale(1.08); opacity: 0; }
+    }
+    .cheer-burst-ico {
+      font-size: clamp(64px, 18vw, 96px); line-height: 1.05;
+      filter: drop-shadow(0 8px 16px rgba(201, 78, 61, 0.25));
+      animation: cheerBounce 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes cheerBounce { from { transform: scale(0.94) rotate(-5deg); } to { transform: scale(1.1) rotate(5deg); } }
+    .cheer-burst-title {
+      margin-top: 6px; font-size: clamp(20px, 5.5vw, 27px); font-weight: 900; color: var(--brick-d);
+      line-height: 1.25;
+    }
+    .cheer-burst-overlay.music .cheer-burst-title { color: #BE185D; }
+    .cheer-burst-sub {
+      margin-top: 6px; display: inline-block; padding: 4px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, #F59B23, #E04F54); color: #fff;
+      font-size: 13.5px; font-weight: 900; letter-spacing: 0.4px;
+    }
+    .cheer-burst-overlay.music .cheer-burst-sub { background: linear-gradient(135deg, #EC5C8A, #F59B23); }
+    .cheer-particle {
+      position: absolute; left: 50%; top: 50%; z-index: 2;
+      font-size: var(--sz, 34px); line-height: 1;
+      animation: cheerFly var(--dur, 0.95s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes cheerFly {
+      0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
     /* 服務台核銷彈窗雲端狀態箱 */
     .redeem-cloud-info {
       background: #F4F9F6; border: 1.5px solid #BCE3D3; border-radius: 13px;
@@ -1199,22 +1306,72 @@
     .audio-time { font-size: 11px; font-weight: 800; color: var(--red-d); font-variant-numeric: tabular-nums; min-width: 34px; }
     .audio-range { flex: 1; accent-color: var(--red); cursor: pointer; height: 5px; }
 
-    /* ---------- 第四關：拍立得縮放與拖曳微調 ---------- */
+    /* ---------- 第四關：拍立得雙擊裁切＋貼圖虛線選取框 ---------- */
     .polaroid-drag-wrap {
       position: relative; display: inline-block; width: 100%; max-width: 306px;
-      touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+      touch-action: none; cursor: default; user-select: none; -webkit-user-select: none;
+      border-radius: 16px;
     }
-    .polaroid-drag-wrap:active { cursor: grabbing; }
+    .polaroid-drag-wrap img { display: block; }
+    .polaroid-drag-wrap.editing-photo {
+      cursor: grab;
+      outline: 3px dashed var(--orange);
+      outline-offset: 4px;
+      box-shadow: 0 0 0 6px rgba(245, 155, 35, 0.16);
+    }
+    .polaroid-drag-wrap.editing-photo:active { cursor: grabbing; }
+    .crop-mode-badge {
+      display: none; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      background: rgba(245, 155, 35, 0.94); color: #fff; font-size: 11px; font-weight: 900;
+      padding: 4px 11px; border-radius: 999px; white-space: nowrap; z-index: 6;
+      box-shadow: 0 4px 12px rgba(154, 74, 10, 0.35); pointer-events: none;
+    }
+    .polaroid-drag-wrap.editing-photo .crop-mode-badge { display: inline-block; }
+
+    /* 貼圖點選虛線選取框（僅在預覽疊層顯示，下載圖片時完全乾淨不入圖） */
+    .sticker-overlay {
+      position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: visible;
+    }
+    .sticker-sel-box {
+      position: absolute; pointer-events: auto;
+      border: 2.2px dashed #2474B5;
+      background: rgba(36, 116, 181, 0.08);
+      border-radius: 12px;
+      box-shadow: 0 0 0 1.5px rgba(255,255,255,0.85);
+      cursor: move; touch-action: none;
+    }
+    .st-handle {
+      position: absolute; width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900; color: #fff; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.30); touch-action: none;
+      line-height: 1; padding: 0;
+    }
+    .st-handle:active { transform: scale(0.9); }
+    .st-handle-del { top: -13px; right: -13px; background: #EF4444; }
+    .st-handle-resize { bottom: -13px; right: -13px; background: #2474B5; cursor: nwse-resize; }
+
+    .photo-lock-bar {
+      margin: 10px auto 10px; max-width: 306px;
+      background: #F6F4F0; border: 1.5px dashed #D6C7B5; border-radius: 14px;
+      padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11.5px; font-weight: 800; color: var(--muted); text-align: left;
+    }
     .polaroid-adjust-bar {
-      margin: 10px auto 12px; max-width: 306px;
-      background: #FFF8EE; border: 1.5px solid #EBDAC5; border-radius: 15px;
-      padding: 8px 11px; display: flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 800; color: var(--ink);
+      margin: 10px auto 10px; max-width: 306px;
+      background: #FFF7E6; border: 1.5px solid #F3BE68; border-radius: 15px;
+      padding: 8px 10px; display: none; align-items: center; gap: 7px; flex-wrap: wrap;
+      font-size: 12px; font-weight: 800; color: #8A3D08;
     }
-    .polaroid-adjust-bar input[type="range"] { flex: 1; accent-color: var(--green); cursor: pointer; }
+    .polaroid-adjust-bar.show { display: flex; }
+    .polaroid-adjust-bar input[type="range"] { flex: 1; min-width: 90px; accent-color: var(--orange); cursor: pointer; }
     .adjust-reset-btn {
       border: 1.5px solid #DFCEBC; background: #fff; color: var(--muted);
       border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .adjust-done-btn {
+      border: none; background: var(--green); color: #fff;
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 900; cursor: pointer;
     }
 
     /* ---------- 第五關：服務台現場兌獎核銷票券 ---------- */
@@ -1506,7 +1663,8 @@
       <div class="card">
         <span class="stage-tag" style="background: linear-gradient(135deg, #F57379, #CA3840);">STAGE 3｜音樂應援站</span>
         <h2 class="stage-title">聽見建功的聲音</h2>
-        <p class="stage-desc">聆聽滿 <b>15 秒</b>或點擊愛心應援 <b>10 下</b>拿印章。</p>
+        <p class="stage-desc">聆聽滿 <b>15 秒</b>或點擊愛心應援 <b>10 下</b>拿印章，還能幫全校累積歌曲應援總數！</p>
+        <div style="text-align:center;"><span class="music-total-cheer-pill" id="music-total-cheer-pill">🎵 全校歌曲應援總數：0 次</span></div>
 
         <div class="vinyl-stage" id="vinyl-stage">
           <div class="vinyl-deck" id="vinyl-deck">
@@ -1520,7 +1678,7 @@
 
         <div class="btn-row" style="margin-top:0;">
           <button class="btn btn-red" id="play-btn" onclick="toggleAudio()">▶ 播放主題曲</button>
-          <button class="btn btn-orange" onclick="tapCheer(event)">❤️ 應援 (<span id="cheer-num">0</span>/10)</button>
+          <button class="btn btn-orange" onclick="tapCheer(event)">📣 應援打Call (<span id="cheer-num">0</span>/10)</button>
         </div>
 
         <div class="audio-scrubber hidden" id="audioScrubber">
@@ -1579,27 +1737,37 @@
         </div>
 
         <div class="polaroid-preview-box" id="polaroid-preview-box" style="margin-bottom:14px;">
-          <p style="font-size:12.5px; font-weight:800; color:var(--green-d); margin-bottom:7px;">✨ 先拖曳微調構圖、加上可愛貼紙，滿意後再往下送出祝福！</p>
+          <p style="font-size:12px; font-weight:800; color:var(--green-d); margin-bottom:7px;">✨ 點貼圖出現虛線框即可拖曳／縮放／刪除；雙擊照片兩下可裁切縮放！</p>
           <div class="polaroid-drag-wrap" id="polaroidDragWrap">
+            <span class="crop-mode-badge">✂️ 照片裁切中：拖曳移動・雙擊鎖定</span>
             <img id="polaroidImg" alt="建功28限定拍立得" draggable="false" />
+            <div class="sticker-overlay" id="stickerOverlay"></div>
           </div>
-          <div class="polaroid-adjust-bar">
+          <div class="photo-lock-bar" id="photoLockBar">
+            <span>🔒 照片已鎖定（雙擊照片兩下開始縮放／裁切）</span>
+            <button type="button" class="adjust-reset-btn" onclick="setPhotoEditMode(true)">✂️ 調整</button>
+          </div>
+          <div class="polaroid-adjust-bar" id="photoZoomBar">
             <span>🔍 縮放</span>
             <input type="range" id="photoZoomRange" min="1" max="2.2" step="0.05" value="1" oninput="onPhotoZoom(this.value)" />
             <button type="button" class="adjust-reset-btn" onclick="resetPhotoAdjust()">↺ 重置</button>
+            <button type="button" class="adjust-done-btn" onclick="setPhotoEditMode(false)">✅ 完成</button>
           </div>
-          <div class="filter-row" id="polaroidFilterRow">
-            <button type="button" class="filter-pill active" data-filter="none" onclick="selectPhotoFilter('none')">✨ 原圖</button>
-            <button type="button" class="filter-pill" data-filter="warm" onclick="selectPhotoFilter('warm')">☀️ 日系暖陽</button>
-            <button type="button" class="filter-pill" data-filter="vintage" onclick="selectPhotoFilter('vintage')">🎞️ 底片復古</button>
-            <button type="button" class="filter-pill" data-filter="pastel" onclick="selectPhotoFilter('pastel')">🌸 夢幻粉嫩</button>
+          <div class="filter-box">
+            <div class="filter-box-lbl">🎨 氣氛濾鏡</div>
+            <div class="filter-row" id="polaroidFilterRow">
+              <button type="button" class="filter-pill active" data-filter="none" onclick="selectPhotoFilter('none')">✨ 原圖</button>
+              <button type="button" class="filter-pill" data-filter="warm" onclick="selectPhotoFilter('warm')">☀️ 日系暖陽</button>
+              <button type="button" class="filter-pill" data-filter="vintage" onclick="selectPhotoFilter('vintage')">🎞️ 底片復古</button>
+              <button type="button" class="filter-pill" data-filter="pastel" onclick="selectPhotoFilter('pastel')">🌸 夢幻粉嫩</button>
+            </div>
           </div>
           <div class="sticker-box">
             <div class="sticker-head">
-              <span>✨ 點選加上可愛貼紙（可直接在圖上拖曳）</span>
-              <div style="display:flex; gap:4px;">
+              <span>🎀 可愛貼圖（點選可出現虛線框調整）</span>
+              <div style="display:flex; gap:4px; flex-shrink:0;">
                 <button type="button" class="adjust-reset-btn" onclick="undoPolaroidSticker()">↩️ 復原</button>
-                <button type="button" class="adjust-reset-btn" onclick="clearPolaroidStickers()">🗑️</button>
+                <button type="button" class="adjust-reset-btn" onclick="clearPolaroidStickers()">清空全部</button>
               </div>
             </div>
             <div class="sticker-row">
@@ -1611,6 +1779,11 @@
               <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🧋')">🧋</button>
               <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🍃')">🍃</button>
               <button type="button" class="sticker-btn" onclick="addPolaroidSticker('✨')">✨</button>
+            </div>
+            <div class="selected-sticker-bar" id="selectedStickerBar">
+              <span id="selectedStickerLbl">已選貼圖</span>
+              <input type="range" id="stickerScaleRange" min="0.5" max="2.2" step="0.05" value="1" oninput="onSelectedStickerScale(this.value)" title="調整選取貼圖大小" />
+              <button type="button" class="st-del-pill" onclick="deleteSelectedSticker()">🗑️ 刪除此貼圖</button>
             </div>
           </div>
           <div class="btn-row">
@@ -1757,7 +1930,7 @@
         <div class="comm-tabs three-col" role="tablist">
           <button type="button" class="comm-tab active" id="comm-tab-rank" role="tab" onclick="switchCommTab('rank')">🏆 狂飆榜</button>
           <button type="button" class="comm-tab" id="comm-tab-bless" role="tab" onclick="switchCommTab('bless')">💌 祝福牆</button>
-          <button type="button" class="comm-tab" id="comm-tab-booth" role="tab" onclick="switchCommTab('booth')">🎪 人氣攤位</button>
+          <button type="button" class="comm-tab" id="comm-tab-booth" role="tab" onclick="switchCommTab('booth')">📣 攤位應援</button>
         </div>
 
         <div class="comm-toolbar">
@@ -1784,16 +1957,10 @@
 
         <div id="comm-pane-booth" style="display:none;">
           <div class="booth-quota-bar">
-            <span>🗳️ 12/5 園遊會人氣攤位票選</span>
-            <span id="booth-quota-lbl">已投 0 / 3 票</span>
+            <span>📣 12/5 各班攤位應援排行榜</span>
+            <span id="booth-quota-lbl">累計 0 次應援</span>
           </div>
-          <div class="booth-cat-pills" id="booth-cat-pills">
-            <button type="button" class="booth-cat-pill active" data-bcat="全部" onclick="setBoothCatFilter('全部')">🌟 全部</button>
-            <button type="button" class="booth-cat-pill" data-bcat="美食" onclick="setBoothCatFilter('美食')">🍔 美食</button>
-            <button type="button" class="booth-cat-pill" data-bcat="飲品" onclick="setBoothCatFilter('飲品')">🧋 飲品</button>
-            <button type="button" class="booth-cat-pill" data-bcat="遊戲" onclick="setBoothCatFilter('遊戲')">🎯 遊戲</button>
-            <button type="button" class="booth-cat-pill" data-bcat="其他" onclick="setBoothCatFilter('其他')">✨ 其他</button>
-          </div>
+          <input type="text" id="boothSearchInput" class="booth-search-input" placeholder="🔍 輸入班級或攤位名稱查詢應援（例：高二1）" oninput="onBoothSearch(this.value)" />
           <div class="booth-list" id="comm-booth-list"></div>
           <button type="button" class="btn btn-outline" style="margin-top:11px;" onclick="openEventModal('map')">🗺️ 查看 12/5 園遊會攤位小地圖</button>
         </div>
@@ -1825,18 +1992,24 @@
         <div id="camFlash" class="cam-flash"></div>
       </div>
 
-      <div class="cam-frame-pills" id="camFramePills">
-        <button class="cam-fpill active" data-cam-frame="frame_1" onclick="selectFrame('frame_1')">🔥 熱血</button>
-        <button class="cam-fpill" data-cam-frame="frame_2" onclick="selectFrame('frame_2')">🧋 吃貨</button>
-        <button class="cam-fpill" data-cam-frame="frame_3" onclick="selectFrame('frame_3')">🍃 九降風</button>
-        <button class="cam-fpill" data-cam-frame="frame_vip" id="camVipPill" onclick="selectFrame('frame_vip')">🔒 VIP</button>
+      <div class="cam-opt-row">
+        <span class="cam-opt-tag frame">🖼️ 相框</span>
+        <div class="cam-frame-pills" id="camFramePills">
+          <button type="button" class="cam-fpill active" data-cam-frame="frame_1" onclick="selectFrame('frame_1')">🔥 熱血</button>
+          <button type="button" class="cam-fpill" data-cam-frame="frame_2" onclick="selectFrame('frame_2')">🧋 吃貨</button>
+          <button type="button" class="cam-fpill" data-cam-frame="frame_3" onclick="selectFrame('frame_3')">🍃 九降風</button>
+          <button type="button" class="cam-fpill" data-cam-frame="frame_vip" id="camVipPill" onclick="selectFrame('frame_vip')">🔒 VIP</button>
+        </div>
       </div>
 
-      <div class="cam-filter-pills" id="camFilterPills">
-        <button type="button" class="cam-filpill active" data-cam-filter="none" onclick="selectPhotoFilter('none')">✨ 原圖</button>
-        <button type="button" class="cam-filpill" data-cam-filter="warm" onclick="selectPhotoFilter('warm')">☀️ 暖陽</button>
-        <button type="button" class="cam-filpill" data-cam-filter="vintage" onclick="selectPhotoFilter('vintage')">🎞️ 復古</button>
-        <button type="button" class="cam-filpill" data-cam-filter="pastel" onclick="selectPhotoFilter('pastel')">🌸 粉嫩</button>
+      <div class="cam-opt-row">
+        <span class="cam-opt-tag filter">🎨 濾鏡</span>
+        <div class="cam-filter-pills" id="camFilterPills">
+          <button type="button" class="cam-filpill active" data-cam-filter="none" onclick="selectPhotoFilter('none')">✨ 原圖</button>
+          <button type="button" class="cam-filpill" data-cam-filter="warm" onclick="selectPhotoFilter('warm')">☀️ 暖陽</button>
+          <button type="button" class="cam-filpill" data-cam-filter="vintage" onclick="selectPhotoFilter('vintage')">🎞️ 復古</button>
+          <button type="button" class="cam-filpill" data-cam-filter="pastel" onclick="selectPhotoFilter('pastel')">🌸 粉嫩</button>
+        </div>
       </div>
 
       <!-- 相機內即時寫祝福對話框 -->
@@ -1933,7 +2106,7 @@
             請將你做好的園遊會攤位小地圖放進 <code>assets/</code> 資料夾並命名為 <code>map.png</code>（或 <code>map.jpg</code>），重新整理就會自動顯示在這裡喔！
           </div>
         </div>
-        <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="jumpToBoothVote()">🏆 前往幫最愛的園遊會攤位投票</button>
+        <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="jumpToBoothVote()">📣 前往各班攤位應援＆查詢排名</button>
       </div>
     </div>
   </div>
@@ -1943,6 +2116,9 @@
     <img id="photoLightboxImg" alt="放大檢視拍立得祝福" />
     <div class="photo-lightbox-cap" id="photoLightboxCap">點擊任意處關閉</div>
   </div>
+
+  <!-- 全螢幕滿版應援特效層（歌曲應援＋各班攤位應援共用） -->
+  <div class="cheer-burst-overlay" id="cheerBurstOverlay" aria-hidden="true"></div>
 
   <canvas id="exportCanvas" style="display:none;"></canvas>
   <div class="toast" id="toast"></div>
@@ -3059,14 +3235,73 @@
         clearInterval(listenTimer); clearInterval(noteTimer);
       }
     }
+    /* ===== 全螢幕滿版應援特效（歌曲應援＋各班攤位應援共用） ===== */
+    let cheerOverlayTimer = null;
+    let remoteMusicCheers = 0, pendingMusicCheers = 0, musicCheerFlushTimer = null;
+
+    function renderMusicCheerPill() {
+      const el = $('music-total-cheer-pill');
+      if (el) el.textContent = `🎵 全校歌曲應援總數：${Math.max(0, Math.floor(remoteMusicCheers))} 次`;
+    }
+    function flushMusicCheers() {
+      if (musicCheerFlushTimer) { clearTimeout(musicCheerFlushTimer); musicCheerFlushTimer = null; }
+      const delta = pendingMusicCheers;
+      if (delta <= 0) return;
+      pendingMusicCheers = 0;
+      if (CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('script.google.com') !== -1) {
+        fetch(CONFIG.GAS_URL, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'cheer_music', delta: Math.min(20, delta) })
+        }).catch(() => {});
+      }
+    }
+    function showFullCheerEffect(mode, iconText, titleText, subText) {
+      const ov = $('cheerBurstOverlay');
+      if (!ov) return;
+      const pool = mode === 'music'
+        ? ['🎵', '🎶', '💖', '✨', '🎤', '📣', '🌟', '🎉', '🔥', '❤️']
+        : ['📣', '🔥', '🎉', '❤️', '✨', '🎊', '👏', '⭐', '🌟', '🧡'];
+      let particles = '';
+      for (let i = 0; i < 22; i++) {
+        const ang = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.25;
+        const dist = 34 + Math.random() * 24;
+        const tx = (Math.cos(ang) * dist).toFixed(1) + 'vw';
+        const ty = (Math.sin(ang) * dist).toFixed(1) + 'vh';
+        const rot = Math.round((Math.random() - 0.5) * 90) + 'deg';
+        const sz = Math.round(24 + Math.random() * 22) + 'px';
+        const dur = (0.72 + Math.random() * 0.32).toFixed(2) + 's';
+        particles += `<span class="cheer-particle" style="--tx:${tx};--ty:${ty};--rot:${rot};--sz:${sz};--dur:${dur};">${pool[i % pool.length]}</span>`;
+      }
+      ov.className = 'cheer-burst-overlay ' + (mode === 'music' ? 'music' : 'booth');
+      ov.innerHTML = particles + `
+        <div class="cheer-burst-card">
+          <div class="cheer-burst-ico">${iconText}</div>
+          <div class="cheer-burst-title">${escapeHtml(titleText)}</div>
+          <div class="cheer-burst-sub">${escapeHtml(subText)}</div>
+        </div>`;
+      void ov.offsetWidth;
+      ov.classList.add('show');
+      clearTimeout(cheerOverlayTimer);
+      cheerOverlayTimer = setTimeout(() => { ov.classList.remove('show'); }, 960);
+    }
+
     function tapCheer(e) {
-      cheerCount++; $('cheer-num').textContent = Math.min(10, cheerCount);
+      cheerCount++;
+      remoteMusicCheers++;
+      pendingMusicCheers++;
+      $('cheer-num').textContent = Math.min(10, cheerCount);
+      renderMusicCheerPill();
       SFX.pop();
-      const h = document.createElement('div'); h.className = 'float-heart';
-      h.textContent = pick(['❤️', '🧡', '✨', '🎶', '🎉']);
-      h.style.left = (e.clientX || window.innerWidth / 2) + 'px'; h.style.top = (e.clientY || window.innerHeight / 2) + 'px';
-      document.body.appendChild(h); setTimeout(() => h.remove(), 1050);
+      const progTxt = cheerCount <= 10
+        ? `🎵 主題曲應援 +1！（任務進度 ${cheerCount} / 10）`
+        : `🔥 熱血打 Call +1！（全校累計 ${remoteMusicCheers} 次）`;
+      showFullCheerEffect('music', pick(['🎵💖📣', '🎶🔥✨', '🎤🎉❤️']), '建功 28 校慶主題曲 應援！', progTxt);
       updateMusicProgress();
+      if (pendingMusicCheers >= 10 || cheerCount === 10) flushMusicCheers();
+      else {
+        clearTimeout(musicCheerFlushTimer);
+        musicCheerFlushTimer = setTimeout(flushMusicCheers, 1100);
+      }
     }
     function updateMusicProgress() {
       $('music-bar').style.width = Math.min(100, Math.max((listenedSec / 15) * 100, (cheerCount / 10) * 100)) + '%';
@@ -3074,10 +3309,12 @@
       if (listenedSec >= 15 || cheerCount >= 10) unlockStamp(2, '校慶主題曲應援');
     }
 
-    /* ===== 第四關：拍立得與即時相機（含祝福對話框即時預覽＋照片縮放拖曳＋可愛貼紙＋一鍵分享） ===== */
+    /* ===== 第四關：拍立得與即時相機（雙擊裁切鎖定＋貼圖虛線選取／縮放／單一刪除＋氣氛濾鏡） ===== */
     let uploadedImg = null, selectedFrame = 'frame_1', mediaStream = null, camFacing = 'user';
     let photoZoom = 1, photoOffX = 0, photoOffY = 0;
+    let photoEditMode = false;
     let polaroidStickers = [];
+    let selectedStickerIdx = -1;
     const PHOTO_FILTERS = {
       none: 'none',
       warm: 'brightness(1.07) contrast(1.03) saturate(1.18) sepia(0.14)',
@@ -3095,80 +3332,221 @@
       SFX.pop();
       if (uploadedImg) liveUpdatePreview(true);
     }
+    function setPhotoEditMode(on, silent) {
+      photoEditMode = !!on;
+      if (photoEditMode) selectedStickerIdx = -1;
+      const wrap = $('polaroidDragWrap');
+      const lockBar = $('photoLockBar');
+      const zoomBar = $('photoZoomBar');
+      if (wrap) wrap.classList.toggle('editing-photo', photoEditMode);
+      if (lockBar) lockBar.style.display = photoEditMode ? 'none' : 'flex';
+      if (zoomBar) zoomBar.classList.toggle('show', photoEditMode);
+      renderStickerOverlay();
+      if (!silent) {
+        SFX.pop();
+        showToast(photoEditMode
+          ? '✂️ 已開啟照片裁切模式！可拖曳與縮放照片，雙擊或按「完成」鎖定'
+          : '🔒 照片已鎖定！現在拖曳貼圖不會再誤動照片囉');
+      }
+    }
     function resetPhotoAdjust(silent) {
       photoZoom = 1; photoOffX = 0; photoOffY = 0;
       const zr = $('photoZoomRange'); if (zr) zr.value = '1';
+      if (silent) setPhotoEditMode(false, true);
       if (!silent && uploadedImg) liveUpdatePreview();
     }
     function onPhotoZoom(val) {
       photoZoom = Math.max(1, Math.min(2.2, parseFloat(val) || 1));
       if (uploadedImg) liveUpdatePreview();
     }
+    function getStickerBaseBox(st) {
+      return st && st.label === '28TH' ? { w: 138, h: 70 } : { w: 92, h: 92 };
+    }
+    function updateStickerSelBoxStyle() {
+      const box = $('stickerSelBox');
+      if (!box || selectedStickerIdx < 0 || selectedStickerIdx >= polaroidStickers.length) return;
+      const st = polaroidStickers[selectedStickerIdx];
+      const sc = st.scale || 1;
+      const base = getStickerBaseBox(st);
+      box.style.left = (st.x / 720 * 100) + '%';
+      box.style.top = (st.y / 960 * 100) + '%';
+      box.style.width = (base.w * sc / 720 * 100) + '%';
+      box.style.height = (base.h * sc / 960 * 100) + '%';
+      box.style.transform = `translate(-50%, -50%) rotate(${st.rot || 0}rad)`;
+    }
+    function renderStickerOverlay() {
+      const ov = $('stickerOverlay'), bar = $('selectedStickerBar');
+      if (!ov) return;
+      if (selectedStickerIdx < 0 || selectedStickerIdx >= polaroidStickers.length) {
+        ov.innerHTML = '';
+        if (bar) bar.classList.remove('show');
+        return;
+      }
+      const st = polaroidStickers[selectedStickerIdx];
+      const sc = st.scale || 1;
+      const base = getStickerBaseBox(st);
+      ov.innerHTML = `
+        <div class="sticker-sel-box" id="stickerSelBox" style="left:${st.x / 720 * 100}%; top:${st.y / 960 * 100}%; width:${base.w * sc / 720 * 100}%; height:${base.h * sc / 960 * 100}%; transform:translate(-50%,-50%) rotate(${st.rot || 0}rad);">
+          <button type="button" class="st-handle st-handle-del" id="stHandleDel" title="刪除此貼圖" aria-label="刪除此貼圖">✕</button>
+          <div class="st-handle st-handle-resize" id="stHandleResize" title="拖曳縮放貼圖">⤡</div>
+        </div>`;
+      if (bar) {
+        bar.classList.add('show');
+        const lbl = $('selectedStickerLbl'), rng = $('stickerScaleRange');
+        if (lbl) lbl.textContent = `已選 ${st.label}`;
+        if (rng) rng.value = String(sc);
+      }
+    }
     function addPolaroidSticker(label) {
       if (polaroidStickers.length >= 6) { showToast('最多可貼 6 張可愛貼紙喔！'); return; }
+      setPhotoEditMode(false, true);
       const n = polaroidStickers.length;
       const presets = [[585, 130, 0.12], [135, 145, -0.14], [595, 620, -0.10], [130, 620, 0.12], [360, 120, 0.05], [470, 210, -0.08]];
       const [x, y, rot] = presets[n % presets.length];
-      polaroidStickers.push({ label, x, y, rot });
+      polaroidStickers.push({ label, x, y, rot, scale: 1 });
+      selectedStickerIdx = polaroidStickers.length - 1;
       SFX.pop();
       liveUpdatePreview(true);
-      showToast(`✨ 已貼上 ${label}！可直接拖曳移動位置`);
+      showToast(`✨ 已貼上 ${label}！拖曳虛線框移動、拉右下角縮放、點 ✕ 可單獨刪除`);
+    }
+    function onSelectedStickerScale(val) {
+      if (selectedStickerIdx < 0 || selectedStickerIdx >= polaroidStickers.length) return;
+      polaroidStickers[selectedStickerIdx].scale = Math.max(0.5, Math.min(2.2, parseFloat(val) || 1));
+      updateStickerSelBoxStyle();
+      liveUpdatePreview(true);
+    }
+    function deleteSelectedSticker() {
+      if (selectedStickerIdx < 0 || selectedStickerIdx >= polaroidStickers.length) {
+        showToast('請先點選一張貼圖，再刪除喔！');
+        return;
+      }
+      const removed = polaroidStickers.splice(selectedStickerIdx, 1)[0];
+      selectedStickerIdx = -1;
+      SFX.pop();
+      liveUpdatePreview(true);
+      showToast(`🗑️ 已刪除貼圖 ${removed ? removed.label : ''}`);
     }
     function undoPolaroidSticker() {
       if (!polaroidStickers.length) return;
       polaroidStickers.pop();
+      if (selectedStickerIdx >= polaroidStickers.length) selectedStickerIdx = polaroidStickers.length - 1;
       SFX.pop();
       liveUpdatePreview(true);
     }
     function clearPolaroidStickers() {
       if (!polaroidStickers.length) return;
       polaroidStickers = [];
+      selectedStickerIdx = -1;
       SFX.pop();
       liveUpdatePreview(true);
+      showToast('已清空所有貼圖');
+    }
+    function hitTestSticker(cx, cy) {
+      for (let i = polaroidStickers.length - 1; i >= 0; i--) {
+        const st = polaroidStickers[i];
+        const sc = st.scale || 1;
+        const base = getStickerBaseBox(st);
+        const dx = cx - st.x, dy = cy - st.y;
+        const cos = Math.cos(-(st.rot || 0)), sin = Math.sin(-(st.rot || 0));
+        const lx = dx * cos - dy * sin;
+        const ly = dx * sin + dy * cos;
+        if (Math.abs(lx) <= (base.w * sc) / 2 + 14 && Math.abs(ly) <= (base.h * sc) / 2 + 14) {
+          return i;
+        }
+      }
+      return -1;
     }
     function initPolaroidDrag() {
       const wrap = $('polaroidDragWrap');
       if (!wrap) return;
-      let mode = null, activeSticker = null, sx = 0, sy = 0, ox = 0, oy = 0, raf = 0;
+      let mode = null, sx = 0, sy = 0, ox = 0, oy = 0, startDist = 1, startScale = 1, raf = 0;
+      let lastBgTapTime = 0, lastBgTapX = 0, lastBgTapY = 0;
+
       wrap.addEventListener('pointerdown', e => {
-        const rect = wrap.getBoundingClientRect();
-        const scale = 720 / Math.max(200, rect.width);
-        const cx = (e.clientX - rect.left) * scale;
-        const cy = (e.clientY - rect.top) * (960 / Math.max(200, rect.height));
-        /* 優先偵測是否點中可愛貼紙 */
-        activeSticker = null;
-        for (let i = polaroidStickers.length - 1; i >= 0; i--) {
-          const st = polaroidStickers[i];
-          if (Math.hypot(cx - st.x, cy - st.y) <= 58) {
-            activeSticker = st;
-            polaroidStickers.splice(i, 1);
-            polaroidStickers.push(st);
-            break;
-          }
+        // 1. 點到貼圖右上角紅色「✕」→ 單一刪除該貼圖
+        if (e.target && e.target.closest && e.target.closest('#stHandleDel')) {
+          e.preventDefault(); e.stopPropagation();
+          deleteSelectedSticker();
+          return;
         }
-        if (activeSticker) {
-          mode = 'sticker'; sx = e.clientX; sy = e.clientY; ox = activeSticker.x; oy = activeSticker.y;
+        const rect = wrap.getBoundingClientRect();
+        const scaleX = 720 / Math.max(180, rect.width);
+        const scaleY = 960 / Math.max(180, rect.height);
+        const cx = (e.clientX - rect.left) * scaleX;
+        const cy = (e.clientY - rect.top) * scaleY;
+
+        // 2. 點到貼圖右下角藍色「⤡」→ 拖曳縮放選取中的貼圖
+        if (e.target && e.target.closest && e.target.closest('#stHandleResize') && selectedStickerIdx >= 0) {
+          e.preventDefault(); e.stopPropagation();
+          const st = polaroidStickers[selectedStickerIdx];
+          mode = 'resize';
+          startDist = Math.max(18, Math.hypot(cx - st.x, cy - st.y));
+          startScale = st.scale || 1;
           try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
-        } else if (uploadedImg) {
+          return;
+        }
+
+        // 3. 點中貼圖本體（或已選取的虛線框）→ 顯示虛線框並拖曳移動
+        let hitIdx = hitTestSticker(cx, cy);
+        if (hitIdx < 0 && e.target && e.target.closest && e.target.closest('#stickerSelBox') && selectedStickerIdx >= 0) {
+          hitIdx = selectedStickerIdx;
+        }
+        if (hitIdx >= 0) {
+          if (photoEditMode) setPhotoEditMode(false, true);
+          const st = polaroidStickers.splice(hitIdx, 1)[0];
+          polaroidStickers.push(st);
+          selectedStickerIdx = polaroidStickers.length - 1;
+          renderStickerOverlay();
+          mode = 'sticker'; sx = e.clientX; sy = e.clientY; ox = st.x; oy = st.y;
+          try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+          return;
+        }
+
+        // 4. 點到空白照片處：偵測雙擊兩下切換「照片縮放／裁切模式」
+        const now = Date.now();
+        if (uploadedImg && now - lastBgTapTime < 340 && Math.hypot(e.clientX - lastBgTapX, e.clientY - lastBgTapY) < 38) {
+          lastBgTapTime = 0;
+          setPhotoEditMode(!photoEditMode);
+          return;
+        }
+        lastBgTapTime = now; lastBgTapX = e.clientX; lastBgTapY = e.clientY;
+
+        if (photoEditMode && uploadedImg) {
           mode = 'photo'; sx = e.clientX; sy = e.clientY; ox = photoOffX; oy = photoOffY;
           try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+        } else if (selectedStickerIdx !== -1) {
+          // 照片鎖定狀態下，單點空白處取消貼圖選取框
+          selectedStickerIdx = -1;
+          renderStickerOverlay();
         }
       });
+
       wrap.addEventListener('pointermove', e => {
         if (!mode) return;
         const rect = wrap.getBoundingClientRect();
-        const scaleX = 720 / Math.max(200, rect.width);
-        const scaleY = 960 / Math.max(200, rect.height);
-        if (mode === 'sticker' && activeSticker) {
-          activeSticker.x = Math.max(48, Math.min(672, ox + (e.clientX - sx) * scaleX));
-          activeSticker.y = Math.max(48, Math.min(900, oy + (e.clientY - sy) * scaleY));
-        } else if (mode === 'photo') {
+        const scaleX = 720 / Math.max(180, rect.width);
+        const scaleY = 960 / Math.max(180, rect.height);
+        if (mode === 'sticker' && selectedStickerIdx >= 0 && polaroidStickers[selectedStickerIdx]) {
+          const st = polaroidStickers[selectedStickerIdx];
+          st.x = Math.max(48, Math.min(672, ox + (e.clientX - sx) * scaleX));
+          st.y = Math.max(48, Math.min(900, oy + (e.clientY - sy) * scaleY));
+          updateStickerSelBoxStyle();
+        } else if (mode === 'resize' && selectedStickerIdx >= 0 && polaroidStickers[selectedStickerIdx]) {
+          const st = polaroidStickers[selectedStickerIdx];
+          const cx = (e.clientX - rect.left) * scaleX;
+          const cy = (e.clientY - rect.top) * scaleY;
+          const curDist = Math.hypot(cx - st.x, cy - st.y);
+          st.scale = Math.max(0.5, Math.min(2.2, startScale * (curDist / startDist)));
+          const rng = $('stickerScaleRange'); if (rng) rng.value = String(st.scale);
+          updateStickerSelBoxStyle();
+        } else if (mode === 'photo' && photoEditMode) {
           photoOffX = Math.max(-280, Math.min(280, ox + (e.clientX - sx) * scaleX));
           photoOffY = Math.max(-320, Math.min(320, oy + (e.clientY - sy) * scaleY));
         }
-        if (!raf) raf = requestAnimationFrame(() => { raf = 0; liveUpdatePreview(true); });
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; liveUpdatePreview(true, true); });
       });
-      const stop = () => { mode = null; activeSticker = null; };
+
+      const stop = () => { mode = null; };
       wrap.addEventListener('pointerup', stop);
       wrap.addEventListener('pointercancel', stop);
     }
@@ -3210,7 +3588,7 @@
       const reader = new FileReader();
       reader.onload = ev => {
         const img = new Image();
-        img.onload = () => { uploadedImg = img; resetPhotoAdjust(true); SFX.pop(); showToast('📷 照片載入完成！可拖曳微調或加上可愛貼紙'); liveUpdatePreview(); };
+        img.onload = () => { uploadedImg = img; resetPhotoAdjust(true); SFX.pop(); showToast('📷 照片載入完成！可貼貼圖，雙擊照片兩下可裁切縮放'); liveUpdatePreview(); };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
@@ -3230,6 +3608,7 @@
       if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
       const video = $('camVideo');
       video.classList.toggle('mirrored', camFacing === 'user');
+      video.style.filter = PHOTO_FILTERS[selectedFilter] || 'none';
       return navigator.mediaDevices.getUserMedia({ video: { facingMode: camFacing }, audio: false })
         .then(s => { mediaStream = s; video.srcObject = s; });
     }
@@ -3240,6 +3619,7 @@
       $('camBlessText').value = $('blessText').value;
       $('camFrameOverlay').style.backgroundImage = `url('${CONFIG.FRAMES[selectedFrame].path}')`;
       document.querySelectorAll('.cam-fpill').forEach(el => el.classList.toggle('active', el.dataset.camFrame === selectedFrame));
+      document.querySelectorAll('[data-cam-filter]').forEach(el => el.classList.toggle('active', el.dataset.camFilter === selectedFilter));
       updateCameraCaptionOverlay();
 
       const modal = $('camModal');
@@ -3278,20 +3658,22 @@
         setTimeout(() => {
           closeCameraModal();
           liveUpdatePreview();
-          showToast('✨ 拍照完成！可拖曳微調或加上可愛貼紙');
+          showToast('✨ 拍照完成！點貼圖可直接移動縮放，雙擊照片兩下可裁切');
           $('polaroid-preview-box').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, 180);
       };
       img.src = c.toDataURL('image/png');
     }
 
-    function liveUpdatePreview(force) {
+    function liveUpdatePreview(force, skipOverlayRebuild) {
       if (!uploadedImg && !force) return;
       const name = ($('blessName').value || '').trim() || '匿名建功人';
       const text = ($('blessText').value || '').trim() || '建功 28 歲生日快樂！';
       const url = drawPolaroidCanvas(true, name, text);
       $('polaroidImg').src = url; $('polaroidDownload').href = url;
       $('polaroid-preview-box').classList.add('show');
+      if (skipOverlayRebuild) updateStickerSelBoxStyle();
+      else renderStickerOverlay();
     }
     function getWrappedLines(c, text, maxW) {
       const lines = []; let line = '';
@@ -3321,9 +3703,11 @@
     }
     function drawPolaroidStickers(g) {
       polaroidStickers.forEach(st => {
+        const sc = st.scale || 1;
         g.save();
         g.translate(st.x, st.y);
         g.rotate(st.rot || 0);
+        g.scale(sc, sc);
         g.shadowColor = 'rgba(15,23,42,0.28)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
         if (st.label === '28TH') {
           const grad = g.createLinearGradient(-56, -26, 56, 26);
@@ -3835,14 +4219,14 @@
     }
 
     let remoteLeaderboard = [], remoteGroups = [], commTab = 'rank', lastCommunitySync = 0;
-    let boothCatFilter = '全部';
+    let boothSearchQuery = '', pendingBoothCheers = {}, boothCheerFlushTimer = null;
     let remoteBooths = [
-      { id: 'A01', host: '高二1', name: '建功特調乾冰氣泡飲', category: '飲品', loc: '操場東側', votes: 18 },
-      { id: 'A02', host: '高二2', name: '九降風手作章魚燒', category: '美食', loc: '操場東側', votes: 15 },
-      { id: 'A03', host: '高一3', name: '貓神套圈圈＆射氣球', category: '遊戲', loc: '操場中段', votes: 12 },
-      { id: 'B01', host: '國八5', name: '古早味脆皮雞蛋糕', category: '美食', loc: '紅磚穿堂旁', votes: 11 },
-      { id: 'B02', host: '高二6', name: '手沖黑糖珍珠鮮奶', category: '飲品', loc: '司令台前', votes: 9 },
-      { id: 'C01', host: '社團聯展', name: '建功28文創小物＆拍貼', category: '其他', loc: '活動中心前', votes: 7 }
+      { id: 'A01', host: '高二1', name: '建功特調乾冰氣泡飲', votes: 18 },
+      { id: 'A02', host: '高二2', name: '九降風手作章魚燒', votes: 15 },
+      { id: 'A03', host: '高一3', name: '貓神套圈圈＆射氣球', votes: 12 },
+      { id: 'B01', host: '國八5', name: '古早味脆皮雞蛋糕', votes: 11 },
+      { id: 'B02', host: '高二6', name: '手沖黑糖珍珠鮮奶', votes: 9 },
+      { id: 'C01', host: '社團聯展', name: '建功28文創小物＆拍貼', votes: 7 }
     ];
     function getMergedLeaderboard() {
       const merged = remoteLeaderboard.map(r => ({
@@ -3882,7 +4266,7 @@
       return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
-    /* ===== 第六頁：祝福牆＆狂飆排行榜＆四大戰隊＆人氣攤位票選 ===== */
+    /* ===== 第六頁：祝福牆＆狂飆排行榜＆四大戰隊＆各班攤位應援 ===== */
     function openCommunityTab(tab) {
       goStage(6);
       switchCommTab(tab);
@@ -3928,29 +4312,37 @@
           </div>`;
         }).join('');
     }
-    function setBoothCatFilter(cat) {
-      boothCatFilter = cat || '全部';
-      document.querySelectorAll('[data-bcat]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.bcat === boothCatFilter);
-      });
-      SFX.pop();
+    function onBoothSearch(val) {
+      boothSearchQuery = String(val || '').trim().toLowerCase();
       renderBoothBoard();
+    }
+    function flushBoothCheers() {
+      if (boothCheerFlushTimer) { clearTimeout(boothCheerFlushTimer); boothCheerFlushTimer = null; }
+      const entries = Object.entries(pendingBoothCheers).filter(([, d]) => d > 0);
+      pendingBoothCheers = {};
+      if (!entries.length || !CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) return;
+      entries.forEach(([boothId, delta]) => {
+        fetch(CONFIG.GAS_URL, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'cheer_booth', boothId, delta: Math.min(20, delta) })
+        }).catch(() => {});
+      });
     }
     function renderBoothBoard() {
       const box = $('comm-booth-list'), qLbl = $('booth-quota-lbl');
       if (!box) return;
-      const voted = Array.isArray(state.votedBooths) ? state.votedBooths : [];
-      if (qLbl) qLbl.textContent = `已投 ${voted.length} / 3 票`;
-
       const ranked = [...remoteBooths].sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0));
+      const totalCheers = ranked.reduce((s, b) => s + Math.max(0, Math.floor(Number(b.votes) || 0)), 0);
+      if (qLbl) qLbl.textContent = `累計 ${totalCheers} 次應援`;
+
       const rankMap = {};
       ranked.forEach((b, i) => { rankMap[b.id] = i; });
-      const filtered = boothCatFilter === '全部'
+      const filtered = !boothSearchQuery
         ? ranked
-        : ranked.filter(b => String(b.category || '其他').indexOf(boothCatFilter) !== -1);
+        : ranked.filter(b => `${b.host || ''} ${b.name || ''} ${b.id || ''}`.toLowerCase().indexOf(boothSearchQuery) !== -1);
 
       if (!filtered.length) {
-        box.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:22px 10px;">此分類目前沒有攤位，切換「🌟 全部」看看吧！</div>';
+        box.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:22px 10px;">找不到符合的班級或攤位名稱，試試看其他關鍵字吧！</div>';
         return;
       }
       const maxVotes = Math.max(1, ...ranked.map(b => Number(b.votes) || 0));
@@ -3959,7 +4351,6 @@
         const gRank = rankMap[b.id] || 0;
         const votes = Math.max(0, Math.floor(Number(b.votes) || 0));
         const pct = Math.max(6, Math.round((votes / maxVotes) * 100));
-        const isVoted = voted.includes(String(b.id).toUpperCase());
         const rankPrefix = gRank < 3 && votes > 0 ? medals[gRank] : `#${gRank + 1}`;
         return `
           <div class="booth-card${gRank === 0 && votes > 0 ? ' top1' : ''}">
@@ -3967,47 +4358,36 @@
               <div class="booth-info">
                 <div class="booth-title-line">
                   <span>${rankPrefix}</span>
-                  <span class="booth-id-tag">${escapeHtml(b.id)}</span>
+                  ${b.host ? `<span class="booth-class-tag">${escapeHtml(b.host)}</span>` : ''}
                   <span>${escapeHtml(b.name)}</span>
                 </div>
-                <div class="booth-sub">${escapeHtml(b.host || '')}${b.category ? '｜' + escapeHtml(b.category) : ''}${b.loc ? '｜📍 ' + escapeHtml(b.loc) : ''}</div>
               </div>
-              <button type="button" class="booth-vote-btn${isVoted ? ' voted' : ''}" data-booth="${escapeHtml(b.id)}" onclick="voteBooth(this.dataset.booth)">
-                ${isVoted ? '✅ 已投票' : '🔥 投一票'}
+              <button type="button" class="booth-vote-btn" data-booth="${escapeHtml(b.id)}" onclick="cheerBooth(this.dataset.booth)">
+                📣 應援
               </button>
             </div>
             <div class="booth-bar-row">
               <div class="booth-bar-track"><div class="booth-bar-fill" style="width:${pct}%;"></div></div>
-              <span class="booth-votes-lbl">${votes} 票</span>
+              <span class="booth-votes-lbl">${votes} 應援</span>
             </div>
           </div>`;
       }).join('');
     }
-    function voteBooth(boothId) {
+    function cheerBooth(boothId) {
       const id = String(boothId || '').trim().toUpperCase();
       if (!id) return;
-      if (!Array.isArray(state.votedBooths)) state.votedBooths = [];
-      if (state.votedBooths.includes(id)) {
-        showToast('✅ 你已經幫這攤投過票囉！');
-        return;
-      }
-      if (state.votedBooths.length >= 3) {
-        SFX.hit();
-        showToast('🗳️ 每人最多可投 3 個不同攤位，你的 3 票已投滿囉！');
-        return;
-      }
-      state.votedBooths.push(id);
       const target = remoteBooths.find(b => String(b.id).toUpperCase() === id);
-      if (target) target.votes = (Number(target.votes) || 0) + 1;
-      saveState();
+      if (!target) return;
+      target.votes = Math.max(0, Math.floor(Number(target.votes) || 0)) + 1;
+      pendingBoothCheers[id] = (pendingBoothCheers[id] || 0) + 1;
       SFX.win();
       renderBoothBoard();
-      showToast(`🔥 投票成功！剩餘 ${3 - state.votedBooths.length} 票可以支持其他攤位！`);
-      if (CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('script.google.com') !== -1) {
-        fetch(CONFIG.GAS_URL, {
-          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'vote_booth', boothId: id, serialNo: state.serialNo || '' })
-        }).catch(() => {});
+      const label = [target.host, target.name].filter(Boolean).join('・');
+      showFullCheerEffect('booth', pick(['📣🔥🎉', '🔥👏🎊', '🎉❤️📣']), label, `攤位應援 +1！（累計 ${target.votes} 次應援）`);
+      if (pendingBoothCheers[id] >= 10) flushBoothCheers();
+      else {
+        clearTimeout(boothCheerFlushTimer);
+        boothCheerFlushTimer = setTimeout(flushBoothCheers, 1100);
       }
     }
     function renderCommunityStage() {
@@ -4182,6 +4562,10 @@
           lastCommunitySync = Date.now();
           if (data && Array.isArray(data.groups)) remoteGroups = data.groups;
           if (data && Array.isArray(data.booths) && data.booths.length) remoteBooths = data.booths;
+          if (data && typeof data.musicCheers === 'number') {
+            remoteMusicCheers = Math.max(remoteMusicCheers, Math.floor(data.musicCheers));
+            renderMusicCheerPill();
+          }
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
             blessingFeed = data.blessings
               .filter(b => b && (b.blessing || isValidPhotoSrc(b.photo)) && b.wallMode !== 'none')
@@ -4202,7 +4586,7 @@
           if (lbl) lbl.textContent = `已同步全校資料（${pad(now.getHours())}:${pad(now.getMinutes())}）`;
           renderCommunityStage();
           finishBtn();
-          if (manual) { SFX.pop(); showToast('🔄 已更新最新祝福、人氣攤位與排行榜！'); }
+          if (manual) { SFX.pop(); showToast('🔄 已更新最新祝福、各班應援與排行榜！'); }
         }).catch(() => {
           finishBtn();
           if (manual) showToast('目前顯示本機快取紀錄');
@@ -4251,10 +4635,12 @@
       } catch (e) {}
     }
 
+    window.addEventListener('pagehide', () => { flushMusicCheers(); flushBoothCheers(); });
+
     /* ===== 初始化 ===== */
     hydrateIcons(); loadDockImages(); SFX.updateBtnUI(); detectInAppBrowser();
     loadState(); preloadAssets(); initEventGuide(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
-    renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
+    renderMusicCheerPill(); renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
     bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
     showStartOverlay(); drawGameFrame(); initBadgeDraggable(); applyBadge(0);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawGameFrame(); liveUpdatePreview(); });

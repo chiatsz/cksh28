@@ -155,11 +155,11 @@
     }
     .tv-vol.show { display: inline-block; }
 
-    /* ---------- 主體左右雙欄（左：祝福牆 54%｜右：狂飆排行榜 46%） ---------- */
+    /* ---------- 主體左右雙欄（左：祝福牆｜右：狂飆排行榜） ---------- */
     .tv-main {
       flex: 1; min-height: 0;
-      display: grid; grid-template-columns: 1.18fr 1fr; gap: 20px;
-      padding: 16px 24px 12px;
+      display: grid; grid-template-columns: 1.18fr 1fr; gap: 18px;
+      padding: 12px 24px 10px;
       max-width: 1920px; width: 100%; margin: 0 auto;
     }
 
@@ -167,16 +167,18 @@
       background: var(--surface);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 2.5px solid rgba(255, 255, 255, 0.96);
-      border-radius: 30px; box-shadow: var(--shadow);
-      padding: 18px 20px;
+      border-radius: 26px; box-shadow: var(--shadow);
+      padding: 14px 18px;
       display: flex; flex-direction: column; min-height: 0; overflow: hidden;
       position: relative;
     }
     .panel::before {
-      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px;
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px;
     }
     .panel-bless::before { background: linear-gradient(90deg, #EC5C8A, #F59B23, #4AC9A4); }
     .panel-rank::before { background: linear-gradient(90deg, #F59B23, #E04F54, #2474B5); }
+    .panel-cheer::before { background: linear-gradient(90deg, #EC5C8A, #FF6B6B, #F59B23); }
+    .panel-qr-zone::before { background: linear-gradient(90deg, #2474B5, #2E9375, #4AC9A4); }
 
     .panel-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -493,27 +495,90 @@
     .fac-name { font-size: 11.5px; font-weight: 900; color: var(--ink); white-space: nowrap; }
     .fac-val { font-family: var(--font-display); font-size: 14px; font-weight: 900; color: var(--brick-d); margin: 1px 0 3px; }
     .fac-bar { height: 5px; border-radius: 99px; background: rgba(0,0,0,0.08); overflow: hidden; }
-    /* ---------- 12/5 園遊會人氣攤位 Top 3 精簡橫幅 ---------- */
-    .booth-top-strip {
-      flex-shrink: 0; display: flex; align-items: center; gap: 7px;
-      background: linear-gradient(135deg, #FFFDF5, #FFF1D6);
-      border: 1.5px solid #F3CA80; border-radius: 14px;
-      padding: 6px 10px; margin-bottom: 8px; overflow: hidden;
+    /* ---------- 下方新增一列：左「應援專區」＋ 右「掃描 QR Code 玩遊戲專區」 ---------- */
+    .tv-bottom-row {
+      flex-shrink: 0;
+      display: grid; grid-template-columns: 1.18fr 1fr; gap: 18px;
+      padding: 0 24px 10px;
+      max-width: 1920px; width: 100%; margin: 0 auto;
     }
-    .bt-lbl {
-      flex-shrink: 0; font-size: 11.5px; font-weight: 900; color: #9A4A0A;
-      background: #FFE2A8; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    .panel-cheer, .panel-qr-zone {
+      padding: 12px 16px; border-radius: 22px;
     }
-    .bt-items {
-      flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    .cheer-zone-grid {
+      display: grid; grid-template-columns: 0.78fr 1.45fr; gap: 12px; align-items: stretch; height: 100%;
     }
-    .bt-chip {
-      display: flex; align-items: center; justify-content: space-between; gap: 4px;
-      background: rgba(255,255,255,0.86); border: 1px solid #F0D9B5; border-radius: 10px;
-      padding: 3px 7px; font-size: 11.5px; font-weight: 800; color: var(--ink); min-width: 0;
+    .cheer-music-card {
+      background: linear-gradient(145deg, #FFF5F8, #FFE4EE);
+      border: 1.8px solid #F7B4CC; border-radius: 16px;
+      padding: 10px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
     }
-    .bt-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bt-chip-votes { flex-shrink: 0; font-size: 11px; font-weight: 900; color: var(--brick-d); }
+    .cheer-music-lbl { font-size: clamp(11.5px, 0.95vw, 14px); font-weight: 900; color: #BE185D; }
+    .cheer-big-num {
+      font-family: var(--font-display); font-size: clamp(28px, 2.7vw, 42px); font-weight: 900;
+      line-height: 1.05; margin: 3px 0 2px;
+      background: linear-gradient(135deg, #EC5C8A, #E04F54, #F59B23);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .cheer-music-sub { font-size: 11px; font-weight: 800; color: #9D174D; opacity: 0.85; }
+    .cheer-booth-box {
+      background: linear-gradient(145deg, #FFFDF5, #FFF2DA);
+      border: 1.8px solid #F3CA80; border-radius: 16px;
+      padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      min-width: 0;
+    }
+    .cheer-booth-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: clamp(12px, 1vw, 14.5px); font-weight: 900; color: #9A4A0A;
+    }
+    .cheer-booth-total {
+      font-size: 11px; font-weight: 800; background: #FFE2A8; color: #8A3D08;
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .cheer-top3-list { display: flex; flex-direction: column; gap: 4px; }
+    .ct3-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(255,255,255,0.88); border: 1px solid #F0DBB8; border-radius: 10px;
+      padding: 4px 10px; font-size: clamp(12px, 0.98vw, 14.5px); font-weight: 800; color: var(--ink);
+    }
+    .ct3-row.first { background: linear-gradient(90deg, #FFFDF2, #FFE9AD); border-color: #F5B82E; }
+    .ct3-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .ct3-class {
+      flex-shrink: 0; font-size: 11px; font-weight: 900; padding: 1px 7px; border-radius: 999px;
+      background: var(--blue); color: #fff;
+    }
+    .ct3-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ct3-val { flex-shrink: 0; font-family: var(--font-display); font-weight: 900; color: var(--brick-d); }
+
+    /* 右側：掃描 QR Code 玩遊戲專區 */
+    .qr-zone-wrap {
+      display: flex; align-items: center; gap: 14px; height: 100%;
+    }
+    .qr-zone-box {
+      flex-shrink: 0; background: #fff; border: 2.5px solid #2474B5; border-radius: 16px;
+      padding: 6px; text-align: center; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(36, 116, 181, 0.16);
+      transition: transform 0.18s var(--spring);
+    }
+    .qr-zone-box:hover { transform: scale(1.04); }
+    .qr-zone-img { width: clamp(82px, 8.2vh, 108px); height: clamp(82px, 8.2vh, 108px); display: block; border-radius: 8px; }
+    .qr-zone-cap { font-size: 10.5px; font-weight: 900; color: var(--blue-d); margin-top: 2px; }
+    .qr-zone-rules { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+    .qr-zone-title {
+      font-size: clamp(13.5px, 1.15vw, 17px); font-weight: 900; color: var(--blue-d);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .qr-rule-list { display: flex; flex-direction: column; gap: 4px; }
+    .qr-rule-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: clamp(11.5px, 0.94vw, 13.5px); font-weight: 700; color: var(--ink); line-height: 1.3;
+    }
+    .qr-step-pill {
+      flex-shrink: 0; font-size: 10.5px; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, #2474B5, #2E9375);
+      padding: 2px 8px; border-radius: 999px;
+    }
     .fac-fill { height: 100%; border-radius: 99px; transition: width 0.55s var(--spring); }
 
     /* ---------- 破紀錄／新合照 3 秒快報特寫 ---------- */
@@ -675,14 +740,49 @@
       </div>
 
       <div class="faction-strip" id="factionStrip"></div>
-      <div class="booth-top-strip" id="boothTopStrip">
-        <span class="bt-lbl">🎪 人氣攤位 Top 3</span>
-        <div class="bt-items" id="boothTopItems"></div>
-      </div>
       <div class="podium" id="podiumStage"></div>
       <div class="rank-list" id="rankList"></div>
     </section>
   </main>
+
+  <!-- 下方新增一列：左「應援專區」＋ 右「掃描 QR Code 玩遊戲專區」 -->
+  <section class="tv-bottom-row" aria-label="應援專區與掃碼玩遊戲專區">
+    <!-- 左：應援專區（歌曲應援總數 ＋ 班級攤位應援前三名） -->
+    <div class="panel panel-cheer">
+      <div class="cheer-zone-grid">
+        <div class="cheer-music-card">
+          <div class="cheer-music-lbl">🎵 校慶主題曲應援總數</div>
+          <div class="cheer-big-num" id="tvMusicCheerNum">0</div>
+          <div class="cheer-music-sub">全校累計應援打 Call 次數</div>
+        </div>
+        <div class="cheer-booth-box">
+          <div class="cheer-booth-head">
+            <span>📣 班級攤位應援 Top 3 排行榜</span>
+            <span class="cheer-booth-total" id="tvBoothTotalBadge">共 0 次應援</span>
+          </div>
+          <div class="cheer-top3-list" id="tvBoothTop3"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右：掃描 QR Code 玩遊戲專區（QR Code ＋ 闖關規則說明） -->
+    <div class="panel panel-qr-zone">
+      <div class="qr-zone-wrap">
+        <div class="qr-zone-box" onclick="toggleQrModal(true)" title="點擊放大全螢幕 QR Code">
+          <img id="qrBottomImg" class="qr-zone-img" alt="掃碼加入建功28互動遊戲" />
+          <div class="qr-zone-cap">🔍 點擊放大掃碼</div>
+        </div>
+        <div class="qr-zone-rules">
+          <div class="qr-zone-title">🎮 掃描 QR Code 玩「建功 28 互動集章護照」</div>
+          <div class="qr-rule-list">
+            <div class="qr-rule-item"><span class="qr-step-pill">① 測驗＆狂飆</span><span>測校慶角色、挑戰「建功狂飆」衝上大螢幕排行榜！</span></div>
+            <div class="qr-rule-item"><span class="qr-step-pill">② 應援＆拍立得</span><span>聽主題曲＆幫各班攤位應援，拍限定拍立得送祝福上牆！</span></div>
+            <div class="qr-rule-item"><span class="qr-step-pill">③ 集滿 4 章兌禮</span><span>集滿 4 個校慶印章解鎖雙面數位徽章，至服務台核銷領限量好禮！</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <footer class="tv-footer" id="tvFooter">
     <div class="notice-main">
@@ -790,8 +890,9 @@
     function initQrCodes() {
       const target = resolvePassportUrl();
       const enc = encodeURIComponent(target);
-      const mini = $('qrMiniImg'), big = $('qrBigImg'), lbl = $('qrUrlLabel');
+      const mini = $('qrMiniImg'), bot = $('qrBottomImg'), big = $('qrBigImg'), lbl = $('qrUrlLabel');
       if (mini) mini.src = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&margin=4&data=${enc}`;
+      if (bot) bot.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=4&data=${enc}`;
       if (big) big.src = `https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=6&data=${enc}`;
       if (lbl) lbl.textContent = target;
     }
@@ -1170,22 +1271,33 @@
       else txt.textContent = isLiveSynced ? 'LIVE 即時同步' : '示範預覽中';
     }
 
+    let musicCheersCount = 128;
     let boothsData = [
       { id: 'A01', host: '高二1', name: '建功特調乾冰氣泡飲', votes: 18 },
       { id: 'A02', host: '高二2', name: '九降風手作章魚燒', votes: 15 },
       { id: 'A03', host: '高一3', name: '貓神套圈圈＆射氣球', votes: 12 }
     ];
-    function renderBoothStrip() {
-      const strip = $('boothTopStrip'), box = $('boothTopItems');
-      if (!strip || !box) return;
-      const top3 = [...boothsData].sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0)).slice(0, 3);
-      if (!top3.length) { strip.style.display = 'none'; return; }
-      strip.style.display = 'flex';
+    function renderCheerZone() {
+      const mNum = $('tvMusicCheerNum'), bTot = $('tvBoothTotalBadge'), bBox = $('tvBoothTop3');
+      if (mNum) mNum.textContent = Math.max(0, Math.floor(Number(musicCheersCount) || 0)).toLocaleString();
+      const sorted = [...boothsData].sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0));
+      const totalB = sorted.reduce((s, x) => s + Math.max(0, Math.floor(Number(x.votes) || 0)), 0);
+      if (bTot) bTot.textContent = `共 ${totalB.toLocaleString()} 次應援`;
+      if (!bBox) return;
+      const top3 = sorted.slice(0, 3);
+      if (!top3.length) {
+        bBox.innerHTML = '<div class="ct3-row"><span class="ct3-name">尚無班級攤位資料，快來幫班級應援！</span></div>';
+        return;
+      }
       const medals = ['🥇', '🥈', '🥉'];
-      box.innerHTML = top3.map((b, i) => `
-        <div class="bt-chip">
-          <span class="bt-chip-name">${medals[i]} ${escapeHtml(b.host || b.id)}・${escapeHtml(b.name)}</span>
-          <span class="bt-chip-votes">${Math.floor(Number(b.votes) || 0)}票</span>
+      bBox.innerHTML = top3.map((b, i) => `
+        <div class="ct3-row${i === 0 ? ' first' : ''}">
+          <div class="ct3-left">
+            <span>${medals[i]}</span>
+            ${b.host ? `<span class="ct3-class">${escapeHtml(b.host)}</span>` : ''}
+            <span class="ct3-name">${escapeHtml(b.name)}</span>
+          </div>
+          <span class="ct3-val">${Math.floor(Number(b.votes) || 0)} 次</span>
         </div>`).join('');
     }
 
@@ -1196,7 +1308,7 @@
       renderLivePill();
       renderEnergyBar();
       renderFactions();
-      renderBoothStrip();
+      renderCheerZone();
       renderSpotlight(false);
       renderBlessingGrid();
       renderLeaderboard();
@@ -1228,6 +1340,10 @@
           if (data && Array.isArray(data.groups)) {
             isLiveSynced = true;
             groupsData = data.groups;
+          }
+          if (data && typeof data.musicCheers === 'number') {
+            isLiveSynced = true;
+            musicCheersCount = Math.max(0, Math.floor(data.musicCheers));
           }
           if (data && Array.isArray(data.booths) && data.booths.length) {
             isLiveSynced = true;
