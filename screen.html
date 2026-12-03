@@ -76,12 +76,12 @@
       50% { transform: rotate(0.25deg); }
     }
     .tv-header-inner {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 6px 26px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 4px 22px 7px;
     }
-    .tv-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .tv-brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
     .tv-logo {
-      height: 52px; width: auto; max-width: 150px; object-fit: contain; display: block;
+      height: 44px; width: auto; max-width: 130px; object-fit: contain; display: block; flex-shrink: 0;
       filter: drop-shadow(0 3px 8px rgba(181, 72, 58, 0.18));
       animation: gentleFloat 4s ease-in-out infinite;
     }
@@ -90,39 +90,40 @@
       50% { transform: translateY(-3px); }
     }
     .tv-logo-fb {
-      display: none; align-items: center; gap: 8px;
+      display: none; align-items: center; gap: 8px; flex-shrink: 0;
     }
     .tv-badge-28 {
-      width: 44px; height: 44px; border-radius: 14px;
+      width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, #F59B23, #D94B4B); color: #fff;
       display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 900; box-shadow: 0 5px 12px rgba(217, 75, 75, 0.3);
+      font-size: 18px; font-weight: 900; box-shadow: 0 5px 12px rgba(217, 75, 75, 0.3);
     }
-    .tv-title-group { min-width: 0; }
+    .tv-title-group { min-width: 0; flex: 1; }
     .tv-title {
-      font-size: clamp(20px, 2.1vw, 30px); font-weight: 900; color: var(--green-d);
-      letter-spacing: 0.8px; line-height: 1.2;
+      font-size: clamp(16px, 1.55vw, 24px); font-weight: 900; color: var(--green-d);
+      letter-spacing: 0.4px; line-height: 1.18;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .tv-sub {
-      font-size: clamp(12px, 1.05vw, 15px); font-weight: 700; color: var(--muted);
-      margin-top: 2px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-size: clamp(11px, 0.92vw, 13.5px); font-weight: 700; color: var(--muted);
+      margin-top: 2px; display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; overflow: hidden;
     }
     .stat-pill {
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
       background: rgba(245, 155, 35, 0.14); color: #9A4A0A;
-      padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      padding: 1px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
     }
     .stat-pill.blue { background: rgba(36, 116, 181, 0.12); color: var(--blue-d); }
 
-    .tv-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .tv-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .live-pill {
-      display: inline-flex; align-items: center; gap: 7px;
+      display: inline-flex; align-items: center; gap: 6px;
       background: #EAFBF3; border: 1.5px solid rgba(46, 147, 117, 0.35);
-      color: var(--green-d); border-radius: 999px; padding: 6px 13px;
-      font-size: 13px; font-weight: 800;
+      color: var(--green-d); border-radius: 999px; padding: 5px 11px;
+      font-size: 12px; font-weight: 800; white-space: nowrap;
     }
     .live-dot {
-      width: 9px; height: 9px; border-radius: 50%; background: #22C55E;
+      width: 8px; height: 8px; border-radius: 50%; background: #22C55E;
       box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
       animation: livePulse 1.8s infinite;
     }
@@ -139,8 +140,8 @@
     }
     .ctrl-btn {
       border: 1.5px solid #E5D7C8; background: #FFFDF9; color: var(--ink);
-      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
       box-shadow: 0 3px 8px rgba(139, 69, 45, 0.07);
       transition: transform 0.16s var(--spring), background 0.16s;
     }
@@ -148,10 +149,10 @@
     .ctrl-btn:active { transform: scale(0.95); }
     .ctrl-btn.on { background: #EAF3FC; border-color: rgba(36, 116, 181, 0.35); color: var(--blue-d); }
     .bgm-ctrl-wrap {
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
     }
     .tv-vol {
-      width: 64px; accent-color: var(--blue); cursor: pointer; display: none;
+      width: 54px; accent-color: var(--blue); cursor: pointer; display: none;
     }
     .tv-vol.show { display: inline-block; }
 
@@ -200,46 +201,45 @@
       background: #FFF4E0; color: #9A4A0A;
     }
 
-    /* ---------- 左半：焦點大祝福 ＋ 2×2 便利貼祝福牆（零裁切） ---------- */
+    /* ---------- 左半：焦點大祝福 ＋ 2×2 便利貼祝福牆（固定高度零跳動） ---------- */
     .spotlight-card {
       flex-shrink: 0;
+      height: 78px; min-height: 78px; max-height: 78px; overflow: hidden;
       background: linear-gradient(135deg, #FFFDF7 0%, #FFF2DE 58%, #FFEBF1 100%);
-      border: 2px dashed #F2B13C; border-radius: 20px;
-      padding: 10px 15px; margin-bottom: 9px;
-      display: flex; align-items: center; gap: 13px;
-      box-shadow: 0 6px 18px rgba(245, 155, 35, 0.13);
-      transition: opacity 0.35s ease, transform 0.35s var(--spring);
+      border: 2px dashed #F2B13C; border-radius: 16px;
+      padding: 6px 14px; margin-bottom: 7px;
+      display: flex; align-items: center; gap: 11px;
+      box-shadow: 0 6px 16px rgba(245, 155, 35, 0.12);
+      transition: opacity 0.25s ease;
     }
-    .spotlight-card.switching { opacity: 0.15; transform: scale(0.98); }
+    .spotlight-card.switching { opacity: 0.2; }
     .spot-avatar {
-      width: 58px; height: 58px; border-radius: 50%; flex-shrink: 0;
-      border: 3px solid #fff; background: #FFF8EE;
-      box-shadow: 0 6px 14px rgba(139, 69, 45, 0.16);
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      border: 2.5px solid #fff; background: #FFF8EE;
+      box-shadow: 0 4px 10px rgba(139, 69, 45, 0.14);
       display: flex; align-items: center; justify-content: center;
-      font-size: 30px; overflow: hidden;
-      animation: gentleFloat 3.4s ease-in-out infinite;
+      font-size: 24px; overflow: hidden;
     }
     .spot-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .spot-body { flex: 1; min-width: 0; }
     .spot-tag {
       display: inline-flex; align-items: center; gap: 5px;
       background: linear-gradient(135deg, #F59B23, #EC5C8A); color: #fff;
-      font-size: 11px; font-weight: 900; padding: 2px 10px; border-radius: 999px;
-      margin-bottom: 4px; letter-spacing: 0.5px;
+      font-size: 10px; font-weight: 900; padding: 1px 8px; border-radius: 999px;
+      margin-bottom: 2px; letter-spacing: 0.4px;
     }
     .spot-quote {
-      font-size: clamp(16px, 1.55vw, 23px); font-weight: 900; color: var(--ink);
-      line-height: 1.3; word-break: break-word;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      font-size: clamp(14.5px, 1.32vw, 19px); font-weight: 900; color: var(--ink);
+      line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .spot-author {
-      font-size: clamp(12px, 0.98vw, 14.5px); font-weight: 800; color: var(--brick-d);
-      margin-top: 3px;
+      font-size: clamp(11px, 0.88vw, 13px); font-weight: 800; color: var(--brick-d);
+      margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .spot-photo {
-      height: 84px; width: auto; max-width: 78px; object-fit: cover; flex-shrink: 0;
-      border-radius: 10px; border: 2.5px solid #fff;
-      box-shadow: 0 6px 14px rgba(139, 69, 45, 0.22);
+      height: 62px; width: 48px; object-fit: cover; flex-shrink: 0;
+      border-radius: 8px; border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(139, 69, 45, 0.2);
       display: none;
     }
     .spot-photo.show { display: block; }
@@ -247,104 +247,102 @@
     .bless-grid {
       flex: 1; min-height: 0;
       display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: 9px;
+      gap: 8px;
     }
     .note-card {
-      border-radius: 18px; padding: 10px 13px; min-height: 0;
+      border-radius: 16px; padding: 8px 12px; min-height: 0;
       display: flex; flex-direction: column; justify-content: space-between;
-      border: 2px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 6px 14px rgba(139, 69, 45, 0.08);
+      border: 1.8px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 5px 12px rgba(139, 69, 45, 0.07);
       position: relative; overflow: hidden;
-      animation: cardPop 0.45s var(--spring) backwards;
     }
-    .note-card.has-photo { flex-direction: row; align-items: center; gap: 10px; padding: 8px 11px; }
+    .note-card.has-photo { flex-direction: row; align-items: center; gap: 10px; padding: 6px 11px; }
     .note-photo-box {
-      height: 100%; max-height: 104px; aspect-ratio: 3 / 4; flex-shrink: 0;
-      border-radius: 10px; overflow: hidden; border: 2px solid #fff;
+      height: 100%; max-height: 68px; aspect-ratio: 3 / 4; flex-shrink: 0;
+      border-radius: 8px; overflow: hidden; border: 2px solid #fff;
       box-shadow: 0 4px 10px rgba(46, 37, 32, 0.16); background: #fff;
     }
     .note-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .note-photo-meta {
-      flex: 1; min-width: 0; height: 100%;
-      display: flex; flex-direction: column; justify-content: space-between;
+      flex: 1; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 2px;
     }
-    .note-card:nth-child(1) { background: linear-gradient(150deg, #FFFDF7, #FFF3D8); transform: rotate(-0.4deg); }
-    .note-card:nth-child(2) { background: linear-gradient(150deg, #FFFDF9, #FFEBF1); transform: rotate(0.4deg); animation-delay: 0.05s; }
-    .note-card:nth-child(3) { background: linear-gradient(150deg, #FFFDF9, #EBF5FF); transform: rotate(0.3deg); animation-delay: 0.10s; }
-    .note-card:nth-child(4) { background: linear-gradient(150deg, #FFFDF9, #EAFBF3); transform: rotate(-0.3deg); animation-delay: 0.15s; }
+    .note-card:nth-child(1) { background: linear-gradient(150deg, #FFFDF7, #FFF3D8); }
+    .note-card:nth-child(2) { background: linear-gradient(150deg, #FFFDF9, #FFEBF1); }
+    .note-card:nth-child(3) { background: linear-gradient(150deg, #FFFDF9, #EBF5FF); }
+    .note-card:nth-child(4) { background: linear-gradient(150deg, #FFFDF9, #EAFBF3); }
     @keyframes cardPop {
       from { opacity: 0; transform: translateY(14px) scale(0.95); }
       to { opacity: 1; }
     }
     .note-quote {
-      font-size: clamp(13.5px, 1.2vw, 17.5px); font-weight: 800; color: var(--ink);
-      line-height: 1.38;
+      font-size: clamp(13px, 1.1vw, 16px); font-weight: 800; color: var(--ink);
+      line-height: 1.32;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .note-foot {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      margin-top: 4px; font-size: clamp(11px, 0.9vw, 13px); font-weight: 800; color: var(--muted);
+      margin-top: 2px; font-size: clamp(10.5px, 0.85vw, 12.5px); font-weight: 800; color: var(--muted);
     }
     .note-role {
       display: inline-flex; align-items: center; gap: 4px;
-      background: rgba(255, 255, 255, 0.78); padding: 2px 8px; border-radius: 999px;
-      font-size: 10.5px; color: var(--ink); flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.78); padding: 1px 7px; border-radius: 999px;
+      font-size: 10px; color: var(--ink); flex-shrink: 0;
     }
 
     /* ---------- 右半：緊湊前三名頒獎台 ＋ 雙欄第 4~9 名排行（零裁切） ---------- */
     .podium {
       flex-shrink: 0;
       display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: flex-end;
-      gap: 8px; margin-bottom: 8px; padding-top: 10px;
+      gap: 8px; margin-bottom: 6px; padding-top: 8px;
     }
     .pod-col {
-      border-radius: 18px; padding: 8px 8px 7px; text-align: center;
+      border-radius: 16px; padding: 6px 8px 5px; text-align: center;
       position: relative; border: 2px solid rgba(255,255,255,0.95);
-      box-shadow: 0 8px 18px rgba(139, 69, 45, 0.10);
-      animation: cardPop 0.5s var(--spring) backwards;
+      box-shadow: 0 6px 14px rgba(139, 69, 45, 0.10);
     }
     .pod-1 {
       background: linear-gradient(175deg, #FFFDF2 0%, #FFE8A3 100%);
-      border-color: #F5B82E; padding-top: 11px; padding-bottom: 10px;
-      box-shadow: 0 10px 24px rgba(245, 155, 35, 0.26);
+      border-color: #F5B82E; padding-top: 8px; padding-bottom: 7px;
+      box-shadow: 0 8px 20px rgba(245, 155, 35, 0.24);
     }
     .pod-2 { background: linear-gradient(175deg, #FFFFFF 0%, #E8EFF7 100%); border-color: #B8C7D9; }
     .pod-3 { background: linear-gradient(175deg, #FFFFFF 0%, #FCE6D2 100%); border-color: #E3A775; }
 
     .pod-crown {
-      position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-      font-size: 22px; filter: drop-shadow(0 3px 6px rgba(217, 119, 6, 0.35));
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      font-size: 19px; filter: drop-shadow(0 3px 6px rgba(217, 119, 6, 0.35));
       animation: gentleFloat 2.4s ease-in-out infinite;
     }
     .pod-rank-badge {
-      display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 9px;
-      border-radius: 999px; margin-bottom: 4px;
+      display: inline-block; font-size: 10.5px; font-weight: 900; padding: 1px 8px;
+      border-radius: 999px; margin-bottom: 3px;
     }
     .pod-1 .pod-rank-badge { background: linear-gradient(135deg, #F59B23, #D97706); color: #fff; }
     .pod-2 .pod-rank-badge { background: #64748B; color: #fff; }
     .pod-3 .pod-rank-badge { background: #C26B37; color: #fff; }
 
     .pod-avatar {
-      width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 4px;
-      border: 3px solid #fff; background: #FFF9F0; overflow: hidden;
-      display: flex; align-items: center; justify-content: center; font-size: 22px;
-      box-shadow: 0 5px 12px rgba(0,0,0,0.13);
+      width: 38px; height: 38px; border-radius: 50%; margin: 0 auto 3px;
+      border: 2.5px solid #fff; background: #FFF9F0; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
     }
-    .pod-1 .pod-avatar { width: 54px; height: 54px; font-size: 28px; border-color: #FFFBEB; }
+    .pod-1 .pod-avatar { width: 46px; height: 46px; font-size: 23px; border-color: #FFFBEB; }
     .pod-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .pod-name {
-      font-size: clamp(12px, 0.98vw, 14.5px); font-weight: 900; color: var(--ink);
+      font-size: clamp(11.5px, 0.94vw, 14px); font-weight: 900; color: var(--ink);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .pod-role {
-      font-size: 10px; font-weight: 700; color: var(--muted);
+      font-size: 9.5px; font-weight: 700; color: var(--muted);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px;
     }
     .pod-score {
-      font-family: var(--font-display); font-size: clamp(17px, 1.5vw, 24px);
-      font-weight: 900; margin-top: 2px; color: var(--brick-d); line-height: 1.1;
+      font-family: var(--font-display); font-size: clamp(16px, 1.38vw, 22px);
+      font-weight: 900; margin-top: 1px; color: var(--brick-d); line-height: 1.08;
     }
-    .pod-1 .pod-score { color: #B45309; font-size: clamp(20px, 1.8vw, 28px); }
+    .pod-1 .pod-score { color: #B45309; font-size: clamp(18px, 1.62vw, 25px); }
 
     .rank-list {
       flex: 1; min-height: 0;
@@ -356,7 +354,6 @@
       background: #FFFBF5; border: 1.5px solid #F1E2CE; border-radius: 12px;
       padding: 2px 9px; min-height: 0; overflow: hidden;
       box-shadow: 0 2px 6px rgba(139, 69, 45, 0.05);
-      animation: cardPop 0.4s var(--spring) backwards;
     }
     .rank-num {
       width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0;
@@ -385,14 +382,14 @@
       font-weight: 900; color: var(--orange-d); flex-shrink: 0;
     }
 
-    /* ---------- 底部跑馬資訊列（支援臨時／排程現場公告） ---------- */
+    /* ---------- 底部跑馬資訊列（固定高度，支援臨時／排程現場公告） ---------- */
     .tv-footer {
-      flex-shrink: 0;
+      flex-shrink: 0; height: 36px; min-height: 36px; max-height: 36px;
       background: rgba(255, 251, 244, 0.92);
       border-top: 2px solid rgba(201, 78, 61, 0.14);
-      padding: 7px 26px;
+      padding: 0 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      font-size: clamp(12.5px, 1.08vw, 15.5px); font-weight: 800; color: var(--ink);
+      font-size: clamp(12px, 1.02vw, 15px); font-weight: 800; color: var(--ink);
       transition: background 0.3s ease, color 0.3s ease;
     }
     .tv-footer.scheduled {
@@ -498,15 +495,15 @@
     /* ---------- 下方新增一列：左「應援專區」＋ 右「掃描 QR Code 玩遊戲專區」 ---------- */
     .tv-bottom-row {
       flex-shrink: 0;
-      display: grid; grid-template-columns: 1.18fr 1fr; gap: 18px;
+      display: grid; grid-template-columns: 0.96fr 1.24fr; gap: 16px;
       padding: 0 24px 8px;
       max-width: 1920px; width: 100%; margin: 0 auto;
     }
     .panel-cheer, .panel-qr-zone {
-      padding: 9px 14px; border-radius: 20px;
+      padding: 8px 13px; border-radius: 20px;
     }
     .cheer-zone-grid {
-      display: grid; grid-template-columns: 0.78fr 1.45fr; gap: 10px; align-items: stretch; height: 100%;
+      display: grid; grid-template-columns: 0.72fr 1.45fr; gap: 10px; align-items: stretch; height: 100%;
     }
     .cheer-music-card {
       background: linear-gradient(145deg, #FFF5F8, #FFE4EE);
@@ -514,80 +511,110 @@
       padding: 7px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center;
     }
-    .cheer-music-lbl { font-size: clamp(11px, 0.92vw, 13.5px); font-weight: 900; color: #BE185D; }
+    .cheer-music-lbl { font-size: clamp(11px, 0.9vw, 13px); font-weight: 900; color: #BE185D; }
     .cheer-big-num {
-      font-family: var(--font-display); font-size: clamp(24px, 2.3vw, 38px); font-weight: 900;
-      line-height: 1.05; margin: 3px 0 2px;
+      font-family: var(--font-display); font-size: clamp(24px, 2.25vw, 36px); font-weight: 900;
+      line-height: 1.05; margin: 2px 0;
       background: linear-gradient(135deg, #EC5C8A, #E04F54, #F59B23);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .cheer-music-sub { font-size: 11px; font-weight: 800; color: #9D174D; opacity: 0.85; }
+    .cheer-music-sub { font-size: 10.5px; font-weight: 800; color: #9D174D; opacity: 0.85; }
     .cheer-booth-box {
       background: linear-gradient(145deg, #FFFDF5, #FFF2DA);
-      border: 1.8px solid #F3CA80; border-radius: 16px;
-      padding: 8px 12px; display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      border: 1.8px solid #F3CA80; border-radius: 14px;
+      padding: 7px 11px; display: flex; flex-direction: column; justify-content: center; gap: 4px;
       min-width: 0;
     }
     .cheer-booth-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: clamp(12px, 1vw, 14.5px); font-weight: 900; color: #9A4A0A;
+      font-size: clamp(11.5px, 0.95vw, 14px); font-weight: 900; color: #9A4A0A;
     }
     .cheer-booth-total {
-      font-size: 11px; font-weight: 800; background: #FFE2A8; color: #8A3D08;
-      padding: 2px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; background: #FFE2A8; color: #8A3D08;
+      padding: 1px 8px; border-radius: 999px; white-space: nowrap;
     }
-    .cheer-top3-list { display: flex; flex-direction: column; gap: 4px; }
+    .cheer-top3-list { display: flex; flex-direction: column; gap: 3px; }
     .ct3-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(255,255,255,0.88); border: 1px solid #F0DBB8; border-radius: 10px;
-      padding: 4px 10px; font-size: clamp(12px, 0.98vw, 14.5px); font-weight: 800; color: var(--ink);
+      background: rgba(255,255,255,0.88); border: 1px solid #F0DBB8; border-radius: 9px;
+      padding: 3px 9px; font-size: clamp(11.5px, 0.92vw, 13.8px); font-weight: 800; color: var(--ink);
     }
     .ct3-row.first { background: linear-gradient(90deg, #FFFDF2, #FFE9AD); border-color: #F5B82E; }
-    .ct3-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .ct3-left { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
     .ct3-class {
-      flex-shrink: 0; font-size: 11px; font-weight: 900; padding: 1px 7px; border-radius: 999px;
+      flex-shrink: 0; font-size: 10.5px; font-weight: 900; padding: 1px 7px; border-radius: 999px;
       background: var(--blue); color: #fff;
     }
     .ct3-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .ct3-val { flex-shrink: 0; font-family: var(--font-display); font-weight: 900; color: var(--brick-d); }
 
-    /* 右側：掃描 QR Code 玩遊戲專區 */
+    /* 右側：掃描 QR Code 玩遊戲專區（整齊對齊＋扭蛋好禮專屬框） */
     .qr-zone-wrap {
       display: flex; align-items: center; gap: 12px; height: 100%;
     }
     .qr-zone-box {
-      flex-shrink: 0; background: #fff; border: 2.5px solid #2474B5; border-radius: 15px;
+      flex-shrink: 0; background: #fff; border: 2.5px solid #2474B5; border-radius: 14px;
       padding: 5px; text-align: center; cursor: pointer;
-      box-shadow: 0 6px 16px rgba(36, 116, 181, 0.16);
+      box-shadow: 0 5px 14px rgba(36, 116, 181, 0.16);
       transition: transform 0.18s var(--spring);
     }
     .qr-zone-box:hover { transform: scale(1.04); }
-    .qr-zone-img { width: clamp(78px, 8vh, 104px); height: clamp(78px, 8vh, 104px); display: block; border-radius: 8px; }
+    .qr-zone-img { width: clamp(78px, 8.2vh, 102px); height: clamp(78px, 8.2vh, 102px); display: block; border-radius: 8px; }
     .qr-zone-cap { font-size: 10px; font-weight: 900; color: var(--blue-d); margin-top: 2px; }
-    .qr-zone-rules { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .qr-zone-rules { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
     .qr-zone-title {
-      font-size: clamp(12.5px, 1.05vw, 15.5px); font-weight: 900; color: var(--blue-d);
-      display: flex; align-items: center; gap: 5px;
+      font-size: clamp(12.5px, 1.04vw, 15px); font-weight: 900; color: var(--blue-d);
+      display: flex; align-items: center; gap: 5px; line-height: 1.2;
     }
     .qr-rule-list { display: flex; flex-direction: column; gap: 3px; }
     .qr-rule-item {
-      display: flex; align-items: flex-start; gap: 6px;
-      font-size: clamp(10.5px, 0.84vw, 12.5px); font-weight: 700; color: var(--ink); line-height: 1.28;
+      display: flex; align-items: center; gap: 7px;
+      font-size: clamp(10.5px, 0.82vw, 12.2px); font-weight: 700; color: var(--ink); line-height: 1.25;
+    }
+    .qr-rule-txt {
+      flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .qr-step-pill {
-      flex-shrink: 0; font-size: clamp(9.5px, 0.78vw, 11px); font-weight: 900; color: #fff;
+      flex-shrink: 0; width: 92px; text-align: center;
+      font-size: clamp(9.5px, 0.74vw, 10.8px); font-weight: 900; color: #fff;
       background: linear-gradient(135deg, #2474B5, #2E9375);
-      padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+      padding: 2px 6px; border-radius: 999px; white-space: nowrap;
     }
     .qr-step-pill.gold {
+      width: auto; padding: 2px 8px;
       background: linear-gradient(135deg, #F59B23, #E04F54);
     }
-    .qr-cond-line {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;
-      font-size: clamp(10px, 0.8vw, 11.8px); font-weight: 900; color: #9A3412;
+    .qr-reward-card {
+      margin-top: 1px;
+      background: linear-gradient(135deg, #FFFDF4 0%, #FFF3D1 100%);
+      border: 1.5px solid #F3BC50; border-radius: 11px;
+      padding: 5px 9px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .qr-reward-top {
+      display: flex; align-items: center; gap: 6px; min-width: 0;
+    }
+    .qr-reward-desc {
+      flex: 1; min-width: 0;
+      font-size: clamp(10.2px, 0.8vw, 12px); font-weight: 900; color: #7C2D12;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .qr-limit-tag {
+      flex-shrink: 0; white-space: nowrap;
+      font-size: clamp(9.5px, 0.75vw, 11px); font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, #DC2626, #EA580C);
+      padding: 1.5px 8px; border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.24);
+    }
+    .qr-cond-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
     }
     .qr-cond-chip {
-      background: #FEF3C7; border: 1px solid #F5B82E; border-radius: 999px; padding: 0 7px;
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      background: rgba(255, 255, 255, 0.88); border: 1px solid #F2C46D; border-radius: 8px;
+      padding: 2px 7px;
+      font-size: clamp(9.8px, 0.78vw, 11.5px); font-weight: 900; color: #9A3412;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .fac-fill { height: 100%; border-radius: 99px; transition: width 0.55s var(--spring); }
 
@@ -785,18 +812,19 @@
         <div class="qr-zone-rules">
           <div class="qr-zone-title">🎮 掃描 QR Code 玩「建功 28 互動集章護照」</div>
           <div class="qr-rule-list">
-            <div class="qr-rule-item"><span class="qr-step-pill">① 測驗＆狂飆</span><span>測校慶角色、挑戰「建功狂飆」衝上大螢幕排行榜！</span></div>
-            <div class="qr-rule-item"><span class="qr-step-pill">② 應援＆拍立得</span><span>聽主題曲＆幫各班攤位應援，拍限定拍立得送祝福上牆！</span></div>
-            <div class="qr-rule-item"><span class="qr-step-pill">③ 集滿 4 章兌禮</span><span>集滿 4 個校慶印章解鎖雙面數位徽章，讓大家看到你今天在建功的運勢！</span></div>
-            <div class="qr-rule-item">
+            <div class="qr-rule-item"><span class="qr-step-pill">① 測驗＆狂飆</span><span class="qr-rule-txt">測校慶角色、挑戰「建功狂飆」衝上大螢幕排行榜！</span></div>
+            <div class="qr-rule-item"><span class="qr-step-pill">② 應援＆拍立得</span><span class="qr-rule-txt">聽主題曲＆幫各班攤位應援，拍限定拍立得送祝福上牆！</span></div>
+            <div class="qr-rule-item"><span class="qr-step-pill">③ 集滿 4 章兌禮</span><span class="qr-rule-txt">集滿 4 個校慶印章解鎖雙面數位徽章，讓大家看到你今天在建功的運勢！</span></div>
+          </div>
+          <div class="qr-reward-card">
+            <div class="qr-reward-top">
               <span class="qr-step-pill gold">④ 完成任務轉好禮</span>
-              <div>
-                <div>只要達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物（限量 50 份）！</div>
-                <div class="qr-cond-line">
-                  <span class="qr-cond-chip">(1) 完成建功護照所有任務</span>
-                  <span class="qr-cond-chip">(2)「建功狂飆」分數達到 1200 分</span>
-                </div>
-              </div>
+              <span class="qr-reward-desc">達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物！</span>
+              <span class="qr-limit-tag">🎁 限量 50 份</span>
+            </div>
+            <div class="qr-cond-grid">
+              <span class="qr-cond-chip">✅ (1) 完成建功護照所有任務</span>
+              <span class="qr-cond-chip">🏆 (2)「建功狂飆」分數達到 1200 分</span>
             </div>
           </div>
         </div>
@@ -1098,6 +1126,15 @@
       $('energyFill').style.width = `${Math.max(6, pct)}%`;
     }
 
+    /* ---------- 零閃爍 DOM 差異更新工具 ---------- */
+    const _htmlCache = new WeakMap();
+    function setHtmlIfChanged(el, html) {
+      if (!el) return;
+      if (_htmlCache.get(el) === html) return;
+      _htmlCache.set(el, html);
+      el.innerHTML = html;
+    }
+
     /* ---------- 渲染四大戰隊對決條 ---------- */
     function renderFactions() {
       const strip = $('factionStrip');
@@ -1111,7 +1148,7 @@
         }).sort((a, b) => b.power - a.power);
       }
       const maxP = Math.max(100, ...stats.map(s => Number(s.power) || 0));
-      strip.innerHTML = stats.map((s, idx) => {
+      const html = stats.map((s, idx) => {
         const meta = CONFIG.FACTIONS.find(f => f.id === s.name) || { ico: '🔥', color: '#F59B23' };
         const pct = Math.max(10, Math.round(((Number(s.power) || 0) / maxP) * 100));
         const lead = idx === 0 && (Number(s.power) || 0) > 0;
@@ -1121,6 +1158,7 @@
           <div class="fac-bar"><div class="fac-fill" style="width:${pct}%; background:${meta.color};"></div></div>
         </div>`;
       }).join('');
+      setHtmlIfChanged(strip, html);
     }
 
     /* ---------- 渲染底部現場公告列（支援「臨時廣播」插播 ＋「排程公告」輪播） ---------- */
@@ -1146,18 +1184,24 @@
     }
 
     /* ---------- 渲染左半：焦點祝福 ＋ 便利貼／拍立得祝福牆 ---------- */
+    let lastSpotSig = '';
     function renderSpotlight(animate) {
       if (!blessings.length) return;
-      const item = blessings[spotIdx % blessings.length];
+      const curIdx = spotIdx % blessings.length;
+      const item = blessings[curIdx];
       const maxLikes = Math.max(0, ...blessings.map(b => Number(b.likes) || 0));
       const itemLikes = Number(item.likes) || 0;
+      const hasPhoto = isValidPhotoSrc(item.photo);
+      const spotSig = `${curIdx}|${item.name || ''}|${item.blessing || ''}|${item.role || ''}|${item.group || ''}|${itemLikes}|${maxLikes}|${hasPhoto ? item.photo.slice(0, 48) : ''}`;
+      if (!animate && spotSig === lastSpotSig) return;
+      lastSpotSig = spotSig;
+
       const card = $('spotlightCard'), photoEl = $('spotPhoto');
       const apply = () => {
-        const hasPhoto = isValidPhotoSrc(item.photo);
-        $('spotAvatar').innerHTML = avatarHtml(item.role);
+        setHtmlIfChanged($('spotAvatar'), avatarHtml(item.role));
         let tagStr = hasPhoto
-          ? (spotIdx === 0 ? '📸 最新拍立得祝福' : `📸 拍立得祝福 #${(spotIdx % blessings.length) + 1}`)
-          : (spotIdx === 0 ? '✨ 最新登場祝福' : `✨ 精選祝福 #${(spotIdx % blessings.length) + 1}`);
+          ? (curIdx === 0 ? '📸 最新拍立得祝福' : `📸 拍立得祝福 #${curIdx + 1}`)
+          : (curIdx === 0 ? '✨ 最新登場祝福' : `✨ 精選祝福 #${curIdx + 1}`);
         if (itemLikes > 0 && itemLikes === maxLikes) {
           tagStr = `🔥 人氣王祝福 ❤️ ${itemLikes}`;
         } else if (itemLikes > 0) {
@@ -1168,8 +1212,13 @@
         const meta = [item.group, item.role].filter(Boolean).join('・');
         $('spotAuthor').textContent = `— ${item.name || '建功人'}${meta ? '｜' + meta : ''}`;
         if (photoEl) {
-          if (hasPhoto) { photoEl.src = item.photo; photoEl.classList.add('show'); }
-          else { photoEl.classList.remove('show'); photoEl.removeAttribute('src'); }
+          if (hasPhoto) {
+            if (photoEl.getAttribute('src') !== item.photo) photoEl.src = item.photo;
+            photoEl.classList.add('show');
+          } else {
+            photoEl.classList.remove('show');
+            photoEl.removeAttribute('src');
+          }
         }
         card.classList.remove('switching');
       };
@@ -1186,7 +1235,7 @@
       const maxLikes = Math.max(0, ...blessings.map(b => Number(b.likes) || 0));
       $('bless-page-chip').textContent = `第 ${gridPage + 1} / ${totalPages} 頁`;
 
-      grid.innerHTML = slice.map(b => {
+      const html = slice.map(b => {
         const r = roleInfo(b.role);
         const hasPhoto = isValidPhotoSrc(b.photo);
         const tagText = [b.group, b.role].filter(Boolean).join('・') || '建功人';
@@ -1199,10 +1248,10 @@
             <div class="note-card has-photo">
               <div class="note-photo-box"><img src="${escapeHtml(b.photo)}" alt="${escapeHtml(b.name || '拍立得祝福')}" /></div>
               <div class="note-photo-meta">
-                <div class="note-quote" style="font-size:clamp(13px,1.1vw,16px);">📸 拍立得祝福</div>
-                <div class="note-foot" style="flex-direction:column; align-items:flex-start; gap:4px; margin-top:auto;">
+                <div class="note-quote" style="font-size:clamp(12px,1vw,14.5px); line-height:1.2;">📸 拍立得祝福</div>
+                <div class="note-foot" style="flex-direction:column; align-items:flex-start; gap:3px; margin-top:0;">
                   <span>— ${escapeHtml(b.name || '建功人')}</span>
-                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
                     <span class="note-role">${r.emoji} ${escapeHtml(tagText)}</span>
                     ${likeBadge}
                   </div>
@@ -1222,6 +1271,7 @@
             </div>
           </div>`;
       }).join('');
+      setHtmlIfChanged(grid, html);
     }
 
     /* ---------- 渲染右半：頒獎台 Top 3 ＋ 第 4~9 名雙欄 ---------- */
@@ -1234,7 +1284,7 @@
         { rank: 1, cls: 'pod-1', label: '🥇 冠軍', data: sorted[0], crown: true },
         { rank: 3, cls: 'pod-3', label: '🥉 季軍', data: sorted[2] }
       ];
-      podium.innerHTML = slots.map(s => {
+      const podiumHtml = slots.map(s => {
         const d = s.data || { name: '虛位以待', role: '快來挑戰！', score: 0 };
         const sub = [d.group, d.role].filter(Boolean).join('・') || '建功人';
         return `
@@ -1247,14 +1297,15 @@
             <div class="pod-score">${d.score ? Math.floor(d.score) + ' 分' : '—'}</div>
           </div>`;
       }).join('');
+      setHtmlIfChanged(podium, podiumHtml);
 
       const rest = sorted.slice(3, 9);
       if (!rest.length) {
-        list.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:14px; font-weight:800;">更多挑戰者持續加入中... 🔥</div>';
+        setHtmlIfChanged(list, '<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:14px; font-weight:800;">更多挑戰者持續加入中... 🔥</div>');
         return;
       }
-      list.innerHTML = rest.map((d, idx) => `
-        <div class="rank-row" style="animation-delay:${idx * 0.04}s;">
+      const listHtml = rest.map((d, idx) => `
+        <div class="rank-row">
           <span class="rank-num">${idx + 4}</span>
           <span class="rank-ava">${avatarHtml(d.role)}</span>
           <div class="rank-info">
@@ -1263,6 +1314,7 @@
           </div>
           <span class="rank-score">${Math.floor(d.score || 0)} 分</span>
         </div>`).join('');
+      setHtmlIfChanged(list, listHtml);
     }
 
     let isOfflineWarn = false, wakeLockSentinel = null;
@@ -1306,11 +1358,11 @@
       if (!bBox) return;
       const top3 = sorted.slice(0, 3);
       if (!top3.length) {
-        bBox.innerHTML = '<div class="ct3-row"><span class="ct3-name">尚無班級攤位資料，快來幫班級應援！</span></div>';
+        setHtmlIfChanged(bBox, '<div class="ct3-row"><span class="ct3-name">尚無班級攤位資料，快來幫班級應援！</span></div>');
         return;
       }
       const medals = ['🥇', '🥈', '🥉'];
-      bBox.innerHTML = top3.map((b, i) => `
+      const boothHtml = top3.map((b, i) => `
         <div class="ct3-row${i === 0 ? ' first' : ''}">
           <div class="ct3-left">
             <span>${medals[i]}</span>
@@ -1319,6 +1371,7 @@
           </div>
           <span class="ct3-val">${Math.floor(Number(b.votes) || 0)} 次</span>
         </div>`).join('');
+      setHtmlIfChanged(bBox, boothHtml);
     }
 
     function renderAll() {
