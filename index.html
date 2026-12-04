@@ -1428,6 +1428,43 @@
     .redeem-cloud-info.warn {
       background: #FEF2F2; border-color: #FCA5A5; color: #B91C1C;
     }
+    .redeem-checklist {
+      display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; text-align: left;
+    }
+    .redeem-check-item {
+      display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 12px;
+      border: 1.5px solid #E5D7C8; background: #FFFDF8; font-size: 12px; font-weight: 800; color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .redeem-check-item.ok {
+      background: #ECFDF5; border-color: #6EE7B7; color: #065F46;
+    }
+    .redeem-check-item.fail {
+      background: #FFF7ED; border-color: #FDBA74; color: #9A3412;
+    }
+    .redeem-check-box {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12.5px; font-weight: 900; border: 2px solid #D97706; background: #fff; color: #C2410C;
+    }
+    .redeem-check-item.ok .redeem-check-box {
+      border-color: #10B981; background: #10B981; color: #fff;
+    }
+    .redeem-check-txt { flex: 1; min-width: 0; line-height: 1.35; }
+    .redeem-check-sub { display: block; font-size: 10.5px; font-weight: 700; opacity: 0.88; margin-top: 1px; }
+    .redeem-go-btn {
+      flex-shrink: 0; border: 1.5px solid #F59E0B; background: #FFFBEB; color: #B45309;
+      border-radius: 999px; padding: 3px 8px; font-size: 10.5px; font-weight: 900; cursor: pointer;
+    }
+    .redeem-gate-banner {
+      padding: 7px 10px; border-radius: 11px; margin-bottom: 9px; font-size: 11.5px; font-weight: 900; text-align: left;
+      background: #FEF2F2; border: 1.5px solid #FCA5A5; color: #B91C1C; line-height: 1.45;
+    }
+    .redeem-gate-banner.pass {
+      background: #ECFDF5; border-color: #6EE7B7; color: #047857;
+    }
+    .redeem-pin-section { transition: opacity 0.2s ease; }
+    .redeem-pin-section.locked { opacity: 0.45; pointer-events: none; filter: grayscale(0.35); }
     .comm-toolbar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       margin-bottom: 10px; font-size: 12px; font-weight: 800; color: var(--muted);
@@ -2464,12 +2501,16 @@
   <div class="modal-backdrop" id="redeemModal" onclick="if(event.target===this) closeRedeemModal()">
     <div class="modal-box">
       <h3 style="margin:0 0 4px; font-size:19px;">🎫 服務台核銷確認</h3>
-      <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">請由學務處／服務台工作人員確認序號並輸入核銷密碼，密碼將直接由雲端驗證並同步記帳。</p>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 9px;">工作人員防呆檢核：需下方 <b>5 項條件全部打勾</b> 才能解鎖輸入學務處核銷密碼。</p>
+      <div class="redeem-checklist" id="redeemChecklist"></div>
+      <div class="redeem-gate-banner" id="redeemGateBanner"></div>
       <div class="redeem-cloud-info" id="redeemCloudInfo">⏳ 正在連線試算表確認序號與贈品庫存...</div>
-      <input type="password" id="redeemPinInput" class="text-input" placeholder="輸入學務處核銷密碼" style="text-transform:uppercase; margin-bottom:8px;" onkeydown="if(event.key==='Enter') confirmRedeem()" />
-      <input type="text" id="redeemNoteInput" class="text-input" maxlength="40" placeholder="核銷備註（選填，例：已領建功特色小燈箱）" onkeydown="if(event.key==='Enter') confirmRedeem()" />
+      <div class="redeem-pin-section" id="redeemPinSection">
+        <input type="password" id="redeemPinInput" class="text-input" placeholder="輸入學務處核銷密碼" style="text-transform:uppercase; margin-bottom:8px;" onkeydown="if(event.key==='Enter') confirmRedeem()" />
+        <input type="text" id="redeemNoteInput" class="text-input" maxlength="40" placeholder="核銷備註（選填，例：已領建功特色小燈箱）" onkeydown="if(event.key==='Enter') confirmRedeem()" />
+      </div>
       <div class="btn-row" style="margin-top:12px;">
-        <button class="btn btn-outline btn-sm" onclick="closeRedeemModal()">取消</button>
+        <button class="btn btn-outline btn-sm" onclick="closeRedeemModal()">關閉</button>
         <button class="btn btn-green btn-sm" id="redeemConfirmBtn" onclick="confirmRedeem()">確認核銷並記帳</button>
       </div>
     </div>
@@ -4947,12 +4988,92 @@
         ? '🎉 建功特色小燈箱已兌換完畢'
         : `🎁 學務處「建功特色小燈箱」限量 ${tot} 份｜目前剩餘 ${rem} 份`;
     }
+    function getRedeemEligibility() {
+      const hi = Math.max(0, Math.floor(Number(state.highScore) || 0));
+      const roleName = (state.role && ROLES[state.role]) ? ROLES[state.role].name : '已取得靈魂角色';
+      const items = [
+        {
+          label: '第一關｜你是哪種建功人？',
+          sub: state.stamps[0] ? `已完成心理測驗（${roleName}）` : '尚未完成心理測驗與角色抽卡',
+          ok: !!state.stamps[0],
+          stage: 1
+        },
+        {
+          label: '第二關｜建功狂飆大挑戰（過關集章）',
+          sub: state.stamps[1] ? '已取得狂飆過關印章' : '需撐滿 25 秒或單局達到 150 分',
+          ok: !!state.stamps[1],
+          stage: 2
+        },
+        {
+          label: '第二關｜「建功狂飆」分數達到 1200 分',
+          sub: hi >= 1200 ? `已達兌獎門檻（目前最高 ${hi} / 1200 分）` : `目前最高 ${hi} / 1200 分，還差 ${1200 - hi} 分`,
+          ok: hi >= 1200,
+          stage: 2
+        },
+        {
+          label: '第三關｜聽見建功的聲音（主題曲應援）',
+          sub: state.stamps[2] ? '已完成主題曲播放或應援蓋章' : '需於第三關聆聽或送出應援打氣',
+          ok: !!state.stamps[2],
+          stage: 3
+        },
+        {
+          label: '第四關｜建功青春拍立得（留影祝福）',
+          sub: state.stamps[3] ? '已完成拍立得打卡蓋章' : '需生成拍立得或送出祝福上牆',
+          ok: !!state.stamps[3],
+          stage: 4
+        }
+      ];
+      const doneCount = items.filter(it => it.ok).length;
+      return { items, doneCount, allPassed: doneCount === items.length };
+    }
+    function setRedeemPinLocked(locked, btnLabel) {
+      const sec = $('redeemPinSection'), pinEl = $('redeemPinInput'), noteEl = $('redeemNoteInput'), btn = $('redeemConfirmBtn');
+      if (sec) sec.classList.toggle('locked', !!locked);
+      if (pinEl) pinEl.disabled = !!locked;
+      if (noteEl) noteEl.disabled = !!locked;
+      if (btn) {
+        btn.disabled = !!locked;
+        if (btnLabel) btn.textContent = btnLabel;
+      }
+    }
+    function jumpFromRedeem(stageNo) {
+      closeRedeemModal();
+      goStage(stageNo);
+    }
+    function renderRedeemChecklist() {
+      const gate = getRedeemEligibility();
+      const listEl = $('redeemChecklist'), bannerEl = $('redeemGateBanner');
+      if (listEl) {
+        listEl.innerHTML = gate.items.map(it => `
+          <div class="redeem-check-item ${it.ok ? 'ok' : 'fail'}">
+            <span class="redeem-check-box">${it.ok ? '✓' : '☐'}</span>
+            <div class="redeem-check-txt">
+              <span>${it.label}</span>
+              <span class="redeem-check-sub">${it.sub}</span>
+            </div>
+            ${it.ok ? '' : `<button type="button" class="redeem-go-btn" onclick="jumpFromRedeem(${it.stage})">去完成 ›</button>`}
+          </div>
+        `).join('');
+      }
+      if (bannerEl) {
+        bannerEl.classList.toggle('pass', gate.allPassed);
+        bannerEl.textContent = gate.allPassed
+          ? `✅ 防呆檢核通過（${gate.doneCount} / ${gate.items.length}）！所有條件皆已完成，請輸入學務處核銷密碼：`
+          : `🔒 尚有 ${gate.items.length - gate.doneCount} 項條件未完成（${gate.doneCount} / ${gate.items.length}），需全部打勾才能輸入核銷密碼！`;
+      }
+      return gate;
+    }
     function openRedeemModal() {
       if (state.redeemedAt) { showToast('✅ 此裝置已經完成兌換囉！'); return; }
       $('redeemPinInput').value = '';
       const noteEl = $('redeemNoteInput'); if (noteEl) noteEl.value = '';
-      const infoEl = $('redeemCloudInfo'), btn = $('redeemConfirmBtn');
-      if (btn) { btn.disabled = false; btn.textContent = '確認核銷並記帳'; }
+      const infoEl = $('redeemCloudInfo');
+      const gate = renderRedeemChecklist();
+      if (gate.allPassed) {
+        setRedeemPinLocked(false, '確認核銷並記帳');
+      } else {
+        setRedeemPinLocked(true, '尚有條件未完成（已鎖定）');
+      }
       if (infoEl) {
         infoEl.classList.remove('warn');
         infoEl.textContent = `🪪 護照序號：${state.serialNo}｜⏳ 正在查詢雲端紀錄與贈品庫存...`;
@@ -4965,19 +5086,22 @@
           .then(res => {
             if (!res || !res.ok || !infoEl) return;
             if (typeof res.remaining === 'number') updateStage5GiftPill(res.remaining, res.stockTotal);
+            const curGate = getRedeemEligibility();
             if (res.redeemed) {
               infoEl.classList.add('warn');
               infoEl.textContent = `⚠️ 警告：雲端紀錄顯示序號 ${state.serialNo} 已於 ${res.redeemedAt || '先前'} 兌換過！不可重複領取。`;
-              if (btn) { btn.disabled = true; btn.textContent = '已兌換（禁止重複）'; }
+              setRedeemPinLocked(true, '已兌換（禁止重複）');
               state.redeemedAt = res.redeemedAt || '已於雲端核銷';
               saveState(); renderRedeemStatus();
             } else if (typeof res.remaining === 'number' && res.remaining <= 0) {
               infoEl.classList.add('warn');
               infoEl.textContent = `🎉 本場限量「建功特色小燈箱」已全數兌換完畢（剩餘 0 / ${res.stockTotal || 50} 份）。`;
-              if (btn) { btn.disabled = true; btn.textContent = '小燈箱已兌換完畢'; }
+              setRedeemPinLocked(true, '小燈箱已兌換完畢');
             } else {
               infoEl.classList.remove('warn');
               infoEl.textContent = `✅ 序號 ${state.serialNo} 尚未兌換｜📦 已發放 ${res.totalRedeemed || 0} 份・剩餘庫存 ${res.remaining} / ${res.stockTotal} 份`;
+              if (curGate.allPassed) setRedeemPinLocked(false, '確認核銷並記帳');
+              else setRedeemPinLocked(true, '尚有條件未完成（已鎖定）');
             }
           })
           .catch(() => {
@@ -4990,6 +5114,13 @@
     }
     function closeRedeemModal() { $('redeemModal').classList.remove('open'); }
     function confirmRedeem() {
+      const gate = renderRedeemChecklist();
+      if (!gate.allPassed) {
+        SFX.hit();
+        setRedeemPinLocked(true, '尚有條件未完成（已鎖定）');
+        showToast('🔒 尚有任務條件未完成，確認全部打勾才能核銷！');
+        return;
+      }
       const pin = ($('redeemPinInput').value || '').trim().toUpperCase();
       if (!pin) {
         SFX.hit(); showToast('請由學務處人員輸入核銷密碼！'); return;
