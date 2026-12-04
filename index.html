@@ -424,16 +424,30 @@
     }
 
     .hub-icon-box {
-      width: 44px; height: 44px; border-radius: 15px; display: flex; align-items: center; justify-content: center;
-      margin-bottom: 9px; color: #fff; position: relative;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.4);
+      width: 48px; height: 48px;
+      border-radius: 17px 14px 19px 15px / 15px 18px 14px 19px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 9px; color: var(--ink); position: relative;
+      border: 2.4px solid var(--ink);
+      transform: rotate(-3deg);
     }
-    .hub-icon-box .ico { width: 23px; height: 23px; }
-    .c-blue { background: linear-gradient(135deg, #6EA8CC, #3F7E9E); box-shadow: 0 6px 14px rgba(63, 126, 158, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
-    .c-orange { background: linear-gradient(135deg, #F0BC56, #D68B29); box-shadow: 0 6px 14px rgba(214, 139, 41, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
-    .c-red { background: linear-gradient(135deg, #E2857B, #C25852); box-shadow: 0 6px 14px rgba(194, 88, 82, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
-    .c-green { background: linear-gradient(135deg, #7BB687, #4B8D5C); box-shadow: 0 6px 14px rgba(75, 141, 92, 0.28), inset 0 2px 3px rgba(255,255,255,0.4); }
+    .hub-icon-box .ico { width: 30px; height: 30px; }
+    .c-blue {
+      background: repeating-linear-gradient(-38deg, rgba(127, 170, 199, 0.22) 0 2px, transparent 2px 6px), #EAF4FC;
+      box-shadow: 2.5px 3px 0 #7FAAC7;
+    }
+    .c-orange {
+      background: repeating-linear-gradient(-38deg, rgba(227, 155, 56, 0.22) 0 2px, transparent 2px 6px), #FFF5DC;
+      box-shadow: 2.5px 3px 0 #D9B05B;
+    }
+    .c-red {
+      background: repeating-linear-gradient(-38deg, rgba(217, 107, 107, 0.22) 0 2px, transparent 2px 6px), #FDECE8;
+      box-shadow: 2.5px 3px 0 #D88C7E;
+    }
+    .c-green {
+      background: repeating-linear-gradient(-38deg, rgba(136, 176, 123, 0.24) 0 2px, transparent 2px 6px), #ECF7EA;
+      box-shadow: 2.5px 3px 0 #88B07B;
+    }
 
     /* 各區圖示專屬活潑動態 */
     .anim-bob { animation: iconBob 3.2s ease-in-out infinite; }
@@ -441,24 +455,24 @@
     .anim-beat { animation: iconBeat 2.2s ease-in-out infinite; }
     .anim-snap { animation: iconSnap 3.4s ease-in-out infinite; }
     @keyframes iconBob {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-4px) rotate(-5deg); }
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-4px) rotate(-6deg); }
     }
     @keyframes iconZip {
-      0%, 70%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
-      78% { transform: translateX(3px) rotate(6deg) scale(1.08); }
-      86% { transform: translateX(-2px) rotate(-4deg) scale(1.04); }
+      0%, 70%, 100% { transform: translateX(0) rotate(-3deg) scale(1); }
+      78% { transform: translateX(3px) rotate(4deg) scale(1.07); }
+      86% { transform: translateX(-2px) rotate(-5deg) scale(1.03); }
     }
     @keyframes iconBeat {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.10) rotate(-6deg); }
-      50% { transform: scale(0.97) rotate(3deg); }
-      75% { transform: scale(1.07) rotate(-3deg); }
+      0%, 100% { transform: scale(1) rotate(-3deg); }
+      25% { transform: scale(1.09) rotate(-7deg); }
+      50% { transform: scale(0.97) rotate(2deg); }
+      75% { transform: scale(1.06) rotate(-4deg); }
     }
     @keyframes iconSnap {
-      0%, 78%, 100% { transform: scale(1) rotate(0deg); }
-      84% { transform: scale(1.12) rotate(-7deg); }
-      91% { transform: scale(0.94) rotate(5deg); }
+      0%, 78%, 100% { transform: scale(1) rotate(-3deg); }
+      84% { transform: scale(1.10) rotate(-8deg); }
+      91% { transform: scale(0.95) rotate(3deg); }
     }
 
     .hub-tile h3 { margin: 0 0 3px; font-size: clamp(12.5px, 3.55vw, 15px); font-weight: 900; color: var(--ink); white-space: nowrap; }
@@ -490,11 +504,14 @@
       50% { box-shadow: 0 10px 30px rgba(227, 155, 56, 0.56); }
     }
     .reward-ico {
-      width: 44px; height: 44px; border-radius: 15px; background: rgba(255,255,255,0.2);
+      width: 46px; height: 46px;
+      border-radius: 16px 13px 17px 14px / 14px 17px 13px 16px;
+      background: #FFF9EB; border: 2.2px solid var(--ink);
+      box-shadow: 2px 3px 0 rgba(245, 155, 35, 0.55);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
       animation: iconBob 3s ease-in-out infinite;
     }
-    .reward-ico .ico { width: 24px; height: 24px; }
+    .reward-ico .ico { width: 28px; height: 28px; }
 
     .secret-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -1250,15 +1267,18 @@
     }
     .dock-item:active { transform: scale(0.92); }
     .dock-ico {
-      width: 34px; height: 29px; display: flex; align-items: center; justify-content: center;
-      border-radius: 13px; transition: all 0.28s var(--spring); font-size: 19px;
+      width: 38px; height: 31px; display: flex; align-items: center; justify-content: center;
+      border-radius: 13px 15px 12px 14px / 14px 12px 15px 13px;
+      border: 1.8px solid transparent;
+      transition: all 0.28s var(--spring); font-size: 19px;
     }
-    .dock-ico .ico { width: 20px; height: 20px; }
-    .dock-item.active { color: var(--blue-d); }
+    .dock-ico .ico { width: 24px; height: 24px; }
+    .dock-item.active { color: var(--brick-d); }
     .dock-item.active .dock-ico {
-      background: linear-gradient(135deg, #4BA3EA, #1B6099); color: #fff;
-      box-shadow: 0 6px 14px rgba(36, 116, 181, 0.36);
-      transform: translateY(-3px) scale(1.06);
+      background: linear-gradient(135deg, #FFF7DB, #FFE8A8);
+      border-color: #E39B38; color: var(--ink);
+      box-shadow: 1.5px 2.5px 0 rgba(227, 155, 56, 0.45);
+      transform: translateY(-3px) scale(1.06) rotate(-2deg);
     }
     .dock-item .dock-check {
       position: absolute; top: 2px; right: 12%; width: 13px; height: 13px; border-radius: 50%;
@@ -1695,6 +1715,38 @@
     .sensitive-warn-box.dark {
       background: rgba(185, 28, 28, 0.34); border-color: #FCA5A5; color: #FEE2E2;
       font-size: 11px; margin: 6px 0 2px; padding: 6px 9px;
+    }
+
+    .contact-note-box {
+      background: linear-gradient(145deg, #FFFDF7, #FFF3E0);
+      border: 1.8px dashed #E6A94D; border-radius: 16px;
+      padding: 11px 13px; margin: 6px 0 12px; text-align: left;
+      font-size: 12.5px; font-weight: 700; color: #7C3A06; line-height: 1.65;
+    }
+    .contact-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .contact-type-pill {
+      border: 2px solid #E8DAC8; background: #FFFDF9; color: var(--muted);
+      border-radius: 14px; padding: 8px 6px; font-size: 12.5px; font-weight: 900;
+      cursor: pointer; text-align: center; transition: all 0.18s var(--spring);
+    }
+    .contact-type-pill.active-cheer {
+      border-color: #EC5C8A; background: #FFF0F5; color: #BE185D;
+      box-shadow: 0 4px 10px rgba(236, 92, 138, 0.16);
+    }
+    .contact-type-pill.active-bug {
+      border-color: #E39B38; background: #FFF7E0; color: #9A4A0A;
+      box-shadow: 0 4px 10px rgba(227, 155, 56, 0.18);
+    }
+    .contact-textarea {
+      width: 100%; min-height: 92px; padding: 10px 13px; border-radius: 15px;
+      border: 2px solid #E8DCD0; background: #FFFDF9; color: var(--ink);
+      font-family: inherit; font-size: 14px; line-height: 1.55; resize: vertical; outline: none;
+    }
+    .contact-textarea:focus { border-color: var(--orange); background: #fff; box-shadow: 0 0 0 4px rgba(227, 155, 56, 0.14); }
+    .footer-contact-link {
+      display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 999px;
+      border: 1.5px dashed #D5C3AA; background: rgba(255, 253, 246, 0.85);
+      color: var(--brick-d); font-size: 11.5px; font-weight: 800; cursor: pointer;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2304,7 +2356,8 @@
 
     <footer class="footer-note">
       新竹市立建功高級中學 28 週年校慶<br>
-      我建功，我驕傲！選擇建功，海闊天空！
+      我建功，我驕傲！選擇建功，海闊天空！<br>
+      <button type="button" class="footer-contact-link" onclick="openContactModal()">💌 聯絡作者（給訓育組長鼓勵＆BUG回報）</button>
     </footer>
   </main>
 
@@ -2470,8 +2523,33 @@
       </div>
       <div class="notice-list" id="noticeModalList"></div>
       <div class="btn-row" style="margin-top:8px;">
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeNoticeModal(); openEventModal('schedule')">📅 12/5 園遊會流程</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openContactModal()">💌 聯絡作者</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="closeNoticeModal()">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 聯絡作者（訓育組長製作感言・鼓勵打氣＆BUG回報留言板） -->
+  <div class="modal-backdrop" id="contactModal" onclick="if(event.target===this) closeContactModal()">
+    <div class="modal-box" style="max-width:410px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <h3 style="margin:0; font-size:18.5px; color:var(--brick-d);">💌 聯絡作者（訓育組長）</h3>
+        <button type="button" class="adjust-reset-btn" onclick="closeContactModal()">✕ 關閉</button>
+      </div>
+      <div class="contact-note-box">
+        ✨ <b>給每一位一起慶祝建功 28 歲的你：</b><br>
+        這個校慶互動小遊戲＆數位護照是<b>訓育組長</b>花了很多心力設計製作的，寫程式與調版面真的很不容易～<br>
+        喜歡的話歡迎給組長一點<b>鼓勵與支持</b> ❤️；如果發現<b>顯示跑版、功能異常或 BUG</b>，也歡迎在這裡回報，會盡快幫大家修正調整！
+      </div>
+      <div class="contact-type-grid">
+        <button type="button" class="contact-type-pill active-cheer" id="ct-type-cheer" onclick="selectContactType('cheer')">💖 鼓勵打氣</button>
+        <button type="button" class="contact-type-pill" id="ct-type-bug" onclick="selectContactType('bug')">🐞 BUG 回報</button>
+      </div>
+      <input type="text" id="contactName" class="text-input" maxlength="20" placeholder="署名／班級（選填，留空為匿名建功人）" style="margin-bottom:8px; padding:9px 12px; font-size:13.5px;" />
+      <textarea id="contactMsg" class="contact-textarea" maxlength="300" placeholder="寫一句鼓勵或支持的話給辛苦的訓育組長吧！💌"></textarea>
+      <div class="btn-row" style="margin-top:10px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeContactModal()">取消</button>
+        <button type="button" class="btn btn-orange btn-sm" id="contactSendBtn" onclick="submitContactFeedback()">📨 送出給訓育組長</button>
       </div>
     </div>
   </div>
@@ -2546,24 +2624,24 @@
     const FONT_FAMILY = '"NaikaiFont","NaikaiFontLite","Huninn","LXGW WenKai TC","Zen Maru Gothic","Fredoka","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
     const F = (w, s) => `${w} ${s}px ${FONT_FAMILY}`;
 
-    /* ===== 活潑圓潤雙色圖示 ===== */
+    /* ===== 可愛手繪色鉛筆塗鴉風 SVG 圖示（深棕墨線＋粉彩手塗填色） ===== */
     const ICONS = {
-      home: '<path d="M3 10.5L12 3l9 7.5" /><path d="M5.5 9.5v9.5a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.5" fill="currentColor" fill-opacity="0.18"/><path d="M9.5 21v-6a2.5 2.5 0 0 1 5 0v6"/>',
-      quiz: '<circle cx="12" cy="12" r="9.2" fill="currentColor" fill-opacity="0.18"/><path d="M9.4 9.3a2.6 2.6 0 1 1 3.7 2.4c-.7.4-1.1.9-1.1 1.8"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/>',
-      game: '<path d="M13.5 2L4.5 13.8h6.7L9.8 22l9.7-12h-6.8z" fill="currentColor" fill-opacity="0.22"/>',
-      music: '<path d="M9 18V5.5l11-2.2V16"/><circle cx="6.2" cy="18" r="3" fill="currentColor" fill-opacity="0.24"/><circle cx="17.2" cy="16" r="3" fill="currentColor" fill-opacity="0.24"/>',
-      camera: '<path d="M3 8.5a2.5 2.5 0 0 1 2.5-2.5h2l1.6-2h5.8l1.6 2h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="13" r="3.8" fill="currentColor" fill-opacity="0.2"/>',
-      medal: '<circle cx="12" cy="9.2" r="5.8" fill="currentColor" fill-opacity="0.22"/><path d="M8.5 14.3L7 22l5-2.8 5 2.8-1.5-7.7"/>',
-      key: '<circle cx="8" cy="15.2" r="3.8" fill="currentColor" fill-opacity="0.22"/><path d="M11 12.2l9-9M16 7.2l3 3M13.8 9.4l2.2 2.2"/>',
-      help: '<circle cx="12" cy="12" r="9.2" fill="currentColor" fill-opacity="0.15"/><path d="M9.4 9.3a2.6 2.6 0 1 1 3.7 2.4c-.7.4-1.1.9-1.1 1.8"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/>',
-      download: '<path d="M12 3v12M7 10.5l5 5 5-5M4.5 20.5h15"/>',
-      rotate: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
-      check: '<path d="M5 12.5l4.8 4.8L19.5 7"/>',
-      arrow: '<path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/>',
-      sparkle: '<path d="M12 2.5l2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2z" fill="currentColor" fill-opacity="0.28"/>',
-      trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z" fill="currentColor" fill-opacity="0.22"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>'
+      home: '<path d="M3.2 11.4Q11.8 3.1 20.8 11.2" stroke="#3B3028" stroke-width="2.2"/><path d="M5.4 10.6Q5.1 15.8 5.6 19.6Q12 20.3 18.5 19.5Q18.9 15.6 18.6 10.5L12 4.6Z" fill="#FADCD4" stroke="#3B3028" stroke-width="2"/><path d="M10.1 19.6Q10 14.5 12.1 14.3Q14.2 14.5 14 19.6Z" fill="#E39B38" stroke="#3B3028" stroke-width="1.8"/><path d="M15.8 5.2v2.4h2V4.9" fill="#9AC7DF" stroke="#3B3028" stroke-width="1.7"/><path d="M12 8.2c.6-.9 1.9-.6 1.9.4 0 .9-1.9 2.1-1.9 2.1s-1.9-1.2-1.9-2.1c0-1 1.3-1.3 1.9-.4z" fill="#E04F54" stroke="none"/>',
+      quiz: '<path d="M4.2 11.3C3.9 6.6 7.8 3.6 12.3 3.9C17.2 4.1 20.2 7.2 19.9 11.5C19.6 15.6 16.4 18.2 11.6 18.1L7.3 20.6L8.2 17.3C5.6 16.2 4.4 13.9 4.2 11.3Z" fill="#CFE8F7" stroke="#3B3028" stroke-width="2.1"/><path d="M9.6 9.3C9.6 7.3 14.3 7.2 14.3 9.5C14.3 11 12 11.3 12 13.1" stroke="#2474B5" stroke-width="2.4"/><circle cx="12" cy="15.6" r="1.35" fill="#E39B38" stroke="none"/><path d="M18.6 4.2l.6 1.5 1.5.5-1.5.6-.6 1.4-.5-1.4-1.5-.6 1.5-.5z" fill="#F59B23" stroke="none"/>',
+      game: '<path d="M14.2 2.4L5.2 13.2Q8.3 13.7 11.1 13.5L9.4 21.4L18.9 10.3Q15.8 9.9 12.8 10.1Z" fill="#FFE082" stroke="#3B3028" stroke-width="2.1"/><path d="M3.5 7.2l2.6.8M2.8 10.5l2.2-.2M18.4 16.8l2.5.8" stroke="#E39B38" stroke-width="1.9"/><circle cx="18.2" cy="5.2" r="1.2" fill="#EC5C8A" stroke="none"/>',
+      music: '<path d="M9.4 17.2Q9.2 10.6 9.6 5.6Q14.5 4.6 19.2 3.6Q19.5 9.8 19.2 15.2" stroke="#3B3028" stroke-width="2.2"/><path d="M9.5 8.1Q14.4 7.1 19.2 6.1" stroke="#E04F54" stroke-width="2.2"/><ellipse cx="6.8" cy="17.6" rx="3.2" ry="2.5" transform="rotate(-18 6.8 17.6)" fill="#F9B4C4" stroke="#3B3028" stroke-width="2"/><ellipse cx="16.7" cy="15.7" rx="3.2" ry="2.5" transform="rotate(-18 16.7 15.7)" fill="#FDE08D" stroke="#3B3028" stroke-width="2"/><path d="M4.2 6.8l.6 1.4 1.4.5-1.4.5-.6 1.4-.5-1.4-1.4-.5 1.4-.5z" fill="#E04F54" stroke="none"/>',
+      camera: '<path d="M3.5 9.2Q3.4 7 5.8 6.9H8.1L9.6 4.7Q12 4.5 14.4 4.7L15.9 6.9H18.2Q20.6 7 20.5 9.2V17.4Q20.5 19.6 18.2 19.6H5.8Q3.5 19.6 3.5 17.4Z" fill="#FFF7E2" stroke="#3B3028" stroke-width="2.1"/><path d="M4.3 16.4H19.7" stroke="#F59B23" stroke-width="2.1"/><circle cx="12" cy="12.7" r="4.1" fill="#A7DCE8" stroke="#3B3028" stroke-width="2"/><circle cx="10.7" cy="11.4" r="1.15" fill="#FFFFFF" stroke="none"/><circle cx="17.3" cy="9.4" r="1.15" fill="#E04F54" stroke="none"/>',
+      medal: '<path d="M8.5 13.8L6.8 21.5L12 18.6L17.2 21.5L15.5 13.8" fill="#F294A8" stroke="#3B3028" stroke-width="2"/><circle cx="12" cy="9.4" r="6.1" fill="#FFE082" stroke="#3B3028" stroke-width="2.1"/><path d="M12 5.4l1.1 2.4 2.6.3-1.9 1.8.5 2.5L12 11.1l-2.3 1.3.5-2.5-1.9-1.8 2.6-.3z" fill="#FFFDF6" stroke="#D97706" stroke-width="1.3"/>',
+      key: '<circle cx="7.8" cy="15.3" r="4.1" fill="#FFE082" stroke="#3B3028" stroke-width="2.1"/><circle cx="7.8" cy="15.3" r="1.4" fill="#FFFDF6" stroke="#3B3028" stroke-width="1.4"/><path d="M10.9 12.4L19.6 4.2M16.2 7.3l2.6 2.5M13.8 9.6l2.1 2.1" stroke="#3B3028" stroke-width="2.2"/>',
+      help: '<circle cx="12" cy="12" r="9.1" fill="#FFF3D1" stroke="#3B3028" stroke-width="2"/><path d="M9.5 9.4a2.6 2.6 0 1 1 3.7 2.3c-.7.4-1.2.9-1.2 1.8" stroke="#2474B5" stroke-width="2.1"/><circle cx="12" cy="17.1" r="1.1" fill="#E39B38" stroke="none"/>',
+      download: '<path d="M12 3.5v11.2M7.2 10.6l4.8 4.7 4.8-4.7M4.8 19.8h14.4" stroke="currentColor" stroke-width="2.4"/>',
+      rotate: '<path d="M20.6 12.1a8.7 8.7 0 1 1-2.8-6.4L20.6 8.2M20.6 3.5v4.7h-4.7" stroke="currentColor" stroke-width="2.3"/>',
+      check: '<path d="M4.8 12.5l4.9 4.9L19.6 6.8" stroke="currentColor" stroke-width="2.6"/>',
+      arrow: '<path d="M5 12h13.8M13.6 6.6L19 12l-5.4 5.4" stroke="currentColor" stroke-width="2.4"/>',
+      sparkle: '<path d="M12 2.5l2.2 6.8 6.8 2.2-6.8 2.2-2.2 6.8-2.2-6.8-6.8-2.2 6.8-2.2z" fill="#FDE047" stroke="#3B3028" stroke-width="1.8"/>',
+      trophy: '<path d="M7.2 4.3H16.8Q17.2 10.6 12 12.9Q6.8 10.6 7.2 4.3Z" fill="#FFE082" stroke="#3B3028" stroke-width="2"/><path d="M7 6.2H4.2Q3.8 9.8 6.9 10.4M17 6.2H19.8Q20.2 9.8 17.1 10.4" stroke="#3B3028" stroke-width="1.9"/><path d="M12 13v4.2M8.2 20.2h7.6" stroke="#3B3028" stroke-width="2.2"/><path d="M12 6.3l.7 1.5 1.6.2-1.2 1.1.3 1.6L12 9.9l-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="#E04F54" stroke="none"/>'
     };
-    const icon = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ''}</svg>`;
+    const icon = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3B3028" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${ICONS[n] || ''}</svg>`;
     function hydrateIcons() { document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); }); }
     function loadDockImages() {
       ['home', 'quiz', 'game', 'music', 'camera'].forEach(n => {
@@ -5546,6 +5624,75 @@
       const btn = $('noticeRefreshBtn');
       if (btn) { btn.disabled = true; btn.textContent = '更新中...'; }
       fetchCommunityData(true);
+    }
+
+    let contactFeedbackType = 'cheer';
+    function selectContactType(type) {
+      contactFeedbackType = type === 'bug' ? 'bug' : 'cheer';
+      const tc = $('ct-type-cheer'), tb = $('ct-type-bug'), msg = $('contactMsg');
+      if (tc) tc.classList.toggle('active-cheer', contactFeedbackType === 'cheer');
+      if (tb) tb.classList.toggle('active-bug', contactFeedbackType === 'bug');
+      if (msg) {
+        msg.placeholder = contactFeedbackType === 'bug'
+          ? '請簡單描述遇到的 BUG（例如哪一關、手機型號或畫面哪邊跑版），訓育組長會盡快修正！🐞'
+          : '寫一句鼓勵或支持的話給辛苦的訓育組長吧！💌';
+      }
+      SFX.pop();
+    }
+    function openContactModal() {
+      closeNoticeModal();
+      const cn = $('contactName');
+      if (cn && !cn.value && state.ownerName) cn.value = state.ownerName;
+      selectContactType(contactFeedbackType || 'cheer');
+      $('contactModal').classList.add('open');
+    }
+    function closeContactModal() {
+      $('contactModal').classList.remove('open');
+    }
+    function submitContactFeedback() {
+      const msgEl = $('contactMsg'), nameEl = $('contactName'), btn = $('contactSendBtn');
+      const message = msgEl ? msgEl.value.trim() : '';
+      if (!message) {
+        showToast('請先寫下想對訓育組長說的話或回報內容喔！');
+        if (msgEl) msgEl.focus();
+        return;
+      }
+      const name = (nameEl && nameEl.value.trim()) || state.ownerName || '匿名建功人';
+      const typeLabel = contactFeedbackType === 'bug' ? '🐞 BUG 回報' : '💖 鼓勵打氣';
+      if (btn) { btn.disabled = true; btn.textContent = '傳送中...'; }
+
+      const devSummary = `${navigator.userAgent ? navigator.userAgent.slice(0, 80) : ''} (${window.innerWidth}x${window.innerHeight})`;
+      const payload = {
+        action: 'contact_author',
+        serialNo: state.serialNo || '',
+        feedbackType: typeLabel,
+        name,
+        group: state.group || '高中部',
+        message,
+        device: devSummary
+      };
+
+      const finish = () => {
+        if (btn) { btn.disabled = false; btn.textContent = '📨 送出給訓育組長'; }
+        if (msgEl) msgEl.value = '';
+        closeContactModal();
+        SFX.win();
+        showToast(
+          contactFeedbackType === 'bug'
+            ? '🐞 已收到你的 BUG 回報，感謝幫忙！訓育組長會盡快修正！'
+            : '💌 謝謝你的鼓勵與支持！訓育組長收到能量會繼續加油的！',
+          4200
+        );
+      };
+
+      if (CONFIG.GAS_URL && CONFIG.GAS_URL.indexOf('script.google.com') !== -1) {
+        fetch(CONFIG.GAS_URL, {
+          method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(finish).catch(finish);
+      } else {
+        finish();
+      }
     }
 
     function openPhotoLightbox(src, caption) {
