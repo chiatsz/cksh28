@@ -864,8 +864,8 @@
           </div>
           <div class="qr-reward-card" id="qrRewardCard">
             <div class="qr-reward-top">
-              <span class="qr-step-pill gold">④ 完成任務轉好禮</span>
-              <span class="qr-reward-desc" id="qrRewardDesc">達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物！</span>
+              <span class="qr-step-pill gold">④ 完成任務換好禮</span>
+              <span class="qr-reward-desc" id="qrRewardDesc">達成以下條件，即可至學務處兌換「建功特色小燈箱」一份！</span>
               <span class="qr-limit-tag" id="qrGiftLimitTag">🎁 限量 50 份</span>
             </div>
             <div class="qr-cond-grid">
@@ -1208,7 +1208,7 @@
     }
 
     /* ---------- 渲染底部現場公告列（支援「臨時廣播」插播 ＋「排程公告」輪播） ---------- */
-    const DEFAULT_FOOTER_MSG = '📱 掃描 QR Code 玩「建功 28 互動集章護照」集章轉好禮！🔑 隱藏彩蛋碼請從旁邊的「建功翻翻樂」尋找並領取！';
+    const DEFAULT_FOOTER_MSG = '📱 掃描 QR Code 玩「建功 28 互動集章護照」集章換好禮！🔑 隱藏彩蛋碼請從旁邊的「建功翻翻樂」尋找並領取！';
     let liveNotices = [], noticeIdx = 0, lastUrgentSig = '', hasFetchedOnce = false;
 
     function renderNoticeBar() {
@@ -1430,14 +1430,14 @@
       tag.classList.toggle('soldout', soldOut);
       tag.classList.toggle('low', lowStock);
       if (soldOut) {
-        tag.textContent = '🎉 小禮物已兌換完畢';
-        if (desc) desc.textContent = '本場限量小禮物已兌換完畢，仍歡迎繼續集章解鎖數位徽章＆衝榜！';
+        tag.textContent = '🎉 小燈箱已兌換完畢';
+        if (desc) desc.textContent = '本場「建功特色小燈箱」已兌換完畢，仍歡迎繼續集章解鎖數位徽章＆衝榜！';
       } else if (giftStockSynced) {
         tag.textContent = `🎁 限量 ${giftTotal} 份｜剩餘 ${giftRemaining} 份`;
-        if (desc) desc.textContent = '達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物！';
+        if (desc) desc.textContent = '達成以下條件，即可至學務處兌換「建功特色小燈箱」一份！';
       } else {
         tag.textContent = `🎁 限量 ${giftTotal} 份`;
-        if (desc) desc.textContent = '達成以下條件，即可至學務處轉扭蛋獲得建功特製精美小禮物！';
+        if (desc) desc.textContent = '達成以下條件，即可至學務處兌換「建功特色小燈箱」一份！';
       }
     }
 

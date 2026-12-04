@@ -2292,10 +2292,10 @@
 
           <!-- 服務台現場兌獎核銷 -->
           <div class="redeem-box" id="redeem-box">
-            <div class="stage5-gift-pill" id="stage5-gift-pill">🎁 學務處扭蛋小禮物：限量 50 份</div>
+            <div class="stage5-gift-pill" id="stage5-gift-pill">🎁 學務處「建功特色小燈箱」：限量 50 份</div>
             <div id="redeem-pending">
               <div style="font-size:13px; font-weight:900; color:#8A3D08; margin-bottom:4px;">🎁 實體校慶攤位兌獎核銷</div>
-              <p style="font-size:11.5px; color:var(--muted); margin:0 0 10px; line-height:1.5;">完成建功護照所有任務且「建功狂飆」達 1200 分，即可至學務處轉扭蛋！（請勿自行點擊核銷喔！）</p>
+              <p style="font-size:11.5px; color:var(--muted); margin:0 0 10px; line-height:1.5;">完成建功護照所有任務且「建功狂飆」達 1200 分，即可至學務處兌換「建功特色小燈箱」！（請勿自行點擊核銷喔！）</p>
               <button class="btn btn-orange btn-sm" onclick="openRedeemModal()">🎫 工作人員核銷蓋章</button>
             </div>
             <div id="redeem-done" style="display:none;">
@@ -2467,7 +2467,7 @@
       <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">請由學務處／服務台工作人員確認序號並輸入核銷密碼，密碼將直接由雲端驗證並同步記帳。</p>
       <div class="redeem-cloud-info" id="redeemCloudInfo">⏳ 正在連線試算表確認序號與贈品庫存...</div>
       <input type="password" id="redeemPinInput" class="text-input" placeholder="輸入學務處核銷密碼" style="text-transform:uppercase; margin-bottom:8px;" onkeydown="if(event.key==='Enter') confirmRedeem()" />
-      <input type="text" id="redeemNoteInput" class="text-input" maxlength="40" placeholder="核銷備註（選填，例：已領扭蛋小禮）" onkeydown="if(event.key==='Enter') confirmRedeem()" />
+      <input type="text" id="redeemNoteInput" class="text-input" maxlength="40" placeholder="核銷備註（選填，例：已領建功特色小燈箱）" onkeydown="if(event.key==='Enter') confirmRedeem()" />
       <div class="btn-row" style="margin-top:12px;">
         <button class="btn btn-outline btn-sm" onclick="closeRedeemModal()">取消</button>
         <button class="btn btn-green btn-sm" id="redeemConfirmBtn" onclick="confirmRedeem()">確認核銷並記帳</button>
@@ -3449,7 +3449,7 @@
       } else {
         const pct = Math.min(100, Math.round((score / 1200) * 100));
         if (fillEl) { fillEl.style.width = pct + '%'; fillEl.classList.add('gacha'); }
-        if (lblEl) lblEl.textContent = score >= 1200 ? '🎉 已達 1200 分扭蛋門檻！' : '🎁 衝刺學務處扭蛋：1200分';
+        if (lblEl) lblEl.textContent = score >= 1200 ? '🎉 已達 1200 分小燈箱門檻！' : '🎁 衝刺建功特色小燈箱：1200分';
         if (pctEl) pctEl.textContent = `${Math.floor(score)}/1200`;
       }
     }
@@ -3632,7 +3632,7 @@
         gamePaused = true; cancelAnimationFrame(animId); SFX.setMode('campus');
         syncGameControlIcons();
         updateHud(); drawGameFrame();
-        showOverlay('🎉', '第二關集章成功！', `你已達成校慶狂飆門檻（${Math.floor(score)} 分）！\n繼續狂飆達 1200 分還可到學務處轉扭蛋！`, '繼續衝 1200 分 🔥', resumeGame, '前往第三關 ▶', false, false);
+        showOverlay('🎉', '第二關集章成功！', `你已達成校慶狂飆門檻（${Math.floor(score)} 分）！\n繼續狂飆達 1200 分還可到學務處兌換「建功特色小燈箱」！`, '繼續衝 1200 分 🔥', resumeGame, '前往第三關 ▶', false, false);
         return;
       }
 
@@ -3656,7 +3656,7 @@
       }
       const passed = state.stamps[1];
       showOverlay(passed ? '🏆' : '💪', `本局得分：${finalScore} 分`,
-        `最高紀錄：${state.highScore} 分\n${passed ? (state.highScore >= 1200 ? '🎁 已達 1200 分學務處扭蛋門檻！' : '已取得狂飆印章！繼續挑戰 1200 分轉扭蛋！') : '再撐久一點或拿到 150 分就能過關蓋章！'}\n「我建功，我驕傲！」`,
+        `最高紀錄：${state.highScore} 分\n${passed ? (state.highScore >= 1200 ? '🎁 已達 1200 分小燈箱門檻，可至學務處兌換！' : '已取得狂飆印章！繼續挑戰 1200 分換建功特色小燈箱！') : '再撐久一點或拿到 150 分就能過關蓋章！'}\n「我建功，我驕傲！」`,
         '🔁 再玩一次', startGame, passed ? '前往第三關 ▶' : '先去第三關 ▶', true, state.highScore > 0);
     }
 
@@ -4944,8 +4944,8 @@
       const tot = Math.max(rem, Math.floor(Number(total) || 50));
       gp.classList.toggle('soldout', rem <= 0);
       gp.textContent = rem <= 0
-        ? '🎉 小禮物已兌換完畢'
-        : `🎁 學務處限量 ${tot} 份｜目前剩餘 ${rem} 份`;
+        ? '🎉 建功特色小燈箱已兌換完畢'
+        : `🎁 學務處「建功特色小燈箱」限量 ${tot} 份｜目前剩餘 ${rem} 份`;
     }
     function openRedeemModal() {
       if (state.redeemedAt) { showToast('✅ 此裝置已經完成兌換囉！'); return; }
@@ -4973,8 +4973,8 @@
               saveState(); renderRedeemStatus();
             } else if (typeof res.remaining === 'number' && res.remaining <= 0) {
               infoEl.classList.add('warn');
-              infoEl.textContent = `🎉 本場限量小禮物已全數兌換完畢（剩餘 0 / ${res.stockTotal || 50} 份）。`;
-              if (btn) { btn.disabled = true; btn.textContent = '小禮物已兌換完畢'; }
+              infoEl.textContent = `🎉 本場限量「建功特色小燈箱」已全數兌換完畢（剩餘 0 / ${res.stockTotal || 50} 份）。`;
+              if (btn) { btn.disabled = true; btn.textContent = '小燈箱已兌換完畢'; }
             } else {
               infoEl.classList.remove('warn');
               infoEl.textContent = `✅ 序號 ${state.serialNo} 尚未兌換｜📦 已發放 ${res.totalRedeemed || 0} 份・剩餘庫存 ${res.remaining} / ${res.stockTotal} 份`;
@@ -5047,10 +5047,10 @@
             SFX.hit();
             if (infoEl) {
               infoEl.classList.add('warn');
-              infoEl.textContent = '🎉 本場限量小禮物已全數兌換完畢！';
+              infoEl.textContent = '🎉 本場限量「建功特色小燈箱」已全數兌換完畢！';
             }
-            if (btn) { btn.disabled = true; btn.textContent = '小禮物已兌換完畢'; }
-            showToast('🎉 本場限量小禮物已兌換完畢！');
+            if (btn) { btn.disabled = true; btn.textContent = '小燈箱已兌換完畢'; }
+            showToast('🎉 本場限量「建功特色小燈箱」已全數兌換完畢！');
             return;
           }
 
@@ -5759,8 +5759,8 @@
             if (gp) {
               gp.classList.toggle('soldout', rem <= 0);
               gp.textContent = rem <= 0
-                ? '🎉 小禮物已兌換完畢'
-                : `🎁 學務處限量 ${tot} 份｜目前剩餘 ${rem} 份`;
+                ? '🎉 建功特色小燈箱已兌換完畢'
+                : `🎁 學務處「建功特色小燈箱」限量 ${tot} 份｜目前剩餘 ${rem} 份`;
             }
           }
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
