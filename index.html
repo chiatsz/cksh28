@@ -1685,6 +1685,18 @@
       .bw-badge { display: none; }
     }
 
+    .sensitive-warn-box {
+      display: none; margin: 7px 0 9px; padding: 8px 11px; border-radius: 13px;
+      background: #FEF2F2; border: 1.8px solid #F87171; color: #991B1B;
+      font-size: 11.5px; font-weight: 800; line-height: 1.5; text-align: left;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.10);
+    }
+    .sensitive-warn-box.show { display: block; animation: fadeIn 0.2s ease; }
+    .sensitive-warn-box.dark {
+      background: rgba(185, 28, 28, 0.34); border-color: #FCA5A5; color: #FEE2E2;
+      font-size: 11px; margin: 6px 0 2px; padding: 6px 9px;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
@@ -1921,6 +1933,7 @@
                     <input type="text" id="ovRankName" maxlength="16" placeholder="輸入暱稱登上全校排行榜" oninput="onRankNameInput(this.value)" style="flex:1; min-width:0; padding:8px 11px; border-radius:12px; border:1.5px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.12); color:#fff; font-size:13px; font-weight:700; outline:none;" />
                     <button type="button" class="btn btn-primary btn-sm" style="width:auto; padding:8px 12px; flex-shrink:0;" onclick="submitRankName()">上榜</button>
                   </div>
+                  <div id="rankSensitiveWarn" class="sensitive-warn-box dark"></div>
                 </div>
                 <div class="ov-btns">
                   <button class="btn btn-orange" id="ov-btn-primary" onclick="onStartClick()">🔥 開始遊戲</button>
@@ -2126,11 +2139,13 @@
           </div>
         </div>
 
+        <div id="blessSensitiveWarn" class="sensitive-warn-box"></div>
         <button class="btn btn-green" id="generatePolaroidBtn" onclick="generatePolaroid()"><i class="ic" data-icon="check"></i> 生成拍立得並上傳照片到祝福牆</button>
 
         <!-- 生成完成成品區：比照第五關徽章分享卡，純淨無遮罩可直接長按存入相簿！ -->
         <div class="polaroid-result-box" id="polaroid-result-box">
           <div class="polaroid-save-tip">✨ 拍立得已生成！長按下方圖片即可直接存入相簿</div>
+          <div id="polaroidResultWarn" class="sensitive-warn-box" style="margin-bottom:9px;"></div>
           <img id="polaroidFinalImg" class="polaroid-final-img" alt="建功28限定拍立得（長按儲存到相簿）" />
           <div class="btn-row" style="margin-top:0;">
             <button type="button" class="btn btn-primary btn-sm" onclick="sharePolaroidImage()">📤 分享／存相簿</button>
@@ -2339,6 +2354,7 @@
           <input type="text" id="camBlessName" class="cam-input" maxlength="16" placeholder="署名（暱稱）" oninput="syncBlessInputs('cam')" />
           <input type="text" id="camBlessText" class="cam-input" maxlength="20" placeholder="寫下給建功的祝福！" oninput="syncBlessInputs('cam')" />
         </div>
+        <div id="camSensitiveWarn" class="sensitive-warn-box dark"></div>
       </div>
 
       <div class="btn-row" style="margin-top:0;">
@@ -2559,20 +2575,77 @@
 
     /* ===== 資料 ===== */
     const QUESTIONS = [
-      { q: 'Q1｜12 月 11 日早上 8:20，踏進建功二路 17 號準備迎接「創意進場」與校慶典禮，你的第一秒反應是？', opts: [{ k: 'A', t: '立刻把加油聲量開到最大，準備幫進場隊伍和啦啦舞歡呼到燒聲！' }, { k: 'B', t: '先掃描校園哪裡有補給站和好吃的，吃飽才有力氣嗨一整天。' }, { k: 'C', t: '淡定欣賞紅磚校舍與空中飄揚的彩旗，默默說一句「建功生日快樂」。' }, { k: 'D', t: '已經拿好手機找最佳光線和構圖，準備拍下全場最炸的創意瞬間。' }] },
-      { q: 'Q2｜走過校園轉角，一陣經典的新竹「九降風」突然迎面吹亂你的頭髮，你會怎麼應對？', opts: [{ k: 'A', t: '越吹越熱血！順著風張開雙手，假裝自己在拍熱血青春電影。' }, { k: 'B', t: '雙手護緊手上的飲料跟食物，頭髮可以亂，美食絕對不能飛！' }, { k: 'C', t: '眼神毫無波瀾地把外套拉鍊拉高——這點風速在建功只是微風。' }, { k: 'D', t: '趁亂抓拍一張「頭髮失控的魔性自拍」，這才是發限動最棒的素材。' }] },
-      { q: 'Q3｜全校運動會開打，操場邊擠滿觀賽人潮，大家最容易在哪裡找到你？', opts: [{ k: 'A', t: '貼在跑道最前排揮舞雙手，就算不是自己上場也比選手還緊張。' }, { k: 'B', t: '在樹蔭下或合作社附近開啟「能量補充模式」，邊吃邊當場外啦啦隊。' }, { k: 'C', t: '站在制高點或涼爽角落，冷靜分析哪一班的大隊接力會逆轉奪冠。' }, { k: 'D', t: '穿梭各個角落搜集彩蛋、找同學合照，順便策劃下一個搞笑動作。' }] },
-      { q: 'Q4｜如果現在可以秒領一件 2026 建功 28 週年限定戰利品，你的直覺首選是？', opts: [{ k: 'A', t: '純白厚磅認同 T 配上 CKSH 28TH 圓形徽章，全場最亮眼！' }, { k: 'B', t: '超能裝的 CKSH 2026 麻布袋，逛校慶把所有好康通通裝進去。' }, { k: 'C', t: '軍綠認同 T 外搭 CKSH 1998 連帽外套，低調百搭又超抗風。' }, { k: 'D', t: '掛上超萌 CKSH 壓克力貓咪鑰匙圈，走在校園裡回頭率百分百。' }] },
-      { q: 'Q5｜今年建功 28 歲了！要在校慶數位拍立得留下一句「意氣風發」宣言，你最想寫？', opts: [{ k: 'A', t: '「衝就對了！青春就是要毫無保留！」' }, { k: 'B', t: '「吃好睡好沒煩惱，每天都要很快樂！」' }, { k: 'C', t: '「不畏強風、保持步調，做最穩的自己。」' }, { k: 'D', t: '「打破框架、玩出新花樣，未來由我定義！」' }] }
+      {
+        q: 'Q1｜12/11 校慶一早走進校門，你的第一直覺反應？',
+        opts: [
+          { k: 'C', t: '先戴好耳機感受清晨微風，順便觀察哪班進場最有梗。' },
+          { k: 'D', t: '手機先拿起來開錄，把今天的穿搭跟現場畫面紀錄起來。' },
+          { k: 'A', t: '還沒進操場就想衝去跟認識的人擊掌嗨起來！' },
+          { k: 'B', t: '先鎖定等下園遊會要喝哪一杯、合作社有沒有熱食。' }
+        ]
+      },
+      {
+        q: 'Q2｜突然一陣超大九降風迎面吹來，你當下的反應是？',
+        opts: [
+          { k: 'D', t: '笑死！剛好趁髮型失控拍一張迷因限動！' },
+          { k: 'A', t: '張開雙手迎風向前衝，直接把校園當 MV 現場！' },
+          { k: 'B', t: '死守手上的飲料跟食物，頭髮可以亂、吃的不能飛！' },
+          { k: 'C', t: '淡定拉起外套拉鍊，心想這點風速只是日常。' }
+        ]
+      },
+      {
+        q: 'Q3｜大隊接力壓軸登場、全場尖叫聲爆棚，你人在哪？',
+        opts: [
+          { k: 'B', t: '在樹蔭下邊啃雞排邊跟朋友當場外應援團。' },
+          { k: 'C', t: '站在看台制高點，冷靜預測哪一班最後一棒會逆轉。' },
+          { k: 'A', t: '擠在跑道最前排揮手吶喊，喊到比選手還投入！' },
+          { k: 'D', t: '邊跑邊找各種角度抓拍，還順手跟路過熟人比愛心。' }
+        ]
+      },
+      {
+        q: 'Q4｜建功 28 限定紀念品只能挑一樣帶回家，你會秒抓哪個？',
+        opts: [
+          { k: 'D', t: '掛在書包上回頭率爆表的 CKSH 壓克力貓貓吊飾' },
+          { k: 'C', t: '抗風百搭又好穿的 CKSH 1998 經典連帽外套' },
+          { k: 'B', t: '逛攤位超能裝戰利品的 CKSH 2026 麻布袋' },
+          { k: 'A', t: '純白厚磅認同 T 配 28TH 徽章，穿出主場氣勢' }
+        ]
+      },
+      {
+        q: 'Q5｜發校慶限動慶祝建功 28 歲生日，你會選哪句配文？',
+        opts: [
+          { k: 'C', t: '「不畏風浪、照自己的節奏發光！」' },
+          { k: 'B', t: '「吃飽喝足心情滿分，快樂最重要！」' },
+          { k: 'D', t: '「不設限才好玩，下一頁自己寫！」' },
+          { k: 'A', t: '「青春只有一次，衝就對了！」' }
+        ]
+      }
     ];
 
     const ROLES = {
       A: { name: '熱血應援王', title: '二八熱血發電機', color: '#E04F54', emoji: '🔥', outfit: '穿搭：純白認同 T ＋ 28TH 徽章', desc: '你是全場氣氛的點火器！充滿青春電力。', skill: '⚡ 狂飆技能：起跑 5 秒自帶星光無敵護盾！' },
       B: { name: '美食雷達系', title: '建功園遊會食神', color: '#F59B23', emoji: '🧋', outfit: '穿搭：卡其灰認同 T ＋ 麻布袋', desc: '懂得享受當下、隨時幫大家補給快樂。', skill: '🛍️ 狂飆技能：麻布袋磁力！自動吸取附近的加分道具！' },
       C: { name: '九降風駕馭者', title: '新竹風之掌控者', color: '#2E9375', emoji: '🍃', outfit: '穿搭：軍綠認同 T ＋ 1998 外套', desc: '場邊再吵、風再大，你都能穩住全場節奏。', skill: '🛡️ 狂飆技能：九降風加護，起始愛心多 1 顆（共 4 顆）！' },
-      D: { name: '靈感破框師', title: '建功創意領航員', color: '#2474B5', emoji: '✨', outfit: '穿搭：深藍認同 T ＋ 貓貓鑰匙圈', desc: '腦袋裝滿天馬行空點子，玩出新高度。', skill: '⭐ 狂飆技能：吃到限定周邊道具，分數 ×1.5 倍！' },
-      CAT: { name: 'CKSH 神秘校慶貓貓', title: '傳說級二八校慶貓神', color: '#D97706', emoji: '🐱', outfit: '限定穿搭：迷你帽 T ＋ 星光尾跡', desc: '實體翻翻樂解鎖的傳說隱藏角色！', skill: '🌟 全能外掛：3 秒開局護盾 ＋ 道具分數 ×1.3 ＋ 磁力加成！' }
+      D: { name: '靈感破框師', title: '建功創意領航員', color: '#2474B5', emoji: '✨', outfit: '穿搭：深藍認同 T ＋ 貓貓鑰匙圈', desc: '腦袋裝滿天馬行空點子，玩出新高度。', skill: '⭐ 狂飆技能：護盾／磁鐵出現更頻繁，且持續時間 +2 秒！' },
+      CAT: { name: 'CKSH 神秘校慶貓貓', title: '傳說級二八校慶貓神', color: '#D97706', emoji: '🐱', outfit: '限定穿搭：迷你帽 T ＋ 星光尾跡', desc: '實體翻翻樂解鎖的傳說隱藏角色！', skill: '🌟 全能外掛：3 秒開局護盾 ＋ 道具分數 ×1.2 ＋ 磁力加成！' }
     };
+
+    /* 敏感詞檢測清單（與後端 Code.gs 同步：前端主動提醒用戶會被自動屏蔽） */
+    const BAD_WORDS = [
+      '幹你', '幹妳', '肏', '操你', '操妳', '靠北', '靠腰', '靠邀', '他媽', '她媽', '林北', '恁北',
+      '機掰', '雞掰', '擊敗', '北七', '白痴', '白癡', '智障', '腦殘', '垃圾', '去死', '死全家',
+      '畜生', '賤人', '破麻', '綠茶婊', '婊子', '屌', '懶覺', '鮑魚', '色情', '約炮', '約砲',
+      'fuck', 'shit', 'bitch', 'asshole', 'dick', 'pussy', 'nmsl', 'cnm'
+    ];
+    function findBadWord(text) {
+      if (!text) return '';
+      const normalized = String(text).toLowerCase().replace(/[\s\u3000._\-*#@!！?？,，。]/g, '');
+      for (let i = 0; i < BAD_WORDS.length; i++) {
+        const w = String(BAD_WORDS[i] || '').toLowerCase();
+        if (w && normalized.indexOf(w) !== -1) return BAD_WORDS[i];
+      }
+      return '';
+    }
 
     const FORTUNES = [
       { rank: '🌟 超大吉｜意氣風發 MAX', text: '今天你自帶主角光環！不管是搶合作社熱食、大隊接力還是抽獎，好運全部往你衝過來！' },
@@ -2869,11 +2942,51 @@
       refreshAllUI();
     }
 
-    function showToast(msg) {
+    function showToast(msg, ms = 2600) {
       const t = $('toast');
       t.textContent = msg; t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+    }
+
+    function checkSensitiveWarnings() {
+      const rankVal = ($('ovRankName') ? $('ovRankName').value : state.ownerName) || '';
+      const rankHit = findBadWord(rankVal);
+      const rw = $('rankSensitiveWarn');
+      if (rw) {
+        if (rankHit) {
+          rw.textContent = `⚠️ 偵測到敏感字詞「${rankHit}」：送出後分數仍會計入，但系統會自動屏蔽暱稱，排行榜與其他人的畫面將看不到你的暱稱！`;
+          rw.classList.add('show');
+        } else {
+          rw.classList.remove('show');
+        }
+      }
+
+      const bName = ($('blessName') ? $('blessName').value : '') || '';
+      const bText = ($('blessText') ? $('blessText').value : '') || '';
+      const blessHit = findBadWord(bName) || findBadWord(bText);
+      const bw = $('blessSensitiveWarn');
+      if (bw) {
+        if (shareToWall && blessHit) {
+          bw.textContent = `⚠️ 偵測到敏感字詞「${blessHit}」：送出後僅你自己的手機看得到，系統將自動屏蔽，全校祝福牆、大螢幕與其他人的畫面都看不到這筆資料喔！`;
+          bw.classList.add('show');
+        } else {
+          bw.classList.remove('show');
+        }
+      }
+
+      const cw = $('camSensitiveWarn');
+      if (cw) {
+        const cName = ($('camBlessName') ? $('camBlessName').value : bName) || '';
+        const cText = ($('camBlessText') ? $('camBlessText').value : bText) || '';
+        const camHit = findBadWord(cName) || findBadWord(cText);
+        if (shareToWall && camHit) {
+          cw.textContent = `⚠️ 偵測到敏感字詞「${camHit}」：若公開到祝福牆，他人與大螢幕會自動屏蔽看不到！`;
+          cw.classList.add('show');
+        } else {
+          cw.classList.remove('show');
+        }
+      }
     }
 
     let currentStage = 0;
@@ -2957,13 +3070,25 @@
       const list = $('code-status-list');
       if (list) list.innerHTML = [['CK28GO', '貓貓出戰角色'], ['CK28VIP', '貓貓 VIP 相框'], ['CK28SSR', 'SSR 璀璨徽章']].map(([k, n]) => `${state.codes[k] ? '✅' : '🔒'} ${n}`).join('<br>');
 
+      checkSensitiveWarnings();
       updateCameraCaptionOverlay();
       renderLeaderboard();
       renderCommunityStage();
     }
 
-    /* ===== 心理測驗 ===== */
-    let qIndex = 0, qScores = { A: 0, B: 0, C: 0, D: 0 };
+    /* ===== 心理測驗（選項動態隨機洗牌，避免按位置預測結果） ===== */
+    let qIndex = 0, qScores = { A: 0, B: 0, C: 0, D: 0 }, quizOrder = [];
+    function buildShuffledQuizOrder() {
+      quizOrder = QUESTIONS.map(item => {
+        const arr = item.opts.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+        return arr;
+      });
+    }
+    buildShuffledQuizOrder();
     function renderRoleAvatarInto(el, roleKey) {
       const r = ROLES[roleKey || 'A'];
       el.innerHTML = ''; el.style.background = r.color + '22';
@@ -2975,19 +3100,24 @@
     function renderQuiz() {
       if (state.role && ROLES[state.role]) { showQuizResult(state.role); return; }
       $('quiz-body').style.display = 'block'; $('quiz-result').style.display = 'none';
+      if (!quizOrder.length || !quizOrder[qIndex]) buildShuffledQuizOrder();
       const item = QUESTIONS[qIndex];
+      const shuffledOpts = quizOrder[qIndex];
+      const dispLetters = ['A', 'B', 'C', 'D'];
       $('q-bar').style.width = `${((qIndex + 1) / QUESTIONS.length) * 100}%`;
       $('q-step-badge').textContent = `第 ${qIndex + 1} / ${QUESTIONS.length} 題`;
       $('q-text').textContent = item.q;
       const wrap = $('q-options'); wrap.innerHTML = '';
-      item.opts.forEach(o => {
+      shuffledOpts.forEach((o, idx) => {
         const b = document.createElement('button'); b.className = 'opt-btn';
-        b.innerHTML = `<span class="opt-letter">${o.k}</span><span>${o.t}</span>`;
+        b.innerHTML = `<span class="opt-letter">${dispLetters[idx] || (idx + 1)}</span><span>${o.t}</span>`;
         b.onclick = () => {
           qScores[o.k]++; qIndex++;
           if (qIndex < QUESTIONS.length) renderQuiz();
           else {
-            const best = Object.keys(qScores).sort((a, b) => qScores[b] - qScores[a])[0];
+            const maxV = Math.max(...Object.values(qScores));
+            const tied = Object.keys(qScores).filter(k => qScores[k] === maxV);
+            const best = tied[Math.floor(Math.random() * tied.length)];
             state.role = best; unlockStamp(0, '建功靈魂測驗'); showQuizResult(best);
           }
         };
@@ -3003,7 +3133,7 @@
       $('res-name').textContent = r.name; $('res-outfit').textContent = r.outfit;
       $('res-desc').textContent = r.desc; $('res-skill').textContent = r.skill;
     }
-    function restartQuiz() { state.role = null; qIndex = 0; qScores = { A: 0, B: 0, C: 0, D: 0 }; saveState(); renderQuiz(); }
+    function restartQuiz() { state.role = null; qIndex = 0; qScores = { A: 0, B: 0, C: 0, D: 0 }; buildShuffledQuizOrder(); saveState(); renderQuiz(); }
 
     /* ===================================================================
        建功狂飆街機（60fps 流暢紅土三跑道版：清晰跑道＋半透明大分數浮水印＋1200扭蛋條）
@@ -3099,6 +3229,7 @@
         rb.style.display = showRankInput ? 'block' : 'none';
         if (showRankInput) $('ovRankName').value = state.ownerName || '';
       }
+      checkSensitiveWarnings();
       $('game-overlay').classList.remove('hidden');
     }
     let rankNameDirty = false;
@@ -3110,6 +3241,7 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         rankNameDirty = true;
       }
+      checkSensitiveWarnings();
     }
     function flushRankNameIfDirty() {
       if (rankNameDirty && state.highScore > 0) {
@@ -3120,13 +3252,20 @@
     function submitRankName() {
       const n = ($('ovRankName').value || '').trim();
       if (!n) { showToast('請先輸入你的暱稱喔！'); return; }
+      const hit = findBadWord(n);
       state.ownerName = n;
       $('blessName').value = n;
       rankNameDirty = false;
       saveState();
       sendScoreToGAS();
-      SFX.win();
-      showToast(`🏆 已將「${n}」最高分 ${state.highScore} 分同步到全校排行榜！`);
+      if (hit) {
+        SFX.hit();
+        checkSensitiveWarnings();
+        showToast(`⚠️ 偵測到敏感字「${hit}」：分數已送出，但系統會自動屏蔽暱稱，其他人與大螢幕上看不到「${n}」喔！`, 5200);
+      } else {
+        SFX.win();
+        showToast(`🏆 已將「${n}」最高分 ${state.highScore} 分同步到全校排行榜！`);
+      }
       setTimeout(() => fetchCommunityData(false), 1800);
     }
     function showStartOverlay() {
@@ -3195,7 +3334,7 @@
       hopTimer = 0; comboCount = 0; emblemPulse = 0;
       passNotified = !!state.stamps[1];
       obstacles = []; collectibles = []; floatTexts = []; particles = []; rings = [];
-      spawnTimer = 1.05; itemTimer = 0.6; powerTimer = 7;
+      spawnTimer = 1.05; itemTimer = 0.6; powerTimer = role === 'D' ? 5.5 : 7;
       gameRunning = true; gamePaused = false; lastTs = performance.now();
       SFX.unlock(); SFX.setMode('game'); SFX.powerup();
       syncGameControlIcons();
@@ -3328,7 +3467,7 @@
       itemTimer -= dt;
       if (itemTimer <= 0) { spawnItem(); itemTimer = 0.85 + Math.random() * 0.4; }
       powerTimer -= dt;
-      if (powerTimer <= 0) { spawnPower(); powerTimer = 8 + Math.random() * 4; }
+      if (powerTimer <= 0) { spawnPower(); powerTimer = (role === 'D' ? 6 : 8) + Math.random() * 3.5; }
 
       /* 磁鐵物理：進入吸附範圍直接高速追蹤至角色身上 */
       const magnetR = magnetTimer > 0 ? 185 : (role === 'B' ? 115 : role === 'CAT' ? 95 : 0);
@@ -3351,13 +3490,15 @@
         const pickupR = it.magnetized ? 48 : 42;
         if (Math.hypot(it.x - playerX, it.y - PLAYER_Y) < pickupR) {
           if (it.type === 'shield') {
-            shieldTimer = 5; addFloatText(playerX, PLAYER_Y - 38, '🛡️ 護盾 5 秒!', '#7DD3FC');
+            const dur = role === 'D' ? 7 : 5;
+            shieldTimer = dur; addFloatText(playerX, PLAYER_Y - 38, `🛡️ 護盾 ${dur} 秒!`, '#7DD3FC');
             spawnRing(playerX, PLAYER_Y, '#38BDF8', 58); SFX.powerup();
           } else if (it.type === 'magnet') {
-            magnetTimer = 6; addFloatText(playerX, PLAYER_Y - 38, '🧲 磁鐵 6 秒!', '#D8B4FE');
+            const dur = role === 'D' ? 8 : 6;
+            magnetTimer = dur; addFloatText(playerX, PLAYER_Y - 38, `🧲 磁鐵 ${dur} 秒!`, '#D8B4FE');
             spawnRing(playerX, PLAYER_Y, '#A855F7', 58); SFX.powerup();
           } else {
-            const m = role === 'D' ? 1.5 : role === 'CAT' ? 1.3 : 1, pts = Math.round(25 * m);
+            const m = role === 'CAT' ? 1.2 : 1, pts = Math.round(25 * m);
             score += pts; runPickups++; comboCount++; emblemPulse = 0.28;
             const comboTag = comboCount >= 3 ? ` ✨x${comboCount}` : '';
             addFloatText(playerX, PLAYER_Y - 38, `+${pts}${comboTag}`, '#FDE047');
@@ -4153,6 +4294,7 @@
         $('camBlessName').value = $('blessName').value;
         $('camBlessText').value = $('blessText').value;
       }
+      checkSensitiveWarnings();
       updateCameraCaptionOverlay();
       liveUpdatePreview();
     }
@@ -4465,11 +4607,13 @@
       shareToWall = !!yes;
       SFX.pop();
       updateWallOptionUI();
+      checkSensitiveWarnings();
     }
     function setWallMode(mode) {
       wallUploadMode = mode === 'photo' ? 'photo' : 'text';
       SFX.pop();
       updateWallOptionUI();
+      checkSensitiveWarnings();
     }
     function makeCompactPolaroidJpeg() {
       /* 優先以 WebP 高畫質編碼（比 JPEG 省約 40% 容量且文字更銳利），精準控制在 GAS 試算表 48.2KB 上限內 */
@@ -4511,14 +4655,23 @@
     function generatePolaroid() {
       const name = ($('blessName').value || '').trim() || '匿名建功人';
       const text = ($('blessText').value || '').trim() || '建功 28 歲生日快樂！';
+      const hitWord = shareToWall ? (findBadWord(name) || findBadWord(text)) : '';
       state.ownerName = name; state.blessing = text;
       const url = drawPolaroidCanvas(true, name, text);
       $('polaroidImg').src = url; $('polaroidDownload').href = url;
       $('polaroid-preview-box').classList.add('show');
 
-      const finImg = $('polaroidFinalImg'), finDl = $('polaroidFinalDownload'), resBox = $('polaroid-result-box');
+      const finImg = $('polaroidFinalImg'), finDl = $('polaroidFinalDownload'), resBox = $('polaroid-result-box'), resWarn = $('polaroidResultWarn');
       if (finImg) finImg.src = url;
       if (finDl) finDl.href = url;
+      if (resWarn) {
+        if (hitWord) {
+          resWarn.textContent = `⚠️ 偵測到敏感字詞「${hitWord}」：系統已自動屏蔽這則內容！目前僅你自己的手機看得到，全校祝福牆、大螢幕與其他人的畫面都看不到這筆資料喔。`;
+          resWarn.classList.add('show');
+        } else {
+          resWarn.classList.remove('show');
+        }
+      }
       if (resBox) {
         resBox.classList.remove('show');
         void resBox.offsetWidth;
@@ -4552,7 +4705,8 @@
       unlockStamp(3, '限定拍立得打卡');
       sendToGAS(name, shareToWall ? text : '', finalMode, photoData);
       if (shareToWall) setTimeout(() => fetchCommunityData(false), 1800);
-      if (!shareToWall) showToast('🎉 拍立得已生成！長按下方圖片即可直接存入相簿');
+      if (hitWord) showToast(`⚠️ 偵測到敏感字「${hitWord}」：僅你本機看得到，其他人與大螢幕上看不到這則祝福喔！`, 5500);
+      else if (!shareToWall) showToast('🎉 拍立得已生成！長按下方圖片即可直接存入相簿');
       else if (finalMode === 'photo') showToast('📸 拍立得已生成並上傳祝福牆！長按圖片即可存入相簿');
       else if (uploadedImg || wallUploadMode === 'text') showToast('💌 拍立得已生成並送出祝福！長按圖片即可存入相簿');
     }
@@ -4936,8 +5090,9 @@
           if (hasPhoto) { thumb.src = item.photo; thumb.classList.add('show'); }
           else { thumb.classList.remove('show'); thumb.removeAttribute('src'); }
         }
+        const modTag = (findBadWord(item.name) || findBadWord(item.blessing)) ? '（⚠️含敏感字・他人已屏蔽）' : '';
         q.textContent = hasPhoto ? (item.blessing ? `📸「${item.blessing}」` : '📸 分享了一張校慶拍立得祝福！') : `「${item.blessing}」`;
-        a.textContent = `— ${item.name}${item.role ? '｜' + item.role : ''}`;
+        a.textContent = `— ${item.name}${item.role ? '｜' + item.role : ''}${modTag}`;
         if (badge) badge.textContent = `${(bwIndex % blessingFeed.length) + 1} / ${blessingFeed.length} ›`;
         stage.classList.remove('fading');
       };
@@ -4980,20 +5135,23 @@
         role: r.role || '',
         group: r.group || '',
         score: Math.floor(Number(r.score) || 0),
-        isMe: !!(r.serialNo && state.serialNo && r.serialNo === state.serialNo)
+        isMe: !!(r.serialNo && state.serialNo && r.serialNo === state.serialNo),
+        moderated: false
       }));
       if (state.highScore > 0) {
         const myName = state.ownerName || '你（本機紀錄）';
         const myScore = Math.floor(state.highScore);
+        const myMod = !!findBadWord(state.ownerName);
         const existing = merged.find(r =>
           (r.serialNo && state.serialNo && r.serialNo === state.serialNo) ||
           (r.name === myName && r.score === myScore)
         );
         if (existing) {
           existing.isMe = true;
+          existing.moderated = myMod;
           if (myScore > existing.score) existing.score = myScore;
         } else {
-          merged.push({ serialNo: state.serialNo || '', name: myName, role: state.role ? ROLES[state.role].name : '挑戰者', group: state.group || '高中部', score: myScore, isMe: true });
+          merged.push({ serialNo: state.serialNo || '', name: myName, role: state.role ? ROLES[state.role].name : '挑戰者', group: state.group || '高中部', score: myScore, isMe: true, moderated: myMod });
         }
       }
       merged.sort((a, b) => b.score - a.score);
@@ -5011,7 +5169,7 @@
       box.innerHTML = merged.slice(0, 5).map((r, i) => `
         <div class="lb-row${r.isMe ? ' me' : ''}">
           <span class="lb-rank">${medals[i] || (i + 1)}</span>
-          <span class="lb-name">${escapeHtml(r.name)}${r.group ? ` <span style="opacity:.75;font-size:10.5px;">[${escapeHtml(r.group)}]</span>` : ''}</span>
+          <span class="lb-name">${escapeHtml(r.name)}${r.moderated ? ' <span style="color:#DC2626;font-size:10px;">(含敏感字・他人已屏蔽)</span>' : ''}${r.group ? ` <span style="opacity:.75;font-size:10.5px;">[${escapeHtml(r.group)}]</span>` : ''}</span>
           <span class="lb-score">${r.score} 分</span>
         </div>`).join('');
     }
@@ -5164,7 +5322,7 @@
             ${crown ? '<div class="mp-crown">👑</div>' : ''}
             <div style="font-size:19px;">${medal}</div>
             <div class="mp-name">${escapeHtml(r.name)}</div>
-            <div style="font-size:10.5px; color:var(--muted); font-weight:700;">${escapeHtml(r.group || r.role || '挑戰者')}</div>
+            <div style="font-size:10.5px; color:var(--muted); font-weight:700;">${escapeHtml(r.group || r.role || '挑戰者')}${r.moderated ? '・⚠️已屏蔽' : ''}</div>
             <div class="mp-score">${r.score} 分</div>
           </div>`;
         };
@@ -5175,7 +5333,7 @@
           ? rest.map((r, i) => `
             <div class="lb-row${r.isMe ? ' me' : ''}">
               <span class="lb-rank">${i + 4}</span>
-              <span class="lb-name">${escapeHtml(r.name)}${r.group ? ` <span style="opacity:.75;font-size:10.5px;">[${escapeHtml(r.group)}]</span>` : ''}</span>
+              <span class="lb-name">${escapeHtml(r.name)}${r.moderated ? ' <span style="color:#DC2626;font-size:10px;">(含敏感字・他人已屏蔽)</span>' : ''}${r.group ? ` <span style="opacity:.75;font-size:10.5px;">[${escapeHtml(r.group)}]</span>` : ''}</span>
               <span class="lb-score">${r.score} 分</span>
             </div>`).join('')
           : '<div style="font-size:12px; color:var(--muted); text-align:center; padding:6px 0;">快邀請同學一起挑戰擠進前十名！</div>';
@@ -5195,8 +5353,10 @@
           const capTxt = `${blessPart}— ${b.name || '匿名建功人'}${tagTxt ? '｜' + tagTxt : ''}`;
           const likeKey = b.id ? String(b.id) : `${b.name}|${b.blessing}`;
           const isLiked = likedSet.has(likeKey);
+          const isMod = !!(findBadWord(b.name) || findBadWord(b.blessing));
           return `
           <div class="bf-item">
+            ${isMod ? '<div style="font-size:11px;font-weight:900;color:#DC2626;margin-bottom:4px;">⚠️ 含敏感字詞，僅你本機看得到（其他人與大螢幕已自動屏蔽）</div>' : ''}
             ${hasPhoto
               ? `<div class="bf-photo-wrap"><img class="bf-photo" src="${escapeHtml(b.photo)}" data-cap="${escapeHtml(capTxt)}" onclick="openPhotoLightbox(this.src, this.dataset.cap)" alt="${escapeHtml(b.name || '建功拍立得祝福')}" loading="lazy" /></div>`
               : `<div class="bf-quote">「${escapeHtml(b.blessing)}」</div>`}
