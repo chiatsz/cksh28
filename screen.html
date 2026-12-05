@@ -221,51 +221,78 @@
     .panel-ico.gold { background: linear-gradient(135deg, #FFB53E, #E67E12); }
     .panel-chip {
       font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
-      background: #FFF4E0; color: #9A4A0A;
+      background: #FFF4E0; color: #9A4A0A; transition: all 0.28s ease;
+    }
+    .panel-chip.darkhorse {
+      background: linear-gradient(135deg, #2563EB, #7C3AED); color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
-    /* ---------- 左半：焦點大祝福 ＋ 2×2 便利貼祝福牆（固定高度零跳動） ---------- */
+    /* ---------- 左半：拍立得單獨大圖焦點區 ＋ 2×2 便利貼祝福牆 ---------- */
     .spotlight-card {
       flex-shrink: 0;
-      height: 78px; min-height: 78px; max-height: 78px; overflow: hidden;
+      height: 82px; min-height: 82px; max-height: 82px; overflow: hidden;
       background: linear-gradient(135deg, #FFFDF7 0%, #FFF2DE 58%, #FFEBF1 100%);
-      border: 2px dashed #F2B13C; border-radius: 16px;
-      padding: 6px 14px; margin-bottom: 7px;
-      display: flex; align-items: center; gap: 11px;
+      border: 2px dashed #F2B13C; border-radius: 18px;
+      padding: 8px 14px; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 12px;
       box-shadow: 0 6px 16px rgba(245, 155, 35, 0.12);
-      transition: opacity 0.25s ease;
+      transition: opacity 0.25s ease, height 0.25s ease;
+    }
+    .spotlight-card.has-polaroid {
+      height: clamp(185px, 24.5vh, 245px); min-height: 185px; max-height: 245px;
+      padding: 10px 15px; gap: 16px;
+      border-style: solid; border-color: #F5B82E;
+      background: linear-gradient(135deg, #FFFDF9 0%, #FFF4DF 54%, #FFEBF1 100%);
+      box-shadow: 0 10px 24px rgba(245, 155, 35, 0.18);
     }
     .spotlight-card.switching { opacity: 0.2; }
-    .spot-avatar {
-      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
-      border: 2.5px solid #fff; background: #FFF8EE;
-      box-shadow: 0 4px 10px rgba(139, 69, 45, 0.14);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px; overflow: hidden;
+    .spot-photo-wrap {
+      display: none; flex-shrink: 0;
+      height: 100%; aspect-ratio: 3 / 4;
+      background: #fff; border-radius: 12px; padding: 5px 5px 11px;
+      border: 1.5px solid #EEDAC0;
+      box-shadow: 0 10px 22px rgba(46, 37, 32, 0.22);
+      transform: rotate(-1.6deg);
+      align-items: center; justify-content: center;
     }
-    .spot-avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .spot-body { flex: 1; min-width: 0; }
+    .spotlight-card.has-polaroid .spot-photo-wrap { display: flex; }
+    .spot-photo {
+      width: 100%; height: 100%; object-fit: contain;
+      border-radius: 7px; background: #FFFDF9; display: block;
+    }
+    .spot-body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 3px; }
+    .spot-tag-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .spot-tag {
       display: inline-flex; align-items: center; gap: 5px;
       background: linear-gradient(135deg, #F59B23, #EC5C8A); color: #fff;
-      font-size: 10px; font-weight: 900; padding: 1px 8px; border-radius: 999px;
-      margin-bottom: 2px; letter-spacing: 0.4px;
+      font-size: 10.5px; font-weight: 900; padding: 2px 9px; border-radius: 999px;
+      letter-spacing: 0.4px;
     }
     .spot-quote {
       font-size: clamp(14.5px, 1.32vw, 19px); font-weight: 900; color: var(--ink);
-      line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      line-height: 1.24; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .spotlight-card.has-polaroid .spot-quote {
+      font-size: clamp(16px, 1.52vw, 22px); line-height: 1.34;
+      white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    }
+    .spot-author-row {
+      display: flex; align-items: center; gap: 8px; margin-top: 2px; min-width: 0;
+    }
+    .spot-avatar {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      border: 2.5px solid #fff; background: #FFF8EE;
+      box-shadow: 0 4px 10px rgba(139, 69, 45, 0.14);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 21px; overflow: hidden;
+    }
+    .spotlight-card.has-polaroid .spot-avatar { width: 34px; height: 34px; font-size: 17px; }
+    .spot-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .spot-author {
-      font-size: clamp(11px, 0.88vw, 13px); font-weight: 800; color: var(--brick-d);
-      margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: clamp(11.5px, 0.92vw, 13.5px); font-weight: 800; color: var(--brick-d);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0;
     }
-    .spot-photo {
-      height: 62px; width: 48px; object-fit: cover; flex-shrink: 0;
-      border-radius: 8px; border: 2px solid #fff;
-      box-shadow: 0 4px 10px rgba(139, 69, 45, 0.2);
-      display: none;
-    }
-    .spot-photo.show { display: block; }
 
     .bless-grid {
       flex: 1; min-height: 0;
@@ -636,18 +663,23 @@
     .qr-reward-card.soldout .qr-reward-desc { color: #475569; }
     .qr-limit-tag {
       flex-shrink: 0; white-space: nowrap;
-      font-size: clamp(9.5px, 0.75vw, 11px); font-weight: 900; color: #fff;
+      font-size: clamp(11px, 0.92vw, 13.5px); font-weight: 900; color: #fff;
       background: linear-gradient(135deg, #DC2626, #EA580C);
-      padding: 1.5px 8px; border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.24);
+      padding: 3px 11px; border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.30);
+      animation: giftTagPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes giftTagPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); box-shadow: 0 4px 14px rgba(220, 38, 38, 0.42); }
     }
     .qr-limit-tag.low {
       background: linear-gradient(135deg, #B91C1C, #DC2626);
-      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.28);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.32);
     }
     .qr-limit-tag.soldout {
       background: linear-gradient(135deg, #475569, #64748B);
-      box-shadow: none;
+      box-shadow: none; animation: none;
     }
     .qr-cond-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
@@ -797,26 +829,32 @@
       </div>
 
       <div class="spotlight-card" id="spotlightCard">
-        <div class="spot-avatar" id="spotAvatar">🐱</div>
-        <div class="spot-body">
-          <span class="spot-tag" id="spotTag">✨ 最新焦點祝福</span>
-          <div class="spot-quote" id="spotQuote">「建功 28 歲生日快樂！意氣風發！」</div>
-          <div class="spot-author" id="spotAuthor">— 建功校慶貓神｜傳說級二八校慶貓神</div>
+        <div class="spot-photo-wrap">
+          <img id="spotPhoto" class="spot-photo" alt="拍立得祝福照片" />
         </div>
-        <img id="spotPhoto" class="spot-photo" alt="拍立得祝福照片" />
+        <div class="spot-body">
+          <div class="spot-tag-row">
+            <span class="spot-tag" id="spotTag">✨ 最新焦點祝福</span>
+          </div>
+          <div class="spot-quote" id="spotQuote">「建功 28 歲生日快樂！意氣風發！」</div>
+          <div class="spot-author-row">
+            <div class="spot-avatar" id="spotAvatar">🐱</div>
+            <div class="spot-author" id="spotAuthor">— 建功校慶貓神｜傳說級二八校慶貓神</div>
+          </div>
+        </div>
       </div>
 
       <div class="bless-grid" id="blessGrid"></div>
     </section>
 
-    <!-- 右半邊：四大戰隊對決 ＋ 建功狂飆排行榜 -->
+    <!-- 右半邊：四大戰隊對決 ＋ 建功狂飆排行榜（全期總榜 ⇄ 今日黑馬榜） -->
     <section class="panel panel-rank">
       <div class="panel-head" style="margin-bottom:10px;">
         <div class="panel-title">
           <span class="panel-ico gold">🏆</span>
-          <span>建功狂飆即時排行榜</span>
+          <span id="rank-panel-title">建功狂飆即時排行榜</span>
         </div>
-        <span class="panel-chip" id="rank-mode-chip">⚔️ 戰隊對決＋Top 10</span>
+        <span class="panel-chip" id="rank-mode-chip">🏆 全期總榜｜Top 9</span>
       </div>
 
       <div class="faction-strip" id="factionStrip"></div>
@@ -825,9 +863,9 @@
     </section>
   </main>
 
-  <!-- 下方新增一列：左「應援專區」＋ 右「掃描 QR Code 玩遊戲專區」 -->
+  <!-- 下方新增一列：左「運動會應援專區」＋ 右「掃描 QR Code 玩遊戲專區」 -->
   <section class="tv-bottom-row" aria-label="應援專區與掃碼玩遊戲專區">
-    <!-- 左：應援專區（歌曲應援總數 ＋ 班級攤位應援前三名） -->
+    <!-- 左：應援專區（歌曲應援總數 ＋ 運動會各班奪冠應援前三名） -->
     <div class="panel panel-cheer">
       <div class="cheer-zone-grid">
         <div class="cheer-music-card">
@@ -837,7 +875,7 @@
         </div>
         <div class="cheer-booth-box">
           <div class="cheer-booth-head">
-            <span>📣 班級攤位應援 Top 3 排行榜</span>
+            <span>🏆 運動會各班奪冠應援 Top 3</span>
             <span class="cheer-booth-total" id="tvBoothTotalBadge">共 0 次應援</span>
           </div>
           <div class="cheer-top3-list" id="tvBoothTop3"></div>
@@ -858,15 +896,15 @@
             <span class="qr-egg-tip">🔑 彩蛋碼請從旁邊「建功翻翻樂」尋找並領取</span>
           </div>
           <div class="qr-rule-list">
-            <div class="qr-rule-item"><span class="qr-step-pill">① 測驗＆狂飆</span><span class="qr-rule-txt">測校慶角色、挑戰「建功狂飆」衝上大螢幕排行榜！</span></div>
-            <div class="qr-rule-item"><span class="qr-step-pill">② 應援＆拍立得</span><span class="qr-rule-txt">聽主題曲＆幫各班攤位應援，拍限定拍立得送祝福上牆！</span></div>
-            <div class="qr-rule-item"><span class="qr-step-pill">③ 集滿 4 章兌禮</span><span class="qr-rule-txt">集滿 4 個校慶印章解鎖雙面數位徽章，讓大家看到你今天在建功的運勢！</span></div>
+            <div class="qr-rule-item"><span class="qr-step-pill">① 測驗＆狂飆</span><span class="qr-rule-txt">測校慶角色、挑戰「建功狂飆」衝上全期榜＆⚡今日黑馬榜！</span></div>
+            <div class="qr-rule-item"><span class="qr-step-pill">② 應援＆拍立得</span><span class="qr-rule-txt">幫 100m／大隊接力奪冠班級應援，拍拍立得單獨放大上大螢幕！</span></div>
+            <div class="qr-rule-item"><span class="qr-step-pill">③ 集滿 4 章兌禮</span><span class="qr-rule-txt">集滿 4 個校慶印章解鎖雙面數位徽章，查看 12/11 賽程與即時檢錄通知！</span></div>
           </div>
           <div class="qr-reward-card" id="qrRewardCard">
             <div class="qr-reward-top">
-              <span class="qr-step-pill gold">④ 完成任務換好禮</span>
-              <span class="qr-reward-desc" id="qrRewardDesc">達成以下條件，即可至學務處兌換「建功特色小燈箱」一份！</span>
-              <span class="qr-limit-tag" id="qrGiftLimitTag">🎁 限量 50 份</span>
+              <span class="qr-step-pill gold">④ 小燈箱續換中</span>
+              <span class="qr-reward-desc" id="qrRewardDesc">園遊會沒換到？達成條件仍可至學務處領「建功特色小燈箱」！</span>
+              <span class="qr-limit-tag" id="qrGiftLimitTag">🎁 小燈箱限量 50 份</span>
             </div>
             <div class="qr-cond-grid">
               <span class="qr-cond-chip">✅ (1) 完成建功護照所有任務</span>
@@ -918,7 +956,7 @@
     const DEMO_BLESSINGS = [
       { name: '建功校慶貓神', role: 'CKSH 神秘校慶貓貓', group: '高中部', blessing: '建功 28 歲生日快樂！今天每個人都意氣風發！' },
       { name: '高二熱血仔', role: '熱血應援王', group: '高中部', blessing: '大隊接力衝第一！建功 28 週年超讚啦！' },
-      { name: '國三珍珠控', role: '美食雷達系', group: '國中部', blessing: '園遊會每一攤都要吃爆，祝大家玩得開心！' },
+      { name: '國三飛毛腿', role: '美食雷達系', group: '國中部', blessing: '100 公尺跟大隊接力衝刺啦，建功最強！' },
       { name: '紅磚守衛者', role: '九降風駕馭者', group: '國中部', blessing: '新竹風再大也吹不倒我們的熱情，生日快樂！' },
       { name: '導師小宇', role: '靈感破框師', group: '師長親友', blessing: '拍下最美的紅磚青春，祝福建功越來越好！' },
       { name: '第 18 屆校友', role: '靈感破框師', group: '校友', blessing: '我建功，我驕傲！選擇建功，海闊天空！' }
@@ -1208,8 +1246,9 @@
     }
 
     /* ---------- 渲染底部現場公告列（支援「臨時廣播」插播 ＋「排程公告」輪播） ---------- */
-    const DEFAULT_FOOTER_MSG = '📱 掃描 QR Code 玩「建功 28 互動集章護照」集章換好禮！🔑 隱藏彩蛋碼請從旁邊的「建功翻翻樂」尋找並領取！';
+    const DEFAULT_FOOTER_MSG = '📱 掃描 QR Code 玩「建功 28 互動集章護照」幫班級奪冠應援！🎁 建功特色小燈箱限量續換中，衝 1200 分快領！🔑 彩蛋碼請從旁邊「建功翻翻樂」尋找';
     let liveNotices = [], noticeIdx = 0, lastUrgentSig = '', hasFetchedOnce = false;
+    let todayLeaderboard = [], rankBoardMode = 'all', photoSpotIdx = 0;
 
     function renderNoticeBar() {
       const footer = $('tvFooter'), pill = $('noticePill'), txt = $('noticeText');
@@ -1229,27 +1268,31 @@
       txt.textContent = (cur.text || '') + multiTag;
     }
 
-    /* ---------- 渲染左半：焦點祝福 ＋ 便利貼／拍立得祝福牆 ---------- */
+    /* ---------- 渲染左半：拍立得單獨放大輪播區 ＋ 下方文字祝福牆 ---------- */
     let lastSpotSig = '';
     function renderSpotlight(animate) {
       if (!blessings.length) return;
-      const curIdx = spotIdx % blessings.length;
-      const item = blessings[curIdx];
+      const photoBlessings = blessings.filter(b => isValidPhotoSrc(b.photo));
+      const usePhotoShowcase = photoBlessings.length > 0;
+      const pool = usePhotoShowcase ? photoBlessings : blessings;
+      const curIdx = (usePhotoShowcase ? photoSpotIdx : spotIdx) % pool.length;
+      const item = pool[curIdx];
       const maxLikes = Math.max(0, ...blessings.map(b => Number(b.likes) || 0));
       const itemLikes = Number(item.likes) || 0;
       const hasPhoto = isValidPhotoSrc(item.photo);
-      const spotSig = `${curIdx}|${item.name || ''}|${item.blessing || ''}|${item.role || ''}|${item.group || ''}|${itemLikes}|${maxLikes}|${hasPhoto ? item.photo.slice(0, 48) : ''}`;
+      const spotSig = `${usePhotoShowcase ? 'P' : 'T'}|${curIdx}|${pool.length}|${item.name || ''}|${item.blessing || ''}|${item.role || ''}|${item.group || ''}|${itemLikes}|${maxLikes}|${hasPhoto ? item.photo.slice(0, 48) : ''}`;
       if (!animate && spotSig === lastSpotSig) return;
       lastSpotSig = spotSig;
 
       const card = $('spotlightCard'), photoEl = $('spotPhoto');
       const apply = () => {
+        if (card) card.classList.toggle('has-polaroid', hasPhoto);
         setHtmlIfChanged($('spotAvatar'), avatarHtml(item.role));
         let tagStr = hasPhoto
-          ? (curIdx === 0 ? '📸 最新拍立得祝福' : `📸 拍立得祝福 #${curIdx + 1}`)
+          ? `📸 拍立得大圖焦點 (${curIdx + 1}/${pool.length})`
           : (curIdx === 0 ? '✨ 最新登場祝福' : `✨ 精選祝福 #${curIdx + 1}`);
         if (itemLikes > 0 && itemLikes === maxLikes) {
-          tagStr = `🔥 人氣王祝福 ❤️ ${itemLikes}`;
+          tagStr = (hasPhoto ? `📸🔥 人氣拍立得 (${curIdx + 1}/${pool.length})` : '🔥 人氣王祝福') + ` · ❤️ ${itemLikes}`;
         } else if (itemLikes > 0) {
           tagStr += ` · ❤️ ${itemLikes}`;
         }
@@ -1260,9 +1303,7 @@
         if (photoEl) {
           if (hasPhoto) {
             if (photoEl.getAttribute('src') !== item.photo) photoEl.src = item.photo;
-            photoEl.classList.add('show');
           } else {
-            photoEl.classList.remove('show');
             photoEl.removeAttribute('src');
           }
         }
@@ -1274,10 +1315,12 @@
 
     function renderBlessingGrid() {
       const grid = $('blessGrid');
+      const textOnly = blessings.filter(b => !isValidPhotoSrc(b.photo));
+      const pool = textOnly.length >= 4 ? textOnly : blessings;
       const pageSize = 4;
-      const totalPages = Math.max(1, Math.ceil(blessings.length / pageSize));
+      const totalPages = Math.max(1, Math.ceil(pool.length / pageSize));
       gridPage = gridPage % totalPages;
-      const slice = blessings.slice(gridPage * pageSize, gridPage * pageSize + pageSize);
+      const slice = pool.slice(gridPage * pageSize, gridPage * pageSize + pageSize);
       const maxLikes = Math.max(0, ...blessings.map(b => Number(b.likes) || 0));
       $('bless-page-chip').textContent = `第 ${gridPage + 1} / ${totalPages} 頁`;
 
@@ -1294,7 +1337,7 @@
             <div class="note-card has-photo">
               <div class="note-photo-box"><img src="${escapeHtml(b.photo)}" alt="${escapeHtml(b.name || '拍立得祝福')}" /></div>
               <div class="note-photo-meta">
-                <div class="note-quote" style="font-size:clamp(12px,1vw,14.5px); line-height:1.2;">📸 拍立得祝福</div>
+                <div class="note-quote" style="font-size:clamp(12px,1vw,14.5px); line-height:1.2;">📸 ${escapeHtml(b.blessing || '拍立得祝福')}</div>
                 <div class="note-foot" style="flex-direction:column; align-items:flex-start; gap:3px; margin-top:0;">
                   <span>— ${escapeHtml(b.name || '建功人')}</span>
                   <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
@@ -1320,14 +1363,25 @@
       setHtmlIfChanged(grid, html);
     }
 
-    /* ---------- 渲染右半：頒獎台 Top 3 ＋ 第 4~9 名雙欄 ---------- */
+    /* ---------- 渲染右半：頒獎台 Top 3 ＋ 第 4~9 名（全期總榜 ⇄ 今日黑馬榜輪播） ---------- */
     function renderLeaderboard() {
-      const sorted = [...leaderboard].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0)).slice(0, 9);
+      const showToday = rankBoardMode === 'today' && todayLeaderboard.length > 0;
+      const source = showToday ? todayLeaderboard : leaderboard;
+      const chip = $('rank-mode-chip'), titleEl = $('rank-panel-title');
+      if (chip) {
+        chip.classList.toggle('darkhorse', showToday);
+        chip.textContent = showToday ? '⚡ 今日黑馬榜｜今日新進' : '🏆 全期總榜｜Top 9';
+      }
+      if (titleEl) {
+        titleEl.textContent = showToday ? '今日狂飆黑馬榜' : '建功狂飆即時排行榜';
+      }
+
+      const sorted = [...source].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0)).slice(0, 9);
       const podium = $('podiumStage'), list = $('rankList');
 
       const slots = [
         { rank: 2, cls: 'pod-2', label: '🥈 亞軍', data: sorted[1] },
-        { rank: 1, cls: 'pod-1', label: '🥇 冠軍', data: sorted[0], crown: true },
+        { rank: 1, cls: 'pod-1', label: showToday ? '⚡ 今日王' : '🥇 冠軍', data: sorted[0], crown: true },
         { rank: 3, cls: 'pod-3', label: '🥉 季軍', data: sorted[2] }
       ];
       const podiumHtml = slots.map(s => {
@@ -1347,7 +1401,7 @@
 
       const rest = sorted.slice(3, 9);
       if (!rest.length) {
-        setHtmlIfChanged(list, '<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:14px; font-weight:800;">更多挑戰者持續加入中... 🔥</div>');
+        setHtmlIfChanged(list, `<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:14px; font-weight:800;">${showToday ? '⚡ 今日更多黑馬持續衝榜中，快來打破紀錄！' : '更多挑戰者持續加入中... 🔥'}</div>`);
         return;
       }
       const listHtml = rest.map((d, idx) => `
@@ -1391,9 +1445,9 @@
 
     let musicCheersCount = 128;
     let boothsData = [
-      { id: 'A01', host: '高二1', name: '建功特調乾冰氣泡飲', votes: 18 },
-      { id: 'A02', host: '高二2', name: '九降風手作章魚燒', votes: 15 },
-      { id: 'A03', host: '高一3', name: '貓神套圈圈＆射氣球', votes: 12 }
+      { id: 'SREL-201', host: '高二1', name: '紅土跑道最速傳說！', category: '高中大隊接力', votes: 24 },
+      { id: 'JREL-801', host: '國八1', name: '棒棒完美交接！', category: '國中大隊接力', votes: 19 },
+      { id: 'S100-2', host: '高二組代表', name: '高二百米衛冕挑戰！', category: '高中100m', votes: 15 }
     ];
     function renderCheerZone() {
       const mNum = $('tvMusicCheerNum'), bTot = $('tvBoothTotalBadge'), bBox = $('tvBoothTop3');
@@ -1404,7 +1458,7 @@
       if (!bBox) return;
       const top3 = sorted.slice(0, 3);
       if (!top3.length) {
-        setHtmlIfChanged(bBox, '<div class="ct3-row"><span class="ct3-name">尚無班級攤位資料，快來幫班級應援！</span></div>');
+        setHtmlIfChanged(bBox, '<div class="ct3-row"><span class="ct3-name">尚無參賽班級資料，快來預測誰奪冠！</span></div>');
         return;
       }
       const medals = ['🥇', '🥈', '🥉'];
@@ -1413,7 +1467,7 @@
           <div class="ct3-left">
             <span>${medals[i]}</span>
             ${b.host ? `<span class="ct3-class">${escapeHtml(b.host)}</span>` : ''}
-            <span class="ct3-name">${escapeHtml(b.name)}</span>
+            <span class="ct3-name">${escapeHtml(b.category ? `[${b.category}] ${b.name}` : b.name)}</span>
           </div>
           <span class="ct3-val">${Math.floor(Number(b.votes) || 0)} 次</span>
         </div>`).join('');
@@ -1433,11 +1487,11 @@
         tag.textContent = '🎉 小燈箱已兌換完畢';
         if (desc) desc.textContent = '本場「建功特色小燈箱」已兌換完畢，仍歡迎繼續集章解鎖數位徽章＆衝榜！';
       } else if (giftStockSynced) {
-        tag.textContent = `🎁 限量 ${giftTotal} 份｜剩餘 ${giftRemaining} 份`;
-        if (desc) desc.textContent = '達成以下條件，即可至學務處兌換「建功特色小燈箱」一份！';
+        tag.textContent = `🎁 小燈箱剩餘 ${giftRemaining} / ${giftTotal} 份`;
+        if (desc) desc.textContent = '園遊會沒換到？達成條件仍可至學務處領「建功特色小燈箱」！';
       } else {
-        tag.textContent = `🎁 限量 ${giftTotal} 份`;
-        if (desc) desc.textContent = '達成以下條件，即可至學務處兌換「建功特色小燈箱」一份！';
+        tag.textContent = `🎁 小燈箱限量 ${giftTotal} 份`;
+        if (desc) desc.textContent = '園遊會沒換到？達成條件仍可至學務處領「建功特色小燈箱」！';
       }
     }
 
@@ -1509,7 +1563,7 @@
             const newest = fresh[0];
             const sig = newest ? `${newest.id || ''}|${newest.time || ''}|${newest.name || ''}|${newest.blessing || ''}|${newest.photo ? 1 : 0}|${liveTotal}` : '';
             if (hasFetchedOnce && sig && sig !== lastBlessSig) {
-              spotIdx = 0; gridPage = 0; lastSpotSig = ''; celebrated = true;
+              spotIdx = 0; photoSpotIdx = 0; gridPage = 0; lastSpotSig = ''; celebrated = true;
               const meta = [newest.group, newest.role].filter(Boolean).join('｜');
               if (isValidPhotoSrc(newest.photo)) {
                 breakout = {
@@ -1560,6 +1614,10 @@
             lastTopScore = top;
             leaderboard = sorted.slice(0, 10);
           }
+          if (data && Array.isArray(data.todayLeaderboard)) {
+            todayLeaderboard = data.todayLeaderboard.filter(x => x && Number(x.score) > 0).sort((a, b) => Number(b.score) - Number(a.score)).slice(0, 10);
+            if (!todayLeaderboard.length) rankBoardMode = 'all';
+          }
 
           hasFetchedOnce = true;
           if (celebrated) { launchConfetti(breakout ? 130 : 85); playChime(); }
@@ -1606,18 +1664,31 @@
     }, 1000);
 
     setInterval(() => {
-      if (blessings.length > 1) {
+      const photoCount = blessings.filter(b => isValidPhotoSrc(b.photo)).length;
+      if (photoCount > 1) {
+        photoSpotIdx = (photoSpotIdx + 1) % photoCount;
+        renderSpotlight(true);
+      } else if (photoCount === 0 && blessings.length > 1) {
         spotIdx = (spotIdx + 1) % blessings.length;
         renderSpotlight(true);
       }
     }, CONFIG.SPOTLIGHT_SEC * 1000);
 
     setInterval(() => {
-      if (blessings.length > 4) {
+      const textCount = blessings.filter(b => !isValidPhotoSrc(b.photo)).length;
+      const gridTotal = textCount >= 4 ? textCount : blessings.length;
+      if (gridTotal > 4) {
         gridPage++;
         renderBlessingGrid();
       }
     }, CONFIG.GRID_PAGE_SEC * 1000);
+
+    setInterval(() => {
+      if (todayLeaderboard.length > 0) {
+        rankBoardMode = rankBoardMode === 'all' ? 'today' : 'all';
+        renderLeaderboard();
+      }
+    }, 9000);
 
     setInterval(() => {
       if (liveNotices.length > 1) {

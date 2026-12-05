@@ -853,18 +853,57 @@
     }
     .bf-photo-wrap { margin-bottom: 8px; text-align: center; }
     .bf-photo {
-      width: 100%; max-width: 220px; border-radius: 12px; display: block; margin: 0 auto;
-      border: 3px solid #fff; box-shadow: 0 6px 16px rgba(46, 37, 32, 0.16);
+      width: 100%; max-width: 270px; border-radius: 14px; display: block; margin: 0 auto;
+      border: 3px solid #fff; box-shadow: 0 8px 20px rgba(46, 37, 32, 0.18);
       cursor: zoom-in; transition: transform 0.18s var(--spring);
     }
     .bf-photo:active { transform: scale(0.97); }
     .bw-stage-row { display: flex; align-items: center; gap: 11px; }
+    .bw-stage-row.has-photo { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
     .bw-thumb {
-      width: 48px; height: 64px; object-fit: cover; border-radius: 8px; flex-shrink: 0;
-      border: 2px solid #fff; box-shadow: 0 3px 8px rgba(46, 37, 32, 0.15);
+      width: 48px; height: 64px; object-fit: contain; background: #fff; border-radius: 10px; flex-shrink: 0;
+      border: 2.5px solid #fff; box-shadow: 0 4px 12px rgba(46, 37, 32, 0.18);
       display: none; cursor: zoom-in;
     }
+    .bw-stage-row.has-photo .bw-thumb {
+      width: 100%; max-width: 175px; height: auto; aspect-ratio: 3 / 4; padding: 3px;
+      box-shadow: 0 10px 22px rgba(46, 37, 32, 0.20);
+    }
     .bw-thumb.show { display: block; }
+    .live-notice-ticker {
+      display: none; align-items: center; gap: 8px; cursor: pointer;
+      background: linear-gradient(135deg, #FFFDF7, #FEF3C7);
+      border: 2px solid #F59E0B; border-radius: 16px;
+      padding: 8px 12px; margin-bottom: 10px;
+      box-shadow: 0 5px 14px rgba(245, 158, 11, 0.16);
+      font-size: 12px; font-weight: 800; color: #78350F; line-height: 1.4;
+      transition: transform 0.16s var(--spring);
+    }
+    .live-notice-ticker.show { display: flex; animation: fadeIn 0.25s ease; }
+    .live-notice-ticker:active { transform: scale(0.98); }
+    .live-notice-ticker.urgent {
+      background: linear-gradient(135deg, #FEF2F2, #FEE2E2);
+      border-color: #EF4444; color: #991B1B;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.22);
+    }
+    .lnt-pill {
+      flex-shrink: 0; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, #F59E0B, #D97706); white-space: nowrap;
+    }
+    .live-notice-ticker.urgent .lnt-pill {
+      background: linear-gradient(135deg, #DC2626, #E11D48);
+    }
+    .lnt-txt {
+      flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .lnt-more { flex-shrink: 0; font-size: 11px; font-weight: 900; opacity: 0.85; white-space: nowrap; }
+    .rank-mode-bar { display: flex; gap: 6px; margin-bottom: 10px; }
+    .rank-mode-pill {
+      flex: 1; border: 1.5px solid #E8DAC8; background: #FFFDF9; color: var(--muted);
+      border-radius: 12px; padding: 6px 8px; font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .rank-mode-pill.active { background: #FFF4E0; border-color: #F59B23; color: #9A4A0A; }
+    .rank-mode-pill.active.today { background: #EEF2FF; border-color: #6366F1; color: #4338CA; }
     .photo-lightbox {
       position: fixed; inset: 0; z-index: 1500; display: none;
       align-items: center; justify-content: center; flex-direction: column; gap: 12px;
@@ -1785,6 +1824,91 @@
       border: 1.5px dashed #D5C3AA; background: rgba(255, 253, 246, 0.85);
       color: var(--brick-d); font-size: 11.5px; font-weight: 800; cursor: pointer;
     }
+    .tour-guide-chip {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px; padding: 7px 12px; border-radius: 14px; cursor: pointer;
+      background: linear-gradient(135deg, #FFFDF7, #FEF3C7);
+      border: 1.8px dashed #E39B38; color: #92400E;
+      font-size: clamp(11px, 3vw, 12.2px); font-weight: 900; text-align: left;
+      box-shadow: 0 3px 10px rgba(227, 155, 56, 0.14);
+      transition: transform 0.16s var(--spring);
+    }
+    .tour-guide-chip:active { transform: scale(0.98); }
+    .tour-guide-cta {
+      flex-shrink: 0; background: #F59B23; color: #fff; font-size: 10.5px; font-weight: 900;
+      padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* ---------- 遊戲式新手互動聚光燈導覽 ---------- */
+    .tour-overlay {
+      position: fixed; inset: 0; z-index: 2500; display: none;
+      touch-action: manipulation;
+    }
+    .tour-overlay.open { display: block; animation: fadeIn 0.2s ease; }
+    .tour-backdrop-click { position: fixed; inset: 0; z-index: 2500; }
+    .tour-spot-ring {
+      position: fixed; z-index: 2501; pointer-events: none;
+      border-radius: 22px; border: 3px dashed #FBBF24;
+      box-shadow: 0 0 0 9999px rgba(28, 22, 18, 0.74), 0 0 0 6px rgba(251, 191, 36, 0.26);
+      transition: left 0.28s var(--spring), top 0.28s var(--spring), width 0.28s var(--spring), height 0.28s var(--spring);
+    }
+    .tour-card {
+      position: fixed; z-index: 2502;
+      width: min(352px, calc(100vw - 24px));
+      background: repeating-linear-gradient(-38deg, rgba(188, 162, 126, 0.03) 0 2px, transparent 2px 7px), #FFFDF7;
+      border: 3px solid #E39B38; border-radius: 22px;
+      padding: 15px 16px 14px;
+      box-shadow: 0 20px 44px rgba(18, 14, 10, 0.42);
+      transition: top 0.26s var(--spring), left 0.26s var(--spring);
+    }
+    .tour-head-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+    }
+    .tour-step-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: linear-gradient(135deg, #F59B23, #E04F54); color: #fff;
+      font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 999px;
+    }
+    .tour-skip-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11.5px; font-weight: 800; cursor: pointer; padding: 2px 6px;
+    }
+    .tour-title { margin: 0 0 6px; font-size: 16.5px; font-weight: 900; color: var(--brick-d); line-height: 1.35; }
+    .tour-desc { font-size: 12.8px; line-height: 1.62; color: var(--ink); font-weight: 700; margin: 0; }
+    .tour-gift-box {
+      display: none; align-items: center; gap: 11px; margin-top: 9px;
+      padding: 9px 11px; border-radius: 15px;
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 1.8px solid #F59E0B;
+    }
+    .tour-gift-box.show { display: flex; }
+    .lightbox-thumb-wrap {
+      width: 68px; height: 68px; flex-shrink: 0; border-radius: 13px; overflow: hidden;
+      background: #FFFDF9; border: 2px solid #FBBF24;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
+    }
+    .lightbox-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .lightbox-thumb-wrap svg { width: 58px; height: 58px; display: block; }
+    .tour-gift-meta { flex: 1; min-width: 0; font-size: 11.5px; line-height: 1.48; color: #78350F; font-weight: 800; }
+    .tour-save-tip {
+      margin-top: 8px; padding: 6px 9px; border-radius: 11px;
+      background: #EAFBF3; border: 1.5px solid #A7F3D0; color: #065F46;
+      font-size: 11px; font-weight: 800; line-height: 1.45;
+    }
+    .tour-actions {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 11px;
+    }
+    .tour-dots { display: flex; gap: 5px; align-items: center; }
+    .tour-dot { width: 7px; height: 7px; border-radius: 50%; background: #E4D4C0; transition: all 0.2s; }
+    .tour-dot.active { width: 18px; border-radius: 99px; background: #F59B23; }
+    .stage5-lightbox-row {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.72); border: 1.5px solid #F3CA80; border-radius: 14px;
+      padding: 7px 10px; margin: 0 auto 9px; text-align: left;
+    }
+    .stage5-lightbox-row .lightbox-thumb-wrap { width: 52px; height: 52px; border-radius: 11px; }
+    .stage5-lightbox-row .lightbox-thumb-wrap svg { width: 44px; height: 44px; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -1859,13 +1983,24 @@
       <button class="inapp-close" onclick="$('inappBanner').classList.remove('show')" aria-label="關閉提醒">✕</button>
     </div>
 
+    <!-- 手機即時現場公告／檢錄推播條（同步試算表現場公告，點擊開啟完整公告視窗） -->
+    <div class="live-notice-ticker" id="mobileNoticeTicker" onclick="openNoticeModal()" role="button" tabindex="0">
+      <span class="lnt-pill" id="mobileNoticePill">📢 即時廣播</span>
+      <span class="lnt-txt" id="mobileNoticeTxt">最新校慶與檢錄公告載入中⋯</span>
+      <span class="lnt-more">查看 ›</span>
+    </div>
+
     <!-- 0. 首頁（主視覺已整合至最上方橫 Banner，進度整合至底部選單欄） -->
     <section id="stage-0" class="stage-panel active">
-      <div class="event-quick-bar">
-        <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/5 園遊會流程</button>
-        <button type="button" class="ev-quick-btn map" onclick="openEventModal('map')">🗺️ 園遊會攤位地圖</button>
+      <div class="event-quick-bar" id="homeQuickBar">
+        <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/11 運動會賽程</button>
+        <button type="button" class="ev-quick-btn map" onclick="openEventModal('map')">🗺️ 檢錄＆場地地圖</button>
       </div>
-      <div class="hub-grid">
+      <button type="button" class="tour-guide-chip" id="homeGuideChip" onclick="startOnboardingTour(0, true)">
+        <span>📖 新手玩法導覽：完成 4 關＋狂飆 1200 分換建功小燈箱</span>
+        <span class="tour-guide-cta">看導覽 ›</span>
+      </button>
+      <div class="hub-grid" id="hubGrid">
         <div class="hub-tile t-blue" id="hub-tile-1" onclick="goStage(1)">
           <span class="hub-badge-dot" id="hub-dot-1">未完成</span>
           <div class="hub-icon-box c-blue anim-bob"><i class="ic" data-icon="quiz"></i></div>
@@ -1920,7 +2055,7 @@
           </div>
         </div>
         <div class="bw-stage" id="bw-stage">
-          <div class="bw-stage-row">
+          <div class="bw-stage-row" id="bw-stage-row">
             <img id="bw-thumb" class="bw-thumb" alt="祝福拍立得" onclick="event.stopPropagation(); openPhotoLightbox(this.src, `${$('bw-quote').textContent} ${$('bw-author').textContent}`)" />
             <div style="flex:1; min-width:0;">
               <div class="bw-quote" id="bw-quote">「建功 28 歲生日快樂！意氣風發！」</div>
@@ -2178,12 +2313,14 @@
             </div>
             <div class="sticker-row">
               <button type="button" class="sticker-btn" onclick="addPolaroidSticker('28TH')">28TH</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('⚡100M')">⚡100M</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🥇冠軍')">🥇冠軍</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🔥接力')">🔥接力</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('📣加油')">📣加油</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🏃')">🏃</button>
+              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🏆')">🏆</button>
               <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🐱')">🐱</button>
-              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🎉')">🎉</button>
-              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🔥')">🔥</button>
               <button type="button" class="sticker-btn" onclick="addPolaroidSticker('❤️')">❤️</button>
-              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🧋')">🧋</button>
-              <button type="button" class="sticker-btn" onclick="addPolaroidSticker('🍃')">🍃</button>
               <button type="button" class="sticker-btn" onclick="addPolaroidSticker('✨')">✨</button>
             </div>
             <div class="selected-sticker-bar" id="selectedStickerBar">
@@ -2331,8 +2468,21 @@
           <div class="redeem-box" id="redeem-box">
             <div class="stage5-gift-pill" id="stage5-gift-pill">🎁 學務處「建功特色小燈箱」：限量 50 份</div>
             <div id="redeem-pending">
-              <div style="font-size:13px; font-weight:900; color:#8A3D08; margin-bottom:4px;">🎁 實體校慶攤位兌獎核銷</div>
-              <p style="font-size:11.5px; color:var(--muted); margin:0 0 10px; line-height:1.5;">完成建功護照所有任務且「建功狂飆」達 1200 分，即可至學務處兌換「建功特色小燈箱」！（請勿自行點擊核銷喔！）</p>
+              <div style="font-size:13px; font-weight:900; color:#8A3D08; margin-bottom:6px;">🎁 學務處服務台兌獎核銷</div>
+              <div class="stage5-lightbox-row">
+                <div class="lightbox-thumb-wrap">
+                  <img class="lightbox-asset-img" alt="建功特色小燈箱" />
+                  <svg class="lightbox-svg-fb" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="8" y="10" width="48" height="38" rx="8" fill="#FFFDF6" stroke="#3B3028" stroke-width="2.6"/>
+                    <rect x="13" y="15" width="38" height="28" rx="5" fill="#FEF08A" stroke="#E39B38" stroke-width="1.8"/>
+                    <path d="M18 39V25l14-6 14 6v14H18z" fill="#E04F54" fill-opacity="0.22" stroke="#9A3412" stroke-width="1.8"/>
+                    <text x="32" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#9A3412">建功28</text>
+                    <path d="M22 48h20l3 6H19l3-6z" fill="#8A5A36" stroke="#3B3028" stroke-width="2.2"/>
+                    <path d="M32 3v4M12 5l2.5 3M52 5l-2.5 3" stroke="#F59B23" stroke-width="2.4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <p style="font-size:11.5px; color:var(--muted); margin:0; line-height:1.5; flex:1;">完成建功護照所有任務且「建功狂飆」達 <b>1200 分</b>，即可至學務處兌換<b>「建功特色小燈箱」</b>！（請勿自行點擊核銷喔！）</p>
+              </div>
               <button class="btn btn-orange btn-sm" onclick="openRedeemModal()">🎫 工作人員核銷蓋章</button>
             </div>
             <div id="redeem-done" style="display:none;">
@@ -2344,17 +2494,17 @@
       </div>
     </section>
 
-    <!-- 6. 祝福牆＆狂飆排行榜查詢頁 -->
+    <!-- 6. 祝福牆＆狂飆排行榜＆運動會奪冠應援查詢頁 -->
     <section id="stage-6" class="stage-panel">
       <div class="card">
-        <span class="stage-tag" style="background: linear-gradient(135deg, #F59B23, #E04F54);">LIVE BOARD｜祝福牆・狂飆榜・應援</span>
-        <h2 class="stage-title">建功 28 祝福牆・狂飆＆攤位榜</h2>
-        <p class="stage-desc">隨時查看大家的校慶祝福、四大戰隊積分、狂飆高分排行榜與各班攤位應援！</p>
+        <span class="stage-tag" style="background: linear-gradient(135deg, #F59B23, #E04F54);">LIVE BOARD｜祝福牆・狂飆榜・奪冠應援</span>
+        <h2 class="stage-title">建功 28 祝福牆・狂飆＆奪冠應援</h2>
+        <p class="stage-desc">隨時查看大家的校慶祝福、四大戰隊積分、全期／今日黑馬狂飆榜與運動會各班奪冠應援！</p>
 
         <div class="comm-tabs three-col" role="tablist">
           <button type="button" class="comm-tab active" id="comm-tab-rank" role="tab" onclick="switchCommTab('rank')">🏆 狂飆榜</button>
           <button type="button" class="comm-tab" id="comm-tab-bless" role="tab" onclick="switchCommTab('bless')">💌 祝福牆</button>
-          <button type="button" class="comm-tab" id="comm-tab-booth" role="tab" onclick="switchCommTab('booth')">📣 攤位應援</button>
+          <button type="button" class="comm-tab" id="comm-tab-booth" role="tab" onclick="switchCommTab('booth')">📣 奪冠應援</button>
         </div>
 
         <div class="comm-toolbar">
@@ -2365,6 +2515,10 @@
         <div class="faction-board" id="comm-faction-board"></div>
 
         <div id="comm-pane-rank">
+          <div class="rank-mode-bar" id="commRankModeBar">
+            <button type="button" class="rank-mode-pill active" id="rank-mode-all" onclick="switchRankBoardMode('all')">🏆 全期總榜</button>
+            <button type="button" class="rank-mode-pill today" id="rank-mode-today" onclick="switchRankBoardMode('today')">⚡ 今日黑馬榜</button>
+          </div>
           <div class="mini-podium" id="comm-podium"></div>
           <div id="comm-rank-list"></div>
           <button type="button" class="btn btn-orange" style="margin-top:12px;" onclick="goStage(2)">🔥 去挑戰狂飆刷新紀錄</button>
@@ -2381,12 +2535,19 @@
 
         <div id="comm-pane-booth" style="display:none;">
           <div class="booth-quota-bar">
-            <span>📣 12/5 各班攤位應援排行榜</span>
+            <span>🏆 12/11 運動會各班奪冠應援榜</span>
             <span id="booth-quota-lbl">累計 0 次應援</span>
           </div>
-          <input type="text" id="boothSearchInput" class="booth-search-input" placeholder="🔍 輸入班級或攤位名稱查詢應援（例：高二1）" oninput="onBoothSearch(this.value)" />
+          <div class="booth-cat-pills" id="booth-cat-pills">
+            <button type="button" class="booth-cat-pill active" data-bcat="全部" onclick="selectBoothCategory('全部')">全部項目</button>
+            <button type="button" class="booth-cat-pill" data-bcat="國中100m" onclick="selectBoothCategory('國中100m')">國中100m</button>
+            <button type="button" class="booth-cat-pill" data-bcat="高中100m" onclick="selectBoothCategory('高中100m')">高中100m</button>
+            <button type="button" class="booth-cat-pill" data-bcat="國中大隊接力" onclick="selectBoothCategory('國中大隊接力')">國中大隊接力</button>
+            <button type="button" class="booth-cat-pill" data-bcat="高中大隊接力" onclick="selectBoothCategory('高中大隊接力')">高中大隊接力</button>
+          </div>
+          <input type="text" id="boothSearchInput" class="booth-search-input" placeholder="🔍 輸入班級或項目查詢應援（例：高二1、大隊接力、100m）" oninput="onBoothSearch(this.value)" />
           <div class="booth-list" id="comm-booth-list"></div>
-          <button type="button" class="btn btn-outline" style="margin-top:11px;" onclick="openEventModal('map')">🗺️ 查看 12/5 園遊會攤位小地圖</button>
+          <button type="button" class="btn btn-outline" style="margin-top:11px;" onclick="openEventModal('map')">🗺️ 查看 12/11 運動會檢錄＆場地地圖</button>
         </div>
       </div>
     </section>
@@ -2516,16 +2677,16 @@
     </div>
   </div>
 
-  <!-- 12/5 園遊會活動流程表＆攤位小地圖彈窗 -->
+  <!-- 12/11 運動會賽程表＆檢錄場地地圖彈窗 -->
   <div class="modal-backdrop" id="eventModal" onclick="if(event.target===this) closeEventModal()">
     <div class="modal-box" style="max-width:420px;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-        <h3 style="margin:0; font-size:18.5px; color:var(--brick-d);">🎪 12/5 建功 28 園遊會指南</h3>
+        <h3 style="margin:0; font-size:18.5px; color:var(--brick-d);">🏅 12/11 建功 28 運動會指南</h3>
         <button type="button" class="adjust-reset-btn" onclick="closeEventModal()">✕ 關閉</button>
       </div>
       <div class="comm-tabs" style="margin-bottom:10px;">
-        <button type="button" class="comm-tab active" id="ev-tab-schedule" onclick="switchEventTab('schedule')">📅 活動流程表</button>
-        <button type="button" class="comm-tab" id="ev-tab-map" onclick="switchEventTab('map')">🗺️ 攤位小地圖</button>
+        <button type="button" class="comm-tab active" id="ev-tab-schedule" onclick="switchEventTab('schedule')">📅 運動會賽程</button>
+        <button type="button" class="comm-tab" id="ev-tab-map" onclick="switchEventTab('map')">🗺️ 檢錄＆場地圖</button>
       </div>
       <div id="ev-pane-schedule">
         <div class="ev-timeline" id="ev-timeline-list"></div>
@@ -2533,20 +2694,20 @@
       <div id="ev-pane-map" style="display:none;">
         <div class="ev-map-wrap">
           <div id="evMapLoading" class="ev-map-loading">
-            ⏳ 正在載入園遊會攤位地圖⋯<br>
+            ⏳ 正在載入運動會檢錄＆場地配置圖⋯<br>
             <span style="font-size:11px; font-weight:700;">若圖片較大或網路較慢請稍候幾秒</span>
           </div>
-          <img id="evMapImg" class="ev-map-img" alt="12/5 建功園遊會攤位小地圖" decoding="async" fetchpriority="high" onclick="openPhotoLightbox(this.src, '🗺️ 12/5 建功 28 週年園遊會攤位小地圖')" />
-          <p id="evMapHint" style="display:none; font-size:11.5px; font-weight:800; color:var(--green-d); margin:7px 0 0;">🔍 點擊地圖可全畫面放大檢視各班攤位編號！</p>
+          <img id="evMapImg" class="ev-map-img" alt="12/11 建功運動會檢錄＆場地地圖" decoding="async" fetchpriority="high" onclick="openPhotoLightbox(this.src, '🗺️ 12/11 建功 28 週年運動會檢錄＆休息區地圖')" />
+          <p id="evMapHint" style="display:none; font-size:11.5px; font-weight:800; color:var(--green-d); margin:7px 0 0;">🔍 點擊地圖可全畫面放大檢視檢錄處與班級休息區！</p>
           <div id="evMapFallback" class="ev-map-fb">
-            🗺️ <b>尚未偵測到攤位地圖圖片</b><br>
-            請將園遊會攤位小地圖放進 <code>assets/</code> 資料夾並命名為 <code>map.png</code>（或 <code>map.jpg</code>），若剛上傳請點下方按鈕重試！
+            🗺️ <b>尚未偵測到運動會場地配置圖</b><br>
+            請將運動會檢錄／休息區地圖放進 <code>assets/</code> 資料夾並命名為 <code>map.png</code>（或 <code>map.jpg</code>），若剛上傳請點下方按鈕重試！
             <div style="margin-top:10px;">
               <button type="button" class="btn btn-outline btn-sm" style="width:auto; padding:6px 14px;" onclick="retryLoadEventMap(true)">🔄 重新載入地圖</button>
             </div>
           </div>
         </div>
-        <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="jumpToBoothVote()">📣 前往各班攤位應援＆查詢排名</button>
+        <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="jumpToBoothVote()">🏆 前往各班奪冠應援＆查詢熱度</button>
       </div>
     </div>
   </div>
@@ -2559,7 +2720,7 @@
         <button type="button" class="adjust-reset-btn" onclick="closeNoticeModal()">✕ 關閉</button>
       </div>
       <div style="display:flex; align-items:center; justify-content:space-between; font-size:11.5px; font-weight:700; color:var(--muted);">
-        <span id="noticeSyncLbl">與大螢幕即時同步最新廣播與排程公告</span>
+        <span id="noticeSyncLbl">與大螢幕即時同步最新檢錄通知與排程公告</span>
         <button type="button" class="comm-refresh-btn" id="noticeRefreshBtn" onclick="refreshNoticesNow()">🔄 更新</button>
       </div>
       <div class="notice-list" id="noticeModalList"></div>
@@ -2623,7 +2784,48 @@
     <button type="button" class="photo-lightbox-close" onclick="closePhotoLightbox()">✕ 關閉預覽</button>
   </div>
 
-  <!-- 全螢幕滿版應援特效層（歌曲應援＋各班攤位應援共用） -->
+  <!-- 遊戲式新手聚光燈導覽（進場自動介紹四大關卡、雙面數位徽章與 1200 分建功小燈箱兌換路徑） -->
+  <div class="tour-overlay" id="tourOverlay" role="dialog" aria-modal="true" aria-label="新手玩法導覽">
+    <div class="tour-backdrop-click" onclick="nextTourStep()"></div>
+    <div class="tour-spot-ring" id="tourSpotRing"></div>
+    <div class="tour-card" id="tourCard">
+      <div class="tour-head-row">
+        <span class="tour-step-pill" id="tourStepPill">STEP 1 / 4</span>
+        <button type="button" class="tour-skip-btn" onclick="closeOnboardingTour(true)">略過導覽 ✕</button>
+      </div>
+      <h3 class="tour-title" id="tourTitle"></h3>
+      <p class="tour-desc" id="tourDesc"></p>
+      <div class="tour-gift-box" id="tourGiftBox">
+        <div class="lightbox-thumb-wrap">
+          <img class="lightbox-asset-img" alt="建功特色小燈箱" />
+          <svg class="lightbox-svg-fb" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="8" y="10" width="48" height="38" rx="8" fill="#FFFDF6" stroke="#3B3028" stroke-width="2.6"/>
+            <rect x="13" y="15" width="38" height="28" rx="5" fill="#FEF08A" stroke="#E39B38" stroke-width="1.8"/>
+            <path d="M18 39V25l14-6 14 6v14H18z" fill="#E04F54" fill-opacity="0.22" stroke="#9A3412" stroke-width="1.8"/>
+            <text x="32" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#9A3412">建功28</text>
+            <path d="M22 48h20l3 6H19l3-6z" fill="#8A5A36" stroke="#3B3028" stroke-width="2.2"/>
+            <path d="M32 3v4M12 5l2.5 3M52 5l-2.5 3" stroke="#F59B23" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="tour-gift-meta">
+          <b>🎁 終極獎勵：建功特色小燈箱</b><br>
+          集滿 <b>4 個印章</b>（數位徽章）＋ 建功狂飆達 <b>1200 分</b>，即可到學務處免費兌換！
+        </div>
+      </div>
+      <div class="tour-save-tip" id="tourSaveTip">
+        💾 <b>同手機自動存檔提醒</b>：系統會自動記錄在同一支手機的同一瀏覽器內，建議用 <b>Safari / Chrome</b> 開啟，關掉重開進度也不會不見喔！
+      </div>
+      <div class="tour-actions">
+        <div class="tour-dots" id="tourDots"></div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-outline btn-sm" id="tourPrevBtn" style="padding:7px 11px;" onclick="prevTourStep()">上一步</button>
+          <button type="button" class="btn btn-orange btn-sm" id="tourNextBtn" style="padding:7px 14px;" onclick="nextTourStep()">下一步 ›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全螢幕滿版應援特效層（歌曲應援＋各班奪冠應援共用） -->
   <div class="cheer-burst-overlay" id="cheerBurstOverlay" aria-hidden="true"></div>
 
   <canvas id="exportCanvas" style="display:none;"></canvas>
@@ -2636,21 +2838,24 @@
       GAS_URL: 'https://script.google.com/macros/s/AKfycbz9sHOR44lGvpfQ3aL5ljZHHcGDO6eJzhGahaanegYbq3C6caZX0a3aIz0tHerFajjk/exec',
       BG_PATH: './assets/bg.png',
       LOGO_PATH: './assets/logo.png',
-      /* 12/5 園遊會攤位小地圖：把你做好的地圖放進 assets/ 命名為 map.png 或 map.jpg 即可自動顯示 */
+      /* 12/11 運動會檢錄＆場地小地圖：把做好的地圖放進 assets/ 命名為 map.png 或 map.jpg 即可自動顯示 */
       MAP_PATH: './assets/map.png',
+      /* 建功特色小燈箱圖示：把實拍或設計圖放進 assets/ 命名為 lightbox.png（或 lightbox.jpg）即可自動顯示 */
+      LIGHTBOX_PATH: './assets/lightbox.png',
       AUDIO_PATH: './assets/theme.mp3',
       LYRICS_PATH: './assets/lyrics.txt',
       /* 自訂背景音樂：把你喜歡的 MP3 放進 assets/ 並命名為 bgm.mp3 / game_bgm.mp3 就會自動優先播放！ */
       BGM_PATH: './assets/bgm.mp3',
       GAME_BGM_PATH: './assets/game_bgm.mp3',
       /* 學務處核銷密碼已移至後端驗證：請直接在 Google 試算表「兌獎紀錄」分頁的 O1 儲存格設定／修改（前端不含密碼） */
-      /* 12/5 園遊會活動流程表（時間與內容可隨時直接修改這段陣列） */
+      /* 12/11 運動會賽程流程表（時間與內容可隨時直接修改這段陣列） */
       EVENT_SCHEDULE: [
-        { time: '08:30 - 09:00', title: '🎪 園遊會進場佈置＆早鳥打卡', place: '各班攤位／穿堂服務台' },
-        { time: '09:00 - 09:30', title: '🎉 12/5 園遊會開幕＆熱場表演', place: '活動舞台區' },
-        { time: '09:30 - 13:00', title: '🧋 全校美食園遊會＆集章護照闖關', place: '校園各攤位（集滿 4 章至服務台兌禮）' },
-        { time: '10:30 - 12:00', title: '🎤 建功SUPERSTAR／青春舞台接力演出', place: '中央舞台區' },
-        { time: '13:00 - 13:30', title: '🏆 建功狂飆排行榜結算＆收攤整理', place: '穿堂大螢幕／各班攤位' }
+        { time: '08:00 - 08:30', title: '🚩 運動員集合整隊＆穿堂早鳥集章', place: '各班休息區／穿堂大屏服務台' },
+        { time: '08:30 - 09:20', title: '🎉 28 週年校慶開幕典禮＆創意進場', place: '田徑場中央操場' },
+        { time: '09:30 - 11:30', title: '⚡ 國高中 100 公尺預／決賽（依檢錄通知出場）', place: '100m 直線跑道／司令台旁檢錄處' },
+        { time: '11:30 - 13:20', title: '🍱 午休加油＆小燈箱限量兌換（滿 1200 分速領）', place: '學務處服務台／班級休息區' },
+        { time: '13:30 - 15:20', title: '🔥 國中部＆高中部大隊接力壓軸決賽', place: '400m 紅土跑道／接力檢錄區' },
+        { time: '15:30 - 16:00', title: '🏆 運動會總錦標頒獎＆建功狂飆／應援榜結算', place: '田徑場／穿堂大螢幕' }
       ],
       ROLE_IMAGES: { A: './assets/role_A.png', B: './assets/role_B.png', C: './assets/role_C.png', D: './assets/role_D.png', CAT: './assets/role_CAT.png' },
       FRAMES: {
@@ -2808,6 +3013,19 @@
         img.onload = () => { loadedFrameImgs[fid] = img; };
         img.src = CONFIG.FRAMES[fid].path;
       });
+      const lbCands = [CONFIG.LIGHTBOX_PATH || './assets/lightbox.png', './assets/lightbox.jpg', './assets/lightbox.webp', './assets/gift_lightbox.png'];
+      (function tryLb(idx) {
+        if (idx >= lbCands.length) return;
+        const probe = new Image();
+        probe.onload = () => {
+          document.querySelectorAll('.lightbox-asset-img').forEach(im => {
+            im.src = lbCands[idx]; im.style.display = 'block';
+          });
+          document.querySelectorAll('.lightbox-svg-fb').forEach(svg => { svg.style.display = 'none'; });
+        };
+        probe.onerror = () => tryLb(idx + 1);
+        probe.src = lbCands[idx];
+      })(0);
     }
 
     /* ===== 背景音樂（優先播放 assets/bgm.mp3 與 assets/game_bgm.mp3，無檔自動改用輕柔內建音效）＋ 遊戲音效引擎 ===== */
@@ -3014,7 +3232,7 @@
     let state = {
       role: null, stamps: [false, false, false, false], highScore: 0,
       bestRunSec: 0, bestRunPickups: 0, group: '高中部', likedIds: [],
-      ownerName: '', blessing: '', serialNo: '', fortuneIdx: 0, tutSeen: false,
+      ownerName: '', blessing: '', serialNo: '', fortuneIdx: 0, tutSeen: false, onboardSeen: false,
       codes: { CK28GO: false, CK28VIP: false, CK28SSR: false }, useCat: false, isSsrStyle: false,
       redeemedAt: ''
     };
@@ -4213,8 +4431,16 @@
       photoZoom = Math.max(1, Math.min(2.2, parseFloat(val) || 1));
       if (uploadedImg) liveUpdatePreview();
     }
+    const BADGE_STICKERS = {
+      '28TH': { text: '28TH ✨', c1: '#F59B23', c2: '#EC5C8A', w: 124 },
+      '⚡100M': { text: '⚡ 100M', c1: '#2474B5', c2: '#0EA5E9', w: 128 },
+      '🥇冠軍': { text: '🥇 冠軍預定', c1: '#F59B23', c2: '#E04F54', w: 162 },
+      '🔥接力': { text: '🔥 大隊接力', c1: '#E04F54', c2: '#F59B23', w: 162 },
+      '📣加油': { text: '📣 建功加油', c1: '#2E9375', c2: '#2474B5', w: 162 }
+    };
     function getStickerBaseBox(st) {
-      return st && st.label === '28TH' ? { w: 138, h: 70 } : { w: 92, h: 92 };
+      const b = st && BADGE_STICKERS[st.label];
+      return b ? { w: b.w + 18, h: 70 } : { w: 92, h: 92 };
     }
     function updateStickerSelBoxStyle() {
       const box = $('stickerSelBox');
@@ -4570,14 +4796,16 @@
         g.rotate(st.rot || 0);
         g.scale(sc, sc);
         g.shadowColor = 'rgba(15,23,42,0.28)'; g.shadowBlur = 12; g.shadowOffsetY = 5;
-        if (st.label === '28TH') {
-          const grad = g.createLinearGradient(-56, -26, 56, 26);
-          grad.addColorStop(0, '#F59B23'); grad.addColorStop(1, '#EC5C8A');
+        const badge = BADGE_STICKERS[st.label];
+        if (badge) {
+          const bw = badge.w, bh = 56, hw = bw / 2, hh = bh / 2;
+          const grad = g.createLinearGradient(-hw, -hh, hw, hh);
+          grad.addColorStop(0, badge.c1); grad.addColorStop(1, badge.c2);
           g.fillStyle = grad; g.strokeStyle = '#FFFFFF'; g.lineWidth = 6;
-          roundRect(g, -60, -28, 120, 56, 28, true, true);
+          roundRect(g, -hw, -hh, bw, bh, 28, true, true);
           g.shadowColor = 'transparent';
-          g.fillStyle = '#FFFFFF'; g.font = F('900', 28); g.textAlign = 'center'; g.textBaseline = 'middle';
-          g.fillText('28TH ✨', 0, 2);
+          g.fillStyle = '#FFFFFF'; g.font = F('900', 25); g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText(badge.text, 0, 2);
         } else {
           g.font = '72px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
           g.fillText(st.label, 0, 2);
@@ -5278,9 +5506,9 @@
     }
 
     let blessingFeed = [
-      { name: '建功校慶貓神', role: '傳說貓神', blessing: '建功 28 歲生日快樂！今天每個人都意氣風發！' },
-      { name: '紅磚校舍守衛隊', role: '九降風駕馭者', blessing: '不畏九降風，走過 28 載青春一樣閃耀！' },
-      { name: '園遊會美食雷達', role: '美食雷達系', blessing: '祝大家逛園遊會吃飽喝足、玩好玩滿！' },
+      { name: '建功校慶貓神', role: '傳說貓神', blessing: '建功 28 歲生日快樂！12/11 運動會大家一起意氣風發！' },
+      { name: '紅磚校舍守衛隊', role: '九降風駕馭者', blessing: '不畏九降風，紅土跑道上每一棒都閃耀！' },
+      { name: '大隊接力應援團', role: '熱血應援王', blessing: '100 公尺與大隊接力全力衝刺，奪冠就靠這一刻！' },
       { name: '建功校友', role: '靈感破框師', blessing: '我建功，我驕傲！選擇建功，海闊天空！' }
     ];
     let bwIndex = 0, bwTimer = null;
@@ -5291,10 +5519,11 @@
     function renderBlessingSlide(animate) {
       if (!blessingFeed.length) return;
       const item = blessingFeed[bwIndex % blessingFeed.length];
-      const stage = $('bw-stage'), q = $('bw-quote'), a = $('bw-author'), badge = $('bw-count-badge'), thumb = $('bw-thumb');
+      const stage = $('bw-stage'), row = $('bw-stage-row'), q = $('bw-quote'), a = $('bw-author'), badge = $('bw-count-badge'), thumb = $('bw-thumb');
       if (!stage) return;
       const apply = () => {
         const hasPhoto = isValidPhotoSrc(item.photo);
+        if (row) row.classList.toggle('has-photo', hasPhoto);
         if (thumb) {
           if (hasPhoto) { thumb.src = item.photo; thumb.classList.add('show'); }
           else { thumb.classList.remove('show'); thumb.removeAttribute('src'); }
@@ -5327,18 +5556,20 @@
       bwIndex = 0; renderBlessingSlide(false); renderCommunityStage();
     }
 
-    let remoteLeaderboard = [], remoteGroups = [], commTab = 'rank', lastCommunitySync = 0;
-    let boothSearchQuery = '', pendingBoothCheers = {}, boothCheerFlushTimer = null;
+    let remoteLeaderboard = [], remoteTodayLeaderboard = [], remoteGroups = [], commTab = 'rank', commRankMode = 'all', lastCommunitySync = 0;
+    let boothSearchQuery = '', boothCategory = '全部', pendingBoothCheers = {}, boothCheerFlushTimer = null;
     let remoteBooths = [
-      { id: 'A01', host: '高二1', name: '建功特調乾冰氣泡飲', votes: 18 },
-      { id: 'A02', host: '高二2', name: '九降風手作章魚燒', votes: 15 },
-      { id: 'A03', host: '高一3', name: '貓神套圈圈＆射氣球', votes: 12 },
-      { id: 'B01', host: '國八5', name: '古早味脆皮雞蛋糕', votes: 11 },
-      { id: 'B02', host: '高二6', name: '手沖黑糖珍珠鮮奶', votes: 9 },
-      { id: 'C01', host: '社團聯展', name: '建功28文創小物＆拍貼', votes: 7 }
+      { id: 'J100-7', host: '國七組代表', name: '國七百米飛毛腿衝刺！', category: '國中100m', votes: 14 },
+      { id: 'J100-8', host: '國八組代表', name: '國八百米閃電出擊！', category: '國中100m', votes: 16 },
+      { id: 'S100-2', host: '高二組代表', name: '高二百米衛冕挑戰！', category: '高中100m', votes: 20 },
+      { id: 'JREL-801', host: '國八1', name: '棒棒完美交接！', category: '國中大隊接力', votes: 22 },
+      { id: 'SREL-201', host: '高二1', name: '紅土跑道最速傳說！', category: '高中大隊接力', votes: 28 },
+      { id: 'SREL-301', host: '高三1', name: '高三畢業戰神最後一搏！', category: '高中大隊接力', votes: 24 }
     ];
-    function getMergedLeaderboard() {
-      const merged = remoteLeaderboard.map(r => ({
+    function getMergedLeaderboard(mode) {
+      const targetMode = mode || commRankMode || 'all';
+      const source = targetMode === 'today' ? remoteTodayLeaderboard : remoteLeaderboard;
+      const merged = source.map(r => ({
         serialNo: r.serialNo || '',
         name: r.name || '建功人',
         role: r.role || '',
@@ -5347,7 +5578,7 @@
         isMe: !!(r.serialNo && state.serialNo && r.serialNo === state.serialNo),
         moderated: false
       }));
-      if (state.highScore > 0) {
+      if (targetMode === 'all' && state.highScore > 0) {
         const myName = state.ownerName || '你（本機紀錄）';
         const myScore = Math.floor(state.highScore);
         const myMod = !!findBadWord(state.ownerName);
@@ -5369,7 +5600,7 @@
 
     function renderLeaderboard() {
       const box = $('lb-list'); if (!box) return;
-      const merged = getMergedLeaderboard();
+      const merged = getMergedLeaderboard('all');
       if (!merged.length) {
         box.innerHTML = '<div style="font-size:12px; color:var(--muted); text-align:center; padding:8px 0;">尚無上榜紀錄，快開跑搶下第一名吧！🔥</div>';
         return;
@@ -5386,7 +5617,15 @@
       return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
-    /* ===== 第六頁：祝福牆＆狂飆排行榜＆四大戰隊＆各班攤位應援 ===== */
+    /* ===== 第六頁：祝福牆＆狂飆排行榜＆四大戰隊＆運動會奪冠應援 ===== */
+    function switchRankBoardMode(mode) {
+      commRankMode = mode === 'today' ? 'today' : 'all';
+      const ba = $('rank-mode-all'), bt = $('rank-mode-today');
+      if (ba) ba.classList.toggle('active', commRankMode === 'all');
+      if (bt) bt.classList.toggle('active', commRankMode === 'today');
+      SFX.pop();
+      renderCommunityStage();
+    }
     function openCommunityTab(tab) {
       goStage(6);
       switchCommTab(tab);
@@ -5414,7 +5653,7 @@
       if (!el) return;
       let stats = Array.isArray(remoteGroups) && remoteGroups.length ? remoteGroups : null;
       if (!stats) {
-        const merged = getMergedLeaderboard();
+        const merged = getMergedLeaderboard('all');
         stats = FACTIONS.map(f => {
           const scoreSum = merged.filter(r => r.group === f.id).reduce((a, b) => a + b.score, 0);
           const bCount = blessingFeed.filter(b => b.group === f.id).length;
@@ -5432,6 +5671,14 @@
             <span class="fb-val">${Math.floor(s.power || 0)} 戰力</span>
           </div>`;
         }).join('');
+    }
+    function selectBoothCategory(cat) {
+      boothCategory = cat || '全部';
+      document.querySelectorAll('#booth-cat-pills .booth-cat-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bcat === boothCategory);
+      });
+      SFX.pop();
+      renderBoothBoard();
     }
     function onBoothSearch(val) {
       boothSearchQuery = String(val || '').trim().toLowerCase();
@@ -5456,23 +5703,27 @@
       const totalCheers = ranked.reduce((s, b) => s + Math.max(0, Math.floor(Number(b.votes) || 0)), 0);
       if (qLbl) qLbl.textContent = `累計 ${totalCheers} 次應援`;
 
-      const rankMap = {};
-      ranked.forEach((b, i) => { rankMap[b.id] = i; });
-      const filtered = !boothSearchQuery
+      const catFiltered = boothCategory === '全部'
         ? ranked
-        : ranked.filter(b => `${b.host || ''} ${b.name || ''} ${b.id || ''}`.toLowerCase().indexOf(boothSearchQuery) !== -1);
+        : ranked.filter(b => String(b.category || '').trim() === boothCategory);
+      const rankMap = {};
+      catFiltered.forEach((b, i) => { rankMap[b.id] = i; });
+      const filtered = !boothSearchQuery
+        ? catFiltered
+        : catFiltered.filter(b => `${b.host || ''} ${b.name || ''} ${b.category || ''} ${b.loc || ''} ${b.id || ''}`.toLowerCase().indexOf(boothSearchQuery) !== -1);
 
       if (!filtered.length) {
-        box.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:22px 10px;">找不到符合的班級或攤位名稱，試試看其他關鍵字吧！</div>';
+        box.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:22px 10px;">找不到符合的班級或運動會項目，試試切換項目或關鍵字吧！</div>';
         return;
       }
-      const maxVotes = Math.max(1, ...ranked.map(b => Number(b.votes) || 0));
+      const maxVotes = Math.max(1, ...catFiltered.map(b => Number(b.votes) || 0));
       const medals = ['🥇', '🥈', '🥉'];
       box.innerHTML = filtered.map(b => {
         const gRank = rankMap[b.id] || 0;
         const votes = Math.max(0, Math.floor(Number(b.votes) || 0));
         const pct = Math.max(6, Math.round((votes / maxVotes) * 100));
         const rankPrefix = gRank < 3 && votes > 0 ? medals[gRank] : `#${gRank + 1}`;
+        const subMeta = [b.category, b.loc].filter(Boolean).join(' · ');
         return `
           <div class="booth-card${gRank === 0 && votes > 0 ? ' top1' : ''}">
             <div class="booth-top-row">
@@ -5482,9 +5733,10 @@
                   ${b.host ? `<span class="booth-class-tag">${escapeHtml(b.host)}</span>` : ''}
                   <span>${escapeHtml(b.name)}</span>
                 </div>
+                ${subMeta ? `<div class="booth-sub">🏅 ${escapeHtml(subMeta)}</div>` : ''}
               </div>
               <button type="button" class="booth-vote-btn" data-booth="${escapeHtml(b.id)}" onclick="cheerBooth(this.dataset.booth)">
-                📣 應援
+                🔥 看好奪冠
               </button>
             </div>
             <div class="booth-bar-row">
@@ -5503,8 +5755,8 @@
       pendingBoothCheers[id] = (pendingBoothCheers[id] || 0) + 1;
       SFX.win();
       renderBoothBoard();
-      const label = [target.host, target.name].filter(Boolean).join('・');
-      showFullCheerEffect('booth', pick(['📣🔥🎉', '🔥👏🎊', '🎉❤️📣']), label, `攤位應援 +1！（累計 ${target.votes} 次應援）`);
+      const label = [target.host, target.category || target.name].filter(Boolean).join('・');
+      showFullCheerEffect('booth', pick(['🏆🔥📣', '⚡🏃🎉', '🥇👏🎊']), label, `奪冠應援 +1！（累計 ${target.votes} 次應援）`);
       if (pendingBoothCheers[id] >= 10) flushBoothCheers();
       else {
         clearTimeout(boothCheerFlushTimer);
@@ -5518,11 +5770,11 @@
       renderFactionBoard();
       renderBoothBoard();
 
-      /* 排行榜分頁：Top 3 頒獎台 + 第 4～15 名清單 */
-      const merged = getMergedLeaderboard();
+      /* 排行榜分頁：Top 3 頒獎台 + 第 4～15 名清單（支援全期總榜／今日黑馬榜） */
+      const merged = getMergedLeaderboard(commRankMode);
       if (!merged.length) {
         pod.innerHTML = '';
-        list.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:24px 10px; background:#FFFBF4; border-radius:16px; border:1.5px dashed #EBDAC5;">目前還沒有人上榜，快去挑戰「建功狂飆」搶下冠軍寶座吧！🔥</div>';
+        list.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:24px 10px; background:#FFFBF4; border-radius:16px; border:1.5px dashed #EBDAC5;">${commRankMode === 'today' ? '⚡ 今天還沒人破關衝榜，快去搶下今日黑馬第一名！' : '目前還沒有人上榜，快去挑戰「建功狂飆」搶下冠軍寶座吧！🔥'}</div>`;
       } else {
         const slot = (idx, cls, medal, crown) => {
           const r = merged[idx];
@@ -5703,14 +5955,29 @@
       }
     }
 
-    /* ===== 現場即時公告＆訊息中心（同步大螢幕公告＋未讀紅點數字） ===== */
-    let remoteNotices = [];
+    /* ===== 現場即時公告＆訊息中心（同步大螢幕公告＋手機推播條＋未讀紅點數字） ===== */
+    let remoteNotices = [], mobileNoticeIdx = 0;
     function getNoticeSig(n) {
       return `${n.type || 'scheduled'}|${String(n.text || '').trim()}`;
     }
     function getUnreadNoticesCount() {
       const readSet = new Set(Array.isArray(state.readNoticeSigs) ? state.readNoticeSigs : []);
       return remoteNotices.filter(n => n && n.text && !readSet.has(getNoticeSig(n))).length;
+    }
+    function renderMobileNoticeTicker() {
+      const bar = $('mobileNoticeTicker'), pill = $('mobileNoticePill'), txt = $('mobileNoticeTxt');
+      if (!bar || !pill || !txt) return;
+      if (!remoteNotices.length) {
+        bar.classList.remove('show', 'urgent');
+        return;
+      }
+      const cur = remoteNotices[mobileNoticeIdx % remoteNotices.length];
+      const isUrgent = cur.type === 'urgent';
+      bar.classList.add('show');
+      bar.classList.toggle('urgent', isUrgent);
+      pill.textContent = isUrgent ? '📢 檢錄／緊急廣播' : '⏰ 賽程／現場公告';
+      const multi = remoteNotices.length > 1 ? ` (${(mobileNoticeIdx % remoteNotices.length) + 1}/${remoteNotices.length})` : '';
+      txt.textContent = (cur.text || '') + multi;
     }
     function renderNoticeBadge() {
       const bell = $('noticeBellBtn'), badge = $('noticeUnreadBadge');
@@ -5719,6 +5986,7 @@
       bell.classList.toggle('has-unread', unread > 0);
       badge.classList.toggle('show', unread > 0);
       badge.textContent = unread > 9 ? '9+' : String(unread);
+      renderMobileNoticeTicker();
     }
     function renderNoticeModal() {
       const list = $('noticeModalList');
@@ -5864,6 +6132,7 @@
             remoteNotices = data.notices.filter(n => n && n.text);
             const modalOpen = $('noticeModal') && $('noticeModal').classList.contains('open');
             renderNoticeModal();
+            renderMobileNoticeTicker();
             if (modalOpen) {
               markAllNoticesRead();
             } else {
@@ -5871,7 +6140,7 @@
               const nextUnread = getUnreadNoticesCount();
               const hasUrgent = remoteNotices.some(n => n.type === 'urgent');
               if (nextUnread > prevUnread && hasUrgent) {
-                showToast('📢 收到新的現場緊急公告！點右上角 🔔 查看');
+                showToast('📢 收到新的現場／檢錄廣播！點上方提示條或 🔔 查看');
               }
             }
           }
@@ -5908,6 +6177,9 @@
             remoteLeaderboard = data.leaderboard.filter(x => x && Number(x.score) > 0);
             const st = $('lb-status'); if (st) st.textContent = '全校即時同步';
             renderLeaderboard();
+          }
+          if (data && Array.isArray(data.todayLeaderboard)) {
+            remoteTodayLeaderboard = data.todayLeaderboard.filter(x => x && Number(x.score) > 0);
           }
           const now = new Date(), pad = n => String(n).padStart(2, '0');
           const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
@@ -5966,6 +6238,139 @@
       } catch (e) {}
     }
 
+    /* ===== 遊戲式新手互動聚光燈導覽（進場介紹四大區、數位徽章與 1200 分建功小燈箱） ===== */
+    const TOUR_STEPS = [
+      {
+        targetId: 'hubGrid',
+        pill: 'STEP 1 / 4｜四大闖關任務',
+        title: '① 完成這 4 大區，收集校慶印章！',
+        desc: '依序體驗「你是哪種建功人、建功狂飆大挑戰、聽見建功的聲音、建功青春拍立得」，每破完一關就會自動蓋上印章！',
+        showGift: false,
+        showSaveTip: false
+      },
+      {
+        targetId: 'home-reward-banner',
+        pill: 'STEP 2 / 4｜數位徽章獎勵',
+        title: '② 集滿 4 章，解鎖雙面數位小徽章！',
+        desc: '4 關全部蓋章完成後，這裡會解鎖「建功 28 雙面炫光數位徽章」與專屬校慶幸運籤，還能一鍵生成 IG 限動分享卡！',
+        showGift: false,
+        showSaveTip: false
+      },
+      {
+        targetId: 'hub-tile-2',
+        pill: 'STEP 3 / 4｜實體限定大獎',
+        title: '③ 數位徽章＋狂飆 1200 分 ➔ 換小燈箱！',
+        desc: '除了集滿 4 章拿到數位徽章，「建功狂飆」單局達到 1200 分，就能到學務處免費兌換限量「建功特色小燈箱」！（小撇步：點上方「彩蛋碼」輸入建功翻翻樂更容易衝分喔！）',
+        showGift: true,
+        showSaveTip: false
+      },
+      {
+        targetId: 'homeQuickBar',
+        pill: 'STEP 4 / 4｜賽程・檢錄・存檔',
+        title: '④ 隨時看運動會賽程、檢錄＆排行榜！',
+        desc: '點這裡可查「12/11 運動會賽程＆檢錄地圖」，有「檢錄通知」時畫面上方也會即時跳出；下方「榜單」可看全校＆今日黑馬榜，還能幫各班 100m／大隊接力應援奪冠！',
+        showGift: false,
+        showSaveTip: true
+      }
+    ];
+    let tourStepIdx = 0, tourRafId = 0;
+
+    function positionTourSpotlight() {
+      const ov = $('tourOverlay'), ring = $('tourSpotRing'), card = $('tourCard');
+      if (!ov || !ov.classList.contains('open') || !ring || !card) return;
+      const step = TOUR_STEPS[tourStepIdx] || TOUR_STEPS[0];
+      const target = $(step.targetId);
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const pad = 6;
+      const rx = Math.max(4, rect.left - pad);
+      const ry = Math.max(4, rect.top - pad);
+      const rw = Math.min(window.innerWidth - 8, rect.width + pad * 2);
+      const rh = rect.height + pad * 2;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      ring.style.width = rw + 'px';
+      ring.style.height = rh + 'px';
+
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const cardRect = card.getBoundingClientRect();
+      const cw = cardRect.width || Math.min(352, vw - 24);
+      const ch = cardRect.height || 230;
+      const cx = Math.max(12, Math.min(vw - cw - 12, rect.left + rect.width / 2 - cw / 2));
+      let cy = rect.bottom + 14;
+      if (cy + ch > vh - 12) {
+        const aboveY = rect.top - 14 - ch;
+        if (aboveY >= 12) {
+          cy = aboveY;
+        } else {
+          cy = Math.max(12, vh - ch - 12);
+        }
+      }
+      card.style.left = cx + 'px';
+      card.style.top = cy + 'px';
+    }
+    function scheduleTourPosition() {
+      cancelAnimationFrame(tourRafId);
+      tourRafId = requestAnimationFrame(positionTourSpotlight);
+    }
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourStepIdx] || TOUR_STEPS[0];
+      const pill = $('tourStepPill'), title = $('tourTitle'), desc = $('tourDesc');
+      const giftBox = $('tourGiftBox'), saveTip = $('tourSaveTip');
+      const prevBtn = $('tourPrevBtn'), nextBtn = $('tourNextBtn'), dots = $('tourDots');
+      if (pill) pill.textContent = step.pill;
+      if (title) title.textContent = step.title;
+      if (desc) desc.textContent = step.desc;
+      if (giftBox) giftBox.classList.toggle('show', !!step.showGift);
+      if (saveTip) saveTip.style.display = step.showSaveTip ? 'block' : 'none';
+      if (prevBtn) prevBtn.style.visibility = tourStepIdx === 0 ? 'hidden' : 'visible';
+      if (nextBtn) nextBtn.textContent = tourStepIdx === TOUR_STEPS.length - 1 ? '🚀 開始闖關！' : '下一步 ›';
+      if (dots) {
+        dots.innerHTML = TOUR_STEPS.map((_, i) => `<span class="tour-dot${i === tourStepIdx ? ' active' : ''}"></span>`).join('');
+      }
+      const target = $(step.targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto', block: 'center' });
+      }
+      requestAnimationFrame(positionTourSpotlight);
+      setTimeout(positionTourSpotlight, 90);
+    }
+    function startOnboardingTour(idx, fromButton) {
+      if (currentStage !== 0) goStage(0);
+      tourStepIdx = Math.max(0, Math.min(TOUR_STEPS.length - 1, Number(idx) || 0));
+      const ov = $('tourOverlay');
+      if (!ov) return;
+      ov.classList.add('open');
+      renderTourStep();
+      if (fromButton) SFX.pop();
+    }
+    function nextTourStep() {
+      SFX.pop();
+      if (tourStepIdx < TOUR_STEPS.length - 1) {
+        tourStepIdx++;
+        renderTourStep();
+      } else {
+        closeOnboardingTour(true);
+        showToast('🎉 準備好了！先從第一關「你是哪種建功人？」開始吧！');
+      }
+    }
+    function prevTourStep() {
+      if (tourStepIdx <= 0) return;
+      SFX.pop();
+      tourStepIdx--;
+      renderTourStep();
+    }
+    function closeOnboardingTour(markSeen) {
+      const ov = $('tourOverlay');
+      if (ov) ov.classList.remove('open');
+      if (markSeen && !state.onboardSeen) {
+        state.onboardSeen = true;
+        saveState();
+      }
+    }
+    window.addEventListener('resize', scheduleTourPosition);
+    window.addEventListener('scroll', scheduleTourPosition, { passive: true });
+
     window.addEventListener('pagehide', () => { flushMusicCheers(); flushBoothCheers(); });
 
     /* ===== 初始化 ===== */
@@ -5973,10 +6378,14 @@
     loadState(); initEventGuide(); preloadAssets(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
     renderNoticeBadge(); renderMusicCheerPill(); renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
     bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
+    setInterval(() => { if (remoteNotices.length > 1) { mobileNoticeIdx = (mobileNoticeIdx + 1) % remoteNotices.length; renderMobileNoticeTicker(); } }, 5000);
     setInterval(() => { if (!document.hidden) fetchCommunityData(false); }, 15000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastCommunitySync > 5000) fetchCommunityData(false); });
     showStartOverlay(); drawGameFrame(); initBadgeDraggable(); applyBadge(0);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawGameFrame(); liveUpdatePreview(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawGameFrame(); liveUpdatePreview(); positionTourSpotlight(); });
+    if (!state.onboardSeen && !state.stamps.some(Boolean) && !(state.highScore > 0) && currentStage === 0) {
+      setTimeout(() => { if (currentStage === 0) startOnboardingTour(0, false); }, 420);
+    }
   </script>
 </body>
 </html>
