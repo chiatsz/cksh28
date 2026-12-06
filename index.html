@@ -2121,7 +2121,7 @@
                 <div class="game-float-left">
                   <button type="button" class="g-pill-btn" onclick="goStage(0)" aria-label="返回首頁">‹ 返回</button>
                   <button type="button" class="g-pill-btn icon-only" id="gameSoundBtn" onclick="toggleGameSoundBtn()" aria-label="切換遊戲音效">🔊</button>
-                  <button type="button" class="g-pill-btn icon-only" onclick="openTutorial(gameRunning && !gamePaused ? 'resume' : 'idle')" aria-label="玩法教學">❓</button>
+                  <button type="button" class="g-pill-btn icon-only" onclick="openTutorial('auto')" aria-label="玩法教學">❓</button>
                 </div>
                 <div class="game-float-right">
                   <span class="g-hearts-pill" id="hud-hearts">❤️❤️❤️</span>
@@ -3003,7 +3003,7 @@
         img.onload = () => {
           loadedRoleImgs[key] = img;
           if (state.role === key) showQuizResult(key);
-          if (!gameRunning) drawGameFrame();
+          if (!isGameRunning()) drawGameFrame();
           if (currentStage === 5) renderBadgeView();
         };
         img.src = CONFIG.ROLE_IMAGES[key];
@@ -3231,10 +3231,16 @@
     ];
     let state = {
       role: null, stamps: [false, false, false, false], highScore: 0,
-      bestRunSec: 0, bestRunPickups: 0, group: '高中部', likedIds: [],
+      bestRunSec: 0, bestRunPickups: 0, bestWallSec: 0, scoreProof: '', group: '高中部', likedIds: [],
       ownerName: '', blessing: '', serialNo: '', fortuneIdx: 0, tutSeen: false, onboardSeen: false,
       codes: { CK28GO: false, CK28VIP: false, CK28SSR: false }, useCat: false, isSsrStyle: false,
       redeemedAt: ''
+    };
+    const signLocalScore = (serialNo, sc, runSec, pickups, wallSec) => {
+      const s = `${serialNo || ''}|${Math.floor(sc || 0)}|${Math.floor(runSec || 0)}|${Math.floor(pickups || 0)}|${Math.floor(wallSec || 0)}|CK28_LOCAL_LOCK`;
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(36);
     };
 
     function syncFactionUI() {
@@ -3270,11 +3276,30 @@
         state.fortuneIdx = Math.floor(Math.random() * FORTUNES.length);
         saveState();
       }
+      if (state.highScore > 0) {
+        const expectedProof = signLocalScore(state.serialNo, state.highScore, state.bestRunSec, state.bestRunPickups, state.bestWallSec);
+        if (state.scoreProof) {
+          if (state.scoreProof !== expectedProof || state.highScore > 3000) {
+            state.highScore = 0; state.bestRunSec = 0; state.bestRunPickups = 0; state.bestWallSec = 0; state.scoreProof = '';
+            saveState();
+          }
+        } else if (state.highScore > 2200 || (state.bestRunSec || 0) < 3) {
+          state.highScore = 0; state.bestRunSec = 0; state.bestRunPickups = 0; state.bestWallSec = 0; state.scoreProof = '';
+          saveState();
+        } else {
+          state.bestWallSec = state.bestWallSec || state.bestRunSec;
+          state.scoreProof = signLocalScore(state.serialNo, state.highScore, state.bestRunSec, state.bestRunPickups, state.bestWallSec);
+          saveState();
+        }
+      }
       if (state.ownerName) $('blessName').value = state.ownerName;
       if (state.blessing) $('blessText').value = state.blessing;
       syncFactionUI();
     }
     function saveState() {
+      state.scoreProof = state.highScore > 0
+        ? signLocalScore(state.serialNo, state.highScore, state.bestRunSec, state.bestRunPickups, state.bestWallSec)
+        : '';
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       refreshAllUI();
     }
@@ -3335,7 +3360,7 @@
       }
       if (n !== 2) { pauseGame(true); SFX.setMode('campus'); }
       if (n === 2) {
-        if (!gameRunning) drawGameFrame();
+        if (!isGameRunning()) drawGameFrame();
         if (Date.now() - lastCommunitySync > 5000) fetchCommunityData(false);
       }
       if (n === 5) renderBadgeView();
@@ -3472,9 +3497,23 @@
     }
     function restartQuiz() { state.role = null; qIndex = 0; qScores = { A: 0, B: 0, C: 0, D: 0 }; buildShuffledQuizOrder(); saveState(); renderQuiz(); }
 
+    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+    function roundRect(c, x, y, w, h, r, fill, stroke) {
+      c.beginPath(); c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r);
+      c.closePath(); if (fill) c.fill(); if (stroke) c.stroke();
+    }
+
     /* ===================================================================
-       建功狂飆街機（60fps 流暢紅土三跑道版：清晰跑道＋半透明大分數浮水印＋1200扭蛋條）
+       建功狂飆街機（60fps 流暢紅土三跑道版＋私有閉包防外掛篡改）
        =================================================================== */
+    const {
+      isGameRunning, activeGameRole, toggleCatRole, syncGameControlIcons,
+      toggleGameSoundBtn, toggleGamePauseBtn, showStartOverlay,
+      openTutorial, tutNav, closeTutorial, onStartClick, pauseGame,
+      drawGameFrame, onRankNameInput, submitRankName
+    } = (() => {
     const canvas = $('gameCanvas'), ctx = canvas.getContext('2d');
     const stageBox = $('stageBox');
     const W = 390, H = 540, TRACK_TOP = 0, WALL_W = 46, LANE_X = [98, 195, 292], PLAYER_Y = 436;
@@ -3495,6 +3534,9 @@
     let passNotified = false, roadOffset = 0, treeOffset = 0, spawnTimer = 0, itemTimer = 0, powerTimer = 0;
     let hopTimer = 0, comboCount = 0, emblemPulse = 0;
     let obstacles = [], collectibles = [], floatTexts = [], particles = [], rings = [];
+    let runWallStartMs = 0, pauseStartWallMs = 0, totalPausedMs = 0, lastFrameWallMs = 0;
+    let shadowScore = 0, tamperedRun = false;
+    const isGameRunning = () => gameRunning;
 
     function activeGameRole() { return (state.codes.CK28GO && state.useCat) ? 'CAT' : (state.role || 'A'); }
     function toggleCatRole() {
@@ -3634,8 +3676,12 @@
       ];
     }
     function openTutorial(mode) {
-      tutMode = mode; tutPage = 0;
-      if (mode === 'resume') { gamePaused = true; cancelAnimationFrame(animId); SFX.setMode('campus'); }
+      const m = mode === 'auto' ? (gameRunning && !gamePaused ? 'resume' : 'idle') : mode;
+      tutMode = m; tutPage = 0;
+      if (m === 'resume') {
+        gamePaused = true; cancelAnimationFrame(animId); SFX.setMode('campus');
+        if (!pauseStartWallMs) pauseStartWallMs = Date.now();
+      }
       renderTutorial(); $('tutorial-overlay').classList.remove('hidden');
     }
     function renderTutorial() {
@@ -3672,6 +3718,8 @@
       passNotified = !!state.stamps[1];
       obstacles = []; collectibles = []; floatTexts = []; particles = []; rings = [];
       spawnTimer = 1.05; itemTimer = 0.6; powerTimer = role === 'D' ? 5.5 : 7;
+      runWallStartMs = Date.now(); pauseStartWallMs = 0; totalPausedMs = 0; lastFrameWallMs = runWallStartMs;
+      shadowScore = 0; tamperedRun = false;
       gameRunning = true; gamePaused = false; lastTs = performance.now();
       SFX.unlock(); SFX.setMode('game'); SFX.powerup();
       syncGameControlIcons();
@@ -3680,6 +3728,7 @@
     function pauseGame(showOv) {
       if (!gameRunning || gamePaused) return;
       gamePaused = true; cancelAnimationFrame(animId);
+      if (!pauseStartWallMs) pauseStartWallMs = Date.now();
       SFX.setMode('campus');
       syncGameControlIcons();
       if (showOv) showOverlay('⏸', '遊戲暫停', '準備好了就繼續！', '繼續遊戲 ▶', resumeGame, null, false);
@@ -3687,6 +3736,11 @@
     function resumeGame() {
       $('game-overlay').classList.add('hidden'); $('tutorial-overlay').classList.add('hidden');
       if (!gameRunning) return;
+      if (pauseStartWallMs) {
+        totalPausedMs += Math.max(0, Date.now() - pauseStartWallMs);
+        pauseStartWallMs = 0;
+      }
+      lastFrameWallMs = Date.now();
       gamePaused = false; lastTs = performance.now();
       SFX.setMode('game');
       syncGameControlIcons();
@@ -3721,7 +3775,6 @@
         particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, color, size: 2.8 + Math.random() * 3.2, life: 0.38 + Math.random() * 0.2, square: Math.random() < 0.55 });
       }
     }
-    const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
     function spawnObstacle(forceFromLeft, extraWarn = 0) {
       const fromLeft = typeof forceFromLeft === 'boolean' ? forceFromLeft : (Math.random() < 0.5);
@@ -3755,7 +3808,13 @@
 
     function gameLoop(ts) {
       if (!gameRunning || gamePaused) return;
-      const dt = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
+      const nowWall = Date.now();
+      if (lastFrameWallMs && nowWall - lastFrameWallMs > 1200) {
+        totalPausedMs += (nowWall - lastFrameWallMs - 16);
+      }
+      lastFrameWallMs = nowWall;
+      const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000)); lastTs = ts;
+      const prevSc = score;
       const role = activeGameRole();
       elapsed += dt;
       const scoreMult = 1 + Math.min(2.2, elapsed * 0.028);
@@ -3879,16 +3938,23 @@
       floatTexts.forEach(f => { f.y -= 42 * dt; f.life -= dt; });
       floatTexts = floatTexts.filter(f => f.life > 0);
 
+      const stepDelta = score - prevSc;
+      shadowScore += stepDelta;
+      if (stepDelta > 95 || Math.abs(score - shadowScore) > 1.5 || score > 3000) tamperedRun = true;
+
       if (!passNotified && (elapsed >= 25 || score >= 150)) {
         passNotified = true;
-        if (Math.floor(score) > state.highScore) {
+        const wallNow = Math.max(1, Math.round((Date.now() - runWallStartMs - totalPausedMs) / 1000));
+        if (!tamperedRun && elapsed <= wallNow + 4 && Math.floor(score) <= 3000 && Math.floor(score) > state.highScore) {
           state.highScore = Math.floor(score);
           state.bestRunSec = Math.max(1, Math.round(elapsed));
           state.bestRunPickups = runPickups;
+          state.bestWallSec = wallNow;
         }
         unlockStamp(1, '建功狂飆過關');
-        sendScoreToGAS();
+        if (!tamperedRun) sendScoreToGAS();
         gamePaused = true; cancelAnimationFrame(animId); SFX.setMode('campus');
+        if (!pauseStartWallMs) pauseStartWallMs = Date.now();
         syncGameControlIcons();
         updateHud(); drawGameFrame();
         showOverlay('🎉', '第二關集章成功！', `你已達成校慶狂飆門檻（${Math.floor(score)} 分）！\n繼續狂飆達 1200 分還可到學務處兌換「建功特色小燈箱」！`, '繼續衝 1200 分 🔥', resumeGame, '前往第三關 ▶', false, false);
@@ -3902,14 +3968,19 @@
       gameRunning = false; gamePaused = false; cancelAnimationFrame(animId);
       SFX.setMode('campus'); SFX.gameOver();
       syncGameControlIcons();
+      const wallSec = Math.max(1, Math.round((Date.now() - runWallStartMs - totalPausedMs) / 1000));
       const finalScore = Math.floor(score);
-      if (finalScore > state.highScore) {
+      const runInvalid = tamperedRun || (elapsed > wallSec + 4) || (finalScore > 3000) || (finalScore >= 1200 && elapsed < 28);
+      if (!runInvalid && finalScore > state.highScore) {
         state.highScore = finalScore;
         state.bestRunSec = Math.max(1, Math.round(elapsed));
         state.bestRunPickups = runPickups;
+        state.bestWallSec = wallSec;
       }
       saveState(); updateHud(); drawGameFrame();
-      if (state.highScore > 0) {
+      if (runInvalid) {
+        showToast('⚠️ 偵測到遊戲速度或分數異常，本次成績不列入紀錄！', 4000);
+      } else if (state.highScore > 0) {
         sendScoreToGAS();
         setTimeout(() => fetchCommunityData(false), 1800);
       }
@@ -3917,13 +3988,6 @@
       showOverlay(passed ? '🏆' : '💪', `本局得分：${finalScore} 分`,
         `最高紀錄：${state.highScore} 分\n${passed ? (state.highScore >= 1200 ? '🎁 已達 1200 分小燈箱門檻，可至學務處兌換！' : '已取得狂飆印章！繼續挑戰 1200 分換建功特色小燈箱！') : '再撐久一點或拿到 150 分就能過關蓋章！'}\n「我建功，我驕傲！」`,
         '🔁 再玩一次', startGame, passed ? '前往第三關 ▶' : '先去第三關 ▶', true, state.highScore > 0);
-    }
-
-    function roundRect(c, x, y, w, h, r, fill, stroke) {
-      c.beginPath(); c.moveTo(x + r, y);
-      c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
-      c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r);
-      c.closePath(); if (fill) c.fill(); if (stroke) c.stroke();
     }
 
     /* 輕量可愛校園綠地＋園遊會小帳篷＆圓樹（零卡頓、清楚襯托中央三跑道） */
@@ -4233,6 +4297,13 @@
       }
       ctx.restore();
     }
+    return {
+      isGameRunning, activeGameRole, toggleCatRole, syncGameControlIcons,
+      toggleGameSoundBtn, toggleGamePauseBtn, showStartOverlay,
+      openTutorial, tutNav, closeTutorial, onStartClick, pauseGame,
+      drawGameFrame, onRankNameInput, submitRankName
+    };
+    })();
 
     /* ===== 第三關：音樂（動態音浪＋飄浮音符＋播放進度條） ===== */
     const audioEl = $('themeAudio');
@@ -5058,14 +5129,17 @@
       else if (uploadedImg || wallUploadMode === 'text') showToast('💌 拍立得已生成並送出祝福！長按圖片即可存入相簿');
     }
 
-    function computeRunSig(serialNo, sc, runSec, pickups) {
-      const s = `${serialNo}|${sc}|${runSec}|${pickups}|CKSH28_2026`;
-      let h = 2166136261;
+    function computeRunSig(serialNo, sc, runSec, pickups, wallSec, role) {
+      const s = `${serialNo}|${sc}|${runSec}|${pickups}|${wallSec}|${role}|CKSH28_SPORT_V2`;
+      let h1 = 2166136261, h2 = 3735928559;
       for (let i = 0; i < s.length; i++) {
-        h ^= s.charCodeAt(i);
-        h = Math.imul(h, 16777619);
+        const ch = s.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 16777619);
+        h2 ^= (ch + i * 31);
+        h2 = Math.imul(h2, 2246822519);
       }
-      return (h >>> 0).toString(36);
+      return (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
     }
     function sendScoreToGAS() {
       if (state.highScore <= 0) return;
@@ -5077,19 +5151,24 @@
       const unlocked = Object.keys(state.codes).filter(k => state.codes[k]).join(', ');
       const sc = Math.max(0, Math.floor(state.highScore || 0));
       const runSec = Math.max(sc > 0 ? 1 : 0, Math.floor(state.bestRunSec || 0));
+      const wallSec = Math.max(runSec, Math.floor(state.bestWallSec || runSec || 0));
       const pickups = Math.max(0, Math.floor(state.bestRunPickups || 0));
       const serialNo = state.serialNo || '';
-      const runSig = sc > 0 ? computeRunSig(serialNo, sc, runSec, pickups) : '';
+      const roleLabel = (state.codes.CK28GO && state.useCat)
+        ? 'CKSH 神秘校慶貓貓'
+        : (state.role ? ROLES[state.role].name : '未測驗');
+      const runSig = sc > 0 ? computeRunSig(serialNo, sc, runSec, pickups, wallSec, roleLabel) : '';
       fetch(CONFIG.GAS_URL, {
         method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           serialNo,
           name,
-          role: state.role ? ROLES[state.role].name : '未測驗',
+          role: roleLabel,
           group: state.group || '高中部',
           blessing,
           highScore: sc,
           runSec,
+          wallSec,
           pickups,
           runSig,
           codes: unlocked,
