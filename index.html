@@ -3231,16 +3231,36 @@
     ];
     let state = {
       role: null, stamps: [false, false, false, false], highScore: 0,
-      bestRunSec: 0, bestRunPickups: 0, bestWallSec: 0, scoreProof: '', group: '高中部', likedIds: [],
+      bestRunSec: 0, bestRunPickups: 0, bestWallSec: 0, scoreProof: '',
+      todayDate: '', todayHighScore: 0, todayRunSec: 0, todayPickups: 0, todayWallSec: 0, todayProof: '',
+      group: '高中部', likedIds: [],
       ownerName: '', blessing: '', serialNo: '', fortuneIdx: 0, tutSeen: false, onboardSeen: false,
       codes: { CK28GO: false, CK28VIP: false, CK28SSR: false }, useCat: false, isSsrStyle: false,
       redeemedAt: ''
+    };
+    const getTaipeiTodayStr = () => {
+      try {
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+        }).format(new Date());
+      } catch (e) {
+        const d = new Date(Date.now() + 8 * 3600 * 1000);
+        return d.toISOString().slice(0, 10);
+      }
     };
     const signLocalScore = (serialNo, sc, runSec, pickups, wallSec) => {
       const s = `${serialNo || ''}|${Math.floor(sc || 0)}|${Math.floor(runSec || 0)}|${Math.floor(pickups || 0)}|${Math.floor(wallSec || 0)}|CK28_LOCAL_LOCK`;
       let h = 2166136261;
       for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
       return (h >>> 0).toString(36);
+    };
+    const resetTodayScoreState = (dateStr) => {
+      state.todayDate = dateStr || '';
+      state.todayHighScore = 0;
+      state.todayRunSec = 0;
+      state.todayPickups = 0;
+      state.todayWallSec = 0;
+      state.todayProof = '';
     };
 
     function syncFactionUI() {
@@ -3292,6 +3312,17 @@
           saveState();
         }
       }
+      const todayStr = getTaipeiTodayStr();
+      if (state.todayHighScore > 0) {
+        const expTodayProof = signLocalScore(state.serialNo, state.todayHighScore, state.todayRunSec, state.todayPickups, state.todayWallSec);
+        if (state.todayDate !== todayStr || !state.todayProof || state.todayProof !== expTodayProof || state.todayHighScore > 3000) {
+          resetTodayScoreState(todayStr);
+          saveState();
+        }
+      } else if (state.todayDate && state.todayDate !== todayStr) {
+        resetTodayScoreState(todayStr);
+        saveState();
+      }
       if (state.ownerName) $('blessName').value = state.ownerName;
       if (state.blessing) $('blessText').value = state.blessing;
       syncFactionUI();
@@ -3299,6 +3330,9 @@
     function saveState() {
       state.scoreProof = state.highScore > 0
         ? signLocalScore(state.serialNo, state.highScore, state.bestRunSec, state.bestRunPickups, state.bestWallSec)
+        : '';
+      state.todayProof = state.todayHighScore > 0
+        ? signLocalScore(state.serialNo, state.todayHighScore, state.todayRunSec, state.todayPickups, state.todayWallSec)
         : '';
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
       refreshAllUI();
@@ -3623,7 +3657,8 @@
       checkSensitiveWarnings();
     }
     function flushRankNameIfDirty() {
-      if (rankNameDirty && state.highScore > 0) {
+      const hasScore = state.highScore > 0 || (state.todayDate === getTaipeiTodayStr() && state.todayHighScore > 0);
+      if (rankNameDirty && hasScore) {
         rankNameDirty = false;
         sendScoreToGAS();
       }
@@ -3945,11 +3980,24 @@
       if (!passNotified && (elapsed >= 25 || score >= 150)) {
         passNotified = true;
         const wallNow = Math.max(1, Math.round((Date.now() - runWallStartMs - totalPausedMs) / 1000));
-        if (!tamperedRun && elapsed <= wallNow + 4 && Math.floor(score) <= 3000 && Math.floor(score) > state.highScore) {
-          state.highScore = Math.floor(score);
-          state.bestRunSec = Math.max(1, Math.round(elapsed));
-          state.bestRunPickups = runPickups;
-          state.bestWallSec = wallNow;
+        const scInt = Math.floor(score);
+        if (!tamperedRun && elapsed <= wallNow + 4 && scInt <= 3000) {
+          const runSecNow = Math.max(1, Math.round(elapsed));
+          const todayStr = getTaipeiTodayStr();
+          if (state.todayDate !== todayStr) resetTodayScoreState(todayStr);
+          if (scInt > state.todayHighScore) {
+            state.todayDate = todayStr;
+            state.todayHighScore = scInt;
+            state.todayRunSec = runSecNow;
+            state.todayPickups = runPickups;
+            state.todayWallSec = wallNow;
+          }
+          if (scInt > state.highScore) {
+            state.highScore = scInt;
+            state.bestRunSec = runSecNow;
+            state.bestRunPickups = runPickups;
+            state.bestWallSec = wallNow;
+          }
         }
         unlockStamp(1, '建功狂飆過關');
         if (!tamperedRun) sendScoreToGAS();
@@ -3957,7 +4005,7 @@
         if (!pauseStartWallMs) pauseStartWallMs = Date.now();
         syncGameControlIcons();
         updateHud(); drawGameFrame();
-        showOverlay('🎉', '第二關集章成功！', `你已達成校慶狂飆門檻（${Math.floor(score)} 分）！\n繼續狂飆達 1200 分還可到學務處兌換「建功特色小燈箱」！`, '繼續衝 1200 分 🔥', resumeGame, '前往第三關 ▶', false, false);
+        showOverlay('🎉', '第二關集章成功！', `你已達成校慶狂飆門檻（${scInt} 分）！\n繼續狂飆達 1200 分還可到學務處兌換「建功特色小燈箱」！`, '繼續衝 1200 分 🔥', resumeGame, '前往第三關 ▶', false, false);
         return;
       }
 
@@ -3971,23 +4019,36 @@
       const wallSec = Math.max(1, Math.round((Date.now() - runWallStartMs - totalPausedMs) / 1000));
       const finalScore = Math.floor(score);
       const runInvalid = tamperedRun || (elapsed > wallSec + 4) || (finalScore > 3000) || (finalScore >= 1200 && elapsed < 28);
-      if (!runInvalid && finalScore > state.highScore) {
-        state.highScore = finalScore;
-        state.bestRunSec = Math.max(1, Math.round(elapsed));
-        state.bestRunPickups = runPickups;
-        state.bestWallSec = wallSec;
+      if (!runInvalid && finalScore > 0) {
+        const runSecNow = Math.max(1, Math.round(elapsed));
+        const todayStr = getTaipeiTodayStr();
+        if (state.todayDate !== todayStr) resetTodayScoreState(todayStr);
+        if (finalScore > state.todayHighScore) {
+          state.todayDate = todayStr;
+          state.todayHighScore = finalScore;
+          state.todayRunSec = runSecNow;
+          state.todayPickups = runPickups;
+          state.todayWallSec = wallSec;
+        }
+        if (finalScore > state.highScore) {
+          state.highScore = finalScore;
+          state.bestRunSec = runSecNow;
+          state.bestRunPickups = runPickups;
+          state.bestWallSec = wallSec;
+        }
       }
       saveState(); updateHud(); drawGameFrame();
       if (runInvalid) {
         showToast('⚠️ 偵測到遊戲速度或分數異常，本次成績不列入紀錄！', 4000);
-      } else if (state.highScore > 0) {
+      } else if (state.highScore > 0 || state.todayHighScore > 0) {
         sendScoreToGAS();
         setTimeout(() => fetchCommunityData(false), 1800);
       }
       const passed = state.stamps[1];
+      const todayBestTxt = (state.todayDate === getTaipeiTodayStr() && state.todayHighScore > 0) ? state.todayHighScore : 0;
       showOverlay(passed ? '🏆' : '💪', `本局得分：${finalScore} 分`,
-        `最高紀錄：${state.highScore} 分\n${passed ? (state.highScore >= 1200 ? '🎁 已達 1200 分小燈箱門檻，可至學務處兌換！' : '已取得狂飆印章！繼續挑戰 1200 分換建功特色小燈箱！') : '再撐久一點或拿到 150 分就能過關蓋章！'}\n「我建功，我驕傲！」`,
-        '🔁 再玩一次', startGame, passed ? '前往第三關 ▶' : '先去第三關 ▶', true, state.highScore > 0);
+        `今日最高：${todayBestTxt} 分 ｜ 全期最高：${state.highScore} 分\n${passed ? (state.highScore >= 1200 ? '🎁 已達 1200 分小燈箱門檻，可至學務處兌換！' : '已取得狂飆印章！繼續挑戰 1200 分換建功特色小燈箱！') : '再撐久一點或拿到 150 分就能過關蓋章！'}\n「我建功，我驕傲！」`,
+        '🔁 再玩一次', startGame, passed ? '前往第三關 ▶' : '先去第三關 ▶', true, (state.highScore > 0 || todayBestTxt > 0));
     }
 
     /* 輕量可愛校園綠地＋園遊會小帳篷＆圓樹（零卡頓、清楚襯托中央三跑道） */
@@ -5142,7 +5203,8 @@
       return (h1 >>> 0).toString(36) + '_' + (h2 >>> 0).toString(36);
     }
     function sendScoreToGAS() {
-      if (state.highScore <= 0) return;
+      const hasToday = state.todayDate === getTaipeiTodayStr() && state.todayHighScore > 0;
+      if (state.highScore <= 0 && !hasToday) return;
       const name = (state.ownerName || '').trim() || '匿名建功人';
       sendToGAS(name, '', 'none', '');
     }
@@ -5158,6 +5220,14 @@
         ? 'CKSH 神秘校慶貓貓'
         : (state.role ? ROLES[state.role].name : '未測驗');
       const runSig = sc > 0 ? computeRunSig(serialNo, sc, runSec, pickups, wallSec, roleLabel) : '';
+
+      const isToday = state.todayDate === getTaipeiTodayStr();
+      const todayScore = isToday ? Math.max(0, Math.floor(state.todayHighScore || 0)) : 0;
+      const todayRunSec = todayScore > 0 ? Math.max(1, Math.floor(state.todayRunSec || 0)) : 0;
+      const todayWallSec = todayScore > 0 ? Math.max(todayRunSec, Math.floor(state.todayWallSec || todayRunSec || 0)) : 0;
+      const todayPickups = todayScore > 0 ? Math.max(0, Math.floor(state.todayPickups || 0)) : 0;
+      const todaySig = todayScore > 0 ? computeRunSig(serialNo, todayScore, todayRunSec, todayPickups, todayWallSec, roleLabel) : '';
+
       fetch(CONFIG.GAS_URL, {
         method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
@@ -5171,6 +5241,11 @@
           wallSec,
           pickups,
           runSig,
+          todayScore,
+          todayRunSec,
+          todayWallSec,
+          todayPickups,
+          todaySig,
           codes: unlocked,
           shareToWall: wallMode !== 'none',
           wallMode,
@@ -5657,9 +5732,12 @@
         isMe: !!(r.serialNo && state.serialNo && r.serialNo === state.serialNo),
         moderated: false
       }));
-      if (targetMode === 'all' && state.highScore > 0) {
+      const localTodayOk = state.todayDate === getTaipeiTodayStr() && state.todayHighScore > 0;
+      const myScore = targetMode === 'today'
+        ? (localTodayOk ? Math.floor(state.todayHighScore) : 0)
+        : Math.floor(state.highScore || 0);
+      if (myScore > 0) {
         const myName = state.ownerName || '你（本機紀錄）';
-        const myScore = Math.floor(state.highScore);
         const myMod = !!findBadWord(state.ownerName);
         const existing = merged.find(r =>
           (r.serialNo && state.serialNo && r.serialNo === state.serialNo) ||
