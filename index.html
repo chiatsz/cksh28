@@ -1057,6 +1057,95 @@
       border-color: #2474B5; background: #DBEAFE; color: #1E40AF;
       box-shadow: 0 2px 7px rgba(36, 116, 181, 0.18);
     }
+    .sports-live-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 7px;
+      margin: 0 0 9px; padding: 7px 10px; border-radius: 15px;
+      background: linear-gradient(135deg, #FFFDF7, #FEF3C7);
+      border: 1.8px solid #F3C677;
+      box-shadow: 0 4px 12px rgba(245, 155, 35, 0.10);
+    }
+    .sports-live-strip.urgent {
+      background: linear-gradient(135deg, #FFF5F5, #FEE2E2);
+      border-color: #F87171;
+      box-shadow: 0 5px 14px rgba(224, 79, 84, 0.16);
+    }
+    .sls-countdown {
+      display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; cursor: pointer;
+    }
+    .sls-pill {
+      flex-shrink: 0; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #F59B23; color: #fff; white-space: nowrap;
+    }
+    .sports-live-strip.urgent .sls-pill { background: #E04F54; }
+    .sls-txt {
+      font-size: 11.5px; font-weight: 800; color: #78350F;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .sports-live-strip.urgent .sls-txt { color: #991B1B; }
+    .my-class-mini {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 900; color: #1E40AF;
+      background: #EFF6FF; border: 1.5px solid #93C5FD; border-radius: 999px; padding: 2px 6px 2px 8px;
+    }
+    .my-class-select {
+      border: 1.5px solid #93C5FD; background: #fff; color: #1E3A8A;
+      border-radius: 999px; padding: 3px 8px; font-size: 11.5px; font-weight: 900;
+      font-family: inherit; cursor: pointer; outline: none;
+    }
+    .my-class-mini .my-class-select {
+      border: none; background: transparent; padding: 1px 2px; font-size: 11px;
+    }
+    .my-class-bar {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      background: #EFF6FF; border: 1.5px solid #BFDBFE; border-radius: 12px;
+      padding: 6px 10px; margin-bottom: 8px;
+    }
+    .mcb-lbl { font-size: 11.5px; font-weight: 900; color: #1E40AF; }
+    .mcb-hint { font-size: 11px; font-weight: 700; color: #2563EB; }
+    .ev-countdown-bar {
+      display: flex; align-items: center; gap: 7px;
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 1.5px solid #F59E0B; border-radius: 12px;
+      padding: 7px 10px; margin-bottom: 8px;
+      font-size: 11.8px; font-weight: 800; color: #92400E; line-height: 1.45;
+    }
+    .ev-countdown-bar.urgent {
+      background: linear-gradient(135deg, #FEF2F2, #FEE2E2);
+      border-color: #EF4444; color: #991B1B;
+    }
+    .evc-badge {
+      flex-shrink: 0; background: #D97706; color: #fff;
+      font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .ev-countdown-bar.urgent .evc-badge { background: #DC2626; }
+    .ev-rollcall-card.mine {
+      border: 2.2px solid #F59B23 !important;
+      box-shadow: 0 5px 14px rgba(245, 155, 35, 0.20);
+      background: linear-gradient(160deg, #FFFDF5, #FFF3D6) !important;
+    }
+    .ev-mine-tag {
+      display: inline-block; background: #F59B23; color: #fff;
+      font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; margin-left: 4px;
+      vertical-align: middle;
+    }
+    .ev-race-row.mine {
+      border: 2px solid #F59B23 !important;
+      background: #FFF9EB !important;
+      box-shadow: 0 3px 10px rgba(245, 155, 35, 0.14);
+    }
+    .ev-checkin-card.mine {
+      border: 2px solid #F59B23 !important;
+      box-shadow: 0 3px 10px rgba(245, 155, 35, 0.16);
+    }
+    .booth-card.my-class {
+      border: 2.2px solid #2474B5 !important;
+      background: linear-gradient(135deg, #F8FBFF, #EFF6FF) !important;
+      box-shadow: 0 5px 14px rgba(36, 116, 181, 0.16);
+    }
+    .booth-mine-pill {
+      display: inline-block; background: #2474B5; color: #fff;
+      font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; margin-left: 4px;
+    }
     .ev-note-banner {
       background: linear-gradient(135deg, #FFF7E6, #FFEDD5);
       border: 1.5px solid #FDBA74; border-radius: 13px;
@@ -2111,6 +2200,16 @@
         <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/11 賽程＆點名</button>
         <button type="button" class="ev-quick-btn map" onclick="openEventModal('checkin')">🗺️ 檢錄＆休息區地圖</button>
       </div>
+      <div class="sports-live-strip" id="homeSportsStrip">
+        <div class="sls-countdown" id="homeCountdownBtn" onclick="openCountdownTarget()" role="button" tabindex="0">
+          <span class="sls-pill" id="homeCdPill">⏱️ 12/11</span>
+          <span class="sls-txt" id="homeCdTxt">載入賽程倒數中⋯</span>
+        </div>
+        <label class="my-class-mini" for="homeClassSelect">
+          <span>🎯 班級</span>
+          <select id="homeClassSelect" class="my-class-select" onchange="setMyClass(this.value)"></select>
+        </label>
+      </div>
       <button type="button" class="tour-guide-chip" id="homeGuideChip" onclick="startOnboardingTour(0, true)">
         <span>📖 新手玩法導覽：完成 4 關＋狂飆 1200 分換建功小燈箱</span>
         <span class="tour-guide-cta">看導覽 ›</span>
@@ -2653,6 +2752,11 @@
             <span>🏆 12/11 運動會各班奪冠應援榜</span>
             <span id="booth-quota-lbl">累計 0 次應援</span>
           </div>
+          <div class="my-class-bar" id="boothMyClassBar">
+            <span class="mcb-lbl">🎯 我的班級置頂：</span>
+            <select id="boothClassSelect" class="my-class-select" onchange="setMyClass(this.value)"></select>
+            <span class="mcb-hint" id="boothClassHint">設定後本班自動置頂高亮</span>
+          </div>
           <div class="booth-cat-pills" id="booth-cat-pills">
             <button type="button" class="booth-cat-pill active" data-bcat="全部" onclick="selectBoothCategory('全部')">全部項目</button>
             <button type="button" class="booth-cat-pill" data-bcat="精神總錦標" onclick="selectBoothCategory('精神總錦標')">🔥 精神總錦標</button>
@@ -2803,9 +2907,18 @@
   <!-- 12/11 運動會指南彈窗（2 總分頁 × 各 2 子分頁：賽程＆點名 / 檢錄＆休息區） -->
   <div class="modal-backdrop" id="eventModal" onclick="if(event.target===this) closeEventModal()">
     <div class="modal-box" style="max-width:460px;">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
         <h3 style="margin:0; font-size:18px; color:var(--brick-d);">🏅 12/11 建功 28 運動會指南</h3>
         <button type="button" class="adjust-reset-btn" onclick="closeEventModal()">✕ 關閉</button>
+      </div>
+      <div class="ev-countdown-bar" id="evCountdownBar">
+        <span class="evc-badge" id="evCdBadge">⏱️ 12/11</span>
+        <span id="evCdTxt">設定「我的班級」即可顯示專屬點名與檢錄倒數！</span>
+      </div>
+      <div class="my-class-bar" style="margin-bottom:8px;">
+        <span class="mcb-lbl">🎯 我的班級：</span>
+        <select id="evClassSelect" class="my-class-select" onchange="setMyClass(this.value)"></select>
+        <span class="mcb-hint" id="evClassHint">自動高亮點名／賽程／休息區</span>
       </div>
       <div class="ev-tabs">
         <button type="button" class="comm-tab active" id="ev-tab-schedule" onclick="switchEventTab('schedule')">📅 賽程＆點名</button>
@@ -2864,6 +2977,7 @@
           <div class="ev-race-list" id="ev-race-list"></div>
         </div>
         <div id="ev-subpane-restmap" style="display:none;">
+          <div class="ev-note-banner" id="evRestClassNote" style="display:none; margin-bottom:8px;"></div>
           <div class="ev-map-wrap">
             <div id="evMapLoading" class="ev-map-loading">
               ⏳ 正在載入各班休息區示意圖⋯<br>
@@ -3482,11 +3596,79 @@
       role: null, stamps: [false, false, false, false], highScore: 0,
       bestRunSec: 0, bestRunPickups: 0, bestWallSec: 0, scoreProof: '',
       todayDate: '', todayHighScore: 0, todayRunSec: 0, todayPickups: 0, todayWallSec: 0, todayProof: '',
-      group: '高中部', likedIds: [],
+      group: '高中部', myClass: '', likedIds: [],
       ownerName: '', blessing: '', serialNo: '', fortuneIdx: 0, tutSeen: false, onboardSeen: false,
       codes: { CK28GO: false, CK28VIP: false, CK28SSR: false }, useCat: false, isSsrStyle: false,
       redeemedAt: ''
     };
+    const MY_CLASS_RANGES = [
+      { prefix: '1', min: 101, max: 114, gradeName: '國七', raceTag: '國一', div: 'jh', divLabel: '國中部' },
+      { prefix: '2', min: 201, max: 212, gradeName: '國八', raceTag: '國二', div: 'jh', divLabel: '國中部' },
+      { prefix: '3', min: 301, max: 318, gradeName: '國九', raceTag: '國三', div: 'jh', divLabel: '國中部' },
+      { prefix: '4', min: 401, max: 410, gradeName: '高一', raceTag: '高一', div: 'hs', divLabel: '高中部' },
+      { prefix: '5', min: 501, max: 510, gradeName: '高二', raceTag: '高二', div: 'hs', divLabel: '高中部' },
+      { prefix: '6', min: 601, max: 609, gradeName: '高三', raceTag: '高三', div: 'hs', divLabel: '高中部' }
+    ];
+    function getClassMeta(cls) {
+      const s = String(cls || '').trim();
+      const num = Number(s);
+      if (!s || !Number.isInteger(num)) return null;
+      const grp = MY_CLASS_RANGES.find(g => num >= g.min && num <= g.max);
+      if (!grp) return null;
+      return { cls: String(num), prefix: grp.prefix, gradeName: grp.gradeName, raceTag: grp.raceTag, div: grp.div, divLabel: grp.divLabel };
+    }
+    function initMyClassSelectors() {
+      const selects = document.querySelectorAll('.my-class-select');
+      if (!selects.length) return;
+      const optHtml = '<option value="">未設定班級</option>' + MY_CLASS_RANGES.map(g => {
+        const opts = [];
+        for (let n = g.min; n <= g.max; n++) {
+          opts.push(`<option value="${n}">${n} 班</option>`);
+        }
+        return `<optgroup label="${g.gradeName}（${g.min}–${g.max}）">${opts.join('')}</optgroup>`;
+      }).join('');
+      selects.forEach(sel => { sel.innerHTML = optHtml; });
+      syncMyClassUI();
+    }
+    function syncMyClassUI() {
+      const meta = getClassMeta(state.myClass);
+      const val = meta ? meta.cls : '';
+      document.querySelectorAll('.my-class-select').forEach(sel => {
+        if (sel.value !== val) sel.value = val;
+      });
+      const boothHint = $('boothClassHint');
+      if (boothHint) {
+        boothHint.textContent = meta ? `已將 ${meta.cls} 班（${meta.gradeName}）置頂高亮` : '設定後本班自動置頂高亮';
+      }
+      const evHint = $('evClassHint');
+      if (evHint) {
+        evHint.textContent = meta ? `⭐ 已高亮 ${meta.cls} 班（${meta.divLabel}・${meta.raceTag}）` : '自動高亮點名／賽程／休息區';
+      }
+      const restNote = $('evRestClassNote');
+      if (restNote) {
+        if (meta) {
+          restNote.style.display = 'block';
+          restNote.innerHTML = `⭐ <b>我的班級：${escapeHtml(meta.cls)} 班（${escapeHtml(meta.gradeName)}・${escapeHtml(meta.divLabel)}）</b>｜請從下圖尋找 <b>${escapeHtml(meta.gradeName)}／${escapeHtml(meta.cls)}</b> 休息區位置（點擊可放大）！`;
+        } else {
+          restNote.style.display = 'none';
+        }
+      }
+    }
+    function setMyClass(cls) {
+      const meta = getClassMeta(cls);
+      state.myClass = meta ? meta.cls : '';
+      if (meta && (state.group === '高中部' || state.group === '國中部')) {
+        state.group = meta.divLabel;
+        syncFactionUI();
+      }
+      saveState();
+      syncMyClassUI();
+      if (typeof initEventGuide === 'function') initEventGuide();
+      if (typeof renderBoothBoard === 'function') renderBoothBoard();
+      if (typeof updateSportsCountdowns === 'function') updateSportsCountdowns();
+      SFX.pop();
+      if (meta) showToast(`🎯 已記住「${meta.cls} 班（${meta.gradeName}）」，全站點名＆應援已為你高亮！`);
+    }
     const getTaipeiTodayStr = () => {
       try {
         return new Intl.DateTimeFormat('en-CA', {
@@ -3540,6 +3722,8 @@
       } catch (e) {}
       if (!state.codes.CK28SSR) state.isSsrStyle = false;
       if (!state.group) state.group = '高中部';
+      const validCls = getClassMeta(state.myClass);
+      state.myClass = validCls ? validCls.cls : '';
       if (!state.serialNo) {
         state.serialNo = `NO. CK28-${Math.floor(1000 + Math.random() * 9000)}`;
         state.fortuneIdx = Math.floor(Math.random() * FORTUNES.length);
@@ -6181,9 +6365,13 @@
       const gradeFiltered = boothGrade === 'all'
         ? catFiltered
         : catFiltered.filter(b => String(b.host || '').trim().startsWith(boothGrade));
-      const filtered = !boothSearchQuery
+      const myCls = state.myClass || '';
+      const rawFiltered = !boothSearchQuery
         ? gradeFiltered
         : gradeFiltered.filter(b => `${b.host || ''} ${b.name || ''} ${b.category || ''} ${b.loc || ''} ${b.id || ''}`.toLowerCase().indexOf(boothSearchQuery) !== -1);
+      const filtered = myCls
+        ? [...rawFiltered].sort((a, b) => ((String(b.host || '').trim() === myCls ? 1 : 0) - (String(a.host || '').trim() === myCls ? 1 : 0)))
+        : rawFiltered;
 
       if (!filtered.length) {
         box.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:22px 10px;">找不到符合的班級或項目，試試切換年級／類別或輸入班級代號（如 502）！</div>';
@@ -6197,13 +6385,15 @@
         const pct = Math.max(6, Math.round((votes / maxVotes) * 100));
         const rankPrefix = gRank < 3 && votes > 0 ? medals[gRank] : `#${gRank + 1}`;
         const subMeta = [b.category, b.loc].filter(Boolean).join(' · ');
+        const isMine = !!(myCls && String(b.host || '').trim() === myCls);
         return `
-          <div class="booth-card${gRank === 0 && votes > 0 ? ' top1' : ''}">
+          <div class="booth-card${gRank === 0 && votes > 0 ? ' top1' : ''}${isMine ? ' my-class' : ''}">
             <div class="booth-top-row">
               <div class="booth-info">
                 <div class="booth-title-line">
                   <span>${rankPrefix}</span>
                   ${b.host ? `<span class="booth-class-tag">${escapeHtml(b.host)} 班</span>` : ''}
+                  ${isMine ? '<span class="booth-mine-pill">⭐ 我的班級</span>' : ''}
                   <span>${escapeHtml(b.name)}</span>
                 </div>
                 ${subMeta ? `<div class="booth-sub">🏅 ${escapeHtml(subMeta)}</div>` : ''}
@@ -6378,31 +6568,162 @@
     }
     function renderEventRaces(filter) {
       const f = filter || curRaceFilter || 'all';
+      const meta = getClassMeta(state.myClass);
       const ciBox = $('ev-checkin-list');
       if (ciBox && Array.isArray(CONFIG.EVENT_CHECKINS)) {
         const ciItems = CONFIG.EVENT_CHECKINS.filter(c => matchRaceFilter(c, f));
-        ciBox.innerHTML = ciItems.map(c => `
-          <div class="ev-checkin-card ${c.period === 'pm' ? 'pm' : ''}">
-            <span class="time-tag">${escapeHtml(c.time)} 檢錄</span>
+        ciBox.innerHTML = ciItems.map(c => {
+          const isMine = !!(meta && c.div === meta.div);
+          return `
+          <div class="ev-checkin-card ${c.period === 'pm' ? 'pm' : ''}${isMine ? ' mine' : ''}">
+            <span class="time-tag">${escapeHtml(c.time)} 檢錄</span>${isMine ? '<span class="ev-mine-tag">本組</span>' : ''}
             <b>${escapeHtml(c.title)}</b>
             <span>${escapeHtml(c.note)}</span>
-          </div>`).join('');
+          </div>`;
+        }).join('');
       }
       const rcBox = $('ev-race-list');
       if (rcBox && Array.isArray(CONFIG.EVENT_RACES)) {
         const rItems = CONFIG.EVENT_RACES.filter(r => matchRaceFilter(r, f));
-        rcBox.innerHTML = rItems.map(r => `
-          <div class="ev-race-row ${r.period === 'pm' ? 'pm' : ''}">
+        rcBox.innerHTML = rItems.map(r => {
+          const isMine = !!(meta && r.div === meta.div && r.title.indexOf(meta.raceTag) !== -1);
+          return `
+          <div class="ev-race-row ${r.period === 'pm' ? 'pm' : ''}${isMine ? ' mine' : ''}">
             <span class="ev-race-no">${r.no}</span>
             <div class="ev-race-main">
-              <b>${escapeHtml(r.title)}</b>
+              <b>${escapeHtml(r.title)}${isMine ? '<span class="ev-mine-tag">本年級</span>' : ''}</b>
               <small>${escapeHtml(r.groups)}</small>
             </div>
             <span class="ev-race-time">${escapeHtml(r.time)}</span>
-          </div>`).join('');
+          </div>`;
+        }).join('');
       }
     }
+    const SPORTS_DAY_ALERTS = [
+      { hhmm: '07:50', min: 470, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '待命區各班就位（08:05前籃球場集合）' },
+      { hhmm: '08:20', min: 500, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '開幕式運動員／創意進場' },
+      { hhmm: '09:30', min: 570, div: 'jh',  targetTab: 'checkin',  targetSub: 'races',    title: '國中 100 公尺檢錄（國一選手直衝檢錄）' },
+      { hhmm: '10:00', min: 600, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中部第一次點名' },
+      { hhmm: '10:10', min: 610, div: 'hs',  targetTab: 'checkin',  targetSub: 'races',    title: '高中 100 公尺檢錄' },
+      { hhmm: '10:30', min: 630, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中部第一次點名' },
+      { hhmm: '10:40', min: 640, div: 'jh',  targetTab: 'checkin',  targetSub: 'races',    title: '國中 200 公尺檢錄' },
+      { hhmm: '11:10', min: 670, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中部第二次點名' },
+      { hhmm: '11:20', min: 680, div: 'hs',  targetTab: 'checkin',  targetSub: 'races',    title: '高中 200 公尺檢錄' },
+      { hhmm: '11:40', min: 700, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中部第二次點名' },
+      { hhmm: '13:00', min: 780, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中部第三次點名（帳篷區）' },
+      { hhmm: '13:10', min: 790, div: 'jh',  targetTab: 'checkin',  targetSub: 'races',    title: '國中部大隊接力檢錄' },
+      { hhmm: '13:10', min: 790, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中部第三次點名（帳篷區）' },
+      { hhmm: '13:55', min: 835, div: 'hs',  targetTab: 'checkin',  targetSub: 'races',    title: '高中部 800 公尺接力檢錄' },
+      { hhmm: '14:45', min: 885, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中部第四次點名' },
+      { hhmm: '15:20', min: 920, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中部第四次點名' },
+      { hhmm: '15:30', min: 930, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '閉幕式暨頒獎典禮（16:00 清場預備英聽）' }
+    ];
+    let lastCountdownTarget = { tab: 'schedule', sub: 'timeline' };
+    function getTaipeiClockParts() {
+      try {
+        const sp = new URLSearchParams(window.location.search).get('testTime');
+        if (sp) {
+          const m = sp.trim().match(/^(?:(\d{4})[-\/])?(\d{1,2})[-\/](\d{1,2})[T\s]+(\d{1,2}):(\d{2})$/);
+          if (m) {
+            const yr = Number(m[1] || 2026), mo = Number(m[2]), dy = Number(m[3]), hh = Number(m[4]), mm = Number(m[5]);
+            const pad = n => String(n).padStart(2, '0');
+            return { y: yr, m: mo, d: dy, hh, mm, curMin: hh * 60 + mm, dateStr: `${yr}-${pad(mo)}-${pad(dy)}` };
+          }
+        }
+      } catch (e) {}
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit',
+          hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).formatToParts(new Date());
+        const get = t => Number((parts.find(p => p.type === t) || {}).value || 0);
+        const y = get('year'), m = get('month'), d = get('day'), hh = get('hour'), mm = get('minute');
+        const pad = n => String(n).padStart(2, '0');
+        return { y, m, d, hh, mm, curMin: hh * 60 + mm, dateStr: `${y}-${pad(m)}-${pad(d)}` };
+      } catch (e) {
+        const dt = new Date(Date.now() + 8 * 3600 * 1000);
+        const y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), hh = dt.getUTCHours(), mm = dt.getUTCMinutes();
+        return { y, m, d, hh, mm, curMin: hh * 60 + mm, dateStr: dt.toISOString().slice(0, 10) };
+      }
+    }
+    function computeSportsCountdown() {
+      const now = getTaipeiClockParts();
+      const meta = getClassMeta(state.myClass);
+      const clsPrefix = meta ? `${meta.cls} 班（${meta.divLabel}）` : '';
+      if (now.dateStr < '2026-12-11') {
+        const days = Math.max(1, Math.round((Date.UTC(2026, 11, 11) - Date.UTC(now.y, now.m - 1, now.d)) / 86400000));
+        return {
+          pill: `📅 倒數 ${days} 天`,
+          text: meta
+            ? `12/11 將自動倒數「${clsPrefix}」檢錄＆點名時間`
+            : '12/11 運動會｜先選班級可於當天自動提醒檢錄＆點名',
+          urgent: false,
+          tab: meta ? 'schedule' : 'checkin',
+          sub: meta ? 'rollcall' : 'races'
+        };
+      }
+      if (now.dateStr === '2026-12-11') {
+        const pool = SPORTS_DAY_ALERTS.filter(ev => !meta || ev.div === 'all' || ev.div === meta.div);
+        const upcoming = pool.filter(ev => ev.min >= now.curMin - 4);
+        if (!upcoming.length) {
+          return {
+            pill: '🏆 圓滿落幕',
+            text: '12/11 運動會已閉幕！16:00 各班搬椅回班並淨空教室',
+            urgent: false, tab: 'schedule', sub: 'timeline'
+          };
+        }
+        const nextMin = upcoming[0].min;
+        const sameTime = upcoming.filter(ev => ev.min === nextMin);
+        const first = sameTime[0];
+        const title = sameTime.length > 1
+          ? sameTime.map(e => (e.div === 'jh' ? '[國中]' : e.div === 'hs' ? '[高中]' : '') + e.title).join(' ・ ')
+          : first.title;
+        const diff = nextMin - now.curMin;
+        if (diff <= 0) {
+          return {
+            pill: '🔔 進行中',
+            text: `${first.hhmm} ${title}${clsPrefix ? `（${meta.cls} 班請留意）` : ''}`,
+            urgent: true, tab: first.targetTab, sub: first.targetSub
+          };
+        }
+        if (diff <= 15) {
+          return {
+            pill: `⏱️ 剩 ${diff} 分`,
+            text: `即將 ${first.hhmm} ${title}`,
+            urgent: true, tab: first.targetTab, sub: first.targetSub
+          };
+        }
+        const h = Math.floor(diff / 60), m = diff % 60;
+        const remTxt = h > 0 ? `${h} 小時${m ? ` ${m} 分` : ''}` : `${m} 分鐘`;
+        return {
+          pill: `⏱️ ${first.hhmm}`,
+          text: `距「${title}」還有 ${remTxt}`,
+          urgent: false, tab: first.targetTab, sub: first.targetSub
+        };
+      }
+      return {
+        pill: '🏅 建功 28',
+        text: '建功 28 週年校慶圓滿落幕・感謝全校熱情參與！',
+        urgent: false, tab: 'schedule', sub: 'timeline'
+      };
+    }
+    function updateSportsCountdowns() {
+      const info = computeSportsCountdown();
+      lastCountdownTarget = { tab: info.tab, sub: info.sub };
+      const strip = $('homeSportsStrip'), hp = $('homeCdPill'), ht = $('homeCdTxt');
+      if (strip) strip.classList.toggle('urgent', !!info.urgent);
+      if (hp) hp.textContent = info.pill;
+      if (ht) ht.textContent = info.text;
+      const bar = $('evCountdownBar'), ep = $('evCdBadge'), et = $('evCdTxt');
+      if (bar) bar.classList.toggle('urgent', !!info.urgent);
+      if (ep) ep.textContent = info.pill;
+      if (et) et.textContent = info.text;
+    }
+    function openCountdownTarget() {
+      openEventModal(lastCountdownTarget.tab || 'schedule', lastCountdownTarget.sub || 'timeline');
+    }
     function initEventGuide() {
+      const meta = getClassMeta(state.myClass);
       const box = $('ev-timeline-list');
       if (box && Array.isArray(CONFIG.EVENT_SCHEDULE)) {
         box.innerHTML = CONFIG.EVENT_SCHEDULE.map(ev => `
@@ -6424,15 +6745,18 @@
       }
       const rollBox = $('ev-rollcall-grid');
       if (rollBox && CONFIG.EVENT_ROLLCALL) {
+        const jhMine = !!(meta && meta.div === 'jh');
+        const hsMine = !!(meta && meta.div === 'hs');
         const jhHtml = (CONFIG.EVENT_ROLLCALL.jh || []).map(r => `<div class="ev-rc-item"><span>${escapeHtml(r.label)}</span><b>${escapeHtml(r.time)}</b></div>`).join('');
         const hsHtml = (CONFIG.EVENT_ROLLCALL.hs || []).map(r => `<div class="ev-rc-item"><span>${escapeHtml(r.label)}</span><b>${escapeHtml(r.time)}</b></div>`).join('');
         rollBox.innerHTML = `
-          <div class="ev-rollcall-card"><h4>🦁 國中部點名時間</h4>${jhHtml}</div>
-          <div class="ev-rollcall-card hs"><h4>🦅 高中部點名時間</h4>${hsHtml}</div>`;
+          <div class="ev-rollcall-card${jhMine ? ' mine' : ''}"><h4>🦁 國中部點名時間${jhMine ? `<span class="ev-mine-tag">${escapeHtml(meta.cls)} 班</span>` : ''}</h4>${jhHtml}</div>
+          <div class="ev-rollcall-card hs${hsMine ? ' mine' : ''}"><h4>🦅 高中部點名時間${hsMine ? `<span class="ev-mine-tag">${escapeHtml(meta.cls)} 班</span>` : ''}</h4>${hsHtml}</div>`;
       }
-      renderEventRaces('all');
+      renderEventRaces(curRaceFilter);
       const img = $('evMapImg');
-      if (!img) return;
+      if (!img || img.dataset.bound) return;
+      img.dataset.bound = '1';
       img.onload = () => {
         if (img.naturalWidth > 0) {
           evMapLoaded = true;
@@ -6925,12 +7249,18 @@
 
     /* ===== 初始化 ===== */
     hydrateIcons(); loadDockImages(); SFX.updateBtnUI(); detectInAppBrowser();
-    loadState(); initEventGuide(); preloadAssets(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
+    loadState(); initMyClassSelectors(); initEventGuide(); updateSportsCountdowns(); preloadAssets(); initMusicStage(); initPolaroidDrag(); renderQuiz(); refreshAllUI(); updateWallOptionUI();
     renderNoticeBadge(); renderMusicCheerPill(); renderBlessingSlide(false); renderLeaderboard(); renderCommunityStage(); fetchCommunityData(false); checkUrlSecretCode();
     bwTimer = setInterval(() => { bwIndex = (bwIndex + 1) % blessingFeed.length; renderBlessingSlide(true); }, 4600);
     setInterval(() => { if (remoteNotices.length > 1) { mobileNoticeIdx = (mobileNoticeIdx + 1) % remoteNotices.length; renderMobileNoticeTicker(); } }, 5000);
     setInterval(() => { if (!document.hidden) fetchCommunityData(false); }, 15000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastCommunitySync > 5000) fetchCommunityData(false); });
+    setInterval(() => { if (!document.hidden) updateSportsCountdowns(); }, 15000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        updateSportsCountdowns();
+        if (Date.now() - lastCommunitySync > 5000) fetchCommunityData(false);
+      }
+    });
     showStartOverlay(); drawGameFrame(); initBadgeDraggable(); applyBadge(0);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawGameFrame(); liveUpdatePreview(); positionTourSpotlight(); });
     if (!state.onboardSeen && !state.stamps.some(Boolean) && !(state.highScore > 0) && currentStage === 0) {
