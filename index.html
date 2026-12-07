@@ -1029,10 +1029,34 @@
       padding: 26px 14px; font-size: 12.5px; color: var(--muted); line-height: 1.7; display: none;
     }
     .ev-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
-      background: #F4EAE0; padding: 4px; border-radius: 14px; margin-bottom: 10px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px;
+      background: #F4EAE0; padding: 4px; border-radius: 14px; margin-bottom: 8px;
     }
-    .ev-tabs .comm-tab { font-size: 11.5px; padding: 7px 3px; white-space: nowrap; }
+    .ev-tabs .comm-tab { font-size: 13px; padding: 8px 6px; white-space: nowrap; }
+    .ev-subtabs {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px;
+    }
+    .ev-subtab {
+      border: 1.5px solid #E5D4BE; background: #FFFDF8; color: var(--muted);
+      border-radius: 11px; padding: 7px 6px; font-size: 12px; font-weight: 800;
+      cursor: pointer; text-align: center; transition: all 0.16s var(--spring);
+    }
+    .ev-subtab.active {
+      border-color: var(--orange); background: #FFF1D6; color: #9A4A0A;
+      box-shadow: 0 3px 8px rgba(245, 155, 35, 0.16);
+    }
+    .booth-grade-pills {
+      display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px;
+    }
+    .booth-grade-pill {
+      border: 1.5px solid #D9E6F2; background: #F8FBFF; color: #475569;
+      border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 800;
+      cursor: pointer; transition: all 0.16s var(--spring);
+    }
+    .booth-grade-pill.active {
+      border-color: #2474B5; background: #DBEAFE; color: #1E40AF;
+      box-shadow: 0 2px 7px rgba(36, 116, 181, 0.18);
+    }
     .ev-note-banner {
       background: linear-gradient(135deg, #FFF7E6, #FFEDD5);
       border: 1.5px solid #FDBA74; border-radius: 13px;
@@ -2084,8 +2108,8 @@
     <!-- 0. 首頁（主視覺已整合至最上方橫 Banner，進度整合至底部選單欄） -->
     <section id="stage-0" class="stage-panel active">
       <div class="event-quick-bar" id="homeQuickBar">
-        <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/11 賽程・檢錄・點名</button>
-        <button type="button" class="ev-quick-btn map" onclick="openEventModal('map')">🗺️ 檢錄＆場地地圖</button>
+        <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/11 賽程＆點名</button>
+        <button type="button" class="ev-quick-btn map" onclick="openEventModal('checkin')">🗺️ 檢錄＆休息區地圖</button>
       </div>
       <button type="button" class="tour-guide-chip" id="homeGuideChip" onclick="startOnboardingTour(0, true)">
         <span>📖 新手玩法導覽：完成 4 關＋狂飆 1200 分換建功小燈箱</span>
@@ -2631,14 +2655,22 @@
           </div>
           <div class="booth-cat-pills" id="booth-cat-pills">
             <button type="button" class="booth-cat-pill active" data-bcat="全部" onclick="selectBoothCategory('全部')">全部項目</button>
-            <button type="button" class="booth-cat-pill" data-bcat="國中100m" onclick="selectBoothCategory('國中100m')">國中100m</button>
-            <button type="button" class="booth-cat-pill" data-bcat="高中100m" onclick="selectBoothCategory('高中100m')">高中100m</button>
-            <button type="button" class="booth-cat-pill" data-bcat="國中大隊接力" onclick="selectBoothCategory('國中大隊接力')">國中大隊接力</button>
-            <button type="button" class="booth-cat-pill" data-bcat="高中大隊接力" onclick="selectBoothCategory('高中大隊接力')">高中大隊／800m接力</button>
+            <button type="button" class="booth-cat-pill" data-bcat="精神總錦標" onclick="selectBoothCategory('精神總錦標')">🔥 精神總錦標</button>
+            <button type="button" class="booth-cat-pill" data-bcat="田徑總錦標" onclick="selectBoothCategory('田徑總錦標')">🏃 田徑總錦標</button>
+            <button type="button" class="booth-cat-pill" data-bcat="大隊接力" onclick="selectBoothCategory('大隊接力')">⚡ 大隊接力</button>
           </div>
-          <input type="text" id="boothSearchInput" class="booth-search-input" placeholder="🔍 輸入班級或項目查詢應援（例：高二1、大隊接力、800m、100m）" oninput="onBoothSearch(this.value)" />
+          <div class="booth-grade-pills" id="booth-grade-pills">
+            <button type="button" class="booth-grade-pill active" data-bgrade="all" onclick="selectBoothGrade('all')">全年級 (73班)</button>
+            <button type="button" class="booth-grade-pill" data-bgrade="1" onclick="selectBoothGrade('1')">101-114</button>
+            <button type="button" class="booth-grade-pill" data-bgrade="2" onclick="selectBoothGrade('2')">201-212</button>
+            <button type="button" class="booth-grade-pill" data-bgrade="3" onclick="selectBoothGrade('3')">301-318</button>
+            <button type="button" class="booth-grade-pill" data-bgrade="4" onclick="selectBoothGrade('4')">401-410</button>
+            <button type="button" class="booth-grade-pill" data-bgrade="5" onclick="selectBoothGrade('5')">501-510</button>
+            <button type="button" class="booth-grade-pill" data-bgrade="6" onclick="selectBoothGrade('6')">601-609</button>
+          </div>
+          <input type="text" id="boothSearchInput" class="booth-search-input" placeholder="🔍 輸入班級或項目查詢應援（例：502、318、101、大隊接力）" oninput="onBoothSearch(this.value)" />
           <div class="booth-list" id="comm-booth-list"></div>
-          <button type="button" class="btn btn-outline" style="margin-top:11px;" onclick="openEventModal('map')">🗺️ 查看 12/11 運動會檢錄＆場地地圖</button>
+          <button type="button" class="btn btn-outline" style="margin-top:11px;" onclick="openEventModal('checkin', 'restmap')">🏕️ 查看各班休息區示意圖</button>
         </div>
       </div>
     </section>
@@ -2768,7 +2800,7 @@
     </div>
   </div>
 
-  <!-- 12/11 運動會賽程表＆檢錄＆點名＆場地地圖彈窗 -->
+  <!-- 12/11 運動會指南彈窗（2 總分頁 × 各 2 子分頁：賽程＆點名 / 檢錄＆休息區） -->
   <div class="modal-backdrop" id="eventModal" onclick="if(event.target===this) closeEventModal()">
     <div class="modal-box" style="max-width:460px;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
@@ -2776,65 +2808,79 @@
         <button type="button" class="adjust-reset-btn" onclick="closeEventModal()">✕ 關閉</button>
       </div>
       <div class="ev-tabs">
-        <button type="button" class="comm-tab active" id="ev-tab-schedule" onclick="switchEventTab('schedule')">📅 流程典禮</button>
-        <button type="button" class="comm-tab" id="ev-tab-races" onclick="switchEventTab('races')">🏃 競賽檢錄</button>
-        <button type="button" class="comm-tab" id="ev-tab-rollcall" onclick="switchEventTab('rollcall')">📋 班級點名</button>
-        <button type="button" class="comm-tab" id="ev-tab-map" onclick="switchEventTab('map')">🗺️ 場地地圖</button>
+        <button type="button" class="comm-tab active" id="ev-tab-schedule" onclick="switchEventTab('schedule')">📅 賽程＆點名</button>
+        <button type="button" class="comm-tab" id="ev-tab-checkin" onclick="switchEventTab('checkin')">🗺️ 檢錄＆休息區</button>
       </div>
+
+      <!-- 總分頁 1：賽程＆點名 -->
       <div id="ev-pane-schedule">
-        <div class="ev-note-banner">
-          <b>👕 集合與進場提醒：</b>請著<b>班服</b>（可彩繪／造型進場），全體人員於 <b>08:05 前至籃球場集合完畢</b>。<br>
-          <b>🚩 進場順序：</b>教職員 ➔ 國三 ➔ 高三 ➔ 國一 ➔ 國二 ➔ 高一 ➔ 高二（進場後坐下）。
+        <div class="ev-subtabs">
+          <button type="button" class="ev-subtab active" id="ev-subtab-timeline" onclick="switchEventSubTab('schedule', 'timeline')">📋 大會流程（＆典禮）</button>
+          <button type="button" class="ev-subtab" id="ev-subtab-rollcall" onclick="switchEventSubTab('schedule', 'rollcall')">🙋 各班點名時間</button>
         </div>
-        <div class="ev-timeline" id="ev-timeline-list"></div>
-        <details class="ev-ceremony-details">
-          <summary>📜 點此展開：開／閉幕典禮程序（開幕 16 項・閉幕 10 項） ▾</summary>
-          <div class="ev-ceremony-cols" id="ev-ceremony-cols"></div>
-        </details>
-      </div>
-      <div id="ev-pane-races" style="display:none;">
-        <div class="ev-note-banner">
-          <b>⚠️ 重要提醒：</b>國一 100m 選手請於 <b>09:30 直接檢錄</b>（不參加大會操表演）！高二女子組 800m 接力併入高二混合組。
-        </div>
-        <div class="ev-filter-row" id="ev-race-filters">
-          <button type="button" class="ev-filter-pill active" data-rfilter="all" onclick="setRaceFilter('all')">全部賽程 (1-36)</button>
-          <button type="button" class="ev-filter-pill" data-rfilter="am" onclick="setRaceFilter('am')">上午 100m/200m</button>
-          <button type="button" class="ev-filter-pill" data-rfilter="pm" onclick="setRaceFilter('pm')">下午接力賽</button>
-          <button type="button" class="ev-filter-pill" data-rfilter="jh" onclick="setRaceFilter('jh')">只看國中部</button>
-          <button type="button" class="ev-filter-pill" data-rfilter="hs" onclick="setRaceFilter('hs')">只看高中部</button>
-        </div>
-        <div class="ev-section-title">⏰ 徑賽檢錄時間</div>
-        <div class="ev-checkin-grid" id="ev-checkin-list"></div>
-        <div class="ev-section-title">🏁 徑賽比賽順序及時間</div>
-        <div class="ev-race-list" id="ev-race-list"></div>
-      </div>
-      <div id="ev-pane-rollcall" style="display:none;">
-        <div class="ev-rollcall-grid" id="ev-rollcall-grid"></div>
-        <div class="ev-note-banner" style="margin-bottom:0;">
-          <b>📌 當日集合與善後重點：</b><br>
-          • <b>07:30–07:50</b> 各班導師督導休息區放置椅子、物品。<br>
-          • <b>08:05 前</b> 全體人員於籃球場集合完畢（教職員跑道準備）。<br>
-          • <b>13:00–13:20</b> 帳篷區集合點名；13:20–13:30 啦啦舞亞軍表演（自由觀賞）。<br>
-          • <b>16:00 閉幕後</b> 各班搬椅子回班，<b>留兩位同學於休息區撿拾垃圾</b>，其餘同學回班淨空教室，準備隔日英聽考場。
-        </div>
-      </div>
-      <div id="ev-pane-map" style="display:none;">
-        <div class="ev-map-wrap">
-          <div id="evMapLoading" class="ev-map-loading">
-            ⏳ 正在載入運動會檢錄＆場地配置圖⋯<br>
-            <span style="font-size:11px; font-weight:700;">若圖片較大或網路較慢請稍候幾秒</span>
+        <div id="ev-subpane-timeline">
+          <div class="ev-note-banner">
+            <b>👕 集合與進場提醒：</b>請著<b>班服</b>（可彩繪／造型進場），全體人員於 <b>08:05 前至籃球場集合完畢</b>。<br>
+            <b>🚩 進場順序：</b>教職員 ➔ 國三 ➔ 高三 ➔ 國一 ➔ 國二 ➔ 高一 ➔ 高二（進場後坐下）。
           </div>
-          <img id="evMapImg" class="ev-map-img" alt="12/11 建功運動會檢錄＆場地地圖" decoding="async" fetchpriority="high" onclick="openPhotoLightbox(this.src, '🗺️ 12/11 建功 28 週年運動會檢錄＆休息區地圖')" />
-          <p id="evMapHint" style="display:none; font-size:11.5px; font-weight:800; color:var(--green-d); margin:7px 0 0;">🔍 點擊地圖可全畫面放大檢視檢錄處與班級休息區！</p>
-          <div id="evMapFallback" class="ev-map-fb">
-            🗺️ <b>尚未偵測到運動會場地配置圖</b><br>
-            請將運動會檢錄／休息區地圖放進 <code>assets/</code> 資料夾並命名為 <code>map.png</code>（或 <code>map.jpg</code>），若剛上傳請點下方按鈕重試！
-            <div style="margin-top:10px;">
-              <button type="button" class="btn btn-outline btn-sm" style="width:auto; padding:6px 14px;" onclick="retryLoadEventMap(true)">🔄 重新載入地圖</button>
+          <div class="ev-timeline" id="ev-timeline-list"></div>
+          <details class="ev-ceremony-details">
+            <summary>📜 點此展開：開／閉幕典禮程序（開幕 16 項・閉幕 10 項） ▾</summary>
+            <div class="ev-ceremony-cols" id="ev-ceremony-cols"></div>
+          </details>
+        </div>
+        <div id="ev-subpane-rollcall" style="display:none;">
+          <div class="ev-rollcall-grid" id="ev-rollcall-grid"></div>
+          <div class="ev-note-banner" style="margin-bottom:0;">
+            <b>📌 當日集合與善後重點：</b><br>
+            • <b>07:30–07:50</b> 各班導師督導休息區放置椅子、物品。<br>
+            • <b>08:05 前</b> 全體人員於籃球場集合完畢（教職員跑道準備）。<br>
+            • <b>13:00–13:20</b> 帳篷區集合點名；13:20–13:30 啦啦舞亞軍表演（自由觀賞）。<br>
+            • <b>16:00 閉幕後</b> 各班搬椅子回班，<b>留兩位同學於休息區撿拾垃圾</b>，其餘同學回班淨空教室，準備隔日英聽考場。
+          </div>
+        </div>
+      </div>
+
+      <!-- 總分頁 2：檢錄＆休息區 -->
+      <div id="ev-pane-checkin" style="display:none;">
+        <div class="ev-subtabs">
+          <button type="button" class="ev-subtab active" id="ev-subtab-races" onclick="switchEventSubTab('checkin', 'races')">🏃 檢錄＆徑賽賽程</button>
+          <button type="button" class="ev-subtab" id="ev-subtab-restmap" onclick="switchEventSubTab('checkin', 'restmap')">🏕️ 各班休息區示意圖</button>
+        </div>
+        <div id="ev-subpane-races">
+          <div class="ev-note-banner">
+            <b>⚠️ 重要提醒：</b>國一 100m 選手請於 <b>09:30 直接檢錄</b>（不參加大會操表演）！高二女子組 800m 接力併入高二混合組。
+          </div>
+          <div class="ev-filter-row" id="ev-race-filters">
+            <button type="button" class="ev-filter-pill active" data-rfilter="all" onclick="setRaceFilter('all')">全部賽程 (1-36)</button>
+            <button type="button" class="ev-filter-pill" data-rfilter="am" onclick="setRaceFilter('am')">上午 100m/200m</button>
+            <button type="button" class="ev-filter-pill" data-rfilter="pm" onclick="setRaceFilter('pm')">下午接力賽</button>
+            <button type="button" class="ev-filter-pill" data-rfilter="jh" onclick="setRaceFilter('jh')">只看國中部</button>
+            <button type="button" class="ev-filter-pill" data-rfilter="hs" onclick="setRaceFilter('hs')">只看高中部</button>
+          </div>
+          <div class="ev-section-title">⏰ 徑賽檢錄時間</div>
+          <div class="ev-checkin-grid" id="ev-checkin-list"></div>
+          <div class="ev-section-title">🏁 徑賽比賽順序及時間</div>
+          <div class="ev-race-list" id="ev-race-list"></div>
+        </div>
+        <div id="ev-subpane-restmap" style="display:none;">
+          <div class="ev-map-wrap">
+            <div id="evMapLoading" class="ev-map-loading">
+              ⏳ 正在載入各班休息區示意圖⋯<br>
+              <span style="font-size:11px; font-weight:700;">若圖片較大或網路較慢請稍候幾秒</span>
+            </div>
+            <img id="evMapImg" class="ev-map-img" alt="12/11 建功運動會各班休息區示意圖" decoding="async" fetchpriority="high" onclick="openPhotoLightbox(this.src, '🏕️ 12/11 建功 28 週年運動會各班休息區示意圖')" />
+            <p id="evMapHint" style="display:none; font-size:11.5px; font-weight:800; color:var(--green-d); margin:7px 0 0;">🔍 點擊示意圖可全畫面放大檢視各班休息區與檢錄動線！</p>
+            <div id="evMapFallback" class="ev-map-fb">
+              🏕️ <b>尚未偵測到各班休息區示意圖</b><br>
+              請將做好的示意圖放進 <code>assets/</code> 資料夾並命名為 <code>map.png</code>（或 <code>map.jpg</code>），若剛上傳請點下方按鈕重試！
+              <div style="margin-top:10px;">
+                <button type="button" class="btn btn-outline btn-sm" style="width:auto; padding:6px 14px;" onclick="retryLoadEventMap(true)">🔄 重新載入示意圖</button>
+              </div>
             </div>
           </div>
+          <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="jumpToBoothVote()">🏆 前往各班奪冠應援＆查詢熱度</button>
         </div>
-        <button type="button" class="btn btn-orange btn-sm" style="width:100%; margin-top:10px;" onclick="jumpToBoothVote()">🏆 前往各班奪冠應援＆查詢熱度</button>
       </div>
     </div>
   </div>
@@ -5914,15 +5960,68 @@
     }
 
     let remoteLeaderboard = [], remoteTodayLeaderboard = [], remoteGroups = [], commTab = 'rank', commRankMode = 'all', lastCommunitySync = 0;
-    let boothSearchQuery = '', boothCategory = '全部', pendingBoothCheers = {}, boothCheerFlushTimer = null;
-    let remoteBooths = [
-      { id: 'J100-7', host: '國七組代表', name: '國七百米飛毛腿衝刺！', category: '國中100m', votes: 14 },
-      { id: 'J100-8', host: '國八組代表', name: '國八百米閃電出擊！', category: '國中100m', votes: 16 },
-      { id: 'S100-2', host: '高二組代表', name: '高二百米衛冕挑戰！', category: '高中100m', votes: 20 },
-      { id: 'JREL-801', host: '國八1', name: '棒棒完美交接！', category: '國中大隊接力', votes: 22 },
-      { id: 'SREL-201', host: '高二1', name: '紅土跑道最速傳說！', category: '高中大隊接力', votes: 28 },
-      { id: 'SREL-301', host: '高三1', name: '高三畢業戰神最後一搏！', category: '高中大隊接力', votes: 24 }
+    let boothSearchQuery = '', boothCategory = '全部', boothGrade = 'all', pendingBoothCheers = {}, boothCheerFlushTimer = null;
+    const SPORT_CLASS_GROUPS = [
+      { prefix: '1', min: 101, max: 114, gradeLabel: '國七' },
+      { prefix: '2', min: 201, max: 212, gradeLabel: '國八' },
+      { prefix: '3', min: 301, max: 318, gradeLabel: '國九' },
+      { prefix: '4', min: 401, max: 410, gradeLabel: '高一' },
+      { prefix: '5', min: 501, max: 510, gradeLabel: '高二' },
+      { prefix: '6', min: 601, max: 609, gradeLabel: '高三' }
     ];
+    const SPORT_AWARD_CATS = [
+      { key: 'SPIRIT', cat: '精神總錦標', slogan: '班級團結滿點・爭奪精神總錦標！' },
+      { key: 'TRACK',  cat: '田徑總錦標', slogan: '全速奔馳奪牌・爭奪田徑總錦標！' },
+      { key: 'RELAY',  cat: '大隊接力',   slogan: '棒棒完美交接・大隊接力衝第一！' }
+    ];
+    const VALID_SPORT_CATS = new Set(SPORT_AWARD_CATS.map(c => c.cat));
+    function buildDefaultSportClasses() {
+      const list = [];
+      SPORT_AWARD_CATS.forEach(c => {
+        SPORT_CLASS_GROUPS.forEach(g => {
+          for (let num = g.min; num <= g.max; num++) {
+            list.push({
+              id: `${c.key}-${num}`,
+              host: String(num),
+              name: c.slogan,
+              category: c.cat,
+              loc: g.gradeLabel,
+              votes: 0
+            });
+          }
+        });
+      });
+      return list;
+    }
+    let remoteBooths = buildDefaultSportClasses();
+    function mergeRemoteBooths(serverList) {
+      const base = buildDefaultSportClasses();
+      const map = new Map(base.map(item => [item.id, item]));
+      if (Array.isArray(serverList)) {
+        serverList.forEach(raw => {
+          if (!raw) return;
+          const id = String(raw.id || '').trim().toUpperCase();
+          const cat = String(raw.category || '').trim();
+          const votes = Math.max(0, Math.floor(Number(raw.votes) || 0));
+          if (id && map.has(id)) {
+            const target = map.get(id);
+            target.votes = Math.max(target.votes, votes + (pendingBoothCheers[id] || 0));
+            if (raw.name) target.name = String(raw.name).trim();
+          } else if (VALID_SPORT_CATS.has(cat)) {
+            const extraId = id || `${cat}-${raw.host || map.size}`;
+            map.set(extraId, {
+              id: extraId,
+              host: String(raw.host || '').trim(),
+              name: String(raw.name || '').trim() || cat,
+              category: cat,
+              loc: String(raw.loc || '').trim(),
+              votes: votes + (pendingBoothCheers[extraId] || 0)
+            });
+          }
+        });
+      }
+      remoteBooths = Array.from(map.values());
+    }
     function getMergedLeaderboard(mode) {
       const targetMode = mode || commRankMode || 'all';
       const source = targetMode === 'today' ? remoteTodayLeaderboard : remoteLeaderboard;
@@ -6040,6 +6139,14 @@
       SFX.pop();
       renderBoothBoard();
     }
+    function selectBoothGrade(grade) {
+      boothGrade = grade || 'all';
+      document.querySelectorAll('#booth-grade-pills .booth-grade-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bgrade === boothGrade);
+      });
+      SFX.pop();
+      renderBoothBoard();
+    }
     function onBoothSearch(val) {
       boothSearchQuery = String(val || '').trim().toLowerCase();
       renderBoothBoard();
@@ -6059,7 +6166,10 @@
     function renderBoothBoard() {
       const box = $('comm-booth-list'), qLbl = $('booth-quota-lbl');
       if (!box) return;
-      const ranked = [...remoteBooths].sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0));
+      const ranked = [...remoteBooths].sort((a, b) =>
+        ((Number(b.votes) || 0) - (Number(a.votes) || 0)) ||
+        String(a.host || '').localeCompare(String(b.host || ''), undefined, { numeric: true })
+      );
       const totalCheers = ranked.reduce((s, b) => s + Math.max(0, Math.floor(Number(b.votes) || 0)), 0);
       if (qLbl) qLbl.textContent = `累計 ${totalCheers} 次應援`;
 
@@ -6068,12 +6178,15 @@
         : ranked.filter(b => String(b.category || '').trim() === boothCategory);
       const rankMap = {};
       catFiltered.forEach((b, i) => { rankMap[b.id] = i; });
-      const filtered = !boothSearchQuery
+      const gradeFiltered = boothGrade === 'all'
         ? catFiltered
-        : catFiltered.filter(b => `${b.host || ''} ${b.name || ''} ${b.category || ''} ${b.loc || ''} ${b.id || ''}`.toLowerCase().indexOf(boothSearchQuery) !== -1);
+        : catFiltered.filter(b => String(b.host || '').trim().startsWith(boothGrade));
+      const filtered = !boothSearchQuery
+        ? gradeFiltered
+        : gradeFiltered.filter(b => `${b.host || ''} ${b.name || ''} ${b.category || ''} ${b.loc || ''} ${b.id || ''}`.toLowerCase().indexOf(boothSearchQuery) !== -1);
 
       if (!filtered.length) {
-        box.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:22px 10px;">找不到符合的班級或運動會項目，試試切換項目或關鍵字吧！</div>';
+        box.innerHTML = '<div style="font-size:13px; color:var(--muted); text-align:center; padding:22px 10px;">找不到符合的班級或項目，試試切換年級／類別或輸入班級代號（如 502）！</div>';
         return;
       }
       const maxVotes = Math.max(1, ...catFiltered.map(b => Number(b.votes) || 0));
@@ -6090,7 +6203,7 @@
               <div class="booth-info">
                 <div class="booth-title-line">
                   <span>${rankPrefix}</span>
-                  ${b.host ? `<span class="booth-class-tag">${escapeHtml(b.host)}</span>` : ''}
+                  ${b.host ? `<span class="booth-class-tag">${escapeHtml(b.host)} 班</span>` : ''}
                   <span>${escapeHtml(b.name)}</span>
                 </div>
                 ${subMeta ? `<div class="booth-sub">🏅 ${escapeHtml(subMeta)}</div>` : ''}
@@ -6346,20 +6459,32 @@
         showEventMapState('ready');
       }
     }
-    function openEventModal(tab) {
+    const evSubTabState = { schedule: 'timeline', checkin: 'races' };
+    function openEventModal(tab, subTab) {
       $('eventModal').classList.add('open');
-      switchEventTab(tab || 'schedule');
+      if (tab === 'map') {
+        switchEventTab('checkin', 'restmap');
+      } else if (tab === 'rollcall') {
+        switchEventTab('schedule', 'rollcall');
+      } else if (tab === 'races') {
+        switchEventTab('checkin', 'races');
+      } else {
+        switchEventTab(tab || 'schedule', subTab);
+      }
       SFX.pop();
     }
     function closeEventModal() { $('eventModal').classList.remove('open'); }
-    function switchEventTab(tab) {
-      const target = ['schedule', 'races', 'rollcall', 'map'].includes(tab) ? tab : 'schedule';
-      ['schedule', 'races', 'rollcall', 'map'].forEach(k => {
-        const t = $(`ev-tab-${k}`), p = $(`ev-pane-${k}`);
-        if (t) t.classList.toggle('active', k === target);
-        if (p) p.style.display = k === target ? 'block' : 'none';
+    function switchEventSubTab(mainTab, subTab) {
+      const m = mainTab === 'checkin' ? 'checkin' : 'schedule';
+      const validSubs = m === 'schedule' ? ['timeline', 'rollcall'] : ['races', 'restmap'];
+      const targetSub = validSubs.includes(subTab) ? subTab : evSubTabState[m];
+      evSubTabState[m] = targetSub;
+      validSubs.forEach(s => {
+        const b = $(`ev-subtab-${s}`), p = $(`ev-subpane-${s}`);
+        if (b) b.classList.toggle('active', s === targetSub);
+        if (p) p.style.display = s === targetSub ? 'block' : 'none';
       });
-      if (target === 'map') {
+      if (m === 'checkin' && targetSub === 'restmap') {
         const img = $('evMapImg');
         if (img && img.complete && img.naturalWidth > 0) {
           evMapLoaded = true;
@@ -6369,6 +6494,15 @@
           retryLoadEventMap(true);
         }
       }
+    }
+    function switchEventTab(tab, subTab) {
+      const target = tab === 'checkin' ? 'checkin' : 'schedule';
+      ['schedule', 'checkin'].forEach(k => {
+        const t = $(`ev-tab-${k}`), p = $(`ev-pane-${k}`);
+        if (t) t.classList.toggle('active', k === target);
+        if (p) p.style.display = k === target ? 'block' : 'none';
+      });
+      switchEventSubTab(target, subTab || evSubTabState[target]);
     }
 
     /* ===== 現場即時公告＆訊息中心（同步大螢幕公告＋手機推播條＋未讀紅點數字） ===== */
@@ -6561,7 +6695,7 @@
             }
           }
           if (data && Array.isArray(data.groups)) remoteGroups = data.groups;
-          if (data && Array.isArray(data.booths) && data.booths.length) remoteBooths = data.booths;
+          if (data && Array.isArray(data.booths)) mergeRemoteBooths(data.booths);
           if (data && typeof data.musicCheers === 'number') {
             remoteMusicCheers = Math.max(remoteMusicCheers, Math.floor(data.musicCheers));
             renderMusicCheerPill();
@@ -6684,7 +6818,7 @@
         targetId: 'homeQuickBar',
         pill: 'STEP 4 / 4｜賽程・檢錄・存檔',
         title: '④ 隨時看運動會賽程、檢錄＆排行榜！',
-        desc: '點這裡可查「12/11 運動會賽程＆檢錄地圖」，有「檢錄通知」時畫面上方也會即時跳出；下方「榜單」可看全校＆今日黑馬榜，還能幫各班 100m／大隊接力應援奪冠！',
+        desc: '點這裡可查「12/11 賽程＆點名」與「檢錄＆各班休息區示意圖」，有「檢錄通知」時畫面上方也會即時跳出；下方「榜單」可看全校＆今日黑馬榜，還能幫各班精神總錦標／田徑總錦標／大隊接力應援奪冠！',
         showGift: false,
         showSaveTip: true
       }
