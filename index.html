@@ -1028,6 +1028,97 @@
       background: #FFFBF4; border: 2px dashed #E5CFAF; border-radius: 16px;
       padding: 26px 14px; font-size: 12.5px; color: var(--muted); line-height: 1.7; display: none;
     }
+    .ev-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      background: #F4EAE0; padding: 4px; border-radius: 14px; margin-bottom: 10px;
+    }
+    .ev-tabs .comm-tab { font-size: 11.5px; padding: 7px 3px; white-space: nowrap; }
+    .ev-note-banner {
+      background: linear-gradient(135deg, #FFF7E6, #FFEDD5);
+      border: 1.5px solid #FDBA74; border-radius: 13px;
+      padding: 8px 11px; font-size: 11.5px; line-height: 1.65;
+      color: #7C2D12; margin-bottom: 9px;
+    }
+    .ev-note-banner b { color: #9A3412; }
+    .ev-filter-row {
+      display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px;
+    }
+    .ev-filter-pill {
+      border: 1.5px solid #E5D4BE; background: #FFFDF9; color: var(--muted);
+      border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 800;
+      cursor: pointer; transition: all 0.16s var(--spring);
+    }
+    .ev-filter-pill.active {
+      border-color: var(--orange); background: #FFECCB; color: #9A4A0A;
+      box-shadow: 0 3px 8px rgba(245, 155, 35, 0.2);
+    }
+    .ev-section-title {
+      font-size: 12.5px; font-weight: 900; color: var(--brick-d);
+      margin: 10px 0 6px; display: flex; align-items: center; gap: 6px;
+    }
+    .ev-checkin-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;
+    }
+    .ev-checkin-card {
+      background: #FFFBF4; border: 1.5px solid #F3DEC0; border-radius: 12px;
+      padding: 7px 9px; font-size: 11.5px; line-height: 1.45;
+    }
+    .ev-checkin-card .time-tag {
+      display: inline-block; background: #E04F54; color: #fff;
+      font-size: 10.5px; font-weight: 900; padding: 1px 7px; border-radius: 999px; margin-bottom: 3px;
+    }
+    .ev-checkin-card.pm .time-tag { background: #2474B5; }
+    .ev-checkin-card b { display: block; color: var(--ink); font-size: 12px; }
+    .ev-checkin-card span { display: block; color: #9A4A0A; font-size: 10.5px; font-weight: 700; margin-top: 2px; }
+    .ev-race-list { display: flex; flex-direction: column; gap: 5px; }
+    .ev-race-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #FFFDF8; border: 1.4px solid #EFE0CC; border-radius: 11px; padding: 7px 10px;
+      font-size: 12px;
+    }
+    .ev-race-row.pm { background: #F6FAFF; border-color: #D7E7F7; }
+    .ev-race-no {
+      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+      background: #F59B23; color: #fff; font-size: 10.5px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .ev-race-row.pm .ev-race-no { background: #2474B5; }
+    .ev-race-main { flex: 1; min-width: 0; }
+    .ev-race-main b { color: var(--ink); font-size: 12.5px; display: block; }
+    .ev-race-main small { color: var(--muted); font-size: 10.8px; font-weight: 700; }
+    .ev-race-time {
+      flex-shrink: 0; font-size: 11px; font-weight: 900; color: #9A4A0A;
+      background: #FEF3C7; padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .ev-race-row.pm .ev-race-time { background: #E0F2FE; color: #075985; }
+    .ev-rollcall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .ev-rollcall-card {
+      background: #FFFDF8; border: 1.8px solid #E9D8C2; border-radius: 14px; padding: 10px;
+    }
+    .ev-rollcall-card.hs { background: #F5FAFF; border-color: #C7DFF6; }
+    .ev-rollcall-card h4 { margin: 0 0 7px; font-size: 13px; color: #9A4A0A; }
+    .ev-rollcall-card.hs h4 { color: #1D4ED8; }
+    .ev-rc-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 5px 0; border-bottom: 1px dashed #E9D8C2; font-size: 12px;
+    }
+    .ev-rc-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .ev-rc-item b { font-size: 13px; color: var(--ink); }
+    .ev-ceremony-details {
+      margin-top: 10px; background: #FFFBF4; border: 1.5px solid #E5CFAF; border-radius: 14px; padding: 9px 11px;
+    }
+    .ev-ceremony-details summary {
+      cursor: pointer; font-size: 12.5px; font-weight: 900; color: var(--brick-d); list-style: none;
+    }
+    .ev-ceremony-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+      font-size: 11px; line-height: 1.6; color: var(--ink);
+    }
+    .ev-ceremony-col {
+      background: #fff; border: 1px solid #EFE0CC; border-radius: 10px; padding: 8px;
+    }
+    .ev-ceremony-col h5 { margin: 0 0 4px; font-size: 11.5px; color: var(--brick-d); }
+    .ev-ceremony-col ol { margin: 0; padding-left: 16px; }
 
     /* ---------- 拍立得一鍵氣氛濾鏡（含清楚的相框／濾鏡分類標示） ---------- */
     .filter-box {
@@ -1993,7 +2084,7 @@
     <!-- 0. 首頁（主視覺已整合至最上方橫 Banner，進度整合至底部選單欄） -->
     <section id="stage-0" class="stage-panel active">
       <div class="event-quick-bar" id="homeQuickBar">
-        <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/11 運動會賽程</button>
+        <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/11 賽程・檢錄・點名</button>
         <button type="button" class="ev-quick-btn map" onclick="openEventModal('map')">🗺️ 檢錄＆場地地圖</button>
       </div>
       <button type="button" class="tour-guide-chip" id="homeGuideChip" onclick="startOnboardingTour(0, true)">
@@ -2543,9 +2634,9 @@
             <button type="button" class="booth-cat-pill" data-bcat="國中100m" onclick="selectBoothCategory('國中100m')">國中100m</button>
             <button type="button" class="booth-cat-pill" data-bcat="高中100m" onclick="selectBoothCategory('高中100m')">高中100m</button>
             <button type="button" class="booth-cat-pill" data-bcat="國中大隊接力" onclick="selectBoothCategory('國中大隊接力')">國中大隊接力</button>
-            <button type="button" class="booth-cat-pill" data-bcat="高中大隊接力" onclick="selectBoothCategory('高中大隊接力')">高中大隊接力</button>
+            <button type="button" class="booth-cat-pill" data-bcat="高中大隊接力" onclick="selectBoothCategory('高中大隊接力')">高中大隊／800m接力</button>
           </div>
-          <input type="text" id="boothSearchInput" class="booth-search-input" placeholder="🔍 輸入班級或項目查詢應援（例：高二1、大隊接力、100m）" oninput="onBoothSearch(this.value)" />
+          <input type="text" id="boothSearchInput" class="booth-search-input" placeholder="🔍 輸入班級或項目查詢應援（例：高二1、大隊接力、800m、100m）" oninput="onBoothSearch(this.value)" />
           <div class="booth-list" id="comm-booth-list"></div>
           <button type="button" class="btn btn-outline" style="margin-top:11px;" onclick="openEventModal('map')">🗺️ 查看 12/11 運動會檢錄＆場地地圖</button>
         </div>
@@ -2677,19 +2768,55 @@
     </div>
   </div>
 
-  <!-- 12/11 運動會賽程表＆檢錄場地地圖彈窗 -->
+  <!-- 12/11 運動會賽程表＆檢錄＆點名＆場地地圖彈窗 -->
   <div class="modal-backdrop" id="eventModal" onclick="if(event.target===this) closeEventModal()">
-    <div class="modal-box" style="max-width:420px;">
+    <div class="modal-box" style="max-width:460px;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-        <h3 style="margin:0; font-size:18.5px; color:var(--brick-d);">🏅 12/11 建功 28 運動會指南</h3>
+        <h3 style="margin:0; font-size:18px; color:var(--brick-d);">🏅 12/11 建功 28 運動會指南</h3>
         <button type="button" class="adjust-reset-btn" onclick="closeEventModal()">✕ 關閉</button>
       </div>
-      <div class="comm-tabs" style="margin-bottom:10px;">
-        <button type="button" class="comm-tab active" id="ev-tab-schedule" onclick="switchEventTab('schedule')">📅 運動會賽程</button>
-        <button type="button" class="comm-tab" id="ev-tab-map" onclick="switchEventTab('map')">🗺️ 檢錄＆場地圖</button>
+      <div class="ev-tabs">
+        <button type="button" class="comm-tab active" id="ev-tab-schedule" onclick="switchEventTab('schedule')">📅 流程典禮</button>
+        <button type="button" class="comm-tab" id="ev-tab-races" onclick="switchEventTab('races')">🏃 競賽檢錄</button>
+        <button type="button" class="comm-tab" id="ev-tab-rollcall" onclick="switchEventTab('rollcall')">📋 班級點名</button>
+        <button type="button" class="comm-tab" id="ev-tab-map" onclick="switchEventTab('map')">🗺️ 場地地圖</button>
       </div>
       <div id="ev-pane-schedule">
+        <div class="ev-note-banner">
+          <b>👕 集合與進場提醒：</b>請著<b>班服</b>（可彩繪／造型進場），全體人員於 <b>08:05 前至籃球場集合完畢</b>。<br>
+          <b>🚩 進場順序：</b>教職員 ➔ 國三 ➔ 高三 ➔ 國一 ➔ 國二 ➔ 高一 ➔ 高二（進場後坐下）。
+        </div>
         <div class="ev-timeline" id="ev-timeline-list"></div>
+        <details class="ev-ceremony-details">
+          <summary>📜 點此展開：開／閉幕典禮程序（開幕 16 項・閉幕 10 項） ▾</summary>
+          <div class="ev-ceremony-cols" id="ev-ceremony-cols"></div>
+        </details>
+      </div>
+      <div id="ev-pane-races" style="display:none;">
+        <div class="ev-note-banner">
+          <b>⚠️ 重要提醒：</b>國一 100m 選手請於 <b>09:30 直接檢錄</b>（不參加大會操表演）！高二女子組 800m 接力併入高二混合組。
+        </div>
+        <div class="ev-filter-row" id="ev-race-filters">
+          <button type="button" class="ev-filter-pill active" data-rfilter="all" onclick="setRaceFilter('all')">全部賽程 (1-36)</button>
+          <button type="button" class="ev-filter-pill" data-rfilter="am" onclick="setRaceFilter('am')">上午 100m/200m</button>
+          <button type="button" class="ev-filter-pill" data-rfilter="pm" onclick="setRaceFilter('pm')">下午接力賽</button>
+          <button type="button" class="ev-filter-pill" data-rfilter="jh" onclick="setRaceFilter('jh')">只看國中部</button>
+          <button type="button" class="ev-filter-pill" data-rfilter="hs" onclick="setRaceFilter('hs')">只看高中部</button>
+        </div>
+        <div class="ev-section-title">⏰ 徑賽檢錄時間</div>
+        <div class="ev-checkin-grid" id="ev-checkin-list"></div>
+        <div class="ev-section-title">🏁 徑賽比賽順序及時間</div>
+        <div class="ev-race-list" id="ev-race-list"></div>
+      </div>
+      <div id="ev-pane-rollcall" style="display:none;">
+        <div class="ev-rollcall-grid" id="ev-rollcall-grid"></div>
+        <div class="ev-note-banner" style="margin-bottom:0;">
+          <b>📌 當日集合與善後重點：</b><br>
+          • <b>07:30–07:50</b> 各班導師督導休息區放置椅子、物品。<br>
+          • <b>08:05 前</b> 全體人員於籃球場集合完畢（教職員跑道準備）。<br>
+          • <b>13:00–13:20</b> 帳篷區集合點名；13:20–13:30 啦啦舞亞軍表演（自由觀賞）。<br>
+          • <b>16:00 閉幕後</b> 各班搬椅子回班，<b>留兩位同學於休息區撿拾垃圾</b>，其餘同學回班淨空教室，準備隔日英聽考場。
+        </div>
       </div>
       <div id="ev-pane-map" style="display:none;">
         <div class="ev-map-wrap">
@@ -2848,15 +2975,91 @@
       BGM_PATH: './assets/bgm.mp3',
       GAME_BGM_PATH: './assets/game_bgm.mp3',
       /* 學務處核銷密碼已移至後端驗證：請直接在 Google 試算表「兌獎紀錄」分頁的 O1 儲存格設定／修改（前端不含密碼） */
-      /* 12/11 運動會賽程流程表（時間與內容可隨時直接修改這段陣列） */
+      /* 12/11 運動會官方流程表・典禮程序・檢錄・賽程・點名（完整官方版） */
       EVENT_SCHEDULE: [
-        { time: '08:00 - 08:30', title: '🚩 運動員集合整隊＆穿堂早鳥集章', place: '各班休息區／穿堂大屏服務台' },
-        { time: '08:30 - 09:20', title: '🎉 28 週年校慶開幕典禮＆創意進場', place: '田徑場中央操場' },
-        { time: '09:30 - 11:30', title: '⚡ 國高中 100 公尺預／決賽（依檢錄通知出場）', place: '100m 直線跑道／司令台旁檢錄處' },
-        { time: '11:30 - 13:20', title: '🍱 午休加油＆小燈箱限量兌換（滿 1200 分速領）', place: '學務處服務台／班級休息區' },
-        { time: '13:30 - 15:20', title: '🔥 國中部＆高中部大隊接力壓軸決賽', place: '400m 紅土跑道／接力檢錄區' },
-        { time: '15:30 - 16:00', title: '🏆 運動會總錦標頒獎＆建功狂飆／應援榜結算', place: '田徑場／穿堂大螢幕' }
+        { time: '07:30 - 07:50', title: '🪑 休息區放置椅子、物品', place: '操場（各班導師協助）' },
+        { time: '07:50 - 08:20', title: '🧺 待命區各班級就位（08:05 前集合完畢）', place: '籃球場（著班服・教職員跑道準備）' },
+        { time: '08:20 - 08:50', title: '🚩 開幕式：全校集合＆運動員／創意進場', place: '操場（序：教職員→國三→高三→國一→國二→高一→高二）' },
+        { time: '08:50 - 09:50', title: '🎉 開幕典禮暨開場表演', place: '操場（08:50 典禮｜09:20 國高一健康操＆高二啦啦舞冠軍）' },
+        { time: '09:50 - 12:00', title: '⚡ 上午各項賽程（100m・200m 決賽）', place: '操場（國一 100m 選手 09:30 直接檢錄，免跳大會操）' },
+        { time: '13:00 - 13:30', title: '📣 集合點名＆下午啦啦舞表演', place: '籃球場・操場（13:00 帳篷區點名｜13:20 高二啦啦舞亞軍）' },
+        { time: '13:30 - 15:30', title: '🔥 下午各項賽程（國中大隊・高中 800m 接力）', place: '操場（建功小燈箱滿 1200 分可至學務處兌換）' },
+        { time: '15:30 - 16:00', title: '🏆 閉幕式暨頒獎典禮（含童軍團繞場）', place: '操場（16:00 搬椅回班・留 2 人撿垃圾・淨空做英聽考場）' }
       ],
+      EVENT_CEREMONIES: {
+        opening: [
+          '典禮開始，奏樂（管樂團）', '主席就位', '運動員／創意進場（管樂隊吹奏）',
+          '會旗進場（管樂隊吹奏校歌迎接）', '全體肅立', '升會旗（管樂隊吹奏校歌）',
+          '唱國歌（管樂團、合唱團）', '主席致詞', '長官致詞', '來賓致詞',
+          '頒發校務顧問聘書', '運動員宣誓', '唱校歌（管樂團、合唱團）',
+          '禮成，奏樂（管樂團）', '運動員退場',
+          '表演：(1) 國一・高一健康操 (2) 高二創意啦啦舞冠軍'
+        ],
+        closing: [
+          '典禮開始', '主席就位', '全體肅立', '唱國歌', '主席致詞',
+          '成績報告、頒獎', '童軍團繞場', '唱校歌', '禮成，奏樂', '運動員退場'
+        ]
+      },
+      EVENT_CHECKINS: [
+        { time: '09:30', period: 'am', div: 'jh', title: '國中 100 公尺檢錄', note: '⚠️ 國一 100m 選手直接檢錄，不參加大會操' },
+        { time: '10:10', period: 'am', div: 'hs', title: '高中 100 公尺檢錄', note: '請攜帶號碼布準時至檢錄處' },
+        { time: '10:40', period: 'am', div: 'jh', title: '國中 200 公尺檢錄', note: '請留意廣播與現場檢錄通知' },
+        { time: '11:20', period: 'am', div: 'hs', title: '高中 200 公尺檢錄', note: '請留意廣播與現場檢錄通知' },
+        { time: '13:10', period: 'pm', div: 'jh', title: '國中部大隊接力檢錄', note: '國七／國八／國九接力選手集合' },
+        { time: '13:55', period: 'pm', div: 'hs', title: '高中部 800 公尺接力檢錄', note: '高一／高二／高三接力隊伍集合' }
+      ],
+      EVENT_RACES: [
+        { no: 1,  period: 'am', div: 'jh', title: '國一女 100 公尺決賽', groups: '共五組', time: '09:50~10:30' },
+        { no: 2,  period: 'am', div: 'jh', title: '國一男 100 公尺決賽', groups: '共五組', time: '09:50~10:30' },
+        { no: 3,  period: 'am', div: 'jh', title: '國二女 100 公尺決賽', groups: '共四組', time: '09:50~10:30' },
+        { no: 4,  period: 'am', div: 'jh', title: '國二男 100 公尺決賽', groups: '共四組', time: '09:50~10:30' },
+        { no: 5,  period: 'am', div: 'jh', title: '國三女 100 公尺決賽', groups: '共六組', time: '09:50~10:30' },
+        { no: 6,  period: 'am', div: 'jh', title: '國三男 100 公尺決賽', groups: '共六組', time: '09:50~10:30' },
+        { no: 7,  period: 'am', div: 'hs', title: '高一女 100 公尺決賽', groups: '共四組', time: '10:30~10:50' },
+        { no: 8,  period: 'am', div: 'hs', title: '高一男 100 公尺決賽', groups: '共四組', time: '10:30~10:50' },
+        { no: 9,  period: 'am', div: 'hs', title: '高二女 100 公尺決賽', groups: '共四組', time: '10:30~10:50' },
+        { no: 10, period: 'am', div: 'hs', title: '高二男 100 公尺決賽', groups: '共四組', time: '10:30~10:50' },
+        { no: 11, period: 'am', div: 'hs', title: '高三女 100 公尺決賽', groups: '共三組', time: '10:30~10:50' },
+        { no: 12, period: 'am', div: 'hs', title: '高三男 100 公尺決賽', groups: '共三組', time: '10:30~10:50' },
+        { no: 13, period: 'am', div: 'jh', title: '國一女 200 公尺決賽', groups: '共五組', time: '10:50~11:30' },
+        { no: 14, period: 'am', div: 'jh', title: '國一男 200 公尺決賽', groups: '共五組', time: '10:50~11:30' },
+        { no: 15, period: 'am', div: 'jh', title: '國二女 200 公尺決賽', groups: '共四組', time: '10:50~11:30' },
+        { no: 16, period: 'am', div: 'jh', title: '國二男 200 公尺決賽', groups: '共四組', time: '10:50~11:30' },
+        { no: 17, period: 'am', div: 'jh', title: '國三女 200 公尺決賽', groups: '共六組', time: '10:50~11:30' },
+        { no: 18, period: 'am', div: 'jh', title: '國三男 200 公尺決賽', groups: '共六組', time: '10:50~11:30' },
+        { no: 19, period: 'am', div: 'hs', title: '高一女 200 公尺決賽', groups: '共四組', time: '11:30~12:00' },
+        { no: 20, period: 'am', div: 'hs', title: '高一男 200 公尺決賽', groups: '共四組', time: '11:30~12:00' },
+        { no: 21, period: 'am', div: 'hs', title: '高二女 200 公尺決賽', groups: '共四組', time: '11:30~12:00' },
+        { no: 22, period: 'am', div: 'hs', title: '高二男 200 公尺決賽', groups: '共四組', time: '11:30~12:00' },
+        { no: 23, period: 'am', div: 'hs', title: '高三女 200 公尺決賽', groups: '共三組', time: '11:30~12:00' },
+        { no: 24, period: 'am', div: 'hs', title: '高三男 200 公尺決賽', groups: '共三組', time: '11:30~12:00' },
+        { no: 25, period: 'pm', div: 'jh', title: '國一大隊接力', groups: '共三組', time: '13:30~13:50' },
+        { no: 26, period: 'pm', div: 'jh', title: '國二大隊接力', groups: '共二組', time: '13:50~14:05' },
+        { no: 27, period: 'pm', div: 'jh', title: '國三大隊接力', groups: '共三組', time: '14:05~14:25' },
+        { no: 28, period: 'pm', div: 'hs', title: '高一女子組 800 公尺接力', groups: '共一組', time: '14:25~14:30' },
+        { no: 29, period: 'pm', div: 'hs', title: '高一男子組 800 公尺接力', groups: '共二組', time: '14:30~14:40' },
+        { no: 30, period: 'pm', div: 'hs', title: '高一混合組 800 公尺接力', groups: '共一組', time: '14:40~14:45' },
+        { no: 31, period: 'pm', div: 'hs', title: '高二女子組 800 公尺接力', groups: '共一組（併入高二混合組）', time: '併入混合組' },
+        { no: 32, period: 'pm', div: 'hs', title: '高二男子組 800 公尺接力', groups: '共一組', time: '14:45~14:50' },
+        { no: 33, period: 'pm', div: 'hs', title: '高二混合組 800 公尺接力', groups: '共三組', time: '14:50~14:55' },
+        { no: 34, period: 'pm', div: 'hs', title: '高三女子組 800 公尺接力', groups: '共一組', time: '14:55~15:00' },
+        { no: 35, period: 'pm', div: 'hs', title: '高三男子組 800 公尺接力', groups: '共二組', time: '15:00~15:10' },
+        { no: 36, period: 'pm', div: 'hs', title: '高三混合組 800 公尺接力', groups: '共二組', time: '15:10~15:20' }
+      ],
+      EVENT_ROLLCALL: {
+        jh: [
+          { label: '第一次點名', time: '10:30' },
+          { label: '第二次點名', time: '11:40' },
+          { label: '第三次點名', time: '13:00' },
+          { label: '第四次點名', time: '14:45' }
+        ],
+        hs: [
+          { label: '第一次點名', time: '10:00' },
+          { label: '第二次點名', time: '11:10' },
+          { label: '第三次點名', time: '13:10' },
+          { label: '第四次點名', time: '15:20' }
+        ]
+      },
       ROLE_IMAGES: { A: './assets/role_A.png', B: './assets/role_B.png', C: './assets/role_C.png', D: './assets/role_D.png', CAT: './assets/role_CAT.png' },
       FRAMES: {
         frame_1: { name: '🔥 熱血應援框', path: './assets/frame_1.png', accent: '#F59B23', box: { x: 32, y: 740, w: 376, h: 112, align: 'left' } },
@@ -6046,6 +6249,46 @@
       const src = EV_MAP_CANDIDATES[0] + (bustCache ? (EV_MAP_CANDIDATES[0].includes('?') ? '&' : '?') + 'v=' + Date.now() : '');
       img.src = src;
     }
+    let curRaceFilter = 'all';
+    function setRaceFilter(filter) {
+      curRaceFilter = filter || 'all';
+      document.querySelectorAll('#ev-race-filters .ev-filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.rfilter === curRaceFilter);
+      });
+      renderEventRaces(curRaceFilter);
+    }
+    function matchRaceFilter(item, filter) {
+      if (!filter || filter === 'all') return true;
+      if (filter === 'am' || filter === 'pm') return item.period === filter;
+      if (filter === 'jh' || filter === 'hs') return item.div === filter;
+      return true;
+    }
+    function renderEventRaces(filter) {
+      const f = filter || curRaceFilter || 'all';
+      const ciBox = $('ev-checkin-list');
+      if (ciBox && Array.isArray(CONFIG.EVENT_CHECKINS)) {
+        const ciItems = CONFIG.EVENT_CHECKINS.filter(c => matchRaceFilter(c, f));
+        ciBox.innerHTML = ciItems.map(c => `
+          <div class="ev-checkin-card ${c.period === 'pm' ? 'pm' : ''}">
+            <span class="time-tag">${escapeHtml(c.time)} 檢錄</span>
+            <b>${escapeHtml(c.title)}</b>
+            <span>${escapeHtml(c.note)}</span>
+          </div>`).join('');
+      }
+      const rcBox = $('ev-race-list');
+      if (rcBox && Array.isArray(CONFIG.EVENT_RACES)) {
+        const rItems = CONFIG.EVENT_RACES.filter(r => matchRaceFilter(r, f));
+        rcBox.innerHTML = rItems.map(r => `
+          <div class="ev-race-row ${r.period === 'pm' ? 'pm' : ''}">
+            <span class="ev-race-no">${r.no}</span>
+            <div class="ev-race-main">
+              <b>${escapeHtml(r.title)}</b>
+              <small>${escapeHtml(r.groups)}</small>
+            </div>
+            <span class="ev-race-time">${escapeHtml(r.time)}</span>
+          </div>`).join('');
+      }
+    }
     function initEventGuide() {
       const box = $('ev-timeline-list');
       if (box && Array.isArray(CONFIG.EVENT_SCHEDULE)) {
@@ -6058,6 +6301,23 @@
             </div>
           </div>`).join('');
       }
+      const cerBox = $('ev-ceremony-cols');
+      if (cerBox && CONFIG.EVENT_CEREMONIES) {
+        const openItems = (CONFIG.EVENT_CEREMONIES.opening || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
+        const closeItems = (CONFIG.EVENT_CEREMONIES.closing || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
+        cerBox.innerHTML = `
+          <div class="ev-ceremony-col"><h5>🌞 開幕典禮 (08:20)</h5><ol>${openItems}</ol></div>
+          <div class="ev-ceremony-col"><h5>🌆 閉幕典禮 (15:30)</h5><ol>${closeItems}</ol></div>`;
+      }
+      const rollBox = $('ev-rollcall-grid');
+      if (rollBox && CONFIG.EVENT_ROLLCALL) {
+        const jhHtml = (CONFIG.EVENT_ROLLCALL.jh || []).map(r => `<div class="ev-rc-item"><span>${escapeHtml(r.label)}</span><b>${escapeHtml(r.time)}</b></div>`).join('');
+        const hsHtml = (CONFIG.EVENT_ROLLCALL.hs || []).map(r => `<div class="ev-rc-item"><span>${escapeHtml(r.label)}</span><b>${escapeHtml(r.time)}</b></div>`).join('');
+        rollBox.innerHTML = `
+          <div class="ev-rollcall-card"><h4>🦁 國中部點名時間</h4>${jhHtml}</div>
+          <div class="ev-rollcall-card hs"><h4>🦅 高中部點名時間</h4>${hsHtml}</div>`;
+      }
+      renderEventRaces('all');
       const img = $('evMapImg');
       if (!img) return;
       img.onload = () => {
@@ -6093,14 +6353,13 @@
     }
     function closeEventModal() { $('eventModal').classList.remove('open'); }
     function switchEventTab(tab) {
-      const isMap = tab === 'map';
-      const ts = $('ev-tab-schedule'), tm = $('ev-tab-map');
-      const ps = $('ev-pane-schedule'), pm = $('ev-pane-map');
-      if (ts) ts.classList.toggle('active', !isMap);
-      if (tm) tm.classList.toggle('active', isMap);
-      if (ps) ps.style.display = isMap ? 'none' : 'block';
-      if (pm) pm.style.display = isMap ? 'block' : 'none';
-      if (isMap) {
+      const target = ['schedule', 'races', 'rollcall', 'map'].includes(tab) ? tab : 'schedule';
+      ['schedule', 'races', 'rollcall', 'map'].forEach(k => {
+        const t = $(`ev-tab-${k}`), p = $(`ev-pane-${k}`);
+        if (t) t.classList.toggle('active', k === target);
+        if (p) p.style.display = k === target ? 'block' : 'none';
+      });
+      if (target === 'map') {
         const img = $('evMapImg');
         if (img && img.complete && img.naturalWidth > 0) {
           evMapLoaded = true;
