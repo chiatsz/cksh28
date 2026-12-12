@@ -2221,13 +2221,13 @@
     <!-- 0. 首頁（主視覺已整合至最上方橫 Banner，進度整合至底部選單欄） -->
     <section id="stage-0" class="stage-panel active">
       <div class="event-quick-bar" id="homeQuickBar">
-        <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/11 賽程＆點名</button>
+        <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/15 賽程＆點名</button>
         <button type="button" class="ev-quick-btn map" onclick="openEventModal('checkin')">🗺️ 檢錄＆休息區地圖</button>
       </div>
       <div class="sports-live-strip" id="homeSportsStrip">
         <div class="sls-countdown" id="homeCountdownBtn" onclick="openCountdownTarget()" role="button" tabindex="0">
-          <span class="sls-pill" id="homeCdPill">⏱️ 12/11</span>
-          <span class="sls-txt" id="homeCdTxt">載入賽程倒數中⋯</span>
+          <span class="sls-pill" id="homeCdPill">⏱️ 12/15</span>
+          <span class="sls-txt" id="homeCdTxt">載入 12/15 雨備賽程倒數中⋯</span>
         </div>
         <label class="my-class-mini" for="homeClassSelect">
           <span>🎯 班級</span>
@@ -2773,7 +2773,7 @@
 
         <div id="comm-pane-booth" style="display:none;">
           <div class="booth-quota-bar">
-            <span>🏆 12/11 運動會各班奪冠應援榜</span>
+            <span>🏆 12/15 運動會各班奪冠應援榜</span>
             <span id="booth-quota-lbl">累計 0 次應援</span>
           </div>
           <div class="my-class-bar" id="boothMyClassBar">
@@ -2928,15 +2928,15 @@
     </div>
   </div>
 
-  <!-- 12/11 運動會指南彈窗（2 總分頁 × 各 2 子分頁：賽程＆點名 / 檢錄＆休息區） -->
+  <!-- 12/15(二) 運動會雨備指南彈窗（2 總分頁 × 各 2 子分頁：賽程＆點名 / 檢錄＆休息區） -->
   <div class="modal-backdrop" id="eventModal" onclick="if(event.target===this) closeEventModal()">
     <div class="modal-box" style="max-width:460px;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-        <h3 style="margin:0; font-size:18px; color:var(--brick-d);">🏅 12/11 建功 28 運動會指南</h3>
+        <h3 style="margin:0; font-size:17.5px; color:var(--brick-d);">🌧️ 12/15(二) 運動會雨備指南</h3>
         <button type="button" class="adjust-reset-btn" onclick="closeEventModal()">✕ 關閉</button>
       </div>
       <div class="ev-countdown-bar" id="evCountdownBar">
-        <span class="evc-badge" id="evCdBadge">⏱️ 12/11</span>
+        <span class="evc-badge" id="evCdBadge">⏱️ 12/15</span>
         <span id="evCdTxt">設定「我的班級」即可顯示專屬點名與檢錄倒數！</span>
       </div>
       <div class="my-class-bar" style="margin-bottom:8px;">
@@ -2952,28 +2952,29 @@
       <!-- 總分頁 1：賽程＆點名 -->
       <div id="ev-pane-schedule">
         <div class="ev-subtabs">
-          <button type="button" class="ev-subtab active" id="ev-subtab-timeline" onclick="switchEventSubTab('schedule', 'timeline')">📋 大會流程（＆典禮）</button>
-          <button type="button" class="ev-subtab" id="ev-subtab-rollcall" onclick="switchEventSubTab('schedule', 'rollcall')">🙋 各班點名時間</button>
+          <button type="button" class="ev-subtab active" id="ev-subtab-timeline" onclick="switchEventSubTab('schedule', 'timeline')">📋 12/15 雨備流程</button>
+          <button type="button" class="ev-subtab" id="ev-subtab-rollcall" onclick="switchEventSubTab('schedule', 'rollcall')">🙋 點名＆注意事項</button>
         </div>
         <div id="ev-subpane-timeline">
           <div class="ev-note-banner">
-            <b>👕 集合與進場提醒：</b>請著<b>班服</b>（可彩繪／造型進場），全體人員於 <b>08:05 前至籃球場集合完畢</b>。<br>
-            <b>🚩 進場順序：</b>教職員 ➔ 國三 ➔ 高三 ➔ 國一 ➔ 國二 ➔ 高一 ➔ 高二（進場後坐下）。
+            <b>📢 雨天備案重大更動（12/15 週二）：</b><br>
+            • <b>🎉 當日第八節停課！</b>15:40–16:00 搬椅整理後直接回班放學。<br>
+            • <b>🔄 賽程對調：</b><b>上午跑大隊／800m 接力</b>（11:00 頒獎），<b>下午跑 100m／200m</b>（下午場頒獎另排時間，當日不頒）。<br>
+            • <b>🪑 動線＆班牌：</b>08:00 依防災演練動線分流搬椅下樓，班牌手必帶班牌。
           </div>
           <div class="ev-timeline" id="ev-timeline-list"></div>
           <details class="ev-ceremony-details">
-            <summary>📜 點此展開：開／閉幕典禮程序（開幕 16 項・閉幕 10 項） ▾</summary>
-            <div class="ev-ceremony-cols" id="ev-ceremony-cols"></div>
+            <summary>🚩 點此展開：班牌班旗繳回＆雨備注意事項 ▾</summary>
+            <div class="ev-ceremony-cols" id="ev-ceremony-cols" style="grid-template-columns:1fr;"></div>
           </details>
         </div>
         <div id="ev-subpane-rollcall" style="display:none;">
           <div class="ev-rollcall-grid" id="ev-rollcall-grid"></div>
           <div class="ev-note-banner" style="margin-bottom:0;">
-            <b>📌 當日集合與善後重點：</b><br>
-            • <b>07:30–07:50</b> 各班導師督導休息區放置椅子、物品。<br>
-            • <b>08:05 前</b> 全體人員於籃球場集合完畢（教職員跑道準備）。<br>
-            • <b>13:00–13:20</b> 帳篷區集合點名；13:20–13:30 啦啦舞亞軍表演（自由觀賞）。<br>
-            • <b>16:00 閉幕後</b> 各班搬椅子回班，<b>留兩位同學於休息區撿拾垃圾</b>，其餘同學回班淨空教室，準備隔日英聽考場。
+            <b>⚠️ 點名與當日必讀規定：</b><br>
+            • <b>嚴格帳篷點名：</b>點名時段請務必留在<b>帳篷休息區內</b>等待學務處人員至帳篷收取點名表！若未留在帳篷集合點名，該時段皆以曠課登記（<b>上午場記一～三節曠課；下午場記五～七節曠課</b>）。<br>
+            • <b>🎉 當日第八節停課：</b>15:40–16:00 搬椅子、環境整理後即回班放學。<br>
+            • <b>🚩 班牌班旗繳回：</b>請於 12/15(二) 賽程結束後～<b>16:30 前</b>，統一繳回<b>班牌、班旗、旗桿、金球</b>至掃具室旁教室（<b>AD 棟 1 樓電梯旁</b>）。
           </div>
         </div>
       </div>
@@ -2986,12 +2987,12 @@
         </div>
         <div id="ev-subpane-races">
           <div class="ev-note-banner">
-            <b>⚠️ 重要提醒：</b>國一 100m 選手請於 <b>09:30 直接檢錄</b>（不參加大會操表演）！高二女子組 800m 接力併入高二混合組。
+            <b>⚠️ 雨備賽程提醒：</b><b>上午改為接力賽</b>（08:30 國中大隊檢錄、09:10 高中 800m 接力檢錄；高二女併入高二混合組），<b>下午改為 100m／200m 決賽</b>！
           </div>
           <div class="ev-filter-row" id="ev-race-filters">
             <button type="button" class="ev-filter-pill active" data-rfilter="all" onclick="setRaceFilter('all')">全部賽程 (1-36)</button>
-            <button type="button" class="ev-filter-pill" data-rfilter="am" onclick="setRaceFilter('am')">上午 100m/200m</button>
-            <button type="button" class="ev-filter-pill" data-rfilter="pm" onclick="setRaceFilter('pm')">下午接力賽</button>
+            <button type="button" class="ev-filter-pill" data-rfilter="am" onclick="setRaceFilter('am')">上午接力賽</button>
+            <button type="button" class="ev-filter-pill" data-rfilter="pm" onclick="setRaceFilter('pm')">下午 100m/200m</button>
             <button type="button" class="ev-filter-pill" data-rfilter="jh" onclick="setRaceFilter('jh')">只看國中部</button>
             <button type="button" class="ev-filter-pill" data-rfilter="hs" onclick="setRaceFilter('hs')">只看高中部</button>
           </div>
@@ -3007,7 +3008,7 @@
               ⏳ 正在載入各班休息區示意圖⋯<br>
               <span style="font-size:11px; font-weight:700;">若圖片較大或網路較慢請稍候幾秒</span>
             </div>
-            <img id="evMapImg" class="ev-map-img" alt="12/11 建功運動會各班休息區示意圖" decoding="async" fetchpriority="high" onclick="openPhotoLightbox(this.src, '🏕️ 12/11 建功 28 週年運動會各班休息區示意圖')" />
+            <img id="evMapImg" class="ev-map-img" alt="12/15 建功運動會各班休息區示意圖" decoding="async" fetchpriority="high" onclick="openPhotoLightbox(this.src, '🏕️ 12/15(二) 建功 28 週年運動會各班休息區示意圖')" />
             <p id="evMapHint" style="display:none; font-size:11.5px; font-weight:800; color:var(--green-d); margin:7px 0 0;">🔍 點擊示意圖可全畫面放大檢視各班休息區與檢錄動線！</p>
             <div id="evMapFallback" class="ev-map-fb">
               🏕️ <b>尚未偵測到各班休息區示意圖</b><br>
@@ -3161,89 +3162,79 @@
       BGM_PATH: './assets/bgm.mp3',
       GAME_BGM_PATH: './assets/game_bgm.mp3',
       /* 學務處核銷密碼已移至後端驗證：請直接在 Google 試算表「兌獎紀錄」分頁的 O1 儲存格設定／修改（前端不含密碼） */
-      /* 12/11 運動會官方流程表・典禮程序・檢錄・賽程・點名（完整官方版） */
+      /* 12/15(二) 運動會雨天備案官方流程・注意事項・檢錄・賽程・點名（含當日第八節停課） */
       EVENT_SCHEDULE: [
-        { time: '07:30 - 07:50', title: '🪑 休息區放置椅子、物品', place: '操場（各班導師協助）' },
-        { time: '07:50 - 08:20', title: '🧺 待命區各班級就位（08:05 前集合完畢）', place: '籃球場（著班服・教職員跑道準備）' },
-        { time: '08:20 - 08:50', title: '🚩 開幕式：全校集合＆運動員／創意進場', place: '操場（序：教職員→國三→高三→國一→國二→高一→高二）' },
-        { time: '08:50 - 09:50', title: '🎉 開幕典禮暨開場表演', place: '操場（08:50 典禮｜09:20 國高一健康操＆高二啦啦舞冠軍）' },
-        { time: '09:50 - 12:00', title: '⚡ 上午各項賽程（100m・200m 決賽）', place: '操場（國一 100m 選手 09:30 直接檢錄，免跳大會操）' },
-        { time: '13:00 - 13:30', title: '📣 集合點名＆下午啦啦舞表演', place: '籃球場・操場（13:00 帳篷區點名｜13:20 高二啦啦舞亞軍）' },
-        { time: '13:30 - 15:30', title: '🔥 下午各項賽程（國中大隊・高中 800m 接力）', place: '操場（建功小燈箱滿 1200 分可至學務處兌換）' },
-        { time: '15:30 - 16:00', title: '🏆 閉幕式暨頒獎典禮（含童軍團繞場）', place: '操場（16:00 搬椅回班・留 2 人撿垃圾・淨空做英聽考場）' }
+        { time: '08:00 - 08:30', title: '🪑 各班搬椅子至帳篷休息區（班牌手必帶班牌）', place: '操場帳篷區（依防災演練動線分流從不同樓梯口下樓）' },
+        { time: '08:30 - 08:50', title: '🚩 各班休息區就定位＆國中大隊接力檢錄', place: '帳篷休息區／檢錄處（08:30 國中大隊接力選手檢錄）' },
+        { time: '08:50 - 10:50', title: '🔥 上午場賽程（國中大隊・高中 800m 接力）', place: '09:00 高中點名表｜09:10 高中接力檢錄｜10:00 國中點名表' },
+        { time: '10:50 - 11:00', title: '📣 各班至操場草皮區集合（攜帶班牌）', place: '操場草皮區（準備上午場頒獎典禮）' },
+        { time: '11:00 - 12:00', title: '🏆 上午場頒獎典禮', place: '操場（⚠️ 下午場競賽頒獎另排時間，當日不頒）' },
+        { time: '12:00 - 13:00', title: '🍱 回班整理、用餐、打掃、午休', place: '各班教室' },
+        { time: '13:00 - 13:10', title: '⛺ 各班休息區就定位＆國中 100m 檢錄', place: '帳篷休息區／檢錄處（13:10 國中 100 公尺選手檢錄）' },
+        { time: '13:30 - 15:40', title: '⚡ 下午場賽程（國高中 100m・200m 決賽）', place: '13:50 高100檢｜14:20 國200檢｜14:40 高點名｜15:00 高200檢｜15:10 國點名' },
+        { time: '15:40 - 16:00', title: '🎒 搬椅子、環境整理、回班放學（🎉 第八節停課）', place: '⚠️ 賽程結束～16:30 前繳回班牌、班旗、旗桿、金球至 AD 棟 1 樓電梯旁' }
       ],
-      EVENT_CEREMONIES: {
-        opening: [
-          '典禮開始，奏樂（管樂團）', '主席就位', '運動員／創意進場（管樂隊吹奏）',
-          '會旗進場（管樂隊吹奏校歌迎接）', '全體肅立', '升會旗（管樂隊吹奏校歌）',
-          '唱國歌（管樂團、合唱團）', '主席致詞', '長官致詞', '來賓致詞',
-          '頒發校務顧問聘書', '運動員宣誓', '唱校歌（管樂團、合唱團）',
-          '禮成，奏樂（管樂團）', '運動員退場',
-          '表演：(1) 國一・高一健康操 (2) 高二創意啦啦舞冠軍'
-        ],
-        closing: [
-          '典禮開始', '主席就位', '全體肅立', '唱國歌', '主席致詞',
-          '成績報告、頒獎', '童軍團繞場', '唱校歌', '禮成，奏樂', '運動員退場'
-        ]
-      },
+      EVENT_RAIN_NOTES: [
+        '🎉 當日第八節停課！15:40–16:00 搬椅子、環境整理完畢即回班放學。',
+        '🪑 搬椅子之動線請照防災演練動線分流，從不同樓梯口下樓，班牌手務必攜帶班牌。',
+        '🏆 下午場競賽頒獎另排時間，當日不頒獎。',
+        '🙋 點名時段請務必留在帳篷休息區內等待學務處人員至帳篷收取點名表（未留在帳篷集合點名，該時段皆以曠課登記：上午場記一～三節曠課；下午場記五～七節曠課）。',
+        '🚩 班牌班旗繳回：因應補賽，請務必於 12/15(二) 賽程結束後～16:30 前，統一繳回「班牌、班旗、旗桿、金球」至掃具室旁教室（AD 棟 1 樓電梯旁）。'
+      ],
       EVENT_CHECKINS: [
-        { time: '09:30', period: 'am', div: 'jh', title: '國中 100 公尺檢錄', note: '⚠️ 國一 100m 選手直接檢錄，不參加大會操' },
-        { time: '10:10', period: 'am', div: 'hs', title: '高中 100 公尺檢錄', note: '請攜帶號碼布準時至檢錄處' },
-        { time: '10:40', period: 'am', div: 'jh', title: '國中 200 公尺檢錄', note: '請留意廣播與現場檢錄通知' },
-        { time: '11:20', period: 'am', div: 'hs', title: '高中 200 公尺檢錄', note: '請留意廣播與現場檢錄通知' },
-        { time: '13:10', period: 'pm', div: 'jh', title: '國中部大隊接力檢錄', note: '國七／國八／國九接力選手集合' },
-        { time: '13:55', period: 'pm', div: 'hs', title: '高中部 800 公尺接力檢錄', note: '高一／高二／高三接力隊伍集合' }
+        { time: '08:30', period: 'am', div: 'jh', title: '國中部大隊接力檢錄', note: '國七／國八／國九接力選手準時集合' },
+        { time: '09:10', period: 'am', div: 'hs', title: '高中部 800 公尺接力檢錄', note: '高一／高二／高三接力隊伍集合' },
+        { time: '13:10', period: 'pm', div: 'jh', title: '國中 100 公尺檢錄', note: '13:00 休息區就定位後立即前往檢錄' },
+        { time: '13:50', period: 'pm', div: 'hs', title: '高中 100 公尺檢錄', note: '請攜帶號碼布準時至檢錄處報到' },
+        { time: '14:20', period: 'pm', div: 'jh', title: '國中 200 公尺檢錄', note: '請留意廣播與現場檢錄通知' },
+        { time: '15:00', period: 'pm', div: 'hs', title: '高中 200 公尺檢錄', note: '請留意廣播與現場檢錄通知' }
       ],
       EVENT_RACES: [
-        { no: 1,  period: 'am', div: 'jh', title: '國一女 100 公尺決賽', groups: '共五組', time: '09:50~10:30' },
-        { no: 2,  period: 'am', div: 'jh', title: '國一男 100 公尺決賽', groups: '共五組', time: '09:50~10:30' },
-        { no: 3,  period: 'am', div: 'jh', title: '國二女 100 公尺決賽', groups: '共四組', time: '09:50~10:30' },
-        { no: 4,  period: 'am', div: 'jh', title: '國二男 100 公尺決賽', groups: '共四組', time: '09:50~10:30' },
-        { no: 5,  period: 'am', div: 'jh', title: '國三女 100 公尺決賽', groups: '共六組', time: '09:50~10:30' },
-        { no: 6,  period: 'am', div: 'jh', title: '國三男 100 公尺決賽', groups: '共六組', time: '09:50~10:30' },
-        { no: 7,  period: 'am', div: 'hs', title: '高一女 100 公尺決賽', groups: '共四組', time: '10:30~10:50' },
-        { no: 8,  period: 'am', div: 'hs', title: '高一男 100 公尺決賽', groups: '共四組', time: '10:30~10:50' },
-        { no: 9,  period: 'am', div: 'hs', title: '高二女 100 公尺決賽', groups: '共四組', time: '10:30~10:50' },
-        { no: 10, period: 'am', div: 'hs', title: '高二男 100 公尺決賽', groups: '共四組', time: '10:30~10:50' },
-        { no: 11, period: 'am', div: 'hs', title: '高三女 100 公尺決賽', groups: '共三組', time: '10:30~10:50' },
-        { no: 12, period: 'am', div: 'hs', title: '高三男 100 公尺決賽', groups: '共三組', time: '10:30~10:50' },
-        { no: 13, period: 'am', div: 'jh', title: '國一女 200 公尺決賽', groups: '共五組', time: '10:50~11:30' },
-        { no: 14, period: 'am', div: 'jh', title: '國一男 200 公尺決賽', groups: '共五組', time: '10:50~11:30' },
-        { no: 15, period: 'am', div: 'jh', title: '國二女 200 公尺決賽', groups: '共四組', time: '10:50~11:30' },
-        { no: 16, period: 'am', div: 'jh', title: '國二男 200 公尺決賽', groups: '共四組', time: '10:50~11:30' },
-        { no: 17, period: 'am', div: 'jh', title: '國三女 200 公尺決賽', groups: '共六組', time: '10:50~11:30' },
-        { no: 18, period: 'am', div: 'jh', title: '國三男 200 公尺決賽', groups: '共六組', time: '10:50~11:30' },
-        { no: 19, period: 'am', div: 'hs', title: '高一女 200 公尺決賽', groups: '共四組', time: '11:30~12:00' },
-        { no: 20, period: 'am', div: 'hs', title: '高一男 200 公尺決賽', groups: '共四組', time: '11:30~12:00' },
-        { no: 21, period: 'am', div: 'hs', title: '高二女 200 公尺決賽', groups: '共四組', time: '11:30~12:00' },
-        { no: 22, period: 'am', div: 'hs', title: '高二男 200 公尺決賽', groups: '共四組', time: '11:30~12:00' },
-        { no: 23, period: 'am', div: 'hs', title: '高三女 200 公尺決賽', groups: '共三組', time: '11:30~12:00' },
-        { no: 24, period: 'am', div: 'hs', title: '高三男 200 公尺決賽', groups: '共三組', time: '11:30~12:00' },
-        { no: 25, period: 'pm', div: 'jh', title: '國一大隊接力', groups: '共三組', time: '13:30~13:50' },
-        { no: 26, period: 'pm', div: 'jh', title: '國二大隊接力', groups: '共二組', time: '13:50~14:05' },
-        { no: 27, period: 'pm', div: 'jh', title: '國三大隊接力', groups: '共三組', time: '14:05~14:25' },
-        { no: 28, period: 'pm', div: 'hs', title: '高一女子組 800 公尺接力', groups: '共一組', time: '14:25~14:30' },
-        { no: 29, period: 'pm', div: 'hs', title: '高一男子組 800 公尺接力', groups: '共二組', time: '14:30~14:40' },
-        { no: 30, period: 'pm', div: 'hs', title: '高一混合組 800 公尺接力', groups: '共一組', time: '14:40~14:45' },
-        { no: 31, period: 'pm', div: 'hs', title: '高二女子組 800 公尺接力', groups: '共一組（併入高二混合組）', time: '併入混合組' },
-        { no: 32, period: 'pm', div: 'hs', title: '高二男子組 800 公尺接力', groups: '共一組', time: '14:45~14:50' },
-        { no: 33, period: 'pm', div: 'hs', title: '高二混合組 800 公尺接力', groups: '共三組', time: '14:50~14:55' },
-        { no: 34, period: 'pm', div: 'hs', title: '高三女子組 800 公尺接力', groups: '共一組', time: '14:55~15:00' },
-        { no: 35, period: 'pm', div: 'hs', title: '高三男子組 800 公尺接力', groups: '共二組', time: '15:00~15:10' },
-        { no: 36, period: 'pm', div: 'hs', title: '高三混合組 800 公尺接力', groups: '共二組', time: '15:10~15:20' }
+        { no: 1,  period: 'am', div: 'jh', title: '國一大隊接力', groups: '共三組', time: '08:50~09:10' },
+        { no: 2,  period: 'am', div: 'jh', title: '國二大隊接力', groups: '共二組', time: '09:10~09:25' },
+        { no: 3,  period: 'am', div: 'jh', title: '國三大隊接力', groups: '共三組', time: '09:25~09:45' },
+        { no: 4,  period: 'am', div: 'hs', title: '高一女子組 800 公尺接力', groups: '共一組', time: '09:45~09:50' },
+        { no: 5,  period: 'am', div: 'hs', title: '高一男子組 800 公尺接力', groups: '共二組', time: '09:50~10:00' },
+        { no: 6,  period: 'am', div: 'hs', title: '高一混合組 800 公尺接力', groups: '共一組', time: '10:00~10:05' },
+        { no: 7,  period: 'am', div: 'hs', title: '高二女子組 800 公尺接力', groups: '共一組（併入高二混合組）', time: '併入混合組' },
+        { no: 8,  period: 'am', div: 'hs', title: '高二男子組 800 公尺接力', groups: '共一組', time: '10:05~10:10' },
+        { no: 9,  period: 'am', div: 'hs', title: '高二混合組 800 公尺接力', groups: '共三組', time: '10:10~10:25' },
+        { no: 10, period: 'am', div: 'hs', title: '高三女子組 800 公尺接力', groups: '共一組', time: '10:25~10:30' },
+        { no: 11, period: 'am', div: 'hs', title: '高三男子組 800 公尺接力', groups: '共二組', time: '10:30~10:40' },
+        { no: 12, period: 'am', div: 'hs', title: '高三混合組 800 公尺接力', groups: '共二組', time: '10:40~10:50' },
+        { no: 13, period: 'pm', div: 'jh', title: '國一女 100 公尺決賽', groups: '共五組', time: '13:30~14:10' },
+        { no: 14, period: 'pm', div: 'jh', title: '國一男 100 公尺決賽', groups: '共五組', time: '13:30~14:10' },
+        { no: 15, period: 'pm', div: 'jh', title: '國二女 100 公尺決賽', groups: '共四組', time: '13:30~14:10' },
+        { no: 16, period: 'pm', div: 'jh', title: '國二男 100 公尺決賽', groups: '共四組', time: '13:30~14:10' },
+        { no: 17, period: 'pm', div: 'jh', title: '國三女 100 公尺決賽', groups: '共六組', time: '13:30~14:10' },
+        { no: 18, period: 'pm', div: 'jh', title: '國三男 100 公尺決賽', groups: '共六組', time: '13:30~14:10' },
+        { no: 19, period: 'pm', div: 'hs', title: '高一女 100 公尺決賽', groups: '共四組', time: '14:10~14:30' },
+        { no: 20, period: 'pm', div: 'hs', title: '高一男 100 公尺決賽', groups: '共四組', time: '14:10~14:30' },
+        { no: 21, period: 'pm', div: 'hs', title: '高二女 100 公尺決賽', groups: '共四組', time: '14:10~14:30' },
+        { no: 22, period: 'pm', div: 'hs', title: '高二男 100 公尺決賽', groups: '共四組', time: '14:10~14:30' },
+        { no: 23, period: 'pm', div: 'hs', title: '高三女 100 公尺決賽', groups: '共三組', time: '14:10~14:30' },
+        { no: 24, period: 'pm', div: 'hs', title: '高三男 100 公尺決賽', groups: '共三組', time: '14:10~14:30' },
+        { no: 25, period: 'pm', div: 'jh', title: '國一女 200 公尺決賽', groups: '共五組', time: '14:30~15:10' },
+        { no: 26, period: 'pm', div: 'jh', title: '國一男 200 公尺決賽', groups: '共五組', time: '14:30~15:10' },
+        { no: 27, period: 'pm', div: 'jh', title: '國二女 200 公尺決賽', groups: '共四組', time: '14:30~15:10' },
+        { no: 28, period: 'pm', div: 'jh', title: '國二男 200 公尺決賽', groups: '共四組', time: '14:30~15:10' },
+        { no: 29, period: 'pm', div: 'jh', title: '國三女 200 公尺決賽', groups: '共六組', time: '14:30~15:10' },
+        { no: 30, period: 'pm', div: 'jh', title: '國三男 200 公尺決賽', groups: '共六組', time: '14:30~15:10' },
+        { no: 31, period: 'pm', div: 'hs', title: '高一女 200 公尺決賽', groups: '共四組', time: '15:10~15:40' },
+        { no: 32, period: 'pm', div: 'hs', title: '高一男 200 公尺決賽', groups: '共四組', time: '15:10~15:40' },
+        { no: 33, period: 'pm', div: 'hs', title: '高二女 200 公尺決賽', groups: '共四組', time: '15:10~15:40' },
+        { no: 34, period: 'pm', div: 'hs', title: '高二男 200 公尺決賽', groups: '共四組', time: '15:10~15:40' },
+        { no: 35, period: 'pm', div: 'hs', title: '高三女 200 公尺決賽', groups: '共三組', time: '15:10~15:40' },
+        { no: 36, period: 'pm', div: 'hs', title: '高三男 200 公尺決賽', groups: '共三組', time: '15:10~15:40' }
       ],
       EVENT_ROLLCALL: {
         jh: [
-          { label: '第一次點名', time: '10:30' },
-          { label: '第二次點名', time: '11:40' },
-          { label: '第三次點名', time: '13:00' },
-          { label: '第四次點名', time: '14:45' }
+          { label: '上午場繳點名表', time: '10:00' },
+          { label: '下午場繳點名表', time: '15:10' }
         ],
         hs: [
-          { label: '第一次點名', time: '10:00' },
-          { label: '第二次點名', time: '11:10' },
-          { label: '第三次點名', time: '13:10' },
-          { label: '第四次點名', time: '15:20' }
+          { label: '上午場繳點名表', time: '09:00' },
+          { label: '下午場繳點名表', time: '14:40' }
         ]
       },
       ROLE_IMAGES: { A: './assets/role_A.png', B: './assets/role_B.png', C: './assets/role_C.png', D: './assets/role_D.png', CAT: './assets/role_CAT.png' },
@@ -6626,23 +6617,22 @@
       }
     }
     const SPORTS_DAY_ALERTS = [
-      { hhmm: '07:50', min: 470, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '待命區各班就位（08:05前籃球場集合）' },
-      { hhmm: '08:20', min: 500, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '開幕式運動員／創意進場' },
-      { hhmm: '09:30', min: 570, div: 'jh',  targetTab: 'checkin',  targetSub: 'races',    title: '國中 100 公尺檢錄（國一選手直衝檢錄）' },
-      { hhmm: '10:00', min: 600, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中部第一次點名' },
-      { hhmm: '10:10', min: 610, div: 'hs',  targetTab: 'checkin',  targetSub: 'races',    title: '高中 100 公尺檢錄' },
-      { hhmm: '10:30', min: 630, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中部第一次點名' },
-      { hhmm: '10:40', min: 640, div: 'jh',  targetTab: 'checkin',  targetSub: 'races',    title: '國中 200 公尺檢錄' },
-      { hhmm: '11:10', min: 670, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中部第二次點名' },
-      { hhmm: '11:20', min: 680, div: 'hs',  targetTab: 'checkin',  targetSub: 'races',    title: '高中 200 公尺檢錄' },
-      { hhmm: '11:40', min: 700, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中部第二次點名' },
-      { hhmm: '13:00', min: 780, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中部第三次點名（帳篷區）' },
-      { hhmm: '13:10', min: 790, div: 'jh',  targetTab: 'checkin',  targetSub: 'races',    title: '國中部大隊接力檢錄' },
-      { hhmm: '13:10', min: 790, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中部第三次點名（帳篷區）' },
-      { hhmm: '13:55', min: 835, div: 'hs',  targetTab: 'checkin',  targetSub: 'races',    title: '高中部 800 公尺接力檢錄' },
-      { hhmm: '14:45', min: 885, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中部第四次點名' },
-      { hhmm: '15:20', min: 920, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中部第四次點名' },
-      { hhmm: '15:30', min: 930, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '閉幕式暨頒獎典禮（16:00 清場預備英聽）' }
+      { hhmm: '08:00', min: 480, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '各班依防災動線搬椅至帳篷區（班牌手必帶班牌）' },
+      { hhmm: '08:30', min: 510, div: 'jh',  targetTab: 'checkin',  targetSub: 'races',    title: '國中部大隊接力選手檢錄' },
+      { hhmm: '08:50', min: 530, div: 'all', targetTab: 'checkin',  targetSub: 'races',    title: '上午場接力賽程開跑（國中大隊→高中 800m 接力）' },
+      { hhmm: '09:00', min: 540, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中各班帳篷區繳回上午場點名表' },
+      { hhmm: '09:10', min: 550, div: 'hs',  targetTab: 'checkin',  targetSub: 'races',    title: '高中部 800 公尺接力選手檢錄' },
+      { hhmm: '10:00', min: 600, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中各班帳篷區繳回上午場點名表' },
+      { hhmm: '10:50', min: 650, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '各班攜帶班牌至操場草皮區集合（11:00 頒獎）' },
+      { hhmm: '11:00', min: 660, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '上午場頒獎典禮（下午場頒獎另排時間）' },
+      { hhmm: '13:00', min: 780, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '下午場各班於帳篷休息區就定位' },
+      { hhmm: '13:10', min: 790, div: 'jh',  targetTab: 'checkin',  targetSub: 'races',    title: '國中 100 公尺選手檢錄' },
+      { hhmm: '13:50', min: 830, div: 'hs',  targetTab: 'checkin',  targetSub: 'races',    title: '高中 100 公尺選手檢錄' },
+      { hhmm: '14:20', min: 860, div: 'jh',  targetTab: 'checkin',  targetSub: 'races',    title: '國中 200 公尺選手檢錄' },
+      { hhmm: '14:40', min: 880, div: 'hs',  targetTab: 'schedule', targetSub: 'rollcall', title: '高中各班帳篷區繳回下午場點名表' },
+      { hhmm: '15:00', min: 900, div: 'hs',  targetTab: 'checkin',  targetSub: 'races',    title: '高中 200 公尺選手檢錄' },
+      { hhmm: '15:10', min: 910, div: 'jh',  targetTab: 'schedule', targetSub: 'rollcall', title: '國中各班帳篷區繳回下午場點名表' },
+      { hhmm: '15:40', min: 940, div: 'all', targetTab: 'schedule', targetSub: 'timeline', title: '搬椅整理＆回班放學（🎉 第八節停課！16:30 前繳回班牌班旗）' }
     ];
     let lastCountdownTarget = { tab: 'schedule', sub: 'timeline' };
     function getTaipeiClockParts() {
@@ -6676,25 +6666,25 @@
       const now = getTaipeiClockParts();
       const meta = getClassMeta(state.myClass);
       const clsPrefix = meta ? `${meta.cls} 班（${meta.divLabel}）` : '';
-      if (now.dateStr < '2026-12-11') {
-        const days = Math.max(1, Math.round((Date.UTC(2026, 11, 11) - Date.UTC(now.y, now.m - 1, now.d)) / 86400000));
+      if (now.dateStr < '2026-12-15') {
+        const days = Math.max(1, Math.round((Date.UTC(2026, 11, 15) - Date.UTC(now.y, now.m - 1, now.d)) / 86400000));
         return {
-          pill: `📅 倒數 ${days} 天`,
+          pill: `🌧️ 12/15 倒數 ${days} 天`,
           text: meta
-            ? `12/11 將自動倒數「${clsPrefix}」檢錄＆點名時間`
-            : '12/11 運動會｜先選班級可於當天自動提醒檢錄＆點名',
+            ? `雨備補賽（第八節停課）｜當天將自動倒數「${clsPrefix}」檢錄＆點名`
+            : '12/15(二) 雨備補賽（當日第八節停課）｜先選班級自動提醒檢錄＆點名',
           urgent: false,
           tab: meta ? 'schedule' : 'checkin',
           sub: meta ? 'rollcall' : 'races'
         };
       }
-      if (now.dateStr === '2026-12-11') {
+      if (now.dateStr === '2026-12-15') {
         const pool = SPORTS_DAY_ALERTS.filter(ev => !meta || ev.div === 'all' || ev.div === meta.div);
         const upcoming = pool.filter(ev => ev.min >= now.curMin - 4);
         if (!upcoming.length) {
           return {
-            pill: '🏆 圓滿落幕',
-            text: '12/11 運動會已閉幕！16:00 各班搬椅回班並淨空教室',
+            pill: '🎉 第八節停課',
+            text: '12/15 賽程結束！請搬椅整理回班放學，16:30 前繳回班牌班旗至 AD 棟 1 樓電梯旁',
             urgent: false, tab: 'schedule', sub: 'timeline'
           };
         }
@@ -6729,7 +6719,7 @@
       }
       return {
         pill: '🏅 建功 28',
-        text: '建功 28 週年校慶圓滿落幕・感謝全校熱情參與！',
+        text: '建功 28 週年校慶運動會圓滿落幕・感謝全校熱情參與！',
         urgent: false, tab: 'schedule', sub: 'timeline'
       };
     }
@@ -6762,12 +6752,10 @@
           </div>`).join('');
       }
       const cerBox = $('ev-ceremony-cols');
-      if (cerBox && CONFIG.EVENT_CEREMONIES) {
-        const openItems = (CONFIG.EVENT_CEREMONIES.opening || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
-        const closeItems = (CONFIG.EVENT_CEREMONIES.closing || []).map(x => `<li>${escapeHtml(x)}</li>`).join('');
+      if (cerBox && Array.isArray(CONFIG.EVENT_RAIN_NOTES)) {
+        const noteItems = CONFIG.EVENT_RAIN_NOTES.map(x => `<li>${escapeHtml(x)}</li>`).join('');
         cerBox.innerHTML = `
-          <div class="ev-ceremony-col"><h5>🌞 開幕典禮 (08:20)</h5><ol>${openItems}</ol></div>
-          <div class="ev-ceremony-col"><h5>🌆 閉幕典禮 (15:30)</h5><ol>${closeItems}</ol></div>`;
+          <div class="ev-ceremony-col"><h5>🌧️ 12/15(二) 雨天備案與班牌班旗繳回規定</h5><ol>${noteItems}</ol></div>`;
       }
       const rollBox = $('ev-rollcall-grid');
       if (rollBox && CONFIG.EVENT_ROLLCALL) {
@@ -7217,7 +7205,7 @@
         targetId: 'homeQuickBar',
         pill: 'STEP 4 / 4｜賽程・檢錄・存檔',
         title: '④ 隨時看運動會賽程、檢錄＆排行榜！',
-        desc: '點這裡可查「12/11 賽程＆點名」與「檢錄＆各班休息區示意圖」，有「檢錄通知」時畫面上方也會即時跳出；下方「榜單」可看全校＆今日黑馬榜，還能幫各班精神總錦標／田徑總錦標／大隊接力應援奪冠！',
+        desc: '點這裡可查「12/15 雨備賽程＆點名（當日第八節停課）」與「檢錄＆各班休息區示意圖」，有「檢錄通知」時畫面上方也會即時跳出；下方「榜單」可看全校＆今日黑馬榜，還能幫各班精神總錦標／田徑總錦標／大隊接力應援奪冠！',
         showGift: false,
         showSaveTip: true
       }
