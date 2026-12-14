@@ -1163,6 +1163,17 @@
       border: 1.5px solid #F59E0B; border-radius: 999px; background: #fff;
       color: #92400E; font-weight: 900; font-size: 12px; padding: 3px 10px;
     }
+    .sb-cls-switch {
+      border: 1.4px solid #F59E0B; border-radius: 999px; background: #fff;
+      color: #92400E; font-weight: 900; font-size: 11px; padding: 2px 8px;
+      cursor: pointer; max-width: 118px;
+    }
+    .sb-more-cheer {
+      margin-top: 2px; padding: 8px 10px; border-radius: 12px; text-align: center;
+      background: linear-gradient(135deg, #FFF7ED, #FEF3C7);
+      border: 1.4px dashed #F59E0B; font-size: 11.5px; font-weight: 800; color: #9A3412;
+      line-height: 1.45;
+    }
     .sb-grade-bar {
       display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 8px;
     }
@@ -3970,6 +3981,10 @@
       if (typeof initEventGuide === 'function') initEventGuide();
       if (typeof renderBoothBoard === 'function') renderBoothBoard();
       if (typeof renderHomeMedalStrip === 'function') renderHomeMedalStrip();
+      if (meta && typeof sportsBoardTab !== 'undefined' && sportsBoardTab !== 'rec') {
+        sportsBoardTab = meta.divLabel === '國中部' ? 'jh' : 'hs';
+        sportsBoardGrade = 'all';
+      }
       if (typeof renderSportsBoardModal === 'function') renderSportsBoardModal();
       if (typeof updateSportsCountdowns === 'function') updateSportsCountdowns();
       SFX.pop();
@@ -7404,13 +7419,13 @@
       }
 
       const myRankHint = (() => {
-        if (!myClsNorm) return '點此查看完整排名（前 6 名／各年級／查自己班） ›';
+        if (!myClsNorm) return '點此查看前 10 榜單（各年級／破紀錄／查自己班） ›';
         const pool = preferJh ? jhList : hsList;
         const idx = pool.findIndex(m => String(m.className || '').replace(/班$/, '') === myClsNorm);
-        if (idx >= 0) {
-          return `🎯 ${myClsNorm}班目前排第 ${idx + 1} 名（${pool[idx].total}獎）｜點看完整榜單 ›`;
+        if (idx >= 0 && idx < 10) {
+          return `🎯 ${myClsNorm}班目前排第 ${idx + 1} 名（${pool[idx].total}獎）(๑•̀ㅂ•́)و✧｜點看榜單 ›`;
         }
-        return `🎯 點此查看 ${myClsNorm}班所屬學部完整榜單 ›`;
+        return `🎯 ${myClsNorm}班蓄力衝刺中 (ง •̀_•́)ง｜點看前 10 榜單＆超車提示 ›`;
       })();
       html += `<div class="mls-foot-hint">${escapeHtml(myRankHint)}</div>`;
 
@@ -7461,17 +7476,35 @@
       fetchCommunityData(true);
     }
 
+    const SPORTS_BOARD_TOP_LIMIT = 10;
+    function buildSbClassSelectHtml_(selectedCls, placeholder) {
+      const selStr = String(selectedCls || '');
+      const ph = placeholder || (selStr ? '🔄 換其他班級...' : '選擇我的班級...');
+      const opts = [`<option value="">${escapeHtml(ph)}</option>`];
+      if (typeof MY_CLASS_RANGES !== 'undefined') {
+        MY_CLASS_RANGES.forEach(g => {
+          const inner = [];
+          for (let n = g.min; n <= g.max; n++) {
+            const v = String(n);
+            inner.push(`<option value="${v}"${v === selStr ? ' selected' : ''}>${v} 班</option>`);
+          }
+          opts.push(`<optgroup label="${g.gradeName}">${inner.join('')}</optgroup>`);
+        });
+      }
+      return opts.join('');
+    }
+
     function renderSportsBoardModal() {
       const tabHs = $('sbTabHs'), tabJh = $('sbTabJh'), tabRec = $('sbTabRec');
       const myCard = $('sbMyClassCard'), gradeBar = $('sbGradeBar'), sumBar = $('sbSummaryBar'), listEl = $('sbList');
       if (!listEl) return;
 
       if (tabHs) {
-        tabHs.textContent = remoteMedalsHs.length ? `🦅 高中部(${remoteMedalsHs.length})` : '🦅 高中部';
+        tabHs.textContent = '🦅 高中部 Top10';
         tabHs.className = 'sb-tab' + (sportsBoardTab === 'hs' ? ' active-hs' : '');
       }
       if (tabJh) {
-        tabJh.textContent = remoteMedalsJh.length ? `🦁 國中部(${remoteMedalsJh.length})` : '🦁 國中部';
+        tabJh.textContent = '🦁 國中部 Top10';
         tabJh.className = 'sb-tab' + (sportsBoardTab === 'jh' ? ' active-jh' : '');
       }
       if (tabRec) {
@@ -7502,7 +7535,7 @@
           sumBar.innerHTML = `<span>🔥 依建功成績系統自動比對大會紀錄</span><span>共 ${filteredRecs.length} 項</span>`;
         }
         if (!filteredRecs.length) {
-          listEl.innerHTML = '<div class="sb-empty">目前此區尚未出現破／平校運紀錄，期待今日賽場締造新傳奇！🔥</div>';
+          listEl.innerHTML = '<div class="sb-empty">目前此區尚未出現破／平校運紀錄，期待今日賽場締造新傳奇！(๑•̀ㅂ•́)و✧</div>';
           return;
         }
         listEl.innerHTML = filteredRecs.map(r => {
@@ -7527,7 +7560,7 @@
         return;
       }
 
-      // 高中部 / 國中部 完整獲獎排名分頁
+      // 高中部 / 國中部 前 10 名獲獎排名分頁
       const isJh = sportsBoardTab === 'jh';
       const divLabel = isJh ? '國中部' : '高中部';
       const fullPool = isJh ? remoteMedalsJh : remoteMedalsHs;
@@ -7535,18 +7568,19 @@
         ? [{ key: 'all', label: '全學部' }, { key: '國七', label: '國七(國一)' }, { key: '國八', label: '國八(國二)' }, { key: '國九', label: '國九(國三)' }]
         : [{ key: 'all', label: '全學部' }, { key: '高一', label: '高一' }, { key: '高二', label: '高二' }, { key: '高三', label: '高三' }];
 
-      // 個人班級即時名次卡片
+      // 個人班級即時戰報卡（隨時可切換班級；10 名後不顯示落後名次，改以可愛顏文字打氣＋超車提示！）
       if (myCard) {
         myCard.style.display = 'block';
+        const switchSelect = `<select class="sb-cls-switch" aria-label="切換班級" onchange="setMyClass(this.value)">${buildSbClassSelectHtml_(myClsNorm, '🔄 清除班級')}</select>`;
         if (myClsNorm && myMeta) {
           const myPool = myMeta.divLabel === '國中部' ? remoteMedalsJh : remoteMedalsHs;
           const idx = myPool.findIndex(m => String(m.className || '').replace(/班$/, '') === myClsNorm);
-          if (idx >= 0) {
+          if (idx >= 0 && idx < SPORTS_BOARD_TOP_LIMIT) {
             const mine = myPool[idx];
             const myGrade = inferBoardGrade_(mine);
             const sameGradePool = myGrade ? myPool.filter(m => inferBoardGrade_(m) === myGrade) : [];
             const gIdx = sameGradePool.findIndex(m => String(m.className || '').replace(/班$/, '') === myClsNorm);
-            const gRankStr = gIdx >= 0 ? `｜${myGrade}第 ${gIdx + 1} 名` : '';
+            const gRankStr = (gIdx >= 0 && gIdx < SPORTS_BOARD_TOP_LIMIT) ? `｜${myGrade}第 ${gIdx + 1} 名` : '';
             const parts = [];
             if (mine.gold > 0) parts.push(`🥇${mine.gold}`);
             if (mine.silver > 0) parts.push(`🥈${mine.silver}`);
@@ -7554,38 +7588,53 @@
             if (mine.other > 0) parts.push(`🏅${mine.other}`);
             let gapTxt = '';
             if (idx === 0) {
-              gapTxt = `👑 太強了！目前稱霸${myMeta.divLabel}第 1 名！`;
+              gapTxt = `👑 太強了！稱霸${myMeta.divLabel}第 1 名 ٩(ˊᗜˋ*)و`;
             } else if (idx < 3) {
-              const diff1 = Math.max(0, (myPool[0].total || 0) - (mine.total || 0));
-              gapTxt = diff1 === 0 ? '🔥 與第 1 名同獎數，再奪金牌就能登頂！' : `🔥 暫居前 3 名！只差第 1 名 ${diff1} 獎！`;
-            } else if (myPool.length >= 3) {
-              const diff3 = Math.max(0, (myPool[2].total || 0) - (mine.total || 0));
-              gapTxt = diff3 === 0 ? '⚡ 與前 3 名同獎數，再衝 1 面就進前 3！' : `⚡ 再拿 ${diff3} 獎就追平前 3 名（第 3 名 ${myPool[2].total} 獎）！`;
+              const prevTot = Math.floor(Number(myPool[idx - 1].total) || 0);
+              const need = Math.max(1, prevTot - Math.floor(Number(mine.total) || 0) + 1);
+              gapTxt = `🔥 暫居前 3 名！偷偷說再拿 ${need} 個獎就能超過前一班～GOGO (ง •̀_•́)ง`;
+            } else {
+              const prevTot = Math.floor(Number(myPool[idx - 1].total) || 0);
+              const need = Math.max(1, prevTot - Math.floor(Number(mine.total) || 0) + 1);
+              gapTxt = `⚡ 擠進前 10 囉！再拿 ${need} 個獎就能超過前一班～GOGO (๑•̀ㅂ•́)و✧`;
             }
             myCard.innerHTML = `
               <div class="sb-my-top">
-                <span>🎯 <b>${escapeHtml(myClsNorm)} 班</b>（${escapeHtml(myMeta.divLabel)}第 <b>${idx + 1}</b> 名${escapeHtml(gRankStr)}）</span>
-                <b>共 ${Math.floor(Number(mine.total) || 0)} 獎</b>
+                <span>🎯 <b>${escapeHtml(myClsNorm)} 班</b>（${escapeHtml(myMeta.divLabel)}第 <b>${idx + 1}</b> 名${escapeHtml(gRankStr)}・共 <b>${Math.floor(Number(mine.total) || 0)}</b> 獎）</span>
+                ${switchSelect}
               </div>
               <div class="sb-my-gap">${parts.length ? `${parts.join(' ')} ・ ` : ''}${escapeHtml(gapTxt)}</div>`;
+          } else if (idx >= SPORTS_BOARD_TOP_LIMIT) {
+            const mine = myPool[idx];
+            const myTot = Math.floor(Number(mine.total) || 0);
+            const prevTot = Math.floor(Number(myPool[idx - 1].total) || 0);
+            const need = Math.max(1, prevTot - myTot + 1);
+            const parts = [];
+            if (mine.gold > 0) parts.push(`🥇${mine.gold}`);
+            if (mine.silver > 0) parts.push(`🥈${mine.silver}`);
+            if (mine.bronze > 0) parts.push(`🥉${mine.bronze}`);
+            if (mine.other > 0) parts.push(`🏅${mine.other}`);
+            myCard.innerHTML = `
+              <div class="sb-my-top">
+                <span>🎯 <b>${escapeHtml(myClsNorm)} 班</b>（已累積 <b>${myTot}</b> 獎 ${parts.join(' ')}）</span>
+                ${switchSelect}
+              </div>
+              <div class="sb-my-gap">目前沒有在 10 名內，繼續加油努力！(๑•̀ㅂ•́)و✧<br>（偷偷說，再拿 <b>${need}</b> 個獎就可以超過前一班了～GOGO ٩(｡•́‿•̀｡)۶）</div>`;
           } else {
+            const lastTot = myPool.length ? Math.floor(Number(myPool[myPool.length - 1].total) || 0) : 0;
+            const need = Math.max(1, lastTot > 0 ? 1 : 1);
             myCard.innerHTML = `
               <div class="sb-my-top">
                 <span>🎯 <b>${escapeHtml(myClsNorm)} 班（${escapeHtml(myMeta.gradeName)}）</b></span>
-                <span>尚未上榜</span>
+                ${switchSelect}
               </div>
-              <div class="sb-my-gap">💪 接下來還有 100m / 200m 與接力決賽，快為班上應援衝獎！</div>`;
+              <div class="sb-my-gap">目前沒有在 10 名內，繼續加油努力！(ง •̀_•́)ง<br>（偷偷說，再拿 <b>${need}</b> 個獎就可以開張超過前面班級了～GOGO ٩(｡•́‿•̀｡)۶）</div>`;
           }
         } else {
-          const optHtml = '<option value="">選擇我的班級...</option>' + (typeof MY_CLASS_RANGES !== 'undefined' ? MY_CLASS_RANGES.map(g => {
-            const opts = [];
-            for (let n = g.min; n <= g.max; n++) opts.push(`<option value="${n}">${n} 班</option>`);
-            return `<optgroup label="${g.gradeName}">${opts.join('')}</optgroup>`;
-          }).join('') : '');
           myCard.innerHTML = `
             <div class="sb-my-pick">
-              <span>🎯 <b>選你的班級</b>，立刻看全學部排第幾名：</span>
-              <select onchange="setMyClass(this.value)">${optHtml}</select>
+              <span>🎯 <b>選你的班級</b>，看看是否進前 10 名：</span>
+              <select onchange="setMyClass(this.value)">${buildSbClassSelectHtml_('', '選擇我的班級...')}</select>
             </div>`;
         }
       }
@@ -7599,21 +7648,22 @@
       const filtered = sportsBoardGrade === 'all'
         ? fullPool
         : fullPool.filter(m => inferBoardGrade_(m) === sportsBoardGrade);
+      const topList = filtered.slice(0, SPORTS_BOARD_TOP_LIMIT);
       const sumAwards = filtered.reduce((s, m) => s + Math.max(0, Math.floor(Number(m.total) || 0)), 0);
-      const maxTot = filtered.length ? Math.max(1, Math.floor(Number(filtered[0].total) || 1)) : 1;
+      const maxTot = topList.length ? Math.max(1, Math.floor(Number(topList[0].total) || 1)) : 1;
 
       if (sumBar) {
         const scopeName = sportsBoardGrade === 'all' ? divLabel : sportsBoardGrade;
-        sumBar.innerHTML = `<span>${isJh ? '🦁' : '🦅'} ${scopeName}共 ${filtered.length} 班獲獎</span><span>累計 ${sumAwards} 面獎項（依總獎→金→銀→銅）</span>`;
+        sumBar.innerHTML = `<span>${isJh ? '🦁' : '🦅'} ${scopeName}前 ${Math.min(SPORTS_BOARD_TOP_LIMIT, topList.length)} 名領先榜</span><span>本區累計 ${sumAwards} 面獎項（依總獎→金→銀→銅）</span>`;
       }
 
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="sb-empty">「${escapeHtml(sportsBoardGrade === 'all' ? divLabel : sportsBoardGrade)}」目前尚無決賽獲獎紀錄，敬請期待下一場決賽！</div>`;
+      if (!topList.length) {
+        listEl.innerHTML = `<div class="sb-empty">「${escapeHtml(sportsBoardGrade === 'all' ? divLabel : sportsBoardGrade)}」目前尚無決賽獲獎紀錄，敬請期待下一場決賽！(๑•̀ㅂ•́)و✧</div>`;
         return;
       }
 
       const medalIcons = ['🥇', '🥈', '🥉'];
-      listEl.innerHTML = filtered.map((m, i) => {
+      let listHtml = topList.map((m, i) => {
         const rawCls = String(m.className || '').replace(/班$/, '');
         const clsLabel = /班$/.test(m.className) ? m.className : `${m.className} 班`;
         const gLabel = inferBoardGrade_(m);
@@ -7651,6 +7701,11 @@
             </div>
           </div>`;
       }).join('');
+
+      if (filtered.length > SPORTS_BOARD_TOP_LIMIT) {
+        listHtml += `<div class="sb-more-cheer">✨ 目前僅公開前 10 名！其他班級也都在蓄力衝刺中，繼續加油努力！(ง •̀_•́)ง ✨</div>`;
+      }
+      listEl.innerHTML = listHtml;
     }
     function fetchCommunityData(manual) {
       const finishBtn = () => {
