@@ -1026,6 +1026,87 @@
     .ev-quick-btn:active { transform: scale(0.95); }
     .ev-quick-btn.sched { background: linear-gradient(135deg, #FFFDF7, #FFECCB); color: #9A4A0A; }
     .ev-quick-btn.map { background: linear-gradient(135deg, #FFFDF9, #DCF6EC); color: var(--green-d); }
+    .score-query-hero {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 0 0 10px; padding: 11px 14px; border-radius: 18px;
+      text-decoration: none; color: #FFFFFF;
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 52%, #0EA5E9 100%);
+      border: 2.2px solid #FDE047;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s var(--spring), box-shadow 0.18s ease;
+    }
+    .score-query-hero::after {
+      content: ''; position: absolute; top: 0; left: -60%; width: 45%; height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      animation: sqSheen 3.2s ease-in-out infinite; pointer-events: none;
+    }
+    @keyframes sqSheen {
+      0%, 60% { left: -60%; }
+      100% { left: 135%; }
+    }
+    .score-query-hero:active { transform: scale(0.97); }
+    .sqh-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .sqh-ico {
+      flex-shrink: 0; width: 38px; height: 38px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18); border: 1.5px solid rgba(253, 224, 71, 0.75);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .sqh-text { min-width: 0; text-align: left; }
+    .sqh-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sqh-live {
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.4px;
+      background: #EF4444; color: #fff; padding: 1px 6px; border-radius: 999px;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
+    .sqh-title { font-size: clamp(13.5px, 3.8vw, 15px); font-weight: 900; color: #fff; }
+    .sqh-sub { font-size: 11px; font-weight: 700; color: #E0F2FE; margin-top: 2px; }
+    .sqh-cta {
+      flex-shrink: 0; background: #FDE047; color: #1E3A8A;
+      font-size: 11.5px; font-weight: 900; padding: 6px 10px; border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18); white-space: nowrap;
+    }
+    .medal-lead-strip {
+      display: none; margin: 0 0 9px; padding: 8px 11px; border-radius: 15px;
+      background: linear-gradient(135deg, #F0F7FF, #DBEAFE);
+      border: 1.8px solid #60A5FA; text-align: left;
+    }
+    .medal-lead-strip.show { display: block; animation: fadeIn 0.25s ease; }
+    .mls-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11.5px; font-weight: 900; color: #1E3A8A; margin-bottom: 6px;
+    }
+    .mls-head a { color: #2563EB; text-decoration: none; font-size: 11px; }
+    .mls-chips { display: flex; flex-direction: column; gap: 6px; }
+    .mls-div-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+    .mls-div-lbl {
+      flex-shrink: 0; font-size: 10.5px; font-weight: 900; padding: 2px 7px;
+      border-radius: 999px; letter-spacing: 0.02em;
+    }
+    .mls-div-lbl.hs { background: #1D4ED8; color: #fff; }
+    .mls-div-lbl.jh { background: #047857; color: #fff; }
+    .mls-chip {
+      background: #fff; border: 1.4px solid #93C5FD; border-radius: 999px;
+      padding: 2.5px 8.5px; font-size: 11.5px; font-weight: 900; color: #1E3A8A;
+    }
+    .mls-chip.jh { border-color: #6EE7B7; color: #065F46; }
+    .mls-chip.top1 { background: #FEF9C3; border-color: #F59E0B; color: #92400E; }
+    .mls-chip.mine { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45); }
+    .mls-rec-box {
+      margin-top: 4px; padding-top: 6px; border-top: 1px dashed rgba(37, 99, 235, 0.25);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .mls-rec-title {
+      font-size: 11px; font-weight: 900; color: #B91C1C; display: flex; align-items: center; gap: 4px;
+    }
+    .mls-rec-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .mls-rec-chip {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border: 1.4px solid #F59E0B;
+      border-radius: 10px; padding: 3px 8px; font-size: 11px; font-weight: 800; color: #92400E;
+      line-height: 1.35;
+    }
+    .mls-rec-chip b { color: #B91C1C; }
+    .mls-rec-chip.mine { box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.38); }
     .ev-timeline { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
     .ev-row {
       display: flex; gap: 10px; align-items: flex-start;
@@ -2224,6 +2305,26 @@
         <button type="button" class="ev-quick-btn sched" onclick="openEventModal('schedule')">📅 12/15 賽程＆點名</button>
         <button type="button" class="ev-quick-btn map" onclick="openEventModal('checkin')">🗺️ 檢錄＆休息區地圖</button>
       </div>
+      <a class="score-query-hero" id="homeScoreQueryBtn" href="https://cksh.hc.solamimi.org/" target="_blank" rel="noopener noreferrer" onclick="SFX.pop()">
+        <div class="sqh-left">
+          <div class="sqh-ico">📊</div>
+          <div class="sqh-text">
+            <div class="sqh-title-row">
+              <span class="sqh-live">LIVE</span>
+              <span class="sqh-title">運動會即時成績查詢系統</span>
+            </div>
+            <div class="sqh-sub">點此查詢最新決賽成績、班級名次與獲獎紀錄</div>
+          </div>
+        </div>
+        <span class="sqh-cta">立即查詢 ↗</span>
+      </a>
+      <div class="medal-lead-strip" id="homeMedalStrip">
+        <div class="mls-head">
+          <span>🏆 即時獲獎數領先班級</span>
+          <a href="https://cksh.hc.solamimi.org/" target="_blank" rel="noopener noreferrer">完整成績 ↗</a>
+        </div>
+        <div class="mls-chips" id="homeMedalChips"></div>
+      </div>
       <div class="sports-live-strip" id="homeSportsStrip">
         <div class="sls-countdown" id="homeCountdownBtn" onclick="openCountdownTarget()" role="button" tabindex="0">
           <span class="sls-pill" id="homeCdPill">⏱️ 12/15</span>
@@ -2798,7 +2899,8 @@
           </div>
           <input type="text" id="boothSearchInput" class="booth-search-input" placeholder="🔍 輸入班級或項目查詢應援（例：502、318、101、大隊接力）" oninput="onBoothSearch(this.value)" />
           <div class="booth-list" id="comm-booth-list"></div>
-          <button type="button" class="btn btn-outline" style="margin-top:11px;" onclick="openEventModal('checkin', 'restmap')">🏕️ 查看各班休息區示意圖</button>
+          <a class="btn btn-primary" style="margin-top:11px; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;" href="https://cksh.hc.solamimi.org/" target="_blank" rel="noopener noreferrer" onclick="SFX.pop()">📊 開啟官方即時成績查詢系統 ↗</a>
+          <button type="button" class="btn btn-outline" style="margin-top:8px;" onclick="openEventModal('checkin', 'restmap')">🏕️ 查看各班休息區示意圖</button>
         </div>
       </div>
     </section>
@@ -2989,6 +3091,7 @@
           <div class="ev-note-banner">
             <b>⚠️ 雨備賽程提醒：</b><b>上午改為接力賽</b>（08:30 國中大隊檢錄、09:10 高中 800m 接力檢錄；高二女併入高二混合組），<b>下午改為 100m／200m 決賽</b>！
           </div>
+          <a class="btn btn-primary btn-sm" style="width:100%; margin-bottom:8px; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:6px;" href="https://cksh.hc.solamimi.org/" target="_blank" rel="noopener noreferrer" onclick="SFX.pop()">📊 查詢即時賽程成績與名次 ↗</a>
           <div class="ev-filter-row" id="ev-race-filters">
             <button type="button" class="ev-filter-pill active" data-rfilter="all" onclick="setRaceFilter('all')">全部賽程 (1-36)</button>
             <button type="button" class="ev-filter-pill" data-rfilter="am" onclick="setRaceFilter('am')">上午接力賽</button>
@@ -3682,6 +3785,7 @@
       syncMyClassUI();
       if (typeof initEventGuide === 'function') initEventGuide();
       if (typeof renderBoothBoard === 'function') renderBoothBoard();
+      if (typeof renderHomeMedalStrip === 'function') renderHomeMedalStrip();
       if (typeof updateSportsCountdowns === 'function') updateSportsCountdowns();
       SFX.pop();
       if (meta) showToast(`🎯 已記住「${meta.cls} 班（${meta.gradeName}）」，全站點名＆應援已為你高亮！`);
@@ -7036,6 +7140,69 @@
       fetchCommunityData(true);
     }
 
+    let remoteMedals = [], remoteMedalsHs = [], remoteMedalsJh = [], remoteRecords = [];
+    function renderHomeMedalStrip() {
+      const strip = $('homeMedalStrip'), box = $('homeMedalChips');
+      if (!strip || !box) return;
+      const hsList = remoteMedalsHs.length ? remoteMedalsHs : [];
+      const jhList = remoteMedalsJh.length ? remoteMedalsJh : [];
+      if (!hsList.length && !jhList.length && !remoteMedals.length && !remoteRecords.length) {
+        strip.classList.remove('show');
+        return;
+      }
+      const medals = ['🥇', '🥈', '🥉'];
+      const myClsNorm = String(state.myClass || '').replace(/班$/, '');
+      const myMeta = typeof getClassMeta === 'function' ? getClassMeta(state.myClass) : null;
+      const preferJh = (myMeta && myMeta.divLabel === '國中部') || (!myMeta && state.group === '國中部');
+      const renderChips = (list, divClass) => list.slice(0, 3).map((m, i) => {
+        const rawCls = String(m.className || '').replace(/班$/, '');
+        const cls = /班$/.test(m.className) ? m.className : `${m.className}班`;
+        const tot = Math.floor(Number(m.total) || 0);
+        const isMine = myClsNorm && rawCls === myClsNorm;
+        return `<span class="mls-chip${divClass === 'jh' ? ' jh' : ''}${i === 0 ? ' top1' : ''}${isMine ? ' mine' : ''}">${medals[i] || '#' + (i + 1)} ${escapeHtml(cls)}・${tot}獎</span>`;
+      }).join('');
+
+      let html = '';
+      if (hsList.length || jhList.length) {
+        const sections = [];
+        if (hsList.length) sections.push({ key: 'hs', label: '🦅 高中部', list: hsList });
+        if (jhList.length) sections.push({ key: 'jh', label: '🦁 國中部', list: jhList });
+        if (preferJh && sections.length === 2) sections.reverse();
+        html += sections.map(sec => `
+          <div class="mls-div-row">
+            <span class="mls-div-lbl ${sec.key}">${sec.label}</span>
+            ${renderChips(sec.list, sec.key)}
+          </div>
+        `).join('');
+      } else if (remoteMedals.length) {
+        html += `<div class="mls-div-row">${renderChips(remoteMedals, 'hs')}</div>`;
+      }
+
+      if (remoteRecords.length) {
+        const orderedRecs = [...remoteRecords].sort((a, b) => {
+          const da = a.div === (preferJh ? 'jh' : 'hs') ? 0 : 1;
+          const db = b.div === (preferJh ? 'jh' : 'hs') ? 0 : 1;
+          return da - db;
+        });
+        const recChips = orderedRecs.slice(0, 8).map(r => {
+          const rawCls = String(r.className || '').replace(/班$/, '');
+          const cls = rawCls ? `${rawCls}班` : '';
+          const isMine = myClsNorm && rawCls === myClsNorm;
+          const icon = String(r.note || '').includes('平') ? '⭐' : '🔥';
+          const who = [cls, r.name].filter(Boolean).join(' ');
+          const evScore = [r.event, r.score].filter(Boolean).join(' ');
+          return `<span class="mls-rec-chip${isMine ? ' mine' : ''}">${icon} <b>${escapeHtml(who)}</b>・${escapeHtml(evScore)}</span>`;
+        }).join('');
+        html += `
+          <div class="mls-rec-box">
+            <div class="mls-rec-title">🔥 破校運紀錄榮譽榜（共 ${remoteRecords.length} 項）</div>
+            <div class="mls-rec-list">${recChips}</div>
+          </div>`;
+      }
+
+      box.innerHTML = html;
+      strip.classList.add('show');
+    }
     function fetchCommunityData(manual) {
       const finishBtn = () => {
         const btn = $('comm-refresh-btn');
@@ -7083,6 +7250,20 @@
           }
           if (data && Array.isArray(data.groups)) remoteGroups = data.groups;
           if (data && Array.isArray(data.booths)) mergeRemoteBooths(data.booths);
+          if (data && (Array.isArray(data.medals) || Array.isArray(data.medalsHs) || Array.isArray(data.medalsJh) || Array.isArray(data.records))) {
+            const validM = arr => Array.isArray(arr) ? arr.filter(m => m && m.className && (Number(m.total) || 0) > 0) : [];
+            if (Array.isArray(data.medals)) remoteMedals = validM(data.medals);
+            if (Array.isArray(data.medalsHs)) remoteMedalsHs = validM(data.medalsHs);
+            if (Array.isArray(data.medalsJh)) remoteMedalsJh = validM(data.medalsJh);
+            if (!remoteMedalsHs.length && !remoteMedalsJh.length && remoteMedals.length) {
+              remoteMedalsHs = remoteMedals.filter(m => /^[456]\d{2}/.test(String(m.className)) || String(m.grade || '').includes('高'));
+              remoteMedalsJh = remoteMedals.filter(m => /^[123]\d{2}/.test(String(m.className)) || String(m.grade || '').includes('國'));
+            }
+            if (Array.isArray(data.records)) {
+              remoteRecords = data.records.filter(r => r && (r.className || r.name || r.event));
+            }
+            renderHomeMedalStrip();
+          }
           if (data && typeof data.musicCheers === 'number') {
             remoteMusicCheers = Math.max(remoteMusicCheers, Math.floor(data.musicCheers));
             renderMusicCheerPill();

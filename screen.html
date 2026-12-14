@@ -592,6 +592,31 @@
       min-width: 0; cursor: pointer; transition: transform 0.16s var(--spring);
     }
     .cheer-booth-box:active { transform: scale(0.99); }
+    .cheer-booth-box.is-medals {
+      background: linear-gradient(145deg, #F4F9FF, #DBEAFE);
+      border-color: #3B82F6;
+    }
+    .cheer-booth-box.is-medals .cheer-booth-head { color: #1E3A8A; }
+    .cheer-booth-box.is-medals .cheer-cat-dots { color: #1D4ED8; border-color: #93C5FD; }
+    .cheer-booth-box.is-medals .cheer-booth-total { background: #BFDBFE; color: #1E3A8A; }
+    .cheer-booth-box.is-medals-jh {
+      background: linear-gradient(145deg, #F2FCF7, #D1FAE5);
+      border-color: #10B981;
+    }
+    .cheer-booth-box.is-medals-jh .cheer-booth-head { color: #065F46; }
+    .cheer-booth-box.is-medals-jh .cheer-cat-dots { color: #047857; border-color: #6EE7B7; }
+    .cheer-booth-box.is-medals-jh .cheer-booth-total { background: #A7F3D0; color: #065F46; }
+    .cheer-booth-box.is-medals-jh .ct3-class { background: #059669; }
+    .cheer-booth-box.is-records {
+      background: linear-gradient(145deg, #FFF7E0, #FDE68A 55%, #FECACA);
+      border-color: #D97706;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.22);
+    }
+    .cheer-booth-box.is-records .cheer-booth-head { color: #991B1B; }
+    .cheer-booth-box.is-records .cheer-cat-dots { color: #B91C1C; border-color: #FCA5A5; }
+    .cheer-booth-box.is-records .cheer-booth-total { background: #DC2626; color: #FFF; }
+    .cheer-booth-box.is-records .ct3-class { background: #B91C1C; }
+    .cheer-booth-box.is-records .ct3-val { color: #B91C1C; }
     .cheer-booth-head {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       font-size: clamp(11.5px, 0.95vw, 14px); font-weight: 900; color: #9A4A0A;
@@ -899,7 +924,7 @@
           <div class="cheer-big-num" id="tvMusicCheerNum">0</div>
           <div class="cheer-music-sub">全校累計應援打 Call 次數</div>
         </div>
-        <div class="cheer-booth-box" onclick="nextCheerCategory()" title="點擊可切換錦標榜單">
+        <div class="cheer-booth-box" id="tvCheerBoothBox" onclick="nextCheerCategory()" title="點擊可切換榜單（含獲獎數最多班級）">
           <div class="cheer-booth-head">
             <span id="tvBoothTitle">🔥 精神總錦標 Top 3</span>
             <span class="cheer-booth-head-right">
@@ -1474,13 +1499,44 @@
     }
 
     const CHEER_CATS = [
-      { key: '精神總錦標', title: '🔥 精神總錦標 Top 3' },
-      { key: '田徑總錦標', title: '🏃 田徑總錦標 Top 3' },
-      { key: '大隊接力',   title: '⚡ 大隊接力 Top 3' }
+      { kind: 'cheer', key: '精神總錦標', title: '🔥 精神總錦標 Top 3' },
+      { kind: 'cheer', key: '田徑總錦標', title: '🏃 田徑總錦標 Top 3' },
+      { kind: 'cheer', key: '大隊接力',   title: '⚡ 大隊接力 Top 3' }
     ];
     let cheerCatIdx = 0;
+    let medalsData = [], medalsHsData = [], medalsJhData = [], recordsData = [];
+    let totalMedalsCount = 0, totalMedalsHs = 0, totalMedalsJh = 0;
+    function getCheerSlides() {
+      const head = [];
+      if (recordsData.length > 0) {
+        const pageSize = 3;
+        const pageCount = Math.ceil(recordsData.length / pageSize);
+        for (let p = 0; p < pageCount; p++) {
+          head.push({
+            kind: 'records',
+            key: `破紀錄_${p}`,
+            page: p,
+            pageSize: pageSize,
+            title: pageCount > 1
+              ? `🔥 破校運紀錄榮譽榜（${p + 1}/${pageCount}）`
+              : '🔥 破校運紀錄榮譽榜'
+          });
+        }
+      }
+      if (medalsHsData.length > 0) {
+        head.push({ kind: 'medals_hs', key: '高中部獲獎', title: '🦅 高中部獲獎最多班級 Top 3' });
+      }
+      if (medalsJhData.length > 0) {
+        head.push({ kind: 'medals_jh', key: '國中部獲獎', title: '🦁 國中部獲獎最多班級 Top 3' });
+      }
+      if (!medalsHsData.length && !medalsJhData.length && medalsData.length > 0) {
+        head.push({ kind: 'medals', key: '獲獎榜', title: '🏆 即時獲獎數最多班級 Top 3' });
+      }
+      return [...head, ...CHEER_CATS];
+    }
     function nextCheerCategory() {
-      cheerCatIdx = (cheerCatIdx + 1) % CHEER_CATS.length;
+      const slides = getCheerSlides();
+      cheerCatIdx = (cheerCatIdx + 1) % slides.length;
       renderCheerZone();
     }
     let musicCheersCount = 128;
@@ -1491,24 +1547,94 @@
     ];
     function renderCheerZone() {
       const mNum = $('tvMusicCheerNum'), bTot = $('tvBoothTotalBadge'), bBox = $('tvBoothTop3');
-      const bTitle = $('tvBoothTitle'), bDots = $('tvBoothDots');
+      const bTitle = $('tvBoothTitle'), bDots = $('tvBoothDots'), cardEl = $('tvCheerBoothBox');
       if (mNum) mNum.textContent = Math.max(0, Math.floor(Number(musicCheersCount) || 0)).toLocaleString();
+      const slides = getCheerSlides();
+      const curSlide = slides[cheerCatIdx % slides.length];
+      const isRecordsSlide = curSlide.kind === 'records';
+      const isMedalsSlide = curSlide.kind === 'medals' || curSlide.kind === 'medals_hs' || curSlide.kind === 'medals_jh';
+      if (cardEl) {
+        cardEl.classList.toggle('is-records', isRecordsSlide);
+        cardEl.classList.toggle('is-medals', curSlide.kind === 'medals' || curSlide.kind === 'medals_hs');
+        cardEl.classList.toggle('is-medals-jh', curSlide.kind === 'medals_jh');
+      }
+      if (bDots) bDots.textContent = `${(cheerCatIdx % slides.length) + 1}/${slides.length}`;
+
+      if (isRecordsSlide) {
+        if (bTitle) bTitle.textContent = curSlide.title;
+        if (bTot) bTot.textContent = `共 ${recordsData.length} 項新紀錄`;
+        if (!bBox) return;
+        const start = (curSlide.page || 0) * (curSlide.pageSize || 3);
+        const pageItems = recordsData.slice(start, start + (curSlide.pageSize || 3));
+        const html = pageItems.map((r, i) => {
+          const clsLabel = r.className ? (/班$/.test(r.className) ? r.className : `${r.className} 班`) : (r.divLabel || '');
+          const who = [r.name, r.event].filter(Boolean).join('｜');
+          const scoreTag = r.score ? `${r.score}${r.oldRecord ? ` (原${r.oldRecord})` : ''}` : (r.note || '破紀錄');
+          const icon = String(r.note || '').includes('平') ? '⭐' : '🔥';
+          return `
+            <div class="ct3-row${i === 0 ? ' first' : ''}">
+              <div class="ct3-left">
+                <span>${icon}</span>
+                ${clsLabel ? `<span class="ct3-class">${escapeHtml(clsLabel)}</span>` : ''}
+                <span class="ct3-name">${escapeHtml(who)}</span>
+              </div>
+              <span class="ct3-val">${escapeHtml(scoreTag)}</span>
+            </div>`;
+        }).join('');
+        setHtmlIfChanged(bBox, html);
+        return;
+      }
+
+      if (isMedalsSlide) {
+        if (bTitle) bTitle.textContent = curSlide.title;
+        const srcList = curSlide.kind === 'medals_hs'
+          ? medalsHsData
+          : (curSlide.kind === 'medals_jh' ? medalsJhData : medalsData);
+        const sumAwards = curSlide.kind === 'medals_hs'
+          ? (totalMedalsHs || srcList.reduce((s, x) => s + (Number(x.total) || 0), 0))
+          : (curSlide.kind === 'medals_jh'
+            ? (totalMedalsJh || srcList.reduce((s, x) => s + (Number(x.total) || 0), 0))
+            : (totalMedalsCount || srcList.reduce((s, x) => s + (Number(x.total) || 0), 0)));
+        if (bTot) bTot.textContent = `累計 ${sumAwards.toLocaleString()} 面獎項`;
+        if (!bBox) return;
+        const top3 = srcList.slice(0, 3);
+        const medals = ['🥇', '🥈', '🥉'];
+        const html = top3.map((m, i) => {
+          const clsLabel = /班$/.test(m.className) ? m.className : `${m.className} 班`;
+          const parts = [];
+          if (m.gold > 0) parts.push(`🥇${m.gold}`);
+          if (m.silver > 0) parts.push(`🥈${m.silver}`);
+          if (m.bronze > 0) parts.push(`🥉${m.bronze}`);
+          if (m.other > 0) parts.push(`🏅${m.other}`);
+          const detail = parts.length ? parts.join(' ') : (m.note || '累計獲獎領先');
+          return `
+            <div class="ct3-row${i === 0 ? ' first' : ''}">
+              <div class="ct3-left">
+                <span>${medals[i]}</span>
+                <span class="ct3-class">${escapeHtml(clsLabel)}</span>
+                <span class="ct3-name">${escapeHtml(detail)}</span>
+              </div>
+              <span class="ct3-val">共 ${Math.floor(Number(m.total) || 0)} 獎</span>
+            </div>`;
+        }).join('');
+        setHtmlIfChanged(bBox, html);
+        return;
+      }
+
       const totalAll = boothsData.reduce((s, x) => s + Math.max(0, Math.floor(Number(x.votes) || 0)), 0);
-      const curCat = CHEER_CATS[cheerCatIdx % CHEER_CATS.length];
       const hasAnyNewCat = boothsData.some(b => CHEER_CATS.some(c => c.key === String(b.category || '').trim()));
       const pool = hasAnyNewCat
-        ? boothsData.filter(b => String(b.category || '').trim() === curCat.key)
+        ? boothsData.filter(b => String(b.category || '').trim() === curSlide.key)
         : boothsData;
       const sorted = [...pool].sort((a, b) => (Number(b.votes) || 0) - (Number(a.votes) || 0));
       const catTotal = sorted.reduce((s, x) => s + Math.max(0, Math.floor(Number(x.votes) || 0)), 0);
-      if (bTitle) bTitle.textContent = hasAnyNewCat ? curCat.title : '🏆 運動會各班奪冠應援 Top 3';
-      if (bDots) bDots.textContent = `${(cheerCatIdx % CHEER_CATS.length) + 1}/${CHEER_CATS.length}`;
+      if (bTitle) bTitle.textContent = hasAnyNewCat ? curSlide.title : '🏆 運動會各班奪冠應援 Top 3';
       if (bTot) bTot.textContent = hasAnyNewCat ? `本項 ${catTotal.toLocaleString()} / 全校 ${totalAll.toLocaleString()} 次` : `共 ${totalAll.toLocaleString()} 次應援`;
       if (!bBox) return;
       const activeRows = sorted.filter(x => (Number(x.votes) || 0) > 0);
       const top3 = (activeRows.length ? activeRows : sorted).slice(0, 3);
       if (!top3.length) {
-        setHtmlIfChanged(bBox, `<div class="ct3-row"><span class="ct3-name">「${escapeHtml(curCat.key)}」尚無應援紀錄，快掃碼搶下第一名！</span></div>`);
+        setHtmlIfChanged(bBox, `<div class="ct3-row"><span class="ct3-name">「${escapeHtml(curSlide.key)}」尚無應援紀錄，快掃碼搶下第一名！</span></div>`);
         return;
       }
       const medals = ['🥇', '🥈', '🥉'];
@@ -1517,7 +1643,7 @@
           <div class="ct3-left">
             <span>${medals[i]}</span>
             ${b.host ? `<span class="ct3-class">${escapeHtml(b.host)} 班</span>` : ''}
-            <span class="ct3-name">${escapeHtml(b.name || curCat.key)}</span>
+            <span class="ct3-name">${escapeHtml(b.name || curSlide.key)}</span>
           </div>
           <span class="ct3-val">${Math.floor(Number(b.votes) || 0)} 次</span>
         </div>`).join('');
@@ -1604,6 +1730,24 @@
           if (data && Array.isArray(data.booths) && data.booths.length) {
             isLiveSynced = true;
             boothsData = data.booths;
+          }
+          if (data && Array.isArray(data.records)) {
+            isLiveSynced = true;
+            recordsData = data.records.filter(r => r && (r.className || r.name || r.event));
+          }
+          if (data && (Array.isArray(data.medals) || Array.isArray(data.medalsHs) || Array.isArray(data.medalsJh))) {
+            isLiveSynced = true;
+            const validM = arr => Array.isArray(arr) ? arr.filter(m => m && m.className && (Number(m.total) || 0) > 0) : [];
+            medalsData = validM(data.medals);
+            medalsHsData = validM(data.medalsHs);
+            medalsJhData = validM(data.medalsJh);
+            if (!medalsHsData.length && !medalsJhData.length && medalsData.length) {
+              medalsHsData = medalsData.filter(m => /^[456]\d{2}/.test(String(m.className)) || String(m.grade || '').includes('高'));
+              medalsJhData = medalsData.filter(m => /^[123]\d{2}/.test(String(m.className)) || String(m.grade || '').includes('國'));
+            }
+            totalMedalsCount = Math.max(0, Math.floor(Number(data.totalMedals) || 0));
+            totalMedalsHs = Math.max(0, Math.floor(Number(data.totalMedalsHs) || 0));
+            totalMedalsJh = Math.max(0, Math.floor(Number(data.totalMedalsJh) || 0));
           }
 
           if (data && Array.isArray(data.blessings) && data.blessings.length) {
