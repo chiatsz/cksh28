@@ -1067,16 +1067,24 @@
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18); white-space: nowrap;
     }
     .medal-lead-strip {
-      display: none; margin: 0 0 9px; padding: 8px 11px; border-radius: 15px;
+      display: none; margin: 0 0 9px; padding: 9px 11px; border-radius: 15px;
       background: linear-gradient(135deg, #F0F7FF, #DBEAFE);
       border: 1.8px solid #60A5FA; text-align: left;
+      cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.1);
     }
+    .medal-lead-strip:active { transform: scale(0.985); }
     .medal-lead-strip.show { display: block; animation: fadeIn 0.25s ease; }
     .mls-head {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       font-size: 11.5px; font-weight: 900; color: #1E3A8A; margin-bottom: 6px;
     }
-    .mls-head a { color: #2563EB; text-decoration: none; font-size: 11px; }
+    .mls-more-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #2563EB; color: #fff; font-size: 10.5px; font-weight: 900;
+      padding: 2.5px 9px; border-radius: 999px; white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
     .mls-chips { display: flex; flex-direction: column; gap: 6px; }
     .mls-div-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
     .mls-div-lbl {
@@ -1097,8 +1105,10 @@
       display: flex; flex-direction: column; gap: 4px;
     }
     .mls-rec-title {
-      font-size: 11px; font-weight: 900; color: #B91C1C; display: flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 900; color: #B91C1C;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
     }
+    .mls-rec-title small { font-size: 10px; color: #DC2626; font-weight: 800; }
     .mls-rec-list { display: flex; flex-wrap: wrap; gap: 5px; }
     .mls-rec-chip {
       background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border: 1.4px solid #F59E0B;
@@ -1107,6 +1117,153 @@
     }
     .mls-rec-chip b { color: #B91C1C; }
     .mls-rec-chip.mine { box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.38); }
+    .mls-foot-hint {
+      margin-top: 5px; font-size: 10.5px; font-weight: 800; color: #1D4ED8;
+      text-align: right; opacity: 0.88;
+    }
+    /* ---------- 運動會即時戰況中心 Modal（方案 C＋年級篩選） ---------- */
+    .sb-tabs {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 9px 0 8px;
+    }
+    .sb-tab {
+      border: 1.8px solid #E5D4BE; background: #FFFBF5; color: var(--muted);
+      border-radius: 12px; padding: 7px 4px; font-size: 12px; font-weight: 900;
+      cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    }
+    .sb-tab.active-hs {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8); border-color: #1D4ED8; color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+    }
+    .sb-tab.active-jh {
+      background: linear-gradient(135deg, #10B981, #047857); border-color: #047857; color: #fff;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25);
+    }
+    .sb-tab.active-rec {
+      background: linear-gradient(135deg, #EF4444, #D97706); border-color: #DC2626; color: #fff;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+    }
+    .sb-my-card {
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 1.8px solid #F59E0B; border-radius: 13px;
+      padding: 8px 11px; margin-bottom: 8px; text-align: left;
+      font-size: 12px; color: #78350F; line-height: 1.45;
+    }
+    .sb-my-card b { color: #92400E; }
+    .sb-my-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .sb-my-gap {
+      margin-top: 3px; font-size: 11.5px; font-weight: 800; color: #B45309;
+    }
+    .sb-my-pick {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .sb-my-pick select {
+      border: 1.5px solid #F59E0B; border-radius: 999px; background: #fff;
+      color: #92400E; font-weight: 900; font-size: 12px; padding: 3px 10px;
+    }
+    .sb-grade-bar {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .sb-grade-pill {
+      border: 1.4px solid #CBD5E1; background: #F8FAFC; color: #475569;
+      border-radius: 999px; padding: 3px 10px; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .sb-grade-pill.active {
+      background: #1E3A8A; border-color: #1E3A8A; color: #fff;
+    }
+    .sb-grade-pill.active.jh { background: #047857; border-color: #047857; }
+    .sb-grade-pill.active.rec { background: #B91C1C; border-color: #B91C1C; }
+    .sb-summary-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 6px; padding: 0 2px;
+    }
+    .sb-list {
+      display: flex; flex-direction: column; gap: 6px;
+      max-height: 46vh; overflow-y: auto; padding-right: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sb-row {
+      background: #fff; border: 1.5px solid #E2E8F0; border-radius: 13px;
+      padding: 8px 10px; text-align: left; position: relative;
+    }
+    .sb-row.top1 { background: linear-gradient(135deg, #FFFDF0, #FEF3C7); border-color: #F59E0B; }
+    .sb-row.top3 { background: #F8FBFF; border-color: #93C5FD; }
+    .sb-row.top3.jh { background: #F2FCF7; border-color: #6EE7B7; }
+    .sb-row.top6 { border-color: #CBD5E1; }
+    .sb-row.mine {
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55);
+      border-color: #F59E0B;
+    }
+    .sb-row-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .sb-row-left { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+    .sb-rank-badge {
+      min-width: 26px; height: 24px; padding: 0 5px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; background: #F1F5F9; color: #334155;
+    }
+    .sb-row.top1 .sb-rank-badge { background: #F59E0B; color: #fff; }
+    .sb-row.top3 .sb-rank-badge { background: #DBEAFE; color: #1E40AF; }
+    .sb-row.top3.jh .sb-rank-badge { background: #D1FAE5; color: #065F46; }
+    .sb-cls-name { font-size: 14.5px; font-weight: 900; color: var(--ink); }
+    .sb-grade-tag {
+      font-size: 10.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: #EFF6FF; color: #1D4ED8;
+    }
+    .sb-grade-tag.jh { background: #ECFDF5; color: #047857; }
+    .sb-mine-tag {
+      font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px;
+      background: #FEF08A; color: #92400E;
+    }
+    .sb-tot-val {
+      flex-shrink: 0; font-size: 14px; font-weight: 900; color: #1E3A8A; white-space: nowrap;
+    }
+    .sb-row.jh .sb-tot-val { color: #065F46; }
+    .sb-row.top1 .sb-tot-val { color: #B45309; }
+    .sb-row-mid {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 5px; font-size: 11.5px; font-weight: 800; color: #475569;
+    }
+    .sb-medals-detail { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sb-bar-track {
+      height: 5px; border-radius: 999px; background: rgba(15, 23, 42, 0.08);
+      margin-top: 5px; overflow: hidden;
+    }
+    .sb-bar-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #3B82F6, #1D4ED8);
+    }
+    .sb-bar-fill.jh { background: linear-gradient(90deg, #34D399, #059669); }
+    .sb-bar-fill.top1 { background: linear-gradient(90deg, #FBBF24, #D97706); }
+    .sb-rec-card {
+      background: linear-gradient(135deg, #FFFDF5, #FEF3C7 65%, #FEE2E2);
+      border: 1.6px solid #F59E0B; border-radius: 13px; padding: 9px 11px; text-align: left;
+    }
+    .sb-rec-card.mine { box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.45); border-color: #DC2626; }
+    .sb-rec-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .sb-rec-badge {
+      font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: #DC2626; color: #fff;
+    }
+    .sb-rec-badge.tie { background: #D97706; }
+    .sb-rec-who { font-size: 14px; font-weight: 900; color: #7F1D1D; }
+    .sb-rec-ev { font-size: 12px; font-weight: 800; color: #92400E; margin-top: 3px; }
+    .sb-rec-scores {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+      margin-top: 4px; padding-top: 4px; border-top: 1px dashed rgba(180, 83, 9, 0.25);
+    }
+    .sb-rec-new { font-size: 16px; font-weight: 900; color: #B91C1C; }
+    .sb-rec-old { font-size: 11.5px; font-weight: 800; color: #78350F; }
+    .sb-empty {
+      padding: 22px 12px; text-align: center; font-size: 13px; font-weight: 800; color: var(--muted);
+      background: #FFFBF4; border: 1.5px dashed #E5D4BE; border-radius: 14px;
+    }
     .ev-timeline { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
     .ev-row {
       display: flex; gap: 10px; align-items: flex-start;
@@ -2318,10 +2475,10 @@
         </div>
         <span class="sqh-cta">立即查詢 ↗</span>
       </a>
-      <div class="medal-lead-strip" id="homeMedalStrip">
+      <div class="medal-lead-strip" id="homeMedalStrip" onclick="openSportsBoardModal()" role="button" tabindex="0">
         <div class="mls-head">
-          <span>🏆 即時獲獎數領先班級</span>
-          <a href="https://cksh.hc.solamimi.org/" target="_blank" rel="noopener noreferrer">完整成績 ↗</a>
+          <span>🏆 運動會即時獲獎＆破紀錄</span>
+          <span class="mls-more-pill">📊 看完整榜單 ▾</span>
         </div>
         <div class="mls-chips" id="homeMedalChips"></div>
       </div>
@@ -3146,6 +3303,33 @@
     </div>
   </div>
 
+  <!-- 運動會即時戰況中心 Modal（方案 C：國高完整排名＋年級篩選＋自己班級名次＋破校運紀錄牆） -->
+  <div class="modal-backdrop" id="sportsBoardModal" onclick="if(event.target===this) closeSportsBoardModal()">
+    <div class="modal-box" style="max-width:430px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;">
+        <h3 style="margin:0; font-size:18px; color:#1E3A8A;">🏆 運動會即時戰況中心</h3>
+        <button type="button" class="adjust-reset-btn" onclick="closeSportsBoardModal()">✕ 關閉</button>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted);">
+        <span id="sbSyncLbl">即時連動成績系統｜決賽前 6 名計獎</span>
+        <button type="button" class="comm-refresh-btn" id="sbRefreshBtn" onclick="refreshSportsBoardNow()">🔄 更新</button>
+      </div>
+      <div class="sb-tabs">
+        <button type="button" class="sb-tab" id="sbTabHs" onclick="switchSportsBoardTab('hs')">🦅 高中部</button>
+        <button type="button" class="sb-tab" id="sbTabJh" onclick="switchSportsBoardTab('jh')">🦁 國中部</button>
+        <button type="button" class="sb-tab" id="sbTabRec" onclick="switchSportsBoardTab('rec')">🔥 破紀錄</button>
+      </div>
+      <div class="sb-my-card" id="sbMyClassCard" style="display:none;"></div>
+      <div class="sb-grade-bar" id="sbGradeBar"></div>
+      <div class="sb-summary-bar" id="sbSummaryBar"></div>
+      <div class="sb-list" id="sbList"></div>
+      <div class="btn-row" style="margin-top:9px;">
+        <a class="btn btn-outline btn-sm" href="https://cksh.hc.solamimi.org/" target="_blank" rel="noopener noreferrer" onclick="SFX.pop()" style="text-decoration:none;">📊 官方完整成績 ↗</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeSportsBoardModal()">我知道了</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 聯絡作者（訓育組長製作感言・鼓勵打氣＆活動提問＆BUG回報留言板） -->
   <div class="modal-backdrop" id="contactModal" onclick="if(event.target===this) closeContactModal()">
     <div class="modal-box" style="max-width:410px;">
@@ -3786,6 +3970,7 @@
       if (typeof initEventGuide === 'function') initEventGuide();
       if (typeof renderBoothBoard === 'function') renderBoothBoard();
       if (typeof renderHomeMedalStrip === 'function') renderHomeMedalStrip();
+      if (typeof renderSportsBoardModal === 'function') renderSportsBoardModal();
       if (typeof updateSportsCountdowns === 'function') updateSportsCountdowns();
       SFX.pop();
       if (meta) showToast(`🎯 已記住「${meta.cls} 班（${meta.gradeName}）」，全站點名＆應援已為你高亮！`);
@@ -7141,6 +7326,21 @@
     }
 
     let remoteMedals = [], remoteMedalsHs = [], remoteMedalsJh = [], remoteRecords = [];
+    let remoteMedalsTotalHs = 0, remoteMedalsTotalJh = 0;
+    let sportsBoardTab = 'hs';
+    let sportsBoardGrade = 'all';
+
+    function inferBoardGrade_(item) {
+      const g = String((item && item.grade) || '').trim();
+      if (/^(高一|高二|高三|國七|國八|國九)$/.test(g)) return g;
+      if (g.includes('國一')) return '國七';
+      if (g.includes('國二')) return '國八';
+      if (g.includes('國三')) return '國九';
+      const cls = String((item && item.className) || '').replace(/班$/, '').trim();
+      const map = { '1': '國七', '2': '國八', '3': '國九', '4': '高一', '5': '高二', '6': '高三' };
+      return map[cls.charAt(0)] || '';
+    }
+
     function renderHomeMedalStrip() {
       const strip = $('homeMedalStrip'), box = $('homeMedalChips');
       if (!strip || !box) return;
@@ -7169,7 +7369,7 @@
         if (jhList.length) sections.push({ key: 'jh', label: '🦁 國中部', list: jhList });
         if (preferJh && sections.length === 2) sections.reverse();
         html += sections.map(sec => `
-          <div class="mls-div-row">
+          <div class="mls-div-row" onclick="event.stopPropagation(); openSportsBoardModal('${sec.key}')">
             <span class="mls-div-lbl ${sec.key}">${sec.label}</span>
             ${renderChips(sec.list, sec.key)}
           </div>
@@ -7184,7 +7384,7 @@
           const db = b.div === (preferJh ? 'jh' : 'hs') ? 0 : 1;
           return da - db;
         });
-        const recChips = orderedRecs.slice(0, 8).map(r => {
+        const recChips = orderedRecs.slice(0, 4).map(r => {
           const rawCls = String(r.className || '').replace(/班$/, '');
           const cls = rawCls ? `${rawCls}班` : '';
           const isMine = myClsNorm && rawCls === myClsNorm;
@@ -7194,14 +7394,263 @@
           return `<span class="mls-rec-chip${isMine ? ' mine' : ''}">${icon} <b>${escapeHtml(who)}</b>・${escapeHtml(evScore)}</span>`;
         }).join('');
         html += `
-          <div class="mls-rec-box">
-            <div class="mls-rec-title">🔥 破校運紀錄榮譽榜（共 ${remoteRecords.length} 項）</div>
+          <div class="mls-rec-box" onclick="event.stopPropagation(); openSportsBoardModal('rec')">
+            <div class="mls-rec-title">
+              <span>🔥 破校運紀錄榮譽榜（共 ${remoteRecords.length} 項）</span>
+              <small>點看全部 ›</small>
+            </div>
             <div class="mls-rec-list">${recChips}</div>
           </div>`;
       }
 
+      const myRankHint = (() => {
+        if (!myClsNorm) return '點此查看完整排名（前 6 名／各年級／查自己班） ›';
+        const pool = preferJh ? jhList : hsList;
+        const idx = pool.findIndex(m => String(m.className || '').replace(/班$/, '') === myClsNorm);
+        if (idx >= 0) {
+          return `🎯 ${myClsNorm}班目前排第 ${idx + 1} 名（${pool[idx].total}獎）｜點看完整榜單 ›`;
+        }
+        return `🎯 點此查看 ${myClsNorm}班所屬學部完整榜單 ›`;
+      })();
+      html += `<div class="mls-foot-hint">${escapeHtml(myRankHint)}</div>`;
+
       box.innerHTML = html;
       strip.classList.add('show');
+    }
+
+    function openSportsBoardModal(tab) {
+      SFX.pop();
+      const myMeta = typeof getClassMeta === 'function' ? getClassMeta(state.myClass) : null;
+      const preferJh = (myMeta && myMeta.divLabel === '國中部') || (!myMeta && state.group === '國中部');
+      if (tab === 'hs' || tab === 'jh' || tab === 'rec') {
+        sportsBoardTab = tab;
+      } else {
+        if (preferJh && remoteMedalsJh.length) sportsBoardTab = 'jh';
+        else if (remoteMedalsHs.length) sportsBoardTab = 'hs';
+        else if (remoteMedalsJh.length) sportsBoardTab = 'jh';
+        else sportsBoardTab = 'rec';
+      }
+      sportsBoardGrade = 'all';
+      renderSportsBoardModal();
+      const modal = $('sportsBoardModal');
+      if (modal) modal.classList.add('open');
+      if (Date.now() - lastCommunitySync > 20000) fetchCommunityData(false);
+    }
+
+    function closeSportsBoardModal() {
+      const modal = $('sportsBoardModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function switchSportsBoardTab(tab) {
+      SFX.pop();
+      sportsBoardTab = tab;
+      sportsBoardGrade = 'all';
+      renderSportsBoardModal();
+    }
+
+    function setSportsBoardGrade(gradeKey) {
+      SFX.pop();
+      sportsBoardGrade = gradeKey;
+      renderSportsBoardModal();
+    }
+
+    function refreshSportsBoardNow() {
+      const btn = $('sbRefreshBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '更新中...'; }
+      fetchCommunityData(true);
+    }
+
+    function renderSportsBoardModal() {
+      const tabHs = $('sbTabHs'), tabJh = $('sbTabJh'), tabRec = $('sbTabRec');
+      const myCard = $('sbMyClassCard'), gradeBar = $('sbGradeBar'), sumBar = $('sbSummaryBar'), listEl = $('sbList');
+      if (!listEl) return;
+
+      if (tabHs) {
+        tabHs.textContent = remoteMedalsHs.length ? `🦅 高中部(${remoteMedalsHs.length})` : '🦅 高中部';
+        tabHs.className = 'sb-tab' + (sportsBoardTab === 'hs' ? ' active-hs' : '');
+      }
+      if (tabJh) {
+        tabJh.textContent = remoteMedalsJh.length ? `🦁 國中部(${remoteMedalsJh.length})` : '🦁 國中部';
+        tabJh.className = 'sb-tab' + (sportsBoardTab === 'jh' ? ' active-jh' : '');
+      }
+      if (tabRec) {
+        tabRec.textContent = remoteRecords.length ? `🔥 破紀錄(${remoteRecords.length})` : '🔥 破紀錄';
+        tabRec.className = 'sb-tab' + (sportsBoardTab === 'rec' ? ' active-rec' : '');
+      }
+
+      const myClsNorm = String(state.myClass || '').replace(/班$/, '');
+      const myMeta = typeof getClassMeta === 'function' ? getClassMeta(state.myClass) : null;
+
+      // 破校運紀錄分頁
+      if (sportsBoardTab === 'rec') {
+        if (myCard) myCard.style.display = 'none';
+        const recFilters = [
+          { key: 'all', label: `全部 (${remoteRecords.length})` },
+          { key: 'hs',  label: `🦅 高中部 (${remoteRecords.filter(r => r.div === 'hs').length})` },
+          { key: 'jh',  label: `🦁 國中部 (${remoteRecords.filter(r => r.div === 'jh').length})` }
+        ];
+        if (gradeBar) {
+          gradeBar.innerHTML = recFilters.map(f =>
+            `<button type="button" class="sb-grade-pill${sportsBoardGrade === f.key ? ' active rec' : ''}" onclick="setSportsBoardGrade('${f.key}')">${f.label}</button>`
+          ).join('');
+        }
+        const filteredRecs = sportsBoardGrade === 'all'
+          ? remoteRecords
+          : remoteRecords.filter(r => r.div === sportsBoardGrade);
+        if (sumBar) {
+          sumBar.innerHTML = `<span>🔥 依建功成績系統自動比對大會紀錄</span><span>共 ${filteredRecs.length} 項</span>`;
+        }
+        if (!filteredRecs.length) {
+          listEl.innerHTML = '<div class="sb-empty">目前此區尚未出現破／平校運紀錄，期待今日賽場締造新傳奇！🔥</div>';
+          return;
+        }
+        listEl.innerHTML = filteredRecs.map(r => {
+          const rawCls = String(r.className || '').replace(/班$/, '');
+          const clsLabel = rawCls ? `${rawCls} 班` : (r.divLabel || '');
+          const isMine = myClsNorm && rawCls === myClsNorm;
+          const isTie = String(r.note || '').includes('平');
+          const badgeTxt = isTie ? '⭐ 平校運記錄' : '🔥 破校運記錄';
+          return `
+            <div class="sb-rec-card${isMine ? ' mine' : ''}">
+              <div class="sb-rec-head">
+                <span class="sb-rec-who">${escapeHtml(clsLabel)} ${escapeHtml(r.name || '')}${isMine ? ' <span class="sb-mine-tag">★ 我的班級</span>' : ''}</span>
+                <span class="sb-rec-badge${isTie ? ' tie' : ''}">${badgeTxt}</span>
+              </div>
+              <div class="sb-rec-ev">🏅 ${escapeHtml(r.event || '校慶田徑賽事')}</div>
+              <div class="sb-rec-scores">
+                <span class="sb-rec-new">${escapeHtml(r.score || '新紀錄')}</span>
+                <span class="sb-rec-old">${r.oldRecord ? `原校運紀錄：${escapeHtml(r.oldRecord)}` : '締造校運新標竿！'}</span>
+              </div>
+            </div>`;
+        }).join('');
+        return;
+      }
+
+      // 高中部 / 國中部 完整獲獎排名分頁
+      const isJh = sportsBoardTab === 'jh';
+      const divLabel = isJh ? '國中部' : '高中部';
+      const fullPool = isJh ? remoteMedalsJh : remoteMedalsHs;
+      const gradeOpts = isJh
+        ? [{ key: 'all', label: '全學部' }, { key: '國七', label: '國七(國一)' }, { key: '國八', label: '國八(國二)' }, { key: '國九', label: '國九(國三)' }]
+        : [{ key: 'all', label: '全學部' }, { key: '高一', label: '高一' }, { key: '高二', label: '高二' }, { key: '高三', label: '高三' }];
+
+      // 個人班級即時名次卡片
+      if (myCard) {
+        myCard.style.display = 'block';
+        if (myClsNorm && myMeta) {
+          const myPool = myMeta.divLabel === '國中部' ? remoteMedalsJh : remoteMedalsHs;
+          const idx = myPool.findIndex(m => String(m.className || '').replace(/班$/, '') === myClsNorm);
+          if (idx >= 0) {
+            const mine = myPool[idx];
+            const myGrade = inferBoardGrade_(mine);
+            const sameGradePool = myGrade ? myPool.filter(m => inferBoardGrade_(m) === myGrade) : [];
+            const gIdx = sameGradePool.findIndex(m => String(m.className || '').replace(/班$/, '') === myClsNorm);
+            const gRankStr = gIdx >= 0 ? `｜${myGrade}第 ${gIdx + 1} 名` : '';
+            const parts = [];
+            if (mine.gold > 0) parts.push(`🥇${mine.gold}`);
+            if (mine.silver > 0) parts.push(`🥈${mine.silver}`);
+            if (mine.bronze > 0) parts.push(`🥉${mine.bronze}`);
+            if (mine.other > 0) parts.push(`🏅${mine.other}`);
+            let gapTxt = '';
+            if (idx === 0) {
+              gapTxt = `👑 太強了！目前稱霸${myMeta.divLabel}第 1 名！`;
+            } else if (idx < 3) {
+              const diff1 = Math.max(0, (myPool[0].total || 0) - (mine.total || 0));
+              gapTxt = diff1 === 0 ? '🔥 與第 1 名同獎數，再奪金牌就能登頂！' : `🔥 暫居前 3 名！只差第 1 名 ${diff1} 獎！`;
+            } else if (myPool.length >= 3) {
+              const diff3 = Math.max(0, (myPool[2].total || 0) - (mine.total || 0));
+              gapTxt = diff3 === 0 ? '⚡ 與前 3 名同獎數，再衝 1 面就進前 3！' : `⚡ 再拿 ${diff3} 獎就追平前 3 名（第 3 名 ${myPool[2].total} 獎）！`;
+            }
+            myCard.innerHTML = `
+              <div class="sb-my-top">
+                <span>🎯 <b>${escapeHtml(myClsNorm)} 班</b>（${escapeHtml(myMeta.divLabel)}第 <b>${idx + 1}</b> 名${escapeHtml(gRankStr)}）</span>
+                <b>共 ${Math.floor(Number(mine.total) || 0)} 獎</b>
+              </div>
+              <div class="sb-my-gap">${parts.length ? `${parts.join(' ')} ・ ` : ''}${escapeHtml(gapTxt)}</div>`;
+          } else {
+            myCard.innerHTML = `
+              <div class="sb-my-top">
+                <span>🎯 <b>${escapeHtml(myClsNorm)} 班（${escapeHtml(myMeta.gradeName)}）</b></span>
+                <span>尚未上榜</span>
+              </div>
+              <div class="sb-my-gap">💪 接下來還有 100m / 200m 與接力決賽，快為班上應援衝獎！</div>`;
+          }
+        } else {
+          const optHtml = '<option value="">選擇我的班級...</option>' + (typeof MY_CLASS_RANGES !== 'undefined' ? MY_CLASS_RANGES.map(g => {
+            const opts = [];
+            for (let n = g.min; n <= g.max; n++) opts.push(`<option value="${n}">${n} 班</option>`);
+            return `<optgroup label="${g.gradeName}">${opts.join('')}</optgroup>`;
+          }).join('') : '');
+          myCard.innerHTML = `
+            <div class="sb-my-pick">
+              <span>🎯 <b>選你的班級</b>，立刻看全學部排第幾名：</span>
+              <select onchange="setMyClass(this.value)">${optHtml}</select>
+            </div>`;
+        }
+      }
+
+      if (gradeBar) {
+        gradeBar.innerHTML = gradeOpts.map(g =>
+          `<button type="button" class="sb-grade-pill${sportsBoardGrade === g.key ? (' active' + (isJh ? ' jh' : '')) : ''}" onclick="setSportsBoardGrade('${g.key}')">${g.label}</button>`
+        ).join('');
+      }
+
+      const filtered = sportsBoardGrade === 'all'
+        ? fullPool
+        : fullPool.filter(m => inferBoardGrade_(m) === sportsBoardGrade);
+      const sumAwards = filtered.reduce((s, m) => s + Math.max(0, Math.floor(Number(m.total) || 0)), 0);
+      const maxTot = filtered.length ? Math.max(1, Math.floor(Number(filtered[0].total) || 1)) : 1;
+
+      if (sumBar) {
+        const scopeName = sportsBoardGrade === 'all' ? divLabel : sportsBoardGrade;
+        sumBar.innerHTML = `<span>${isJh ? '🦁' : '🦅'} ${scopeName}共 ${filtered.length} 班獲獎</span><span>累計 ${sumAwards} 面獎項（依總獎→金→銀→銅）</span>`;
+      }
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="sb-empty">「${escapeHtml(sportsBoardGrade === 'all' ? divLabel : sportsBoardGrade)}」目前尚無決賽獲獎紀錄，敬請期待下一場決賽！</div>`;
+        return;
+      }
+
+      const medalIcons = ['🥇', '🥈', '🥉'];
+      listEl.innerHTML = filtered.map((m, i) => {
+        const rawCls = String(m.className || '').replace(/班$/, '');
+        const clsLabel = /班$/.test(m.className) ? m.className : `${m.className} 班`;
+        const gLabel = inferBoardGrade_(m);
+        const tot = Math.floor(Number(m.total) || 0);
+        const isMine = myClsNorm && rawCls === myClsNorm;
+        const pct = Math.max(12, Math.round((tot / maxTot) * 100));
+        const rankStr = i < 3 ? medalIcons[i] : `#${i + 1}`;
+        const rowCls = [
+          'sb-row',
+          isJh ? 'jh' : '',
+          i === 0 ? 'top1' : (i < 3 ? 'top3' : (i < 6 ? 'top6' : '')),
+          isMine ? 'mine' : ''
+        ].filter(Boolean).join(' ');
+        const parts = [];
+        if (m.gold > 0) parts.push(`🥇 ${m.gold}金`);
+        if (m.silver > 0) parts.push(`🥈 ${m.silver}銀`);
+        if (m.bronze > 0) parts.push(`🥉 ${m.bronze}銅`);
+        if (m.other > 0) parts.push(`🏅 ${m.other}個4~6名`);
+        return `
+          <div class="${rowCls}">
+            <div class="sb-row-top">
+              <div class="sb-row-left">
+                <span class="sb-rank-badge">${rankStr}</span>
+                <span class="sb-cls-name">${escapeHtml(clsLabel)}</span>
+                ${gLabel ? `<span class="sb-grade-tag${isJh ? ' jh' : ''}">${escapeHtml(gLabel)}</span>` : ''}
+                ${isMine ? '<span class="sb-mine-tag">★ 我的班級</span>' : ''}
+              </div>
+              <span class="sb-tot-val">共 ${tot} 獎</span>
+            </div>
+            <div class="sb-row-mid">
+              <span class="sb-medals-detail">${parts.length ? parts.join('　') : (escapeHtml(m.note || '累計獲獎'))}</span>
+            </div>
+            <div class="sb-bar-track">
+              <div class="sb-bar-fill${i === 0 ? ' top1' : (isJh ? ' jh' : '')}" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
     }
     function fetchCommunityData(manual) {
       const finishBtn = () => {
@@ -7209,6 +7658,8 @@
         if (btn) { btn.disabled = false; btn.textContent = '🔄 重新整理'; }
         const nbtn = $('noticeRefreshBtn');
         if (nbtn) { nbtn.disabled = false; nbtn.textContent = '🔄 更新'; }
+        const sbbtn = $('sbRefreshBtn');
+        if (sbbtn) { sbbtn.disabled = false; sbbtn.textContent = '🔄 更新'; }
       };
       if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1) {
         finishBtn();
@@ -7259,10 +7710,20 @@
               remoteMedalsHs = remoteMedals.filter(m => /^[456]\d{2}/.test(String(m.className)) || String(m.grade || '').includes('高'));
               remoteMedalsJh = remoteMedals.filter(m => /^[123]\d{2}/.test(String(m.className)) || String(m.grade || '').includes('國'));
             }
+            if (typeof data.totalMedalsHs === 'number') remoteMedalsTotalHs = Math.max(0, Math.floor(data.totalMedalsHs));
+            if (typeof data.totalMedalsJh === 'number') remoteMedalsTotalJh = Math.max(0, Math.floor(data.totalMedalsJh));
             if (Array.isArray(data.records)) {
               remoteRecords = data.records.filter(r => r && (r.className || r.name || r.event));
             }
+            const sbLbl = $('sbSyncLbl');
+            if (sbLbl) {
+              const t = new Date();
+              sbLbl.textContent = `即時連動成績系統｜最後更新 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
+            }
             renderHomeMedalStrip();
+            if ($('sportsBoardModal') && $('sportsBoardModal').classList.contains('open')) {
+              renderSportsBoardModal();
+            }
           }
           if (data && typeof data.musicCheers === 'number') {
             remoteMusicCheers = Math.max(remoteMusicCheers, Math.floor(data.musicCheers));
