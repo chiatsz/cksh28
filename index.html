@@ -4053,7 +4053,7 @@
       if (state.highScore > 0) {
         const expectedProof = signLocalScore(state.serialNo, state.highScore, state.bestRunSec, state.bestRunPickups, state.bestWallSec);
         if (state.scoreProof) {
-          if (state.scoreProof !== expectedProof || state.highScore > 3000) {
+          if (state.scoreProof !== expectedProof || state.highScore > 20000) {
             state.highScore = 0; state.bestRunSec = 0; state.bestRunPickups = 0; state.bestWallSec = 0; state.scoreProof = '';
             saveState();
           }
@@ -4069,7 +4069,7 @@
       const todayStr = getTaipeiTodayStr();
       if (state.todayHighScore > 0) {
         const expTodayProof = signLocalScore(state.serialNo, state.todayHighScore, state.todayRunSec, state.todayPickups, state.todayWallSec);
-        if (state.todayDate !== todayStr || !state.todayProof || state.todayProof !== expTodayProof || state.todayHighScore > 3000) {
+        if (state.todayDate !== todayStr || !state.todayProof || state.todayProof !== expTodayProof || state.todayHighScore > 20000) {
           resetTodayScoreState(todayStr);
           saveState();
         }
@@ -4729,13 +4729,13 @@
 
       const stepDelta = score - prevSc;
       shadowScore += stepDelta;
-      if (stepDelta > 95 || Math.abs(score - shadowScore) > 1.5 || score > 3000) tamperedRun = true;
+      if (stepDelta > 220 || Math.abs(score - shadowScore) > 1.5 || score > 20000) tamperedRun = true;
 
       if (!passNotified && (elapsed >= 25 || score >= 150)) {
         passNotified = true;
         const wallNow = Math.max(1, Math.round((Date.now() - runWallStartMs - totalPausedMs) / 1000));
         const scInt = Math.floor(score);
-        if (!tamperedRun && elapsed <= wallNow + 4 && scInt <= 3000) {
+        if (!tamperedRun && elapsed <= wallNow + 8 && scInt <= 20000) {
           const runSecNow = Math.max(1, Math.round(elapsed));
           const todayStr = getTaipeiTodayStr();
           if (state.todayDate !== todayStr) resetTodayScoreState(todayStr);
@@ -4772,7 +4772,7 @@
       syncGameControlIcons();
       const wallSec = Math.max(1, Math.round((Date.now() - runWallStartMs - totalPausedMs) / 1000));
       const finalScore = Math.floor(score);
-      const runInvalid = tamperedRun || (elapsed > wallSec + 4) || (finalScore > 3000) || (finalScore >= 1200 && elapsed < 28);
+      const runInvalid = tamperedRun || (elapsed > wallSec + 8) || (finalScore > 20000) || (finalScore >= 1200 && elapsed < 20);
       if (!runInvalid && finalScore > 0) {
         const runSecNow = Math.max(1, Math.round(elapsed));
         const todayStr = getTaipeiTodayStr();
