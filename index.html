@@ -268,12 +268,17 @@
       border-color: #F472B6; background: linear-gradient(135deg, #FFF5FA, #FCE7F3);
       box-shadow: 0 5px 14px rgba(236, 92, 138, 0.14);
     }
+    .notice-card.syswarn {
+      border-color: #DC2626; background: linear-gradient(135deg, #FEF2F2, #FEF3C7);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.2);
+    }
     .notice-card-tag {
       display: inline-block; font-size: 11px; font-weight: 900; padding: 2px 9px;
       border-radius: 999px; margin-bottom: 5px; background: #F59B23; color: #fff;
     }
     .notice-card.urgent .notice-card-tag { background: #DC2626; }
     .notice-card.reply .notice-card-tag { background: linear-gradient(135deg, #EC4899, #BE185D); }
+    .notice-card.syswarn .notice-card-tag { background: linear-gradient(135deg, #DC2626, #B45309); }
     .notice-reply-orig {
       font-size: 11.5px; font-weight: 700; color: #831843;
       background: rgba(255, 255, 255, 0.72); border-left: 3px solid #F472B6;
@@ -4324,6 +4329,7 @@
     let obstacles = [], collectibles = [], floatTexts = [], particles = [], rings = [];
     let runWallStartMs = 0, pauseStartWallMs = 0, totalPausedMs = 0, lastFrameWallMs = 0;
     let shadowScore = 0, tamperedRun = false;
+    let runLaneChanges = 0, runMagnetSec = 0, runShieldSec = 0, activeRunToken = '', runTokenSeq = 0;
     const isGameRunning = () => gameRunning;
 
     function activeGameRole() { return (state.codes.CK28GO && state.useCat) ? 'CAT' : (state.role || 'A'); }
@@ -4347,10 +4353,11 @@
       else pauseGame(true);
       syncGameControlIcons();
     }
-    function setPlayerLane(i) {
+    function setPlayerLane(i, isTrustedInput) {
       const next = Math.max(0, Math.min(2, i));
       if (next !== playerLane) {
         playerLane = next;
+        if (isTrustedInput !== false) runLaneChanges++;
         hopTimer = 0.20;
         spawnParticles(playerX, PLAYER_Y + 18, '#FEF08A', 5);
         SFX.swipe();
@@ -4359,8 +4366,8 @@
 
     window.addEventListener('keydown', e => {
       if (currentStage !== 2 || !gameRunning || gamePaused) return;
-      if (['ArrowLeft', 'a', 'A'].includes(e.key)) { setPlayerLane(playerLane - 1); e.preventDefault(); }
-      if (['ArrowRight', 'd', 'D'].includes(e.key)) { setPlayerLane(playerLane + 1); e.preventDefault(); }
+      if (['ArrowLeft', 'a', 'A'].includes(e.key)) { setPlayerLane(playerLane - 1, e.isTrusted); e.preventDefault(); }
+      if (['ArrowRight', 'd', 'D'].includes(e.key)) { setPlayerLane(playerLane + 1, e.isTrusted); e.preventDefault(); }
     });
 
     let ptrStartX = null, ptrMoved = false;
@@ -4371,12 +4378,12 @@
     stageBox.addEventListener('pointermove', e => {
       if (ptrStartX === null || !gameRunning || gamePaused) return;
       const dx = e.clientX - ptrStartX;
-      if (Math.abs(dx) > 22) { setPlayerLane(playerLane + (dx > 0 ? 1 : -1)); ptrStartX = e.clientX; ptrMoved = true; }
+      if (Math.abs(dx) > 22) { setPlayerLane(playerLane + (dx > 0 ? 1 : -1), e.isTrusted); ptrStartX = e.clientX; ptrMoved = true; }
     });
     stageBox.addEventListener('pointerup', e => {
       if (ptrStartX !== null && !ptrMoved && gameRunning && !gamePaused && !e.target.closest('button')) {
         const r = stageBox.getBoundingClientRect();
-        setPlayerLane(playerLane + ((e.clientX - r.left) < r.width / 2 ? -1 : 1));
+        setPlayerLane(playerLane + ((e.clientX - r.left) < r.width / 2 ? -1 : 1), e.isTrusted);
       }
       ptrStartX = null;
     });
@@ -4496,6 +4503,22 @@
     function onStartClick() { state.tutSeen ? startGame() : openTutorial('start'); }
 
     let runPickups = 0;
+    function requestServerRunToken(seqId, attempt) {
+      if (!CONFIG.GAS_URL || CONFIG.GAS_URL.indexOf('script.google.com') === -1 || !state.serialNo) return;
+      const url = `${CONFIG.GAS_URL}?action=start_run&serial=${encodeURIComponent(state.serialNo)}&t=${Date.now()}`;
+      fetch(url, { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(d => {
+          if (seqId === runTokenSeq && d && d.ok && d.runToken) {
+            activeRunToken = String(d.runToken);
+          }
+        })
+        .catch(() => {
+          if ((attempt || 0) < 1 && seqId === runTokenSeq) {
+            setTimeout(() => requestServerRunToken(seqId, 1), 2500);
+          }
+        });
+    }
     function startGame() {
       flushRankNameIfDirty();
       $('game-overlay').classList.add('hidden'); $('tutorial-overlay').classList.add('hidden');
@@ -4509,6 +4532,8 @@
       spawnTimer = 1.05; itemTimer = 0.6; powerTimer = role === 'D' ? 5.5 : 7;
       runWallStartMs = Date.now(); pauseStartWallMs = 0; totalPausedMs = 0; lastFrameWallMs = runWallStartMs;
       shadowScore = 0; tamperedRun = false;
+      runLaneChanges = 0; runMagnetSec = 0; runShieldSec = 0; activeRunToken = '';
+      requestServerRunToken(++runTokenSeq, 0);
       gameRunning = true; gamePaused = false; lastTs = performance.now();
       SFX.unlock(); SFX.setMode('game'); SFX.powerup();
       syncGameControlIcons();
@@ -4609,6 +4634,9 @@
       const scoreMult = 1 + Math.min(2.2, elapsed * 0.028);
       score += dt * (role === 'CAT' ? 5.2 : 3.8) * scoreMult;
 
+      if (shieldTimer > 0) runShieldSec += dt;
+      if (magnetTimer > 0) runMagnetSec += dt;
+      if (magnetTimer > 8.5 || shieldTimer > 7.5 || hearts > maxHearts) tamperedRun = true;
       shieldTimer = Math.max(0, shieldTimer - dt); magnetTimer = Math.max(0, magnetTimer - dt);
       shakeTimer = Math.max(0, shakeTimer - dt); hitCooldown = Math.max(0, hitCooldown - dt);
       hopTimer = Math.max(0, hopTimer - dt); emblemPulse = Math.max(0, emblemPulse - dt);
@@ -4745,12 +4773,20 @@
             state.todayRunSec = runSecNow;
             state.todayPickups = runPickups;
             state.todayWallSec = wallNow;
+            state.todayRunToken = activeRunToken;
+            state.todayLaneChanges = runLaneChanges;
+            state.todayMagnetSec = Math.round(runMagnetSec);
+            state.todayShieldSec = Math.round(runShieldSec);
           }
           if (scInt > state.highScore) {
             state.highScore = scInt;
             state.bestRunSec = runSecNow;
             state.bestRunPickups = runPickups;
             state.bestWallSec = wallNow;
+            state.bestRunToken = activeRunToken;
+            state.bestLaneChanges = runLaneChanges;
+            state.bestMagnetSec = Math.round(runMagnetSec);
+            state.bestShieldSec = Math.round(runShieldSec);
           }
         }
         unlockStamp(1, '建功狂飆過關');
@@ -4783,12 +4819,20 @@
           state.todayRunSec = runSecNow;
           state.todayPickups = runPickups;
           state.todayWallSec = wallSec;
+          state.todayRunToken = activeRunToken;
+          state.todayLaneChanges = runLaneChanges;
+          state.todayMagnetSec = Math.round(runMagnetSec);
+          state.todayShieldSec = Math.round(runShieldSec);
         }
         if (finalScore > state.highScore) {
           state.highScore = finalScore;
           state.bestRunSec = runSecNow;
           state.bestRunPickups = runPickups;
           state.bestWallSec = wallSec;
+          state.bestRunToken = activeRunToken;
+          state.bestLaneChanges = runLaneChanges;
+          state.bestMagnetSec = Math.round(runMagnetSec);
+          state.bestShieldSec = Math.round(runShieldSec);
         }
       }
       saveState(); updateHud(); drawGameFrame();
@@ -5995,11 +6039,19 @@
           wallSec,
           pickups,
           runSig,
+          runToken: state.bestRunToken || '',
+          laneChanges: Math.max(0, Math.floor(state.bestLaneChanges || 0)),
+          magnetSec: Math.max(0, Math.floor(state.bestMagnetSec || 0)),
+          shieldSec: Math.max(0, Math.floor(state.bestShieldSec || 0)),
           todayScore,
           todayRunSec,
           todayWallSec,
           todayPickups,
           todaySig,
+          todayRunToken: state.todayRunToken || '',
+          todayLaneChanges: Math.max(0, Math.floor(state.todayLaneChanges || 0)),
+          todayMagnetSec: Math.max(0, Math.floor(state.todayMagnetSec || 0)),
+          todayShieldSec: Math.max(0, Math.floor(state.todayShieldSec || 0)),
           codes: unlocked,
           shareToWall: wallMode !== 'none',
           wallMode,
@@ -7207,13 +7259,16 @@
         list.innerHTML = '<div style="text-align:center; padding:22px 12px; background:#FFFBF4; border:1.5px dashed #EBDAC5; border-radius:16px; font-size:13px; font-weight:800; color:var(--muted); line-height:1.6;">📭 目前沒有現場即時公告或回覆<br><span style="font-size:11.5px; font-weight:700;">有緊急廣播、活動提醒或訓育組長回覆你時，右上角 🔔 會立刻亮紅點通知！</span></div>';
         return;
       }
-      const replyHtml = remoteAuthorReplies.map(r => `
-        <div class="notice-card reply">
-          <span class="notice-card-tag">💌 訓育組長專屬回覆</span>
-          ${r.originalMsg ? `<div class="notice-reply-orig">你的留言：「${escapeHtml(r.originalMsg)}」</div>` : ''}
+      const replyHtml = remoteAuthorReplies.map(r => {
+        const isSys = String(r.type || '').trim() === '系統通知';
+        return `
+        <div class="notice-card ${isSys ? 'syswarn' : 'reply'}">
+          <span class="notice-card-tag">${isSys ? '⚠️ 系統重要通知' : '💌 訓育組長專屬回覆'}</span>
+          ${!isSys && r.originalMsg ? `<div class="notice-reply-orig">你的留言：「${escapeHtml(r.originalMsg)}」</div>` : ''}
           <div class="notice-card-txt">${escapeHtml(r.reply)}</div>
-          ${r.time ? `<div class="notice-card-time">🕒 對應留言時間：${escapeHtml(r.time)}</div>` : ''}
-        </div>`).join('');
+          ${r.time ? `<div class="notice-card-time">🕒 ${isSys ? '系統通知時間' : '對應留言時間'}：${escapeHtml(r.time)}</div>` : ''}
+        </div>`;
+      }).join('');
       const noticeHtml = remoteNotices.map(n => {
         const isUrgent = n.type === 'urgent';
         return `
@@ -7744,11 +7799,21 @@
             } else {
               renderNoticeBadge();
               const nextUnread = getUnreadNoticesCount();
-              const nextUnreadReplies = getUnreadAuthorReplies().length;
+              const unreadRepliesList = getUnreadAuthorReplies();
+              const nextUnreadReplies = unreadRepliesList.length;
+              const hasUnreadSysWarn = unreadRepliesList.some(r => String(r.type || '').trim() === '系統通知');
               const hasUrgent = remoteNotices.some(n => n.type === 'urgent');
               if (nextUnreadReplies > prevUnreadReplies) {
-                SFX.pop();
-                showToast('💌 訓育組長回覆你的留言囉！點右上角 🔔 查看', 4500);
+                if (hasUnreadSysWarn) {
+                  SFX.warn();
+                  showToast('⚠️ 收到一則系統重要通知，請立即查看！', 5500);
+                  if (typeof isGameRunning !== 'function' || !isGameRunning()) {
+                    openNoticeModal();
+                  }
+                } else {
+                  SFX.pop();
+                  showToast('💌 訓育組長回覆你的留言囉！點右上角 🔔 查看', 4500);
+                }
               } else if (nextUnread > prevUnread && hasUrgent) {
                 showToast('📢 收到新的現場／檢錄廣播！點上方提示條或 🔔 查看');
               }
